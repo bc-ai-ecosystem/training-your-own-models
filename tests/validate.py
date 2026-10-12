@@ -49,8 +49,8 @@ with zipfile.ZipFile(D/'downloads/training-models-companion.zip') as z:
 with zipfile.ZipFile(D/'downloads/rheon-physics-companion.zip') as z:
  if z.testzip():errors.append('Physics ZIP CRC')
  physics_names=z.namelist()
- if len([n for n in physics_names if '/scripts/' in n and n.endswith('.py')])!=8:errors.append('Physics script count')
- for required in ['scripts/trajectory_model.py','scripts/trajectory_experiment.py','scripts/pumas_trajectory.py','probes/trajectory/src/main.rs','viewer/index.html','experiments/trajectory-v2/model.pt']:
+ if len([n for n in physics_names if '/scripts/' in n and n.endswith('.py')])!=10:errors.append('Physics script count')
+ for required in ['scripts/trajectory_model.py','scripts/trajectory_experiment.py','scripts/pumas_trajectory.py','scripts/trajectory_cpu.py','scripts/trajectory_cpu_viewer.py','probes/trajectory/src/main.rs','viewer/index.html','experiments/trajectory-v2/model.pt']:
   if 'rheon-surrogate-lab/'+required not in physics_names:errors.append('Physics companion missing '+required)
  checkpoint=z.read('rheon-surrogate-lab/experiments/trajectory-v2/model.pt')
  freeze=json.loads(z.read('rheon-surrogate-lab/experiments/trajectory-v2/freeze.json'))
