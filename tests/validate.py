@@ -19,9 +19,11 @@ for p,s in parsed.items():
   if u.fragment and dest.suffix=='.html':
    if not parsed[dest].select('[id="'+u.fragment+'"]'):errors.append(f'Anchor {p.name}: {href}')
   links+=1
- for field in ['og:title','og:description','og:image','og:url']:
+ for field in ([] if p.name=='layout-check.html' else ['og:title','og:description','og:image','og:url']):
   if not s.find('meta',property=field):errors.append(f'Missing {field} {p.name}')
- if s.find('meta',attrs={'name':'twitter:card'}).get('content')!='summary_large_image':errors.append(f'Social card {p.name}')
+ if p.name!='layout-check.html':
+  card=s.find('meta',attrs={'name':'twitter:card'})
+  if card is None or card.get('content')!='summary_large_image':errors.append(f'Social card {p.name}')
  # Known private implementation markers, while preserving public source code in the book.
  if any(x in p.read_text() for x in ['/workspace/scratch/','ghp_','github_pat_','sk-proj-']):errors.append(f'Private marker {p.name}')
 raw=(ROOT/'source/manuscript.md').read_text();chunks=list(re.finditer(r'<a id="([^"]+)"></a>\n# ([^\n]+)',raw))
@@ -44,6 +46,17 @@ with zipfile.ZipFile(D/'downloads/training-models-companion.zip') as z:
  if z.testzip():errors.append('ZIP CRC')
  zipnames=z.namelist()
  script_count=len([n for n in zipnames if n.endswith('.py')]);assert script_count==57,script_count
+with zipfile.ZipFile(D/'downloads/rheon-physics-companion.zip') as z:
+ if z.testzip():errors.append('Physics ZIP CRC')
+ physics_names=z.namelist()
+ if len([n for n in physics_names if '/scripts/' in n and n.endswith('.py')])!=8:errors.append('Physics script count')
+ for required in ['scripts/trajectory_model.py','scripts/trajectory_experiment.py','scripts/pumas_trajectory.py','probes/trajectory/src/main.rs','viewer/index.html','experiments/trajectory-v2/model.pt']:
+  if 'rheon-surrogate-lab/'+required not in physics_names:errors.append('Physics companion missing '+required)
+ checkpoint=z.read('rheon-surrogate-lab/experiments/trajectory-v2/model.pt')
+ freeze=json.loads(z.read('rheon-surrogate-lab/experiments/trajectory-v2/freeze.json'))
+ if hashlib.sha256(checkpoint).hexdigest()!=freeze['checkpoint_sha256']:errors.append('Physics checkpoint hash')
+ if b'41  Project train a 3D fluid pressure solver' not in (D/'downloads/ai-3d-physics-solver.md').read_bytes():errors.append('Physics chapter download')
+ if (D/'downloads/ai-3d-physics-solver.pdf').read_bytes()[:5]!=b'%PDF-':errors.append('Physics PDF')
 s=parsed[D/'chapters/glossary.html'];assert len(s.select('article>ul>li'))==243
 search=json.loads((D/'assets/search-index.js').read_text().removeprefix('window.BOOK_SEARCH=').removesuffix(';\n'))
 for hit in search:

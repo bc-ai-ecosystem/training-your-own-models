@@ -1,14 +1,26 @@
 {
-  "training-your-own-models.pdf": {
-    "bytes": 7478837,
-    "sha256": "fb21161cfddad99f894b5639f1de5eb955d547f7791decd00907c2926a981cb1"
-  },
   "training-your-own-models.md": {
-    "bytes": 718260,
-    "sha256": "fe2692ca2ae38be2eb7d7d3741a46560187502595cf5a10bca99c0a0c9236843"
+    "bytes": 743509,
+    "sha256": "c95c19dc927d49122aec29c2c8f828659da47331a0198afbbae275438ca28cb4"
   },
   "training-models-companion.zip": {
     "bytes": 806494,
     "sha256": "e924589b152f68bb15d89b8f95e3b52005bbe4a9f7770f2d0550b5422d3a11d6"
+  },
+  "ai-3d-physics-solver.pdf": {
+    "bytes": 128286,
+    "sha256": "75f7953fa10df91fe94613d991404623184e4d735e1be25a36443c11b035ad76"
+  },
+  "rheon-physics-companion.zip": {
+    "bytes": 1819043,
+    "sha256": "e6584f6fa7fe7b6abfd8c04315445b8ed64588060f81779329200cd7284293a5"
+  },
+  "training-your-own-models.pdf": {
+    "bytes": 7478837,
+    "sha256": "fb21161cfddad99f894b5639f1de5eb955d547f7791decd00907c2926a981cb1"
+  },
+  "ai-3d-physics-solver.md": {
+    "bytes": 24731,
+    "sha256": "0f1740ce2870fbfc66e64bce2727dc7c37aa52427b4dba73bed99ce1c46c5da4"
   }
 }
