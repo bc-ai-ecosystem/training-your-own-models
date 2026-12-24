@@ -1,6 +1,0 @@
-# Install torch==2.8.0 from the documented CPU or CUDA wheel index first.
-# Model-card minimums: transformers>=4.51.0, sentence-transformers>=2.7.0.
-# Explicit source-reviewed API target, not an empirically tested full lock.
--r requirements-cpu.txt
-sentence-transformers==5.1.1
-transformers==4.57.1

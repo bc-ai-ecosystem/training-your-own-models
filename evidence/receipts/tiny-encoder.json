@@ -1,0 +1,75 @@
+{
+ "id": "tiny-encoder",
+ "title": "tiny encoder",
+ "page": "retrieval",
+ "date": "2026-12-24",
+ "question": "Can a small encoder with random weights learn which words mean the same from pairs alone?",
+ "command": "python examples/embeddings/tiny_encoder.py --out runs/tiny --final-test",
+ "result": "Trained only on pairs that share no word, it puts the right document first for nearly every new combination of known words, and fails when a word is new.",
+ "metrics": [
+  {
+   "key": "parameters",
+   "label": "Parameters",
+   "value": 19904,
+   "digits": 0
+  },
+  {
+   "key": "untrained",
+   "label": "Right document first, random weights",
+   "value": 0.005333333509042859,
+   "split": "validation",
+   "digits": 3
+  },
+  {
+   "key": "val",
+   "label": "Right document first, trained",
+   "value": 1.0,
+   "split": "validation",
+   "digits": 3
+  },
+  {
+   "key": "test",
+   "label": "Right document first, trained",
+   "value": 0.9985772371292114,
+   "split": "test",
+   "digits": 3
+  },
+  {
+   "key": "test_unseen_word",
+   "label": "Same, one word per question never seen in training",
+   "value": 0.18739837408065796,
+   "split": "test",
+   "digits": 3
+  }
+ ],
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "numpy": "2.5.4"
+ },
+ "budget": {
+  "wall_s": 30.034
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "baseline": "Keyword search has no word to match on: the validation questions and documents share none.",
+ "failure": {
+  "what": "We replaced one word per question by a synonym that training never contained.",
+  "observed": "The five seeds put the right document first for 12% to 25% of the questions.",
+  "lesson": "New combinations of known words are not the same test as new words."
+ },
+ "curve": "tiny-encoder",
+ "limits": [
+  "Generated three-word texts with clean pairs and no ambiguity.",
+  "Test documents are new combinations of words that training contained."
+ ]
+}

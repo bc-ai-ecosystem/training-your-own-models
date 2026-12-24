@@ -1,0 +1,452 @@
+{
+ "id": "decision-pointer",
+ "title": "option pointer",
+ "page": "decisions",
+ "date": "2026-12-24",
+ "question": "Does a language model trained to point at an option beat the same model asked in words, and a keyword classifier?",
+ "command": "python examples/decision_pointer/decision_pointer.py train --mode full --run runs/full-0",
+ "result": "Trained on all weights, the pointer beat every untrained way of asking the same model and a keyword classifier. Training only the head got part of the way.",
+ "metrics": [
+  {
+   "key": "words-accuracy",
+   "label": "Keyword classifier: accuracy, all",
+   "value": 0.5023148148148148,
+   "split": "test",
+   "digits": 3
+  },
+  {
+   "key": "words-accuracy_route",
+   "label": "Keyword classifier: accuracy, route",
+   "value": 0.4166666666666667,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "words-accuracy_refund",
+   "label": "Keyword classifier: accuracy, refund",
+   "value": 0.5694444444444444,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "words-accuracy_contact",
+   "label": "Keyword classifier: accuracy, contact",
+   "value": 0.5208333333333334,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "rule-accuracy_refund",
+   "label": "Date rule in ordinary code: accuracy, refund",
+   "value": 1.0,
+   "split": "test",
+   "digits": 3
+  },
+  {
+   "key": "letter-accuracy",
+   "label": "Untrained model, letter scores: accuracy, all",
+   "value": 0.3912037037037037,
+   "split": "test",
+   "digits": 3
+  },
+  {
+   "key": "letter-accuracy_route",
+   "label": "Untrained model, letter scores: accuracy, route",
+   "value": 0.4375,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "letter-accuracy_refund",
+   "label": "Untrained model, letter scores: accuracy, refund",
+   "value": 0.3611111111111111,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "letter-accuracy_contact",
+   "label": "Untrained model, letter scores: accuracy, contact",
+   "value": 0.375,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "letter-6-accuracy",
+   "label": "Untrained model, letter scores, 6 examples shown: accuracy, all",
+   "value": 0.43287037037037035,
+   "split": "test",
+   "digits": 3
+  },
+  {
+   "key": "letter-6-accuracy_route",
+   "label": "Untrained model, letter scores, 6 examples shown: accuracy, route",
+   "value": 0.5277777777777778,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "letter-6-accuracy_refund",
+   "label": "Untrained model, letter scores, 6 examples shown: accuracy, refund",
+   "value": 0.3402777777777778,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "letter-6-accuracy_contact",
+   "label": "Untrained model, letter scores, 6 examples shown: accuracy, contact",
+   "value": 0.4305555555555556,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "text-accuracy",
+   "label": "Untrained model, written answer: accuracy, all",
+   "value": 0.4027777777777778,
+   "split": "test",
+   "digits": 3
+  },
+  {
+   "key": "text-accuracy_route",
+   "label": "Untrained model, written answer: accuracy, route",
+   "value": 0.4791666666666667,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "text-accuracy_refund",
+   "label": "Untrained model, written answer: accuracy, refund",
+   "value": 0.3541666666666667,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "text-accuracy_contact",
+   "label": "Untrained model, written answer: accuracy, contact",
+   "value": 0.375,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "text-6-accuracy",
+   "label": "Untrained model, written answer, 6 examples shown: accuracy, all",
+   "value": 0.37037037037037035,
+   "split": "test",
+   "digits": 3
+  },
+  {
+   "key": "text-6-accuracy_route",
+   "label": "Untrained model, written answer, 6 examples shown: accuracy, route",
+   "value": 0.4513888888888889,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "text-6-accuracy_refund",
+   "label": "Untrained model, written answer, 6 examples shown: accuracy, refund",
+   "value": 0.2916666666666667,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "text-6-accuracy_contact",
+   "label": "Untrained model, written answer, 6 examples shown: accuracy, contact",
+   "value": 0.3680555555555556,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "head-accuracy",
+   "label": "Pointer, head only: accuracy, all",
+   "value": 0.6604938271604938,
+   "split": "test",
+   "digits": 3
+  },
+  {
+   "key": "head-accuracy_route",
+   "label": "Pointer, head only: accuracy, route",
+   "value": 0.7337962962962963,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "head-accuracy_refund",
+   "label": "Pointer, head only: accuracy, refund",
+   "value": 0.6481481481481481,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "head-accuracy_contact",
+   "label": "Pointer, head only: accuracy, contact",
+   "value": 0.5995370370370371,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "head-order_changes_answer",
+   "label": "Pointer, head only: answers that change when the options are shuffled",
+   "value": 0.2623456790123457,
+   "split": "test",
+   "digits": 3
+  },
+  {
+   "key": "full-accuracy",
+   "label": "Pointer, all weights: accuracy, all",
+   "value": 0.8472222222222222,
+   "split": "test",
+   "digits": 3
+  },
+  {
+   "key": "full-accuracy_route",
+   "label": "Pointer, all weights: accuracy, route",
+   "value": 0.9351851851851851,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "full-accuracy_refund",
+   "label": "Pointer, all weights: accuracy, refund",
+   "value": 0.7916666666666666,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "full-accuracy_contact",
+   "label": "Pointer, all weights: accuracy, contact",
+   "value": 0.8148148148148149,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "full-order_changes_answer",
+   "label": "Pointer, all weights: answers that change when the options are shuffled",
+   "value": 0.08513374485596709,
+   "split": "test",
+   "digits": 3
+  },
+  {
+   "key": "three-accuracy",
+   "label": "Pointer, all weights, 3 wordings in training: accuracy, all",
+   "value": 0.7353395061728395,
+   "split": "test",
+   "digits": 3
+  },
+  {
+   "key": "three-accuracy_route",
+   "label": "Pointer, all weights, 3 wordings in training: accuracy, route",
+   "value": 0.8912037037037037,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "three-accuracy_refund",
+   "label": "Pointer, all weights, 3 wordings in training: accuracy, refund",
+   "value": 0.6458333333333334,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "three-accuracy_contact",
+   "label": "Pointer, all weights, 3 wordings in training: accuracy, contact",
+   "value": 0.6689814814814815,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "dated-0",
+   "label": "Pointer, all weights, seed 0: refund questions with a date",
+   "value": 0.9797979797979798,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "loss-0",
+   "label": "Pointer, all weights, seed 0: training loss, last epoch",
+   "value": 0.034491439343318664,
+   "split": "train",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "dated-1",
+   "label": "Pointer, all weights, seed 1: refund questions with a date",
+   "value": 0.5050505050505051,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "loss-1",
+   "label": "Pointer, all weights, seed 1: training loss, last epoch",
+   "value": 0.17588982009328902,
+   "split": "train",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "dated-2",
+   "label": "Pointer, all weights, seed 2: refund questions with a date",
+   "value": 0.6060606060606061,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "loss-2",
+   "label": "Pointer, all weights, seed 2: training loss, last epoch",
+   "value": 0.10770224449758103,
+   "split": "train",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "full-accuracy-0",
+   "label": "Pointer, all weights, seed 0: accuracy",
+   "value": 0.9027777777777778,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "full-accuracy-1",
+   "label": "Pointer, all weights, seed 1: accuracy",
+   "value": 0.8125,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "full-accuracy-2",
+   "label": "Pointer, all weights, seed 2: accuracy",
+   "value": 0.8263888888888888,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "dev-full",
+   "label": "Pointer, all weights: accuracy",
+   "value": 0.842013888888889,
+   "split": "dev",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "dev-three",
+   "label": "Pointer, all weights, 3 wordings in training: accuracy",
+   "value": 0.7517361111111112,
+   "split": "dev",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "head-peak",
+   "label": "Pointer, head only: peak GPU memory in training",
+   "value": 1249.3,
+   "digits": 0,
+   "unit": "MiB",
+   "detail": true
+  },
+  {
+   "key": "full-peak",
+   "label": "Pointer, all weights: peak GPU memory in training",
+   "value": 14951.7,
+   "digits": 0,
+   "unit": "MiB",
+   "detail": true
+  },
+  {
+   "key": "one-loss",
+   "label": "Pointer, all weights, 1 wording in training (one seed): training loss, last epoch",
+   "value": 0.1754545575240627,
+   "split": "train",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "dev-one",
+   "label": "Pointer, all weights, 1 wording in training (one seed): accuracy",
+   "value": 0.640625,
+   "split": "dev",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "full-low",
+   "label": "Pointer, all weights: 95% interval, seed 0, lower end",
+   "value": 0.875,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "full-high",
+   "label": "same, upper end",
+   "value": 0.9305555555555556,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  }
+ ],
+ "hardware": {
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "platform": "Linux",
+  "vram_gib": 23.4
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "torchvision": "0.29.2+cu134",
+  "transformers": "5.22.2",
+  "numpy": "2.5.4"
+ },
+ "budget": {
+  "wall_s": 215.852,
+  "peak_vram_mib": 14951.7,
+  "peak_reserved_mib": 15630.0
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "baseline": "A keyword classifier trained on the same records, the untrained model asked in words, and a date comparison in ordinary code, which answers every refund question.",
+ "failure": {
+  "what": "We trained on data that states a date or an earlier contact in only three ways.",
+  "observed": "On the test questions about earlier contact, that model scored 0.669, against 0.815 with ten ways and the same number of records.",
+  "lesson": "More wordings, not more records, were missing. The dev split shows it only if its wording is new too."
+ },
+ "curve": "decision-pointer",
+ "limits": [
+  "Fictional generated messages. The 432 test records come from 24 opening sentences.",
+  "Three seeds for each trained pointer; one run for each baseline.",
+  "Learning rates were compared for the head-only pointer (three, one seed each, on dev), not for the others.",
+  "An earlier version of the data had fewer wordings. We rewrote the generator, all splits included, after it did badly on calibration; the test split here was scored once.",
+  "Time and memory are for training seed 0. The card was shared with other programs, so the time is no benchmark."
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "id": "tiny-encoder-batch-4",
+ "title": "tiny encoder in batches of 4",
+ "page": "retrieval",
+ "date": "2026-12-24",
+ "question": "Can many small batches replace one large batch, if both show the same 38,400 pairs?",
+ "command": "python examples/embeddings/tiny_encoder.py --batch 4 --updates 9600 --seeds 0 1 2 --out runs/tiny-b4",
+ "result": "Nearly: batches of 4 came close to the default run without matching it.",
+ "metrics": [
+  {
+   "key": "val",
+   "label": "Right document first, trained",
+   "value": 0.9516666531562805,
+   "split": "validation",
+   "digits": 3
+  }
+ ],
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "numpy": "2.5.4"
+ },
+ "budget": {
+  "wall_s": 28.715
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "limits": [
+  "Validation only, three seeds, one learning rate."
+ ]
+}

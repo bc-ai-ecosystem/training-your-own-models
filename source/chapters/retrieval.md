@@ -1,293 +1,292 @@
 <a id="project-make-related-text-easy-to-retrieve"></a>
 # Project: make related text easy to retrieve
 
-An embedding encoder turns an input into a vector designed for a downstream similarity objective. Useful application patterns include semantic search, near-duplicate discovery, clustering, matching queries to catalog items, and a frozen encoder feeding a small task-specific classifier. A dense retriever can feed a more expensive reranker or supply evidence to a separate answer-generating system. Its output is a representation or ranked result, not a guarantee that a generated answer is correct.
+Someone types "Walter is burning up again". The article they need is titled "Badge printer: overheating protection". The two texts share no word, so keyword search finds nothing. You know they belong together, because you work there and everybody calls the badge printer Walter. How does a model come to know it?
 
-Use embeddings when semantic relationships matter and exact matching alone is insufficient. Preserve deterministic filters for permissions, dates, product variants, and structured constraints. A vector search should never bypass access control just because a private document is similar. Compare lexical, dense, and combined approaches on your actual queries.
-
-Open a fresh terminal at the unpacked companion root before the commands below. They explicitly enter examples/embeddings; do not resolve that path relative to a previous project directory.
-
-Imagine a user asks, “How do I stop future renewals?” while the correct help article says “Cancel a subscription.” Exact keyword matching may miss the relationship. An embedding model turns each text into a vector so useful pairs can receive high similarity. It is a representation model; it does not need to generate an answer.
-
-First run the lexical baseline. A neural model should earn its extra complexity. Start from a fresh environment; do not run an import check before installing its dependencies.
-
-<a id="fresh-environment-for-the-cpu-retrieval-baseline"></a>
-## Fresh environment for the CPU retrieval baseline
-
-The following commands assume Python 3.12 is installed and a Linux/macOS shell starts in the downloaded book directory:
-
-```bash
-cd examples/embeddings
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -r requirements-cpu.txt
-python -c "import numpy, sklearn; print(numpy.__version__, sklearn.__version__)"
-python make_retrieval_data.py --out data/retrieval
-python lexical_baseline.py --data data/retrieval --out runs/lexical
-```
-
-On Windows PowerShell, create the environment with `py -3.12 -m venv .venv` and activate `.venv\Scripts\Activate.ps1`, then use the remaining Python commands. Respect local execution-policy controls. Existing output directories should be replaced with new experiment names, not combined with new artifacts. The setup paths in this chapter are relative to `examples/embeddings` after the first `cd`.
-
-The generator creates 60 fictional help documents for ten fictional products and three query variants per document. Products are split six/two/two across training, validation, and test. Training contains 108 query/positive pairs, but only 36 distinct positive documents. The shared templates make this a wiring fixture, not a serious retrieval benchmark.
-
-The CPU-tested TF-IDF baseline achieved validation Recall@5 of 1.0 and MRR@5 of about 0.821 on this fixture. That is a useful warning: a neural model is not automatically necessary, and the dataset is deliberately easy. Real improvements require independently collected queries, relevant-document judgments, and realistic distractors.
-
-<a id="what-the-keyword-baseline-represents"></a>
-## What the keyword baseline represents
-
-TF-IDF means term frequency-inverse document frequency. It represents a document with weighted counts: terms repeated within that document gain weight, while terms common across the corpus are downweighted. The supplied lexical baseline includes single words and adjacent two-word sequences called bigrams. Its vectors are sparse because most vocabulary entries do not appear in a given passage. A query is transformed with the same fitted vocabulary and scored against document vectors. This is a strong inspectable baseline when exact terminology carries relevance; it does not require a neural network.
-
-<a id="replace-the-fixture-with-your-own-query-to-document-task"></a>
-## Replace the fixture with your own query to document task
-
-A **JSONL** file stores one JSON object per line. Keep three files in your data directory. These first rows form one consistent example:
-
-`corpus.jsonl` contains documents that can be searched:
-
-```json
-{"doc_id": "aster-password", "text": "Aster: How to change the password. Open Account then Security and choose Change password.", "group": "Aster", "split": "train"}
-```
-
-`queries.jsonl` contains questions with relevance judgments for evaluation:
-
-```json
-{"query_id": "aster-password-q0", "text": "How do I change the password in Aster?", "relevant_doc_ids": ["aster-password"], "split": "train"}
-```
-
-`train_pairs.jsonl` contains the positive pairs used for adaptation:
-
-```json
-{"query": "How do I change the password in Aster?", "positive": "Aster: How to change the password. Open Account then Security and choose Change password.", "doc_id": "aster-password", "group": "Aster"}
-```
-
-`doc_id` is a unique stable identifier. `query_id` identifies a query. `relevant_doc_ids` is a list because several documents can correctly answer one query; populate all verified positives rather than assuming only one. The training row's `positive` text must exactly match its referenced corpus document. Do not silently change whitespace, document content, or IDs in only one file.
-
-`group` is the independent source unit held together across the split: the fixture uses product families; a real task might use source-document families or time-separated collections. Here every corpus group belongs entirely to `train`, `val`, or `test`; query judgments stay with the corresponding document split. All paraphrases of a query stay together. The shown row is training data, so add different groups labeled `val` and `test` with their own evaluation queries. Only `train` documents may appear in `train_pairs.jsonl`.
-
-The search index contains the entire permitted corpus, including held-out documents, because these are the inference-time database. Their held-out query labels are not used for weight updates. Do not put sensitive or inaccessible documents into a shared index without appropriate access controls. For a different deployment question, such as future unseen corpora, define that stronger split deliberately rather than pretending this fixed-corpus exercise tests it.
-
-For this row, the default neural query input is literally:
-
-```text
-Instruct: Given a support question, retrieve the help article that answers it for the correct product.
-Query:How do I change the password in Aster?
-```
-
-Its positive document is unprefixed:
-
-```text
-Aster: How to change the password. Open Account then Security and choose Change password.
-```
-
-The instruction consumes part of the 128-token limit. The program adds it exactly once in training, validation, final evaluation, and live search. The corpus text itself is not rewritten with this query instruction.
+> **Principle.** A contrastive model learns only from comparisons: this text belongs with that one, more than with the others in front of it. What you put next to a pair teaches as much as the pair itself.
+>
+> **Use it when** you have pairs that belong together and the words on the two sides differ. **It misleads when** some of "the others" also belong, or when a batch is too small to contain the confusion you want to remove.
 
 <a id="what-an-embedding-represents"></a>
 ## What an embedding represents
 
-A text encoder tokenizes the text, produces token-level representations, and pools them into one fixed-length vector. **Mean pooling** averages non-padding token representations; including padding would make the result depend on how it was batched. Other models use a designated token, last-token pooling, or more elaborate representations. Use the pooling the model was trained for.
+An **embedding model** reads a text and returns one list of numbers, always the same length. Think of the list as a direction. Texts that belong together should point in nearly the same direction.
 
-The primary model is **Qwen3-Embedding-0.6B**, a compact member of the instruction-aware Qwen3 embedding family. It is public/non-gated at verification and marked Apache-2.0. It offers 1024-dimensional embeddings and an advertised 32K context, but this lab deliberately uses only 128 tokens. Model capacity is not a guarantee that a full 32K training batch fits a 24 GB card. [M30](#source-m30)
+Scaling every vector to length one is called **L2 normalisation**. After it, the **cosine similarity** of two texts is their dot product: 1 for the same direction, 0 for unrelated directions. Searching is then simple. Compute a vector for every document once and store them. For each question compute one vector, take the dot products, sort.
 
-Its released module configuration uses a Transformer, **last-nonpadding-token pooling**, and normalization. Mean pooling is a useful concept to know, but it is not the recipe for this checkpoint. The shared query format is an instruction followed by `Query:` and the actual question; documents receive no instruction. The saved tokenizer handles the model's native EOS behavior. Do not apply a chat template or append a second EOS manually. [M31](#source-m31) [M32](#source-m32)
+A network produces one vector per token, so something has to turn many into one. That step is **pooling**. **Mean pooling** averages the real tokens and leaves out the padding. **Last-token pooling** takes the final token, which in a causal model has read all the others. A pretrained model was trained with one of these. Use that one.
 
-The architecture configuration specifies 28 layers, hidden width 1024, 16 query heads, 8 key/value heads, head dimension 128, and feed-forward width 3072. Counting the published embedding/backbone tensor shapes implies approximately **595,776,512 parameters**; this is a source/config-derived count, not an author-executed model load. The script prints the actual loaded parameter count for verification. It adapts the encoder through Sentence Transformers rather than constructing a text-generation head. [M33](#source-m33)
-
-A short historical contrast: an older MiniLM mean-pooled encoder is much smaller and illustrates a different pooling convention. It is not the primary training route in this project. Model size, pooling, and query formatting must be chosen together rather than swapping names in an otherwise unchanged pipeline.
-
-A tokenizer converts text into model-specific token IDs. Tokens are not necessarily words. A new tokenizer changes the meaning of the model's embedding lookup indices; you cannot replace one casually while keeping all pretrained weights. Keep casing, special tokens, query/document prefixes, truncation, pooling, and normalization consistent between training, indexing, and search. Some other retrieval models require task-specific prefixes; this lab uses the Qwen instruction format consistently in training, validation, indexing, and live search.
-
-**L2 normalization** rescales a nonzero vector to length one. For normalized vectors, cosine similarity equals dot product, and squared Euclidean distance is `2 − 2 × dot_product`; their rankings agree. Without normalization, vector lengths can change dot-product rankings. Do not train with one scoring rule and index with another accidentally.
-
-<a id="install-the-neural-runtime-then-run-a-smoke-experiment"></a>
-## Install the neural runtime then run a smoke experiment
-
-The pinned, source-reviewed API target is PyTorch 2.8.0, Sentence Transformers 5.1.1, and Transformers 4.57.1. These meet the model card's requirements; they are explicit reproducibility versions, not a claim to be the newest releases. The loss, SentenceTransformer loader, and Qwen3 implementation were inspected at their tags. No neural packages were installed, no weights downloaded, and no neural training run during authoring. [M14](#source-m14) [M26](#source-m26) [M34](#source-m34)
-
-Remain in the activated environment. Choose exactly one PyTorch route. On Linux/Windows with an NVIDIA driver and GPU compatible with the official CUDA 12.8 wheel:
-
-```bash
-python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cu128
-python -m pip install -r requirements-neural.txt
-python -m pip check
-python -c "import torch, transformers, sentence_transformers; print(torch.__version__, transformers.__version__, sentence_transformers.__version__); print('CUDA:', torch.cuda.is_available()); print('BF16:', torch.cuda.is_available() and torch.cuda.is_bf16_supported())"
-```
-
-For CPU-only Linux/Windows, replace the first installation command with `python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu`, then run the same requirements and checks. For macOS CPU use `python -m pip install torch==2.8.0` instead. This recipe does not implement MPS. Changing `--device` cannot give a CPU wheel CUDA support. For a GPU unsupported by these pinned wheels, select an official compatible stack and revalidate; do not force an incompatible build. The official versioned install page lists the supported wheel routes. [M35](#source-m35)
-
-After reviewing the model license, begin with one update:
-
-```bash
-python train_embeddings.py --data data/retrieval --out runs/qwen3-smoke \
-  --device cuda --amp-bf16 --batch-size 2 --max-length 128 \
-  --epochs 1 --max-steps 1
-```
-
-Confirm the smoke checkpoint reloads and returns document IDs before attempting the longer run:
-
-```bash
-python search.py runs/qwen3-smoke "How do I change the password in Aster?" \
-  --device cuda --k 3
-```
-
-This is a wiring check on a training-style question, not a generalization score. Then use a new output directory for adaptation:
-
-```bash
-python train_embeddings.py --data data/retrieval --out runs/qwen3-adapted \
-  --device cuda --amp-bf16 --batch-size 2 --max-length 128 \
-  --epochs 3 --lr 0.00001 --weight-decay 0.01 --scale 20
-```
-
-The script pins `Qwen/Qwen3-Embedding-0.6B` to verified revision `97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3`, keeps `trust_remote_code=False`, and rejects a nonempty run directory. The first model load downloads about 1.2 GB of weights plus tokenizer/configuration; a saved FP32 checkpoint is larger. Leave generous disk and host-RAM headroom. Pinning an artifact does not replace license and provenance review. [M36](#source-m36)
-
-CPU training uses the same command with `--device cpu` and without `--amp-bf16`. Full 0.6B backpropagation is slow on CPU and needs substantial RAM. For a first CPU neural retrieval experiment, save and index the unmodified baseline without allocating an optimizer:
-
-```bash
-python train_embeddings.py --data data/retrieval --out runs/qwen3-baseline \
-  --device cpu --eval-only --batch-size 2 --max-length 128
-```
-
-The adaptation run updates all encoder parameters, so it is full fine-tuning of a pretrained representation, not scratch language pretraining. There are 36 unique positive documents, hence 18 updates per epoch at batch two and 54 across three epochs. The fixture is sufficient to exercise the machinery, not to claim adaptation quality. Use independently judged real query/positive pairs before drawing product conclusions.
-
-The program first scores the unmodified model on validation and saves it as an eligible candidate. Each epoch samples one query variant per positive document, trains, and measures validation retrieval. It selects a new checkpoint only when validation MRR@5 improves. `selected_epoch=0` means the unmodified model won. The chosen model is then validated and used for corpus indexing. Smoke, baseline, and training commands do not score test queries; final test evaluation is a separate explicit command after all tuning is done. Optimizer and original-model references are released before loading the selected checkpoint, avoiding a needless second training-sized model allocation.
-
-<a id="the-embedding-experiment-controls"></a>
-## The embedding experiment controls
-
-| Control | Default | Meaning |
-|---|---:|---|
-| model and revision | pinned in `embedding_contract.py` | Verified Qwen3-Embedding-0.6B artifact; changing architecture requires reviewing its whole input/output contract |
-| `--epochs` | 3 | Passes over unique positive-document groups |
-| `--batch-size` | 2 | Actual contrastive pairs per update and encoding batch size |
-| `--max-length` | 128 | Token budget including instruction and native special tokens; longer inputs are truncated |
-| `--lr` | 0.00001 | AdamW learning rate for full-encoder adaptation |
-| `--weight-decay` | 0.01 | Decoupled weight penalty |
-| `--scale` | 20 | Cosine similarity multiplier before contrastive cross entropy |
-| `--instruction` | support-retrieval sentence | Task description prefixed to queries, never documents; persisted for inference |
-| `--seed` | 42 | Sampling/random-state control |
-| `--device` | cpu | CPU or CUDA encoder/training placement |
-| `--amp-bf16` | off | CUDA BF16 autocast on supported hardware; master weights and optimizer state remain FP32 |
-| `--max-steps` | 0 | No update cap; use 1 for a smoke run |
-| `--eval-only` | off | Save/evaluate/index the frozen baseline without training |
-| `--data`, `--out` | data/retrieval, runs/qwen3-embedding | Dataset and artifact locations |
-| search `--k` | 5 | Number of ranked result IDs to return |
-
-The loop clips gradient norm to 1 and deliberately omits a scheduler for the introductory short run. It uses SDPA without requiring a FlashAttention install, non-reentrant gradient checkpointing, `use_cache=False`, and AdamW `foreach=False`. There is no decoder-generation KV cache needed for embedding training. Gradient checkpointing saves activation memory by recomputing parts of the forward pass. BF16's numerical range generally avoids the FP16 gradient-scaling requirement; this code does not use an FP16 mode. [M34](#source-m34)
-
-<a id="match-embedding-architecture-and-supervision-to-the-task"></a>
-## Match embedding architecture and supervision to the task
-
-A single-vector encoder compresses a whole input into one vector and is efficient to index. It may blur a long document's small but important detail; chunking or a late-interaction/multi-vector architecture can preserve more detail at extra memory and serving cost. A cross-encoder reads query and document together and suits reranking a short list, but does not produce independently reusable document vectors in the same way.
-
-Training a text encoder from random initialization requires learning language structure as well as your retrieval relationship. Fine-tuning an existing small encoder can focus a limited set of high-quality judgments on the latter task. For adaptation, the most valuable data are representative queries with verified positives, realistic confusions, and examples of what should not match. A million mechanically generated easy pairs can be less useful than a much smaller carefully judged set. The fixture demonstrates the format and loop; it does not estimate the needed count for your domain.
-
-Build learning curves over independently labeled query families and inspect truncation rates, false negatives, and relevant-document coverage. For a multimodal encoder, you need aligned examples spanning the modalities, not arbitrary text and image collections placed side by side.
+"Similar" has no fixed meaning. Two photographs can show the same product, the same colour or the same room. The pairs you train on decide which of these the vectors will mean.
 
 <a id="contrastive-learning-turns-a-batch-into-a-classification-problem"></a>
 ## Contrastive learning turns a batch into a classification problem
 
-For a batch of B query/document pairs, compute B query vectors and B positive-document vectors. Construct a B × B similarity matrix. Row i's correct candidate is document i; the other documents are treated as negatives. Cross entropy rewards the diagonal. This is **multiple-negatives ranking loss**, a common contrastive training objective. [M14](#source-m14)
+Take three questions and their three documents. Compute all nine similarities:
 
-With cosine similarity `s`, its query-i loss is:
+| | document 1 | document 2 | document 3 |
+|---|---:|---:|---:|
+| question 1 | **0.80** | 1.00 | 0.00 |
+| question 2 | 0.96 | **0.60** | 0.80 |
+| question 3 | 0.60 | 0.00 | **1.00** |
 
-```text
-−log( exp(scale × s(query_i, positive_i))
-      / sum_j exp(scale × s(query_i, document_j)) )
-```
+The pairs that belong together are on the diagonal. Now treat each row as a small exam: which of these three documents is yours? The right answer for row i is document i, and everything else in the row is a **negative**. No one labelled the negatives. They are there because they were in the batch.
 
-`scale=20` corresponds to temperature 0.05. Larger scale makes the distribution sharper and changes gradient behavior. It is not an accuracy setting. The script uses the library's loss to handle numerically stable cross entropy rather than directly implementing the exponentials shown for explanation.
+Multiply the row by a **scale**, apply softmax, and take −ln of the probability on the diagonal. With scale 5:
 
-A batch of size one has no competing documents and no useful contrastive training signal. The script discards singleton final batches and requires at least two distinct positives. It samples one query per document per epoch so the same positive document does not appear twice in one batch. The standard Sentence Transformers no-duplicates sampler is another useful tool for applicable trainer workflows. [M15](#source-m15)
+| | probability of each document | loss |
+|---|---|---:|
+| question 1 | **0.268**, 0.728, 0.005 | 1.318 |
+| question 2 | 0.619, **0.102**, 0.278 | 2.279 |
+| question 3 | 0.119, 0.006, **0.876** | 0.133 |
 
-A **triplet loss** instead uses an anchor, a positive, and an explicit negative. A common distance form is `max(0, distance(anchor,positive) − distance(anchor,negative) + margin)`. The margin asks for separation, not a universal semantic distance. Easy negatives that already satisfy the margin contribute nothing; mislabeled hard negatives push the representation in the wrong direction. Triplet methods are a distinct training choice, not a reason to add arbitrary integer labels to a pair-based loss. [M23](#source-m23)
+The batch loss is the mean, 1.243. Question 2 has the most to learn: it prefers both of the other documents to its own. The gradient pulls its vector toward document 2 and pushes it away from document 1 first, because that is the bigger mistake. This is called **multiple-negatives ranking loss**, or InfoNCE. [M14](#source-m14), [J20](#source-j20)
 
-<a id="false-negatives-hard-negatives-and-leakage"></a>
-## False negatives hard negatives and leakage
+The scale sets how sharp the exam is. At scale 20, common in practice, question 1's loss becomes 4.018, and nearly all the push goes to the single closest wrong document. Some libraries write a **temperature** instead, which is one divided by the scale.
 
-An in-batch negative is an assumption, not a verified fact. Two different articles may both answer “How do I reset access?” If one is paired as the positive and the other appears in the batch, the loss may punish a genuinely useful match. Exact-text deduplication catches identical strings, not semantic duplicates.
-
-For real data, group equivalent documents and queries; represent multiple relevant documents in evaluation; construct batches that avoid competing positives where feasible; or choose a loss that explicitly handles multiple positives. Do not equate “not labeled positive” with “known irrelevant.” Audit mined examples manually before scaling them.
-
-A **hard negative** is a plausible but wrong candidate. For the help-desk case, an article for the wrong product or an outdated policy can be hard. Mine candidates from training queries using a baseline retriever, then verify their irrelevance. Never mine from held-out test queries and feed those pairs back into training. If a hard negative is actually relevant, additional training can make the system worse while the training loss improves.
-
-Split by source document, customer question family, or other genuine group before creating paraphrases. A test query that is a light rewrite of a training query is weak evidence. The fixture separates product groups but shares wording templates; its evaluation limitation is intentional and documented.
-
-Retrieval has a subtle distinction from classification: the search corpus can contain held-out documents because they are the database being searched at inference time. Indexing their text is not the same as using their held-out query/relevance labels to train. This lab evaluates the fixed-corpus setting. If the claim is generalization to a future changing corpus, hold out time periods or document families accordingly and test that stronger setting.
+An older relative is **triplet loss**: one anchor, one positive, one chosen negative, and a demand that the positive be closer by some margin. It stops teaching once the margin is met, so somebody has to keep finding harder negatives. [M23](#source-m23)
 
 <a id="batch-size-means-something-different-here"></a>
 ## Batch size means something different here
 
-A larger real contrastive batch supplies more candidate negatives to each query, which can improve the learning signal until noise or false negatives dominate. **Gradient accumulation does not automatically enlarge the in-batch negative set.** Four separate batches of 16 pairs with accumulated gradients still present 16 candidates per loss computation, not one joint 64-candidate classification problem.
+Take document 2 out of the batch. Question 1 now chooses between document 1 (0.80) and document 3 (0.00), gets a probability of 0.982, and a loss of 0.018. It still prefers the wrong document. Nothing in this batch can show it.
 
-Ordinary attention activation memory depends on batch size and token length; the dense similarity matrix also grows with B squared. Long padded outliers can waste considerable space. Limit or bucket token lengths deliberately, inspect actual truncation, and reduce per-step batch size or sequence length when memory is tight. Use a cached contrastive loss when its larger negative pool is justified: gradient caching trades additional computation for lower activation-memory pressure, but does not make all memory costs disappear. The original gradient-cache paper and current library loss documentation explain this tradeoff. [M16](#source-m16)
+So the batch is part of the question you ask, and that changes a habit from {{ch:training-loop}}. There, if a batch did not fit in memory, you split it into pieces and added up the gradients, and the result was the same. Here it is not. **Accumulation is not a larger batch**, because the other batch members are the negatives. Eight accumulated batches of 16 give each question 15 negatives, eight times over. One batch of 128 gives it 127 at once.
 
-On a 24 GB GPU, the small encoder and short default batches are a conservative starting experiment, not a tested fit guarantee. Run one forward/backward/update step with representative maximum-length examples, record peak allocated and reserved memory, leave room for evaluation and indexing, and only then increase batch size. The provided loop keeps FP32 master weights and optimizer state while optionally autocasting eligible CUDA operations to BF16. Parameters, gradients, and two Adam moments alone account for roughly 8.88 GiB for the config-derived parameter count, before activations, workspaces, allocator reserve, and any process sharing the GPU. That is a planning calculation, not a measured fit. The script records both peak allocated and reserved CUDA memory; the smoke run must establish whether your actual configuration fits. If it does not, reduce length/batch while retaining at least two contrastive pairs, or select a separately validated parameter-efficient method.
+A batch of one pair has no negatives. Its loss is zero whatever the model does.
+
+If you need more negatives than fit in memory, a **gradient cache** can help: it computes all vectors first, then recomputes the network in pieces with the right gradients. You pay in time. [M16](#source-m16)
+
+<a id="train-a-tiny-encoder-from-nothing"></a>
+## Train a tiny encoder from nothing
+
+Before touching a pretrained model, watch the idea work where nothing else can explain the result.
+
+`tiny_encoder.py` writes its own data. A document is three words from a manual: `faucet leaking bathroom`. A question is three words from a customer: `loo tap dripping`. There are 12 things, 12 faults and 12 places, with two words for each on each side, and no word is ever used on both sides. Keyword search scores exactly zero for every pair, right or wrong.
+
+The encoder looks up one vector of 64 numbers per word, averages the three, passes them through a small network and normalises. {{m:tiny-encoder:parameters}} parameters, all random at the start. It is told which question goes with which document and nothing else. The 1,728 combinations of thing, fault and place are divided: 1,200 for training, 200 for validation, 328 for the test. So a test document is a combination it has never met, made from words that it has.
+
+```bash
+cd examples/embeddings
+python tiny_encoder.py --out runs/tiny
+python tiny_encoder.py --out runs/tiny-sweep --sweep
+python tiny_encoder.py --out runs/tiny-final --final-test
+```
+
+Predict before you look: how often will the right document come first among the 328?
+
+{{receipt:tiny-encoder}}
+
+The word vectors for `loo` and `bathroom` started as unrelated noise and ended up doing the same job, because the pairs left no other way to lower the loss. Nobody wrote a synonym list.
+
+The same table shows the edge of it. Replace one word in each question by a synonym the encoder never met in training, such as `restroom` or `spout`, and it falls to {{m:tiny-encoder:test_unseen_word}}. A model trained from nothing knows the words it was shown. This is what you buy with a pretrained model: it has already met the words.
+
+<a id="what-the-batch-did"></a>
+### What the batch did
+
+The sweep trains five seeds for each setting, all with 150 updates except one row.
+
+| Batch | Pairs seen | Validation recall@1 |
+|---|---:|---:|
+| 2 | 300 | {{m:contrastive-batch:batch-2-recall@1}} |
+| 8 | 1,200 | {{m:contrastive-batch:batch-8-recall@1}} |
+| 16 | 2,400 | {{m:contrastive-batch:batch-16-recall@1}} |
+| 64 | 9,600 | {{m:contrastive-batch:batch-64-recall@1}} |
+| 128 | 19,200 | {{m:contrastive-batch:batch-128-recall@1}} |
+| 16, accumulated 8 times | 19,200 | {{m:contrastive-batch:batch-16-accumulated-8-recall@1}} |
+| 16, with 1,200 updates | 19,200 | {{m:contrastive-batch:batch-16-updates-1200-recall@1}} |
+
+Larger batches win partly because they show more pairs, so compare the last three rows, which all show 19,200. Accumulating helps a lot over plain 16: the gradient is steadier. It does not reach the real batch of 128. And with this model it was better to spend the same pairs on eight times as many updates than to accumulate them. Accumulation solves a memory problem. It does not supply negatives.
+
+These are small differences on an easy, artificial task, and one learning rate served every row. Take the direction from it and leave the numbers.
+
+<a id="false-negatives-hard-negatives-and-leakage"></a>
+## False negatives, hard negatives and leakage
+
+The loss assumes that every other document in the batch is wrong. Suppose your knowledge base has two articles about resetting a password. When both are in a batch, the loss punishes the model for finding the second one useful. That document is a **false negative**.
+
+The sweep forces this. In "2 copies" every meaning appears twice in the batch, in different words; in "4 copies", four times.
+
+| | Final loss | Validation recall@1 |
+|---|---:|---:|
+| 2 copies, taken as wrong | {{m:contrastive-batch:copies-2-loss}} | {{m:contrastive-batch:copies-2-recall@1}} |
+| 2 copies, hidden from the loss | {{m:contrastive-batch:copies-2-hidden-loss}} | {{m:contrastive-batch:copies-2-hidden-recall@1}} |
+| 4 copies, taken as wrong | {{m:contrastive-batch:copies-4-loss}} | {{m:contrastive-batch:copies-4-recall@1}} |
+| 4 copies, hidden from the loss | {{m:contrastive-batch:copies-4-hidden-loss}} | {{m:contrastive-batch:copies-4-hidden-recall@1}} |
+
+Look at the loss first. A perfect model gives four equally good documents a probability of ¼ each, and −ln(¼) = 1.386. The loss cannot go below that, however long you train. If your contrastive loss gets stuck well above zero, look for duplicates before you change the learning rate.
+
+The damage to the ranking is real, and smaller than the loss suggests. Here the copies are random, so their errors partly cancel. In real data they do not: the same popular article is the false negative over and over.
+
+What to do about it: give equivalent documents the same group and never put two of a group in one batch, or hide them from the loss as the sweep does. In evaluation, list every correct document. "Nobody marked it as relevant" does not mean "irrelevant".
+
+A **hard negative** is wrong but tempting: the right fault for the wrong machine, or last year's policy. It teaches more than a random one. The usual way to find them is to search with a simple system and take the high-ranking wrong answers, and that is also the best way to find documents that are right and were never marked. Read a sample yourself before you train on them. And mine with training questions only. Mining with test questions carries the test into the training set.
+
+**Leakage** has a special form here. The search index may contain documents whose questions are held out, because the index is the database, and a user could search it today. What must stay out of training is the link between a held-out question and its document. If you will search documents that do not exist yet, hold out whole families of documents, or a period of time. {{Ch:data}} covers groups.
+
+<a id="replace-the-fixture-with-your-own-query-to-document-task"></a>
+## A help desk with nicknames
+
+Now the job from the first paragraph. `make_retrieval_data.py` writes a fictional equipment help desk: 30 machines, 12 problems each, 360 short articles. It comes as three files, and yours would look the same.
+
+`corpus.jsonl` holds the documents:
+
+```json
+{"doc_id": "badge-printer/heat", "text": "Badge printer. Overheating protection. Clear the ventilation grille and let the unit cool for ten minutes. Error code BP-111.", "group": "badge-printer/heat", "split": "val"}
+```
+
+`queries.jsonl` holds questions with their correct documents. It is a list, because there may be several:
+
+```json
+{"query_id": "badge-printer/heat-jargon-0", "text": "Can someone tell me why Walter is burning up?", "relevant_doc_ids": ["badge-printer/heat"], "split": "val", "kind": "jargon"}
+```
+
+`train_pairs.jsonl` holds the training pairs. `positive` repeats the document's text exactly:
+
+```json
+{"query": "Help, Walter won't start!", "positive": "Badge printer. Unit does not power on. Reseat the mains lead and press the reset breaker. Error code BP-110.", "doc_id": "badge-printer/power", "group": "badge-printer/power"}
+```
+
+The questions come in kinds, and they are scored separately:
+
+| Kind | Example | What it takes |
+|---|---|---|
+| code | What does error BP-111 mean? | Matching a string |
+| plain | The gadget that makes ID cards is burning up again. | Knowing English |
+| jargon | Walter is burning up again. | Knowing that Walter is the badge printer |
+| jargon-new | The same, for six machines whose nicknames are never in training | Something no training pair contains |
+
+There are 768 training pairs, all of them jargon, for 192 articles about 24 machines. Validation and test ask about other articles on the same machines, with descriptions of the problem that training did not use. The last kind is a control: training on these pairs cannot help with it, and if it seems to, look for a leak.
+
+<a id="what-the-keyword-baseline-represents"></a>
+### Start with keyword search
+
+**TF-IDF** counts the words of each document and gives rare words more weight than common ones. Ours also counts neighbouring pairs of words. No network, no GPU, and you can see why each result came up.
+
+<a id="fresh-environment-for-the-cpu-retrieval-baseline"></a>
+```bash
+python make_retrieval_data.py --out data/helpdesk
+python lexical_baseline.py --data data/helpdesk
+```
+
+On validation it puts the right article first for every error code, and almost never for the other two kinds. A neural model has to earn its place next to that, kind by kind.
+
+<a id="install-the-neural-runtime-then-run-a-smoke-experiment"></a>
+### Adapt a pretrained embedder
+
+The model is Qwen3-Embedding-0.6B, 596 million parameters, trained by its makers to embed text. [M30](#source-m30), [M33](#source-m33) That is thirty thousand times the tiny encoder. It comes with a contract, which `encoder.py` follows: [M31](#source-m31), [M32](#source-m32)
+
+- A question gets an instruction in front: `Instruct: {task}`, a new line, then `Query:` and the question. A document gets nothing.
+- Pooling takes the last token, so padding goes on the left.
+- Vectors have 1,024 numbers and are normalised.
+
+Break one of these and nothing crashes. The results just get worse. If you change the model, look all three up again.
+
+There are three ways to adapt it, from least to most:
+
+- `map` freezes the network and learns one 1,024 × 1,024 matrix that corrects the *question* vectors. The document vectors do not change, so a stored index stays valid.
+- `lora` adds small adapters inside the network, as in {{ch:adapters}}.
+- `full` trains every weight.
+
+```bash
+python train_embeddings.py --mode map  --epochs 20 --seeds 0 1 2 --out runs/map
+python train_embeddings.py --mode lora --seeds 0 1 2 --out runs/lora
+python train_embeddings.py --mode full --seeds 0 1 2 --out runs/full
+python evaluate_saved.py --runs runs/map runs/lora runs/full --out runs/compare
+```
+
+<a id="the-embedding-experiment-controls"></a>
+All use the loss from the start of the chapter with scale 20 and 32 pairs per batch. A batch never holds two pairs for the same article, because that would be a false negative by construction. The untouched model is scored first and stays in the running: if no epoch beats it on validation, it is what gets saved. The score that decides is the average over the kinds, so a method cannot win on jargon by forgetting everything else.
+
+<a id="what-the-comparison-showed"></a>
+### What the comparison showed
+
+One more competitor, before the results. `make_retrieval_data.py` also writes `nicknames.json`, the list a colleague could type in ten minutes: Walter = Badge printer, and so on. The system called **list** swaps each nickname for the real name and then uses the untouched embedder. No training.
+
+Once the settings were fixed on validation, everything was scored on the test questions:
+
+```bash
+python evaluate_saved.py --runs runs/map runs/lora runs/full --out runs/final --final-test
+```
+
+Right article first, out of 360:
+
+| System | code | plain | jargon | jargon-new |
+|---|---:|---:|---:|---:|
+| keyword | {{m:embedding-adaptation:keyword-code-top1}} | {{m:embedding-adaptation:keyword-plain-top1}} | {{m:embedding-adaptation:keyword-jargon-top1}} | {{m:embedding-adaptation:keyword-jargon-new-top1}} |
+| untouched embedder | {{m:embedding-adaptation:untouched-code-top1}} | {{m:embedding-adaptation:untouched-plain-top1}} | {{m:embedding-adaptation:untouched-jargon-top1}} | {{m:embedding-adaptation:untouched-jargon-new-top1}} |
+| list + untouched embedder | {{m:embedding-adaptation:list-code-top1}} | {{m:embedding-adaptation:list-plain-top1}} | {{m:embedding-adaptation:list-jargon-top1}} | {{m:embedding-adaptation:list-jargon-new-top1}} |
+| map | {{m:embedding-adaptation:map-code-top1}} | {{m:embedding-adaptation:map-plain-top1}} | {{m:embedding-adaptation:map-jargon-top1}} | {{m:embedding-adaptation:map-jargon-new-top1}} |
+| lora | {{m:embedding-adaptation:lora-code-top1}} | {{m:embedding-adaptation:lora-plain-top1}} | {{m:embedding-adaptation:lora-jargon-top1}} | {{m:embedding-adaptation:lora-jargon-new-top1}} |
+| full | {{m:embedding-adaptation:full-code-top1}} | {{m:embedding-adaptation:full-plain-top1}} | {{m:embedding-adaptation:full-jargon-top1}} | {{m:embedding-adaptation:full-jargon-new-top1}} |
+
+{{receipt:embedding-adaptation}}
+
+Read the table by column.
+
+**Codes.** Keyword search is perfect and everything else is worse. An error code is a string to match. If a question contains one, send it to keyword search and stop there. You can recognise a code with one line of ordinary code.
+
+**Plain English.** The untouched embedder does what keyword search cannot, though it is no wizard: {{m:embedding-adaptation:untouched-plain-top1}} first, {{m:embedding-adaptation:untouched-plain-recall@5}} in the first five.
+
+**Nicknames.** All three trained systems learned them. For the first `map` seed we looked at every test answer: all 96 came back with the right machine, and the 18 misses were the wrong *problem* on the right machine. "Has to be opened up to a new starter" found the article about a machine that does not start. The pairs delivered what they contained, and the next pairs to collect are about wording of problems, not about names.
+
+**Nicknames never seen.** Training did nothing, as it should. The typed list works nearly as well for new machines as for old ones, because adding a machine is adding a line. If you can write the missing facts down, write them down first. Training earned its extra {{m:embedding-adaptation:map-jargon-top1}} against {{m:embedding-adaptation:list-jargon-top1}} by also learning how these people describe trouble.
+
+Now look at what training cost. The 768 pairs were all about nicknames, and nothing in the loss asked the model to keep anything else. `lora` and `full` drove the training loss almost to zero and lost nearly all of the code search on the way. We would have missed that with one average score over nickname questions. `map` changed {{m:embedding-adaptation:map-parameters}} numbers instead of {{m:embedding-adaptation:full-parameters}}, needed {{m:embedding-adaptation:map-peak}} of GPU memory instead of {{m:embedding-adaptation:full-peak}}, came close on the nicknames and forgot the least. `full` has something to show too: it was best on plain questions.
+
+We compared two learning rates for `lora` on validation and only one for the others, so do not read this as a ranking of the methods. Read it as a reason to try the small change first and to keep score on what you were not training.
 
 <a id="evaluate-the-retrieval-product-not-just-its-loss"></a>
-## Evaluate the retrieval product not just its loss
+## Which number to look at
 
-The neural evaluation computes rankings against all 60 documents and reports:
+- **Top-1**: how often the first result is right.
+- **Recall@k**: the share of the correct documents that appear in the first k. Use it when something after the search reads k results.
+- **MRR@k**: one divided by the position of the first correct result, or zero if it is not in the first k, averaged. A correct result in place 3 earns ⅓.
+- **nDCG@k**: gives credit for every correct result, less the further down it is. Use it when documents can be more or less relevant. [M18](#source-m18)
 
-- **Recall@k:** fraction of the query's known relevant documents retrieved in the top k
-- **MRR@k:** reciprocal rank of the first relevant result, or zero if none occurs within k, averaged across queries
-- **nDCG@k:** discounted relevance accumulated near the top, divided by the ideal ordering; the example uses binary relevance, while real datasets can use graded judgments
+Always rank against the whole collection. Picking the right document out of ten hand-picked ones is a different and much easier job.
 
-The implementation supports multiple relevant document IDs and deterministic tie ordering. It does not assume the index contains only one positive and a few handpicked negatives. Sentence Transformers provides information-retrieval evaluators for larger workflows and additional metrics. [M18](#source-m18)
+A cosine of 0.8 does not mean "80% likely to be right". It means whatever 0.8 means for this model on this kind of text. If your system has to say "I found nothing", choose that threshold on real questions, including some that have no answer in the collection.
 
-A **reranker** jointly reads a query and each retrieved candidate, often scoring relevance more accurately at greater latency than independently encoded vectors. A useful pipeline is lexical and/or dense retrieval → candidate merge → reranking → final selection. The reranker cannot recover an answer that the first-stage candidate set omitted. Measure first-stage recall, final ranking quality, and end-to-end latency separately.
-
-Similarity is not a calibrated probability of correctness. A cosine score of 0.8 is not automatically an 80% chance of answering the question. Validate any “no answer” threshold using real answerable and unanswerable queries. Include product names, identifiers, negation, numbers, dates, languages, and near-duplicate policies in the error set. Dense similarity alone can be weak on exact codes; lexical retrieval remains a valuable complement.
+When results matter, add a second stage. A **reranker**, also called a cross-encoder, reads the question and one document together and scores the pair. It sees details that two separate vectors lose, and it is slow, because nothing can be computed in advance. So search finds fifty candidates and the reranker sorts them. It cannot rescue a document that the search did not find. Measure the two stages separately.
 
 <a id="use-the-trained-index-consistently"></a>
-## Use the trained index consistently
+## Keep the index and the encoder together
 
-The output directory contains:
-
-- `best/`: the selected encoder, tokenizer, last-token pooling configuration, and associated model files
-- `index_contract.json`: exact instruction, preprocessing, dimensions, and SHA-256 identities for model and index files
-- `corpus_embeddings.npy`: normalized vectors produced by that selected model
-- `corpus_ids.json`: the row-to-document mapping
-- `validation_rankings.json`: inspectable validation result IDs; final test artifacts are created only by the explicit test command
-- `metrics.json`: configuration, validation history, selected validation scores, input data hashes, and available memory measurements
-
-The short trainer saves inference-ready selected weights, not optimizer/scheduler state or a resumable training position. Reloading `best/` for search is not resuming interrupted training. A resumed training experiment would need an explicitly implemented optimizer/random-state checkpoint strategy and its own checks.
-
-Search it with:
+A stored vector means something only to the encoder that made it. If you change the weights, the pooling, the instruction, the maximum length or the way documents are cut up, compute all the document vectors again. Mixing old and new raises no error. `map` is the one exception here, since it leaves the documents alone. `train_embeddings.py` writes a `contract.json` with every adapted encoder, and the loader refuses a different query format.
 
 ```bash
-python search.py runs/qwen3-adapted \
-  "In Iris, I need to stop future renewals." --device cpu --k 5
-python search.py runs/qwen3-adapted \
-  "In Iris, I need to stop future renewals." --device cuda --k 5
+python search.py runs/lora/seed-0 "Walter is burning up again"
 ```
 
-Use `runs/qwen3-baseline` instead if you created the frozen baseline. The first command encodes on CPU; the second encodes on CUDA. Both load FP32 weights, independently of the training autocast choice. Each loads the selected local model directory, including tokenizer and last-token pooling, with the saved sequence-length limit, left padding, and exact training instruction. The query prefix is applied once; documents remain unprefixed. SHA-256 checks reject mismatched weights/tokenizer/configuration/index files, adding startup I/O in exchange for consistency. The document index stays in NumPy on CPU in this small demo; only the encoder changes device. Vectors are normalized on both paths, and the output contains document IDs and similarity scores. These neural commands were syntax-checked, not executed. For a larger GPU index you would need a separately selected indexing backend and its own correctness checks.
+For a few hundred thousand documents, computing every dot product is fine. Beyond that, an approximate index is faster and misses some results. Compare it with the exact answer on a sample of questions.
 
-When you change the encoder, pooling, normalization, tokenization, or document chunking, rebuild the index or implement a carefully tested migration. Old document vectors and new query vectors are generally incompatible. Store model revision and preprocessing identity alongside every index version. Protect sensitive documents and query logs; embeddings are derived data, not an automatic anonymization method.
+Two rules have nothing to do with machine learning. Check permissions, dates and product versions with ordinary filters, before or after the search, because a vector search will happily return a private document that is very similar. And treat stored vectors as sensitive when the texts are: they are made from the text and can give parts of it away.
 
-The lab uses an exact NumPy dot-product search. For a large corpus, measure approximate-nearest-neighbor index recall against exact search on a sample. Quantized vectors and compressed indexes reduce memory but can change ranking. Approximation errors compound with encoder and reranker errors, so evaluate the complete deployed path.
+<a id="match-embedding-architecture-and-supervision-to-the-task"></a>
+## What one vector cannot hold
 
-<a id="reserve-the-test-set-for-one-final-comparison"></a>
-## Reserve the test set for one final comparison
+One vector per text is cheap to store and compare. It is also a summary. A small, decisive detail in a long document may leave no trace in it. Cut long documents into passages, or use a model that keeps several vectors per document, at the price of a larger index.
 
-During development, both the lexical command and neural training commands report validation only. The one-update smoke run and frozen-baseline run must not become early peeks at the held-out test. When the model, instructions, chunking, index settings, and thresholds are fixed, run:
-
-```bash
-python evaluate_saved.py runs/qwen3-adapted --data data/retrieval \
-  --split test --device cuda --batch-size 2
-python lexical_baseline.py --data data/retrieval \
-  --out runs/lexical-final --split test
-```
-
-CPU final evaluation uses `--device cpu`; for a deliberately selected frozen encoder, substitute its run directory. The neural evaluator checks corpus identity against the stored index contract and writes `test_metrics.json` and `test_rankings.json`. Compare the fixed systems, report uncertainty and representative failures, and do not tune on these labels afterward. `evaluate_saved.py` defaults to `--split val` when the flag is omitted. A serious iteration after examining test failures needs a fresh final holdout.
+If training is the answer, spend your time on pairs. A few hundred real questions with checked answers, including confusing ones, usually beat a flood of generated paraphrases, because the paraphrases contain nothing the model did not know. In the help desk, 768 pairs worked because they carried exactly the 24 facts that were missing. Look at a sample of misses before you collect more, and ask which fact would have fixed each one.
 
 <a id="extend-embeddings-to-images-and-multiple-modalities"></a>
-## Extend embeddings to images and multiple modalities
+## Images and other kinds of data
 
-The same pattern applies beyond text. An image encoder maps photographs to vectors for visual similarity or a small downstream classifier. The definition of “similar” matters: identical products, matching texture, same species, and the same individual object are different objectives. Image augmentations define which variations the representation should ignore; an aggressive crop can remove the very identity signal you wanted to preserve.
+Nothing in the loss mentions text. Replace one encoder by an image encoder, train on photographs with their captions, and you can search pictures with words. CLIP was trained this way. [M17](#source-m17) Two models that were never trained together do not line up, even if their vectors have the same length.
 
-A dual-encoder multimodal system has, for example, an image encoder and a text encoder that map into a shared dimensional space. Contrastive training encourages paired images and descriptions to align. CLIP is a primary example of this training pattern. It is not achieved by comparing arbitrary image vectors with unrelated text vectors that happen to have the same length. [M17](#source-m17)
+The batch rules carry over. A caption such as "a dog on a beach" fits many pictures in a large batch, and all but one of them count as wrong. For pictures alone, a pair is often two altered copies of one image, and the alterations decide what the vector ignores. If you crop hard enough to cut off the label on a bottle, you teach the model that labels do not matter.
 
-For a small custom multimodal task, begin with an appropriate pretrained aligned model and frozen-feature baselines. Fine-tune on rights-cleared matched pairs only if validation shows a need. Captions that omit the decisive visual detail are weak supervision for that detail. Multiple images can match a caption, creating the same false-negative issue seen in text retrieval. Evaluate image→text and text→image separately if both directions matter.
+A single vector for an image also gives up position. To mark where something is, see {{ch:spatial-outputs}}.
 
-Do not use a retrieval embedding as a substitute for a pixel mask. A single pooled image vector intentionally compresses spatial information; precise boundaries require an output architecture and labels that preserve it.
+<a id="reserve-the-test-set-for-one-final-comparison"></a>
+## Try it
+
+1. **By hand.** Add a fourth document to the worked example, with similarity 0.90 to question 3 (its own document scores 1.00). At scale 5, does question 3's loss go up or down? Predict, then compute it.
+2. **Same pairs, tiny batches.** The default run shows the tiny encoder 38,400 pairs, in 600 batches of 64. Show it the same number in batches of 4: `python tiny_encoder.py --batch 4 --updates 9600 --seeds 0 1 2 --out runs/tiny-b4`. Does it catch up with the {{m:tiny-encoder:val}} of the default?
+3. **Another kind of data.** You train on ten-second clips of songs, and a pair is two clips from the same song. A batch holds 64 songs by 20 bands. What are the likely false negatives, and what will the vectors learn to ignore?
+4. **A new machine.** A 31st machine arrives on Monday and staff call it Biscuit. Name two ways to make search work for it by Monday afternoon, and one reason to retrain later.
+
+<a id="retrieval-checkpoint"></a>
+## Checkpoint
+
+You can compute a contrastive loss for a small table, and say why accumulating gradients gives a different answer from a larger batch. You can name what your training pairs contain that the pretrained model lacks. And you report each kind of question separately, next to keyword search.

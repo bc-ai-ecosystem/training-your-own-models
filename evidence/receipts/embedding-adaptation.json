@@ -1,0 +1,786 @@
+{
+ "id": "embedding-adaptation",
+ "title": "adapting an embedder to nicknames",
+ "page": "retrieval",
+ "date": "2026-12-24",
+ "question": "What do 768 pairs teach a pretrained embedder, and what do they cost it?",
+ "command": "python examples/embeddings/evaluate_saved.py --data data/helpdesk --runs runs/map runs/lora runs/full --out runs/embed-test --final-test",
+ "result": "All three ways of adapting taught the nicknames. Training inside the network nearly destroyed the search for error codes; correcting only the question vectors cost much less. None of them helped with nicknames that were not in training.",
+ "metrics": [
+  {
+   "key": "keyword-jargon-top1",
+   "label": "Keyword search: jargon, right article first",
+   "value": 0.0,
+   "split": "test",
+   "digits": 3
+  },
+  {
+   "key": "keyword-jargon-recall@5",
+   "label": "Keyword search: jargon, right article in the first 5",
+   "value": 0.010416666666666666,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "keyword-plain-top1",
+   "label": "Keyword search: plain, right article first",
+   "value": 0.0,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "keyword-plain-recall@5",
+   "label": "Keyword search: plain, right article in the first 5",
+   "value": 0.010416666666666666,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "keyword-code-top1",
+   "label": "Keyword search: code, right article first",
+   "value": 1.0,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "keyword-code-recall@5",
+   "label": "Keyword search: code, right article in the first 5",
+   "value": 1.0,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "keyword-jargon-new-top1",
+   "label": "Keyword search: jargon-new, right article first",
+   "value": 0.0,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "keyword-jargon-new-recall@5",
+   "label": "Keyword search: jargon-new, right article in the first 5",
+   "value": 0.0,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "untouched-jargon-top1",
+   "label": "Untouched embedder: jargon, right article first",
+   "value": 0.0,
+   "split": "test",
+   "digits": 3
+  },
+  {
+   "key": "untouched-jargon-recall@5",
+   "label": "Untouched embedder: jargon, right article in the first 5",
+   "value": 0.03125,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "untouched-plain-top1",
+   "label": "Untouched embedder: plain, right article first",
+   "value": 0.23958333333333334,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "untouched-plain-recall@5",
+   "label": "Untouched embedder: plain, right article in the first 5",
+   "value": 0.5625,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "untouched-code-top1",
+   "label": "Untouched embedder: code, right article first",
+   "value": 0.2708333333333333,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "untouched-code-recall@5",
+   "label": "Untouched embedder: code, right article in the first 5",
+   "value": 0.625,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "untouched-jargon-new-top1",
+   "label": "Untouched embedder: jargon-new, right article first",
+   "value": 0.006944444444444444,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "untouched-jargon-new-recall@5",
+   "label": "Untouched embedder: jargon-new, right article in the first 5",
+   "value": 0.04861111111111111,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "untouched+keyword-jargon-top1",
+   "label": "Untouched + keyword, fused: jargon, right article first",
+   "value": 0.0,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "untouched+keyword-jargon-recall@5",
+   "label": "Untouched + keyword, fused: jargon, right article in the first 5",
+   "value": 0.020833333333333332,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "untouched+keyword-plain-top1",
+   "label": "Untouched + keyword, fused: plain, right article first",
+   "value": 0.010416666666666666,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "untouched+keyword-plain-recall@5",
+   "label": "Untouched + keyword, fused: plain, right article in the first 5",
+   "value": 0.07291666666666667,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "untouched+keyword-code-top1",
+   "label": "Untouched + keyword, fused: code, right article first",
+   "value": 0.7291666666666666,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "untouched+keyword-code-recall@5",
+   "label": "Untouched + keyword, fused: code, right article in the first 5",
+   "value": 0.9375,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "untouched+keyword-jargon-new-top1",
+   "label": "Untouched + keyword, fused: jargon-new, right article first",
+   "value": 0.0,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "untouched+keyword-jargon-new-recall@5",
+   "label": "Untouched + keyword, fused: jargon-new, right article in the first 5",
+   "value": 0.027777777777777776,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "list-jargon-top1",
+   "label": "List of nicknames + untouched embedder: jargon, right article first",
+   "value": 0.6041666666666666,
+   "split": "test",
+   "digits": 3
+  },
+  {
+   "key": "list-jargon-recall@5",
+   "label": "List of nicknames + untouched embedder: jargon, right article in the first 5",
+   "value": 0.90625,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "list-plain-top1",
+   "label": "List of nicknames + untouched embedder: plain, right article first",
+   "value": 0.23958333333333334,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "list-plain-recall@5",
+   "label": "List of nicknames + untouched embedder: plain, right article in the first 5",
+   "value": 0.5625,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "list-code-top1",
+   "label": "List of nicknames + untouched embedder: code, right article first",
+   "value": 0.2708333333333333,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "list-code-recall@5",
+   "label": "List of nicknames + untouched embedder: code, right article in the first 5",
+   "value": 0.625,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "list-jargon-new-top1",
+   "label": "List of nicknames + untouched embedder: jargon-new, right article first",
+   "value": 0.5416666666666666,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "list-jargon-new-recall@5",
+   "label": "List of nicknames + untouched embedder: jargon-new, right article in the first 5",
+   "value": 0.9236111111111112,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "list+keyword-jargon-top1",
+   "label": "List + keyword, fused: jargon, right article first",
+   "value": 0.3229166666666667,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "list+keyword-jargon-recall@5",
+   "label": "List + keyword, fused: jargon, right article in the first 5",
+   "value": 0.6458333333333334,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "list+keyword-plain-top1",
+   "label": "List + keyword, fused: plain, right article first",
+   "value": 0.010416666666666666,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "list+keyword-plain-recall@5",
+   "label": "List + keyword, fused: plain, right article in the first 5",
+   "value": 0.07291666666666667,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "list+keyword-code-top1",
+   "label": "List + keyword, fused: code, right article first",
+   "value": 0.7291666666666666,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "list+keyword-code-recall@5",
+   "label": "List + keyword, fused: code, right article in the first 5",
+   "value": 0.9375,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "list+keyword-jargon-new-top1",
+   "label": "List + keyword, fused: jargon-new, right article first",
+   "value": 0.3194444444444444,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "list+keyword-jargon-new-recall@5",
+   "label": "List + keyword, fused: jargon-new, right article in the first 5",
+   "value": 0.7430555555555556,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "map-jargon-top1",
+   "label": "Map (3 seeds): jargon, right article first",
+   "value": 0.8055555555555557,
+   "split": "test",
+   "digits": 3
+  },
+  {
+   "key": "map-jargon-recall@5",
+   "label": "Map (3 seeds): jargon, right article in the first 5",
+   "value": 0.9618055555555557,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "map-plain-top1",
+   "label": "Map (3 seeds): plain, right article first",
+   "value": 0.3576388888888889,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "map-plain-recall@5",
+   "label": "Map (3 seeds): plain, right article in the first 5",
+   "value": 0.6076388888888888,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "map-code-top1",
+   "label": "Map (3 seeds): code, right article first",
+   "value": 0.19444444444444445,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "map-code-recall@5",
+   "label": "Map (3 seeds): code, right article in the first 5",
+   "value": 0.42361111111111116,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "map-jargon-new-top1",
+   "label": "Map (3 seeds): jargon-new, right article first",
+   "value": 0.0,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "map-jargon-new-recall@5",
+   "label": "Map (3 seeds): jargon-new, right article in the first 5",
+   "value": 0.009259259259259259,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "map+keyword-jargon-top1",
+   "label": "Map + keyword, fused: jargon, right article first",
+   "value": 0.34027777777777773,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "map+keyword-jargon-recall@5",
+   "label": "Map + keyword, fused: jargon, right article in the first 5",
+   "value": 0.4861111111111111,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "map+keyword-plain-top1",
+   "label": "Map + keyword, fused: plain, right article first",
+   "value": 0.03819444444444445,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "map+keyword-plain-recall@5",
+   "label": "Map + keyword, fused: plain, right article in the first 5",
+   "value": 0.13888888888888887,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "map+keyword-code-top1",
+   "label": "Map + keyword, fused: code, right article first",
+   "value": 0.4930555555555556,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "map+keyword-code-recall@5",
+   "label": "Map + keyword, fused: code, right article in the first 5",
+   "value": 0.7916666666666666,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "map+keyword-jargon-new-top1",
+   "label": "Map + keyword, fused: jargon-new, right article first",
+   "value": 0.0,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "map+keyword-jargon-new-recall@5",
+   "label": "Map + keyword, fused: jargon-new, right article in the first 5",
+   "value": 0.006944444444444444,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "lora-jargon-top1",
+   "label": "LoRA (3 seeds): jargon, right article first",
+   "value": 0.8055555555555555,
+   "split": "test",
+   "digits": 3
+  },
+  {
+   "key": "lora-jargon-recall@5",
+   "label": "LoRA (3 seeds): jargon, right article in the first 5",
+   "value": 0.9027777777777778,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "lora-plain-top1",
+   "label": "LoRA (3 seeds): plain, right article first",
+   "value": 0.23611111111111113,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "lora-plain-recall@5",
+   "label": "LoRA (3 seeds): plain, right article in the first 5",
+   "value": 0.5555555555555556,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "lora-code-top1",
+   "label": "LoRA (3 seeds): code, right article first",
+   "value": 0.020833333333333332,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "lora-code-recall@5",
+   "label": "LoRA (3 seeds): code, right article in the first 5",
+   "value": 0.08333333333333333,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "lora-jargon-new-top1",
+   "label": "LoRA (3 seeds): jargon-new, right article first",
+   "value": 0.006944444444444444,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "lora-jargon-new-recall@5",
+   "label": "LoRA (3 seeds): jargon-new, right article in the first 5",
+   "value": 0.025462962962962965,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "lora+keyword-jargon-top1",
+   "label": "LoRA + keyword, fused: jargon, right article first",
+   "value": 0.3541666666666667,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "lora+keyword-jargon-recall@5",
+   "label": "LoRA + keyword, fused: jargon, right article in the first 5",
+   "value": 0.3993055555555555,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "lora+keyword-plain-top1",
+   "label": "LoRA + keyword, fused: plain, right article first",
+   "value": 0.013888888888888888,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "lora+keyword-plain-recall@5",
+   "label": "LoRA + keyword, fused: plain, right article in the first 5",
+   "value": 0.09722222222222221,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "lora+keyword-code-top1",
+   "label": "LoRA + keyword, fused: code, right article first",
+   "value": 0.11805555555555557,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "lora+keyword-code-recall@5",
+   "label": "LoRA + keyword, fused: code, right article in the first 5",
+   "value": 0.2986111111111111,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "lora+keyword-jargon-new-top1",
+   "label": "LoRA + keyword, fused: jargon-new, right article first",
+   "value": 0.006944444444444444,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "lora+keyword-jargon-new-recall@5",
+   "label": "LoRA + keyword, fused: jargon-new, right article in the first 5",
+   "value": 0.02314814814814815,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "full-jargon-top1",
+   "label": "Full training (3 seeds): jargon, right article first",
+   "value": 0.857638888888889,
+   "split": "test",
+   "digits": 3
+  },
+  {
+   "key": "full-jargon-recall@5",
+   "label": "Full training (3 seeds): jargon, right article in the first 5",
+   "value": 0.9131944444444445,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "full-plain-top1",
+   "label": "Full training (3 seeds): plain, right article first",
+   "value": 0.4131944444444445,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "full-plain-recall@5",
+   "label": "Full training (3 seeds): plain, right article in the first 5",
+   "value": 0.6458333333333334,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "full-code-top1",
+   "label": "Full training (3 seeds): code, right article first",
+   "value": 0.020833333333333332,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "full-code-recall@5",
+   "label": "Full training (3 seeds): code, right article in the first 5",
+   "value": 0.06944444444444443,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "full-jargon-new-top1",
+   "label": "Full training (3 seeds): jargon-new, right article first",
+   "value": 0.011574074074074075,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "full-jargon-new-recall@5",
+   "label": "Full training (3 seeds): jargon-new, right article in the first 5",
+   "value": 0.1412037037037037,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "full+keyword-jargon-top1",
+   "label": "Full + keyword, fused: jargon, right article first",
+   "value": 0.3645833333333333,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "full+keyword-jargon-recall@5",
+   "label": "Full + keyword, fused: jargon, right article in the first 5",
+   "value": 0.4201388888888889,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "full+keyword-plain-top1",
+   "label": "Full + keyword, fused: plain, right article first",
+   "value": 0.034722222222222224,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "full+keyword-plain-recall@5",
+   "label": "Full + keyword, fused: plain, right article in the first 5",
+   "value": 0.14930555555555555,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "full+keyword-code-top1",
+   "label": "Full + keyword, fused: code, right article first",
+   "value": 0.125,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "full+keyword-code-recall@5",
+   "label": "Full + keyword, fused: code, right article in the first 5",
+   "value": 0.34027777777777773,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "full+keyword-jargon-new-top1",
+   "label": "Full + keyword, fused: jargon-new, right article first",
+   "value": 0.009259259259259259,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "full+keyword-jargon-new-recall@5",
+   "label": "Full + keyword, fused: jargon-new, right article in the first 5",
+   "value": 0.08564814814814814,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "map-parameters",
+   "label": "Map: values trained",
+   "value": 1048576,
+   "digits": 0
+  },
+  {
+   "key": "map-peak",
+   "label": "Map: peak GPU memory in training",
+   "value": 1247.1,
+   "digits": 0,
+   "unit": "MiB"
+  },
+  {
+   "key": "lora-parameters",
+   "label": "LoRA: values trained",
+   "value": 4587520,
+   "digits": 0
+  },
+  {
+   "key": "lora-peak",
+   "label": "LoRA: peak GPU memory in training",
+   "value": 5454.5,
+   "digits": 0,
+   "unit": "MiB"
+  },
+  {
+   "key": "full-parameters",
+   "label": "Full training: values trained",
+   "value": 595776512,
+   "digits": 0
+  },
+  {
+   "key": "full-peak",
+   "label": "Full training: peak GPU memory in training",
+   "value": 15566.0,
+   "digits": 0,
+   "unit": "MiB"
+  }
+ ],
+ "hardware": {
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "platform": "Linux",
+  "vram_gib": 23.4
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "torchvision": "0.29.2+cu134",
+  "transformers": "5.22.2",
+  "peft": "0.21.2",
+  "bitsandbytes": "0.51.0",
+  "scikit-learn": "1.10.0",
+  "numpy": "2.5.4"
+ },
+ "budget": {
+  "wall_s": 47.672,
+  "peak_vram_mib": 2368.2,
+  "peak_reserved_mib": 2476.0
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "baseline": "Keyword search found every error code and nothing else. A typed list of nicknames, with no training, reached more than half of the nickname questions, new machines included.",
+ "failure": {
+  "what": "We added keyword ranks to the embedder's ranks (reciprocal rank fusion), expecting the best of both.",
+  "observed": "Error codes improved, and the plain questions the embedder had been getting right were mostly lost.",
+  "lesson": "Keyword search returns a ranking even when it has matched only words such as \"is\" and \"any\". Decide which system answers a question before you mix them."
+ },
+ "curve": "embedding-adaptation",
+ "limits": [
+  "Fictional generated help desk with 360 short articles; 48 test articles on known machines, 72 on new ones.",
+  "Every training pair was a nickname question, so nothing asked the methods to keep their other skills.",
+  "Learning rates were compared for LoRA only.",
+  "Time covers scoring the test questions. The card was shared with other programs, so it is no benchmark."
+ ]
+}

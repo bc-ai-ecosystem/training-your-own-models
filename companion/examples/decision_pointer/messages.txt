@@ -1,0 +1,129 @@
+# team: sixteen opening sentences. 1-8 train, 9-10 dev, 11-13 calibration, 14-16 test.
+billing: You charged my card twice for one order.
+billing: The total on my receipt is higher than the checkout showed.
+billing: I need a copy of the invoice with our company name on it.
+billing: There is a subscription fee on my statement that I never agreed to.
+billing: My discount code was accepted but the full price was taken.
+billing: The tax line on the bill looks wrong.
+billing: You debited me even though the payment page said it failed.
+billing: Please explain the extra five dollars on last month's bill.
+billing: Two identical amounts left my account on Tuesday.
+billing: Our accountant says the invoice number is missing.
+billing: I paid by gift card and was then asked to pay again.
+billing: The receipt shows a currency I never use.
+billing: I was billed for delivery although the offer said postage was free.
+billing: My bank shows a second withdrawal from your shop.
+billing: The amount you took does not match the quote I accepted.
+billing: Can the payment be split over two cards after the fact?
+delivery: The parcel was left at a different building.
+delivery: Tracking says delivered but nothing is here.
+delivery: The courier has not collected the shipment.
+delivery: My box has been sitting at the depot since Friday.
+delivery: The driver gave the package to a neighbour I do not know.
+delivery: The tracking number has not changed since dispatch.
+delivery: I will be away, can the van come another day?
+delivery: Only one of the three boxes turned up.
+delivery: The order is travelling to the wrong town.
+delivery: The courier claims nobody was home, but I was.
+delivery: Please send it to my office instead of my flat.
+delivery: The estimated arrival keeps moving back a day.
+delivery: Somebody signed for my parcel and it was not me.
+delivery: I have been waiting in all week and no van has come.
+delivery: The map shows my package in another country.
+delivery: The box was thrown over the fence into the wrong garden.
+access: The password reset link has expired.
+access: I cannot sign in after changing my email address.
+access: My account is locked after several failed attempts.
+access: The login code never arrives on my phone.
+access: The sign-in page says my account does not exist.
+access: I lost the phone I use for verification.
+access: My new password works on the website but not in the app.
+access: The security question rejects the right answer.
+access: The app logs me out every few minutes.
+access: I forgot which username I registered with.
+access: The authentication email goes to an address I no longer own.
+access: It keeps telling me my credentials are invalid.
+access: My sister and I share a login and now neither of us gets in.
+access: The page asks for a six digit code I was never given.
+access: After the update I am stuck at the welcome screen asking who I am.
+access: My profile was deactivated and I would like back in.
+repair: The kettle stopped heating after one use.
+repair: The hinge on the lid snapped off.
+repair: The battery no longer holds a charge.
+repair: The screen flickers and then goes black.
+repair: The motor makes a grinding sound and will not turn.
+repair: The zip on the bag came apart.
+repair: One speaker has gone silent.
+repair: The timer resets itself in the middle of a cycle.
+repair: The fan spins but no cold air comes out.
+repair: A key on the keyboard sticks down.
+repair: The handle came loose and the screw is stripped.
+repair: The lamp switches itself off after a minute.
+repair: Water no longer flows through the coffee machine.
+repair: The wheel on the suitcase seized up.
+repair: The clock loses about ten minutes a day.
+repair: The printer pulls in paper and then jams.
+stock: When will the green jacket be back in size medium?
+stock: Do you sell this chair without armrests?
+stock: Is the large tent available in the Victoria shop?
+stock: Will you carry the new model this spring?
+stock: I want forty mugs, do you have that many?
+stock: Does the blue rug come in a round shape?
+stock: The site says sold out, is that permanent?
+stock: Which of your lamps takes a standard bulb?
+stock: Can you hold one pair for me until Saturday?
+stock: Do you still make the refill for the old pen?
+stock: Is there a left-handed version of the scissors?
+stock: How many of the oak shelves are left?
+stock: I am looking for a gift under thirty dollars, what do you have?
+stock: Will the boots be offered in a wider fit?
+stock: Is the display model in the window for sale?
+stock: Have you discontinued the small teapot?
+privacy: Please delete everything you hold about me.
+privacy: Which companies did you share my address with?
+privacy: I want a copy of all the records you keep on me.
+privacy: Stop sending me marketing emails.
+privacy: My late father still gets letters from you, please remove him.
+privacy: Your cookie banner has no way to refuse.
+privacy: I found my name in a public review I never wrote.
+privacy: How long do you keep recordings of phone calls?
+privacy: Another customer's details appeared in my email.
+privacy: Take my number off your calling list.
+privacy: I did not consent to my photo being used in your newsletter.
+privacy: Who inside your company can read my messages?
+privacy: I would like my purchase history erased.
+privacy: Do you sell customer lists to advertisers?
+privacy: Someone at your shop read my personal file aloud.
+privacy: I withdraw the permission I gave for tracking.
+jobs: Are you hiring for the warehouse this summer?
+jobs: I sent my resume and would like to know what happens next.
+jobs: Is the apprentice position still open?
+jobs: Do you take high school students on placement?
+jobs: I have an interview on Monday, where do I park?
+jobs: What does the assistant manager role pay?
+jobs: Can I apply for two openings at once?
+jobs: My references have moved, how do I update my application?
+jobs: Do you offer weekend shifts for new staff?
+jobs: The careers page will not let me attach a cover letter.
+jobs: I used to work for you and would like to return.
+jobs: Do you sponsor work visas for bakers?
+jobs: Is there any seasonal work before the holidays?
+jobs: When will candidates hear back about the driver vacancy?
+jobs: I would like to volunteer in your repair workshop as an intern.
+jobs: What experience do you expect from a trainee cashier?
+safety: The charger got so hot that it burned my hand.
+safety: I found broken glass inside the jar.
+safety: The heater gave off smoke while my children were in the room.
+safety: My son had an allergic reaction and nuts are not on the label.
+safety: The ladder collapsed while I was standing on it.
+safety: The toy has a small part that my baby nearly swallowed.
+safety: I got an electric shock from the toaster.
+safety: The battery swelled up and is leaking acid.
+safety: The cream left a painful rash on my face.
+safety: The bicycle's front brake failed on a hill.
+safety: The hairdryer threw sparks at me.
+safety: There was a metal splinter in the bread.
+safety: The gas stove hisses even when it is switched off.
+safety: The high chair tipped over with my daughter in it.
+safety: Fumes from the paint made two of us faint.
+safety: The blender blade flew off and cut my arm.

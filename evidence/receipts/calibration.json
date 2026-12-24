@@ -1,0 +1,199 @@
+{
+ "id": "calibration",
+ "title": "calibration and abstention",
+ "page": "decisions",
+ "date": "2026-12-24",
+ "question": "Do the pointer's probabilities mean what they say, and can we act on the confident ones?",
+ "command": "python examples/decision_pointer/evaluate.py --systems full=runs/full-0 full=runs/full-1 full=runs/full-2 --out runs/final --final-test",
+ "result": "One temperature per model more than halved the calibration error and nearly every decision kept above the threshold was right, but only a minority were confident enough to keep.",
+ "metrics": [
+  {
+   "key": "head-temperature",
+   "label": "Pointer, head only: temperature",
+   "value": 1.2882495516931343,
+   "split": "test",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "head-nll_before",
+   "label": "Pointer, head only: negative log likelihood, before",
+   "value": 0.8191898497677741,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "head-nll_after",
+   "label": "Pointer, head only: negative log likelihood, after",
+   "value": 0.8182702817070764,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "head-brier_before",
+   "label": "Pointer, head only: Brier score, before",
+   "value": 0.46209336498690723,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "head-brier_after",
+   "label": "Pointer, head only: Brier score, after",
+   "value": 0.46344497045759575,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "head-calibration_error_before",
+   "label": "Pointer, head only: calibration error, before",
+   "value": 0.05627388908957679,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "head-calibration_error_after",
+   "label": "Pointer, head only: calibration error, after",
+   "value": 0.05987338697474323,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "head-coverage",
+   "label": "Pointer, head only: decisions kept above the threshold",
+   "value": 0.04552469135802469,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "head-risk",
+   "label": "Pointer, head only: kept decisions that are wrong",
+   "value": 0.0,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "full-temperature",
+   "label": "Pointer, all weights: temperature",
+   "value": 3.2497700742685445,
+   "split": "test",
+   "digits": 2
+  },
+  {
+   "key": "full-nll_before",
+   "label": "Pointer, all weights: negative log likelihood, before",
+   "value": 0.685075604360012,
+   "split": "test",
+   "digits": 3
+  },
+  {
+   "key": "full-nll_after",
+   "label": "Pointer, all weights: negative log likelihood, after",
+   "value": 0.38966813861120836,
+   "split": "test",
+   "digits": 3
+  },
+  {
+   "key": "full-brier_before",
+   "label": "Pointer, all weights: Brier score, before",
+   "value": 0.23583521728911386,
+   "split": "test",
+   "digits": 3
+  },
+  {
+   "key": "full-brier_after",
+   "label": "Pointer, all weights: Brier score, after",
+   "value": 0.2208911720819964,
+   "split": "test",
+   "digits": 3
+  },
+  {
+   "key": "full-calibration_error_before",
+   "label": "Pointer, all weights: calibration error, before",
+   "value": 0.09057460399635425,
+   "split": "test",
+   "digits": 3
+  },
+  {
+   "key": "full-calibration_error_after",
+   "label": "Pointer, all weights: calibration error, after",
+   "value": 0.03509116901396262,
+   "split": "test",
+   "digits": 3
+  },
+  {
+   "key": "full-coverage",
+   "label": "Pointer, all weights: decisions kept above the threshold",
+   "value": 0.22376543209876543,
+   "split": "test",
+   "digits": 3
+  },
+  {
+   "key": "full-risk",
+   "label": "Pointer, all weights: kept decisions that are wrong",
+   "value": 0.004474272930648763,
+   "split": "test",
+   "digits": 3
+  },
+  {
+   "key": "full-order_moves_probability",
+   "label": "Pointer, all weights: largest probability change under a new option order, mean",
+   "value": 0.04629382768049617,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "coverage-0",
+   "label": "Seed 0: decisions kept",
+   "value": 0.3449074074074074,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "coverage-1",
+   "label": "Seed 1: decisions kept",
+   "value": 0.28935185185185186,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "coverage-2",
+   "label": "Seed 2: decisions kept",
+   "value": 0.037037037037037035,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  }
+ ],
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7"
+ },
+ "budget": {
+  "wall_s": 8.063
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "curve": "calibration",
+ "limits": [
+  "Temperature and threshold were fitted on 432 records from 24 opening sentences, and tested on as many.",
+  "Bins with fewer than ten decisions are left out of the curve.",
+  "Mean of three seeds; each seed has its own temperature and threshold."
+ ]
+}

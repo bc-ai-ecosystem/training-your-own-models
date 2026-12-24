@@ -1,195 +1,149 @@
-"""Qwen3-Embedding-0.6B full adaptation; source-reviewed, NOT GPU/runtime tested.
-API target: torch 2.8.0, sentence-transformers 5.1.1, transformers 4.57.1.
-FP32 model/optimizer state; optional CUDA BF16 autocast; short batches by default.
+"""Adapt Qwen3-Embedding-0.6B to the help desk, in one of three ways.
+
+  --mode map    freeze the network; learn one matrix that corrects query vectors
+  --mode lora   train small adapters inside the network
+  --mode full   train every weight
+
+    python train_embeddings.py --data data/helpdesk --mode lora --out runs/lora
+
+The unmodified model is scored first and stays in the running: if no epoch beats it on
+validation, it is what gets saved. The test questions are never read here.
 """
 import argparse
-import gc
 import json
-import math
 import random
+import sys
 from pathlib import Path
+
 import numpy as np
 import torch
-from sentence_transformers import SentenceTransformer, losses
-from retrieval_common import read_jsonl, retrieval_metrics
-from embedding_contract import (MODEL_ID, MODEL_REVISION, DEFAULT_INSTRUCTION,
-                                format_query, model_fingerprint, sha256_file)
+import torch.nn.functional as F
+
+from encoder import INSTRUCTION, MAX_LENGTH, MODEL, REVISION, Encoder, format_query
+from retrieval_common import load_data, metrics_by_kind
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "shared"))
+from receipt import Run, metric  # noqa: E402
+
+RATES = {"map": 1e-3, "lora": 2e-4, "full": 1e-5}
 
 
-def configure_model(model, max_length):
-    model.max_seq_length = max_length
-    model.tokenizer.padding_side = "left"
-    model.default_prompt_name = None  # Query formatting is explicit in every path.
-    backbone = model[0].auto_model
-    backbone.config.use_cache = False
-    if not getattr(model[1], "pooling_mode_lasttoken", False):
-        raise ValueError("Expected the verified Qwen last-token pooling configuration")
-    if model.get_sentence_embedding_dimension() != 1024:
-        raise ValueError("Expected 1024-dimensional Qwen embedding output")
-    return backbone
-
-
-@torch.no_grad()
-def evaluate(model, corpus, queries, max_batch, instruction):
-    model.eval()
-    # prompt="" prevents implicit model prompts; queries already contain one.
-    docs = model.encode([d["text"] for d in corpus], batch_size=max_batch, prompt="",
-                        normalize_embeddings=True, convert_to_numpy=True, show_progress_bar=False)
-    qs = model.encode([format_query(q["text"], instruction) for q in queries],
-                      batch_size=max_batch, prompt="", normalize_embeddings=True,
-                      convert_to_numpy=True, show_progress_bar=False)
-    docs, qs = np.asarray(docs, dtype=np.float32), np.asarray(qs, dtype=np.float32)
-    return (*retrieval_metrics(qs @ docs.T, corpus, queries), docs)
-
-
-def batches_one_positive_per_doc(rows, batch_size, rng):
-    by_doc = {}
-    for row in rows:
-        by_doc.setdefault(row["doc_id"], []).append(row)
-    chosen = [rng.choice(group) for group in by_doc.values()]
-    rng.shuffle(chosen)
-    for start in range(0, len(chosen), batch_size):
-        batch = chosen[start:start+batch_size]
-        if len(batch) >= 2:  # Singleton contrastive batches contain no negatives.
+def batches(pairs, size, rng):
+    """Every pair once per epoch, never two pairs for the same document in one batch."""
+    waiting = rng.sample(pairs, len(pairs))
+    while waiting:
+        batch, later, used = [], [], set()
+        for p in waiting:
+            if len(batch) < size and p["doc_id"] not in used:
+                batch.append(p)
+                used.add(p["doc_id"])
+            else:
+                later.append(p)
+        if len(batch) > 1:  # one pair alone has no negatives
             yield batch
+        waiting = later
+
+
+def train(seed, a, corpus, queries, pairs):
+    random.seed(seed)
+    torch.manual_seed(seed)
+    rng = random.Random(seed)
+    # Weights that will be trained are held in FP32; frozen ones can stay in BF16.
+    encoder = Encoder(a.local, a.device, torch.float32 if a.mode == "full" or a.device == "cpu" else torch.bfloat16)
+    if a.mode == "map":
+        with torch.no_grad():  # the network never changes, so encode everything once
+            frozen_q = dict(zip([p["query"] for p in pairs], encoder.encode([format_query(p["query"]) for p in pairs])))
+            frozen_d = dict(zip([d["text"] for d in corpus], encoder.encode([d["text"] for d in corpus])))
+        encoder.query_map = torch.nn.Parameter(torch.eye(1024, device=a.device))  # start by changing nothing
+        parameters = [encoder.query_map]
+    else:
+        if a.mode == "lora":
+            from peft import LoraConfig, get_peft_model
+            encoder.network = get_peft_model(encoder.network, LoraConfig(
+                r=16, lora_alpha=32, target_modules=["q_proj", "k_proj", "v_proj", "o_proj"]))
+        parameters = [p for p in encoder.network.parameters() if p.requires_grad]
+    count = sum(p.numel() for p in parameters)
+    print(f"seed {seed}: training {count:,} values", flush=True)
+    optimizer = torch.optim.AdamW(parameters, lr=a.lr, weight_decay=0.0 if a.mode == "map" else 0.01)
+
+    def validate():
+        kinds = {k: m["top1"] for k, m in metrics_by_kind(encoder.scores(corpus, queries), corpus, queries).items()}
+        return {**kinds, "mean": sum(kinds.values()) / len(kinds)}
+
+    history, best = [{"epoch": 0, **validate()}], None
+    print("  untouched", history[0], flush=True)
+    save(encoder, Path(a.out) / f"seed-{seed}", "untouched")
+    for epoch in range(1, a.epochs + 1):
+        encoder.network.train()
+        losses = []
+        for batch in batches(pairs, a.batch_size, rng):
+            with torch.autocast(a.device, dtype=torch.bfloat16, enabled=a.device == "cuda" and a.mode != "map"):
+                if a.mode == "map":
+                    q = F.normalize(torch.stack([frozen_q[p["query"]] for p in batch]) @ encoder.query_map, dim=-1)
+                    d = torch.stack([frozen_d[p["positive"]] for p in batch])
+                else:
+                    q = encoder.vectors([format_query(p["query"]) for p in batch])
+                    d = encoder.vectors([p["positive"] for p in batch])
+            loss = F.cross_entropy(a.scale * q.float() @ d.float().T, torch.arange(len(batch), device=a.device))
+            optimizer.zero_grad()
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(parameters, 1.0)
+            optimizer.step()
+            losses.append(loss.item())
+        history.append({"epoch": epoch, "loss": sum(losses) / len(losses), **validate()})
+        print("  ", {k: round(v, 3) for k, v in history[-1].items()}, flush=True)
+        if history[-1]["mean"] > max(h["mean"] for h in history[:-1]):
+            best = epoch
+            save(encoder, Path(a.out) / f"seed-{seed}", a.mode)
+    if best is None:
+        print("  no epoch beat the untouched model, so that is what this seed saved")
+    return {"seed": seed, "trained_parameters": count, "selected_epoch": best or 0, "history": history}
+
+
+def save(encoder, folder, mode):
+    """Everything a later program needs to make the same vectors."""
+    folder.mkdir(parents=True, exist_ok=True)
+    if mode == "map":
+        np.save(folder / "query_map.npy", encoder.query_map.detach().cpu().numpy())
+    elif mode == "lora":
+        encoder.network.save_pretrained(folder / "adapter")
+    elif mode == "full":
+        half = {k: v.to(torch.bfloat16) for k, v in encoder.network.state_dict().items()}
+        encoder.network.save_pretrained(folder / "network", state_dict=half)
+        encoder.tokenizer.save_pretrained(folder / "network")
+    (folder / "contract.json").write_text(json.dumps({
+        "mode": mode, "base": MODEL, "revision": REVISION, "instruction": INSTRUCTION, "max_length": MAX_LENGTH,
+        "query_format": format_query("{question}"), "pooling": "last token, left padding", "normalised": True}, indent=1))
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--data", default="data/retrieval")
-    ap.add_argument("--out", default="runs/qwen3-embedding")
-    ap.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
-    ap.add_argument("--epochs", type=int, default=3)
-    ap.add_argument("--batch-size", type=int, default=2)
-    ap.add_argument("--max-length", type=int, default=128)
-    ap.add_argument("--lr", type=float, default=1e-5)
-    ap.add_argument("--weight-decay", type=float, default=.01)
-    ap.add_argument("--scale", type=float, default=20.)
-    ap.add_argument("--seed", type=int, default=42)
-    ap.add_argument("--instruction", default=DEFAULT_INSTRUCTION)
-    ap.add_argument("--amp-bf16", action="store_true", help="CUDA BF16 autocast; FP32 master parameters")
-    ap.add_argument("--max-steps", type=int, default=0, help="0=no cap; 1=one-update smoke experiment")
-    ap.add_argument("--eval-only", action="store_true", help="Save/index the unmodified model; no optimizer")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--data", default="data/helpdesk")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--mode", choices=RATES, default="lora")
+    ap.add_argument("--local", help="folder with a copy of the base model; default: download it")
+    ap.add_argument("--device", choices=["cuda", "cpu"], default="cuda" if torch.cuda.is_available() else "cpu")
+    ap.add_argument("--seeds", type=int, nargs="+", default=[0])
+    ap.add_argument("--epochs", type=int, default=6)
+    ap.add_argument("--batch-size", type=int, default=32, help="pairs per update; each query sees batch-size minus one negatives")
+    ap.add_argument("--scale", type=float, default=20.0)
+    ap.add_argument("--lr", type=float, help=f"default depends on the mode: {RATES}")
     a = ap.parse_args()
-    if a.batch_size < 2 or a.epochs < 1 or not 32 <= a.max_length <= 32768:
-        ap.error("batch-size >=2, epochs >=1, max-length between 32 and 32768 required")
-    if not all(math.isfinite(x) for x in [a.lr, a.weight_decay, a.scale]) or a.lr <= 0 or a.weight_decay < 0 or a.scale <= 0 or a.max_steps < 0:
-        ap.error("lr/scale must be positive; weight-decay/max-steps nonnegative")
-    if not a.instruction.strip():
-        ap.error("instruction must be nonempty")
-    if a.device == "cuda" and not torch.cuda.is_available():
-        ap.error("CUDA unavailable; verify your driver and selected torch wheel")
-    if a.amp_bf16 and (a.device != "cuda" or not torch.cuda.is_bf16_supported()):
-        ap.error("--amp-bf16 requires a BF16-capable CUDA GPU; otherwise omit it")
-    random.seed(a.seed); np.random.seed(a.seed); torch.manual_seed(a.seed)
-    root, out = Path(a.data), Path(a.out)
-    if out.exists() and any(out.iterdir()):
-        ap.error("Use a new empty --out directory so prior model/index files cannot mix")
-    out.mkdir(parents=True, exist_ok=True)
-    corpus, queries, rows = [read_jsonl(root / f"{n}.jsonl") for n in ["corpus", "queries", "train_pairs"]]
-    if len({d["doc_id"] for d in corpus}) != len(corpus):
-        raise ValueError("Corpus doc_id values must be unique")
-    group_splits = {}
-    for d in corpus:
-        group_splits.setdefault(d["group"], set()).add(d["split"])
-    if any(len(splits) != 1 for splits in group_splits.values()):
-        raise ValueError("A corpus group occurs in more than one split")
-    doc_splits = {d["doc_id"]: d["split"] for d in corpus}
-    query_splits = {}
-    for q in queries:
-        if not q["relevant_doc_ids"] or any(doc_splits.get(doc_id) != q["split"] for doc_id in q["relevant_doc_ids"]):
-            raise ValueError("Each query needs known positives in its assigned document split")
-        query_splits.setdefault(q["text"], set()).add(q["split"])
-    if any(len(splits) != 1 for splits in query_splits.values()):
-        raise ValueError("Identical query text occurs across splits")
-    train_docs = {d["doc_id"]: d["text"] for d in corpus if d["split"] == "train"}
-    if not all(r["doc_id"] in train_docs and r["positive"] == train_docs[r["doc_id"]] for r in rows):
-        raise ValueError("Training pair must match a training corpus document")
-    if len({r["doc_id"] for r in rows}) < 2:
-        raise ValueError("Need at least two distinct positive documents")
-    if len({r["positive"] for r in rows}) != len({r["doc_id"] for r in rows}):
-        raise ValueError("Duplicate positives require regrouping")
-    # No chat template, generation head, device_map='auto', or remote executable code.
-    model = SentenceTransformer(MODEL_ID, revision=MODEL_REVISION, device=a.device,
-                               trust_remote_code=False,
-                               model_kwargs={"torch_dtype": torch.float32, "attn_implementation": "sdpa"},
-                               tokenizer_kwargs={"padding_side": "left"})
-    backbone = configure_model(model, a.max_length)
-    parameter_count = sum(p.numel() for p in model.parameters())
-    if parameter_count > 1_000_000_000:
-        raise ValueError("This full-fine-tuning lab is bounded to <=1B parameters")
-    print(json.dumps({"model": MODEL_ID, "revision": MODEL_REVISION, "actual_parameter_count": parameter_count}))
-    val = [q for q in queries if q["split"] == "val"]
-    before, _, _ = evaluate(model, corpus, val, a.batch_size, a.instruction)
-    model.save_pretrained(str(out / "best"))
-    best, selected_epoch = before["mrr@5"], 0
-    history, global_step = [], 0
-    if not a.eval_only:
-        # Non-reentrant checkpointing recomputes activations during backward.
-        backbone.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
-        loss_fn = losses.MultipleNegativesRankingLoss(model, scale=a.scale)
-        optimizer = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=a.weight_decay, foreach=False)
-        rng = random.Random(a.seed)
-        for epoch in range(a.epochs):
-            model.train(); total = 0.; steps = 0
-            for batch in batches_one_positive_per_doc(rows, a.batch_size, rng):
-                positive = [row["positive"] for row in batch]
-                anchor = [format_query(row["query"], a.instruction) for row in batch]
-                if len(set(positive)) != len(positive) or len(set(anchor)) != len(anchor):
-                    raise ValueError("Duplicate in contrastive batch")
-                features = [{k: v.to(a.device) for k, v in model.tokenize(texts).items()} for texts in [anchor, positive]]
-                optimizer.zero_grad(set_to_none=True)
-                with torch.autocast(device_type=a.device, dtype=torch.bfloat16, enabled=a.amp_bf16):
-                    loss = loss_fn(features, torch.empty(0, device=a.device))
-                if not torch.isfinite(loss):
-                    raise RuntimeError("Non-finite contrastive loss")
-                loss.backward()
-                torch.nn.utils.clip_grad_norm_(model.parameters(), 1.)
-                optimizer.step(); total += float(loss.detach()); steps += 1; global_step += 1
-                if a.max_steps and global_step >= a.max_steps:
-                    break
-            if not steps:
-                raise ValueError("No usable contrastive batch")
-            metrics, _, _ = evaluate(model, corpus, val, a.batch_size, a.instruction)
-            history.append({"epoch": epoch+1, "loss": total/steps, "steps": steps, **metrics})
-            print(json.dumps(history[-1]))
-            if metrics["mrr@5"] > best:
-                best, selected_epoch = metrics["mrr@5"], epoch+1
-                model.save_pretrained(str(out / "best"))
-            if a.max_steps and global_step >= a.max_steps:
-                break
-        del optimizer, loss_fn, features, loss
-    # Release the optimizer and original model BEFORE loading the selected model.
-    del backbone, model
-    gc.collect()
-    if a.device == "cuda":
+    a.lr = a.lr or RATES[a.mode]
+    corpus, queries, pairs = load_data(a.data)
+    queries = [q for q in queries if q["split"] == "val"]
+    Path(a.out).mkdir(parents=True)  # refuses to overwrite an earlier run
+    run, results = Run(a.seeds), []
+    for seed in a.seeds:
+        results.append(train(seed, a, corpus, queries, pairs))
         torch.cuda.empty_cache()
-    selected = SentenceTransformer(str(out / "best"), device=a.device, trust_remote_code=False,
-                                   model_kwargs={"torch_dtype": torch.float32, "attn_implementation": "sdpa"},
-                                   tokenizer_kwargs={"padding_side": "left"})
-    configure_model(selected, a.max_length)
-    final, rankings, doc_vectors = evaluate(selected, corpus, val, a.batch_size, a.instruction)
-    np.save(out / "corpus_embeddings.npy", doc_vectors)
-    (out / "corpus_ids.json").write_text(json.dumps([d["doc_id"] for d in corpus]))
-    (out / "validation_rankings.json").write_text(json.dumps(rankings, indent=2))
-    contract = {"model_id": MODEL_ID, "source_revision": MODEL_REVISION, "instruction": a.instruction,
-                "query_format": "Instruct: {instruction}\\nQuery:{query}", "document_prompt": "",
-                "pooling": "last_nonpadding_token", "padding_side": "left", "max_length": a.max_length,
-                "dimension": int(doc_vectors.shape[1]), "normalization": "L2", "similarity": "dot",
-                "model_files_sha256": model_fingerprint(out / "best"),
-                "corpus_sha256": sha256_file(root / "corpus.jsonl"),
-                "vectors_sha256": sha256_file(out / "corpus_embeddings.npy"),
-                "ids_sha256": sha256_file(out / "corpus_ids.json")}
-    (out / "index_contract.json").write_text(json.dumps(contract, indent=2))
-    report = {"config": vars(a), "model_id": MODEL_ID, "source_revision": MODEL_REVISION,
-              "actual_parameter_count": parameter_count, "selected_epoch": selected_epoch,
-              "validation_before": before, "history": history, "selected_validation": final,
-              "data_sha256": {p.name: sha256_file(p) for p in root.glob("*.jsonl")},
-              "torch": torch.__version__, "master_dtype": "float32",
-              "peak_cuda_allocated_bytes": torch.cuda.max_memory_allocated() if a.device == "cuda" else None,
-              "peak_cuda_reserved_bytes": torch.cuda.max_memory_reserved() if a.device == "cuda" else None}
-    (out / "metrics.json").write_text(json.dumps(report, indent=2))
-    print(json.dumps(final, indent=2))
+    chosen = [r["history"][r["selected_epoch"]] for r in results]
+    metrics = [metric("trained_parameters", "Values trained", results[0]["trained_parameters"])]
+    metrics += [metric(k, f"{k}, top-1", sum(c[k] for c in chosen) / len(chosen), "validation") for k in chosen[0] if k not in ("epoch", "loss")]
+    settings = {k: v for k, v in vars(a).items() if k != "local"}
+    run.save(Path(a.out) / "receipt.json", metrics, runs=results, settings=settings,
+             command="python " + " ".join(x for i, x in enumerate(sys.argv) if x != "--local" and sys.argv[i - 1] != "--local"))
+
 
 if __name__ == "__main__":
     main()

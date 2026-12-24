@@ -1,0 +1,226 @@
+{
+ "id": "contrastive-batch",
+ "title": "batch size, accumulation and false negatives",
+ "page": "retrieval",
+ "date": "2026-12-24",
+ "question": "Is accumulating eight batches of 16 the same as one batch of 128 when batch members are the negatives?",
+ "command": "python examples/embeddings/tiny_encoder.py --out runs/tiny-sweep --sweep",
+ "result": "With the same pairs seen, one batch of 128 beat eight accumulated batches of 16, and 1,200 small updates came close to it.",
+ "metrics": [
+  {
+   "key": "batch-2-recall@1",
+   "label": "Batch 2: right document first",
+   "value": 0.037999999895691874,
+   "split": "validation",
+   "digits": 3
+  },
+  {
+   "key": "batch-2-loss",
+   "label": "Batch 2: final loss",
+   "value": 0.4793652021681192,
+   "split": "train",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "batch-4-recall@1",
+   "label": "Batch 4: right document first",
+   "value": 0.14666666984558105,
+   "split": "validation",
+   "digits": 3
+  },
+  {
+   "key": "batch-4-loss",
+   "label": "Batch 4: final loss",
+   "value": 0.5755963916331529,
+   "split": "train",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "batch-8-recall@1",
+   "label": "Batch 8: right document first",
+   "value": 0.3293333351612091,
+   "split": "validation",
+   "digits": 3
+  },
+  {
+   "key": "batch-8-loss",
+   "label": "Batch 8: final loss",
+   "value": 0.41934838209301234,
+   "split": "train",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "batch-16-recall@1",
+   "label": "Batch 16: right document first",
+   "value": 0.5953333258628846,
+   "split": "validation",
+   "digits": 3
+  },
+  {
+   "key": "batch-16-loss",
+   "label": "Batch 16: final loss",
+   "value": 0.29528884116560217,
+   "split": "train",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "batch-32-recall@1",
+   "label": "Batch 32: right document first",
+   "value": 0.8273333430290222,
+   "split": "validation",
+   "digits": 3
+  },
+  {
+   "key": "batch-32-loss",
+   "label": "Batch 32: final loss",
+   "value": 0.1658061057701707,
+   "split": "train",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "batch-64-recall@1",
+   "label": "Batch 64: right document first",
+   "value": 0.9539999842643738,
+   "split": "validation",
+   "digits": 3
+  },
+  {
+   "key": "batch-64-loss",
+   "label": "Batch 64: final loss",
+   "value": 0.10492158889770509,
+   "split": "train",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "batch-128-recall@1",
+   "label": "Batch 128: right document first",
+   "value": 0.9950000047683716,
+   "split": "validation",
+   "digits": 3
+  },
+  {
+   "key": "batch-128-loss",
+   "label": "Batch 128: final loss",
+   "value": 0.08941417232155799,
+   "split": "train",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "batch-16-accumulated-8-recall@1",
+   "label": "Batch 16, accumulated 8 times: right document first",
+   "value": 0.925000011920929,
+   "split": "validation",
+   "digits": 3
+  },
+  {
+   "key": "batch-16-accumulated-8-loss",
+   "label": "Batch 16, accumulated 8 times: final loss",
+   "value": 0.05890432947082445,
+   "split": "train",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "batch-16-updates-1200-recall@1",
+   "label": "Batch 16, 1,200 updates: right document first",
+   "value": 0.987333345413208,
+   "split": "validation",
+   "digits": 3
+  },
+  {
+   "key": "batch-16-updates-1200-loss",
+   "label": "Batch 16, 1,200 updates: final loss",
+   "value": 0.01245821024349425,
+   "split": "train",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "copies-2-recall@1",
+   "label": "2 copies per meaning: right document first",
+   "value": 0.9203333497047425,
+   "split": "validation",
+   "digits": 3
+  },
+  {
+   "key": "copies-2-loss",
+   "label": "2 copies per meaning: final loss",
+   "value": 0.8653001844882965,
+   "split": "train",
+   "digits": 3
+  },
+  {
+   "key": "copies-2-hidden-recall@1",
+   "label": "2 copies per meaning, hidden from the loss: right document first",
+   "value": 0.9333333373069763,
+   "split": "validation",
+   "digits": 3
+  },
+  {
+   "key": "copies-2-hidden-loss",
+   "label": "2 copies per meaning, hidden from the loss: final loss",
+   "value": 0.13621323607861996,
+   "split": "train",
+   "digits": 3
+  },
+  {
+   "key": "copies-4-recall@1",
+   "label": "4 copies per meaning: right document first",
+   "value": 0.8486666679382324,
+   "split": "validation",
+   "digits": 3
+  },
+  {
+   "key": "copies-4-loss",
+   "label": "4 copies per meaning: final loss",
+   "value": 1.5789669048786164,
+   "split": "train",
+   "digits": 3
+  },
+  {
+   "key": "copies-4-hidden-recall@1",
+   "label": "4 copies per meaning, hidden from the loss: right document first",
+   "value": 0.8809999942779541,
+   "split": "validation",
+   "digits": 3
+  },
+  {
+   "key": "copies-4-hidden-loss",
+   "label": "4 copies per meaning, hidden from the loss: final loss",
+   "value": 0.17589504918083548,
+   "split": "train",
+   "digits": 3
+  }
+ ],
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "numpy": "2.5.4"
+ },
+ "budget": {
+  "wall_s": 152.541
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "curve": "contrastive-batch",
+ "limits": [
+  "One learning rate for every setting; a rate tuned per batch size could narrow the gaps.",
+  "Validation only. The task is artificial and nearly solvable, so directions carry over better than sizes."
+ ]
+}
