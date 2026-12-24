@@ -1,0 +1,162 @@
+{
+ "id": "transfer-parts",
+ "title": "Metal parts, more and more labels",
+ "page": "image-classifier",
+ "date": "2026-12-24",
+ "question": "Can the small network learn to see a bend if it gets enough pictures?",
+ "command": "python examples/tiny-ml/compare_transfer.py --data data/parts-many --out runs/transfer-parts --methods scratch head --per-class 50 400 3200 --updates 2000 --final-test --device cpu",
+ "result": "Not within 2,000 updates. The frozen ImageNet features are far ahead with 50 pictures per class of the small network with 3,200.",
+ "metrics": [
+  {
+   "key": "scratch_50",
+   "label": "scratch, 50 images per class",
+   "value": 0.3605555555555555,
+   "split": "test"
+  },
+  {
+   "key": "scratch_400",
+   "label": "scratch, 400 images per class",
+   "value": 0.6577777777777777,
+   "split": "test"
+  },
+  {
+   "key": "scratch_3200",
+   "label": "scratch, 3200 images per class",
+   "value": 0.5950000000000001,
+   "split": "test"
+  },
+  {
+   "key": "head_50",
+   "label": "head, 50 images per class",
+   "value": 0.971111111111111,
+   "split": "test"
+  },
+  {
+   "key": "head_400",
+   "label": "head, 400 images per class",
+   "value": 0.991111111111111,
+   "split": "test"
+  },
+  {
+   "key": "head_3200",
+   "label": "head, 3200 images per class",
+   "value": 0.9933333333333333,
+   "split": "test"
+  },
+  {
+   "key": "largest_class",
+   "label": "Always answering the largest class",
+   "value": 0.3333333432674408,
+   "split": "test"
+  },
+  {
+   "key": "scratch_50_min",
+   "label": "scratch, 50 per class, minimum",
+   "value": 0.32166666666666666,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "scratch_50_max",
+   "label": "scratch, 50 per class, maximum",
+   "value": 0.42,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "scratch_400_min",
+   "label": "scratch, 400 per class, minimum",
+   "value": 0.64,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "scratch_400_max",
+   "label": "scratch, 400 per class, maximum",
+   "value": 0.6716666666666666,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "scratch_3200_min",
+   "label": "scratch, 3200 per class, minimum",
+   "value": 0.4633333333333333,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "scratch_3200_max",
+   "label": "scratch, 3200 per class, maximum",
+   "value": 0.6616666666666666,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "head_50_min",
+   "label": "head, 50 per class, minimum",
+   "value": 0.97,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "head_50_max",
+   "label": "head, 50 per class, maximum",
+   "value": 0.9733333333333334,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "head_400_min",
+   "label": "head, 400 per class, minimum",
+   "value": 0.9883333333333333,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "head_400_max",
+   "label": "head, 400 per class, maximum",
+   "value": 0.9933333333333333,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "head_3200_min",
+   "label": "head, 3200 per class, minimum",
+   "value": 0.9933333333333333,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "head_3200_max",
+   "label": "head, 3200 per class, maximum",
+   "value": 0.9933333333333333,
+   "split": "test",
+   "detail": true
+  }
+ ],
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "torchvision": "0.29.2+cu134",
+  "numpy": "2.5.4"
+ },
+ "budget": {
+  "wall_s": 1382.417
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "limits": [
+  "Drawn pictures, 600 test pictures, three seeds.",
+  "Every combination makes the same number of updates, so in the larger sets each picture is seen fewer times.",
+  "The graphics card and the processor were shared with other programs, so times are not benchmarks."
+ ],
+ "curve": "transfer-parts",
+ "baseline": "Always answering the largest class: see the last row."
+}

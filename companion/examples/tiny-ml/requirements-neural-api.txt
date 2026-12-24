@@ -1,8 +1,0 @@
-# Deliberate neural API target, not a runtime-tested lock.
-# Select the official torch wheel/index matching your OS, accelerator and driver.
-# Do not install an arbitrary CUDA wheel merely because these versions match.
-torch==2.8.0
-torchvision==0.23.0
-# Other dependencies: requirements-cpu.txt
-# Optional classic contour API: opencv-python-headless==4.11.0.86
-# Resolve its NumPy/platform requirements separately; not installed or tested here.

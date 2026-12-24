@@ -1,0 +1,845 @@
+{
+ "id": "segmenter",
+ "title": "Masks, and three ways to spoil them",
+ "page": "spatial-outputs",
+ "date": "2026-12-24",
+ "question": "Which parts of a small segmenter does a good mask depend on, and which score notices when one is missing?",
+ "command": "python examples/tiny-ml/repeat.py --out runs/masks --seeds 0 1 2 3 4 --final-data data/shapes --variant standard \"\" --variant no-skips \"--skips off\" --variant bce-only \"--loss bce\" --variant image-only \"--augment image-only\" -- train_segmenter.py --data data/shapes",
+ "result": "Removing the skip connections barely moves IoU and clearly blurs the exact edge. Turning the pictures without their masks does more damage and raises no error.",
+ "metrics": [
+  {
+   "key": "standard_mean_iou",
+   "label": "standard: Mean mask IoU, images with an object",
+   "value": 0.9891937597362688,
+   "split": "test"
+  },
+  {
+   "key": "standard_boundary_f1_exact",
+   "label": "standard: Boundary F1, exact pixel",
+   "value": 0.9390221745968012,
+   "split": "test"
+  },
+  {
+   "key": "standard_boundary_f1_2px",
+   "label": "standard: Boundary F1, within 2 pixels",
+   "value": 0.999609208320982,
+   "split": "test"
+  },
+  {
+   "key": "no_skips_mean_iou",
+   "label": "no-skips: Mean mask IoU, images with an object",
+   "value": 0.9655455120760921,
+   "split": "test"
+  },
+  {
+   "key": "no_skips_boundary_f1_exact",
+   "label": "no-skips: Boundary F1, exact pixel",
+   "value": 0.797041402857069,
+   "split": "test"
+  },
+  {
+   "key": "no_skips_boundary_f1_2px",
+   "label": "no-skips: Boundary F1, within 2 pixels",
+   "value": 0.9968494991867439,
+   "split": "test"
+  },
+  {
+   "key": "bce_only_mean_iou",
+   "label": "bce-only: Mean mask IoU, images with an object",
+   "value": 0.98493606360267,
+   "split": "test"
+  },
+  {
+   "key": "bce_only_boundary_f1_exact",
+   "label": "bce-only: Boundary F1, exact pixel",
+   "value": 0.912224444953314,
+   "split": "test"
+  },
+  {
+   "key": "bce_only_boundary_f1_2px",
+   "label": "bce-only: Boundary F1, within 2 pixels",
+   "value": 0.9996230460906326,
+   "split": "test"
+  },
+  {
+   "key": "image_only_mean_iou",
+   "label": "image-only: Mean mask IoU, images with an object",
+   "value": 0.8420142210590409,
+   "split": "test"
+  },
+  {
+   "key": "image_only_boundary_f1_exact",
+   "label": "image-only: Boundary F1, exact pixel",
+   "value": 0.4481780626327785,
+   "split": "test"
+  },
+  {
+   "key": "image_only_boundary_f1_2px",
+   "label": "image-only: Boundary F1, within 2 pixels",
+   "value": 0.8980823730981907,
+   "split": "test"
+  },
+  {
+   "key": "standard_pixel_accuracy",
+   "label": "standard: Pixel accuracy",
+   "value": 0.9987728118896484,
+   "split": "test"
+  },
+  {
+   "key": "standard_background_share",
+   "label": "standard: Pixel accuracy of answering background everywhere",
+   "value": 0.8730955123901367,
+   "split": "test"
+  },
+  {
+   "key": "standard_parameters",
+   "label": "standard: Parameters",
+   "value": 118273
+  },
+  {
+   "key": "standard_val_mean_iou",
+   "label": "standard: Mean mask IoU, images with an object",
+   "value": 0.9869223550692465,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "standard_val_mean_iou_min",
+   "label": "standard: Mean mask IoU, images with an object, lowest seed",
+   "value": 0.9800211645735343,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "standard_val_mean_iou_max",
+   "label": "standard: Mean mask IoU, images with an object, highest seed",
+   "value": 0.9897888465740277,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "standard_val_boundary_f1_exact",
+   "label": "standard: Boundary F1, exact pixel",
+   "value": 0.9358609102754898,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "standard_val_boundary_f1_exact_min",
+   "label": "standard: Boundary F1, exact pixel, lowest seed",
+   "value": 0.8918431817110667,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "standard_val_boundary_f1_exact_max",
+   "label": "standard: Boundary F1, exact pixel, highest seed",
+   "value": 0.9580604806448421,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "standard_best_epoch",
+   "label": "standard: Best epoch",
+   "value": 24.2,
+   "detail": true
+  },
+  {
+   "key": "standard_best_epoch_min",
+   "label": "standard: Best epoch, lowest seed",
+   "value": 21,
+   "detail": true
+  },
+  {
+   "key": "standard_best_epoch_max",
+   "label": "standard: Best epoch, highest seed",
+   "value": 27,
+   "detail": true
+  },
+  {
+   "key": "standard_parameters_min",
+   "label": "standard: Parameters, lowest seed",
+   "value": 118273,
+   "detail": true
+  },
+  {
+   "key": "standard_parameters_max",
+   "label": "standard: Parameters, highest seed",
+   "value": 118273,
+   "detail": true
+  },
+  {
+   "key": "standard_mean_iou_min",
+   "label": "standard: Mean mask IoU, images with an object, lowest seed",
+   "value": 0.9817296593705188,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "standard_mean_iou_max",
+   "label": "standard: Mean mask IoU, images with an object, highest seed",
+   "value": 0.9936921369405413,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "standard_boundary_f1_exact_min",
+   "label": "standard: Boundary F1, exact pixel, lowest seed",
+   "value": 0.8937133011421469,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "standard_boundary_f1_exact_max",
+   "label": "standard: Boundary F1, exact pixel, highest seed",
+   "value": 0.9651912458540821,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "standard_boundary_f1_2px_min",
+   "label": "standard: Boundary F1, within 2 pixels, lowest seed",
+   "value": 0.9988679268328308,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "standard_boundary_f1_2px_max",
+   "label": "standard: Boundary F1, within 2 pixels, highest seed",
+   "value": 1.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "standard_pixel_accuracy_min",
+   "label": "standard: Pixel accuracy, lowest seed",
+   "value": 0.9979133605957031,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "standard_pixel_accuracy_max",
+   "label": "standard: Pixel accuracy, highest seed",
+   "value": 0.9992694854736328,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "standard_background_share_min",
+   "label": "standard: Pixel accuracy of answering background everywhere, lowest seed",
+   "value": 0.8730955123901367,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "standard_background_share_max",
+   "label": "standard: Pixel accuracy of answering background everywhere, highest seed",
+   "value": 0.8730955123901367,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "standard_false_alarms",
+   "label": "standard: Empty images with any foreground",
+   "value": 0.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "standard_false_alarms_min",
+   "label": "standard: Empty images with any foreground, lowest seed",
+   "value": 0.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "standard_false_alarms_max",
+   "label": "standard: Empty images with any foreground, highest seed",
+   "value": 0.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "no_skips_val_mean_iou",
+   "label": "no-skips: Mean mask IoU, images with an object",
+   "value": 0.9624920143295522,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "no_skips_val_mean_iou_min",
+   "label": "no-skips: Mean mask IoU, images with an object, lowest seed",
+   "value": 0.9575969260389986,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "no_skips_val_mean_iou_max",
+   "label": "no-skips: Mean mask IoU, images with an object, highest seed",
+   "value": 0.9696732204543208,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "no_skips_val_boundary_f1_exact",
+   "label": "no-skips: Boundary F1, exact pixel",
+   "value": 0.7956175222478333,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "no_skips_val_boundary_f1_exact_min",
+   "label": "no-skips: Boundary F1, exact pixel, lowest seed",
+   "value": 0.7657409673936622,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "no_skips_val_boundary_f1_exact_max",
+   "label": "no-skips: Boundary F1, exact pixel, highest seed",
+   "value": 0.834435320615715,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "no_skips_best_epoch",
+   "label": "no-skips: Best epoch",
+   "value": 21.8,
+   "detail": true
+  },
+  {
+   "key": "no_skips_best_epoch_min",
+   "label": "no-skips: Best epoch, lowest seed",
+   "value": 19,
+   "detail": true
+  },
+  {
+   "key": "no_skips_best_epoch_max",
+   "label": "no-skips: Best epoch, highest seed",
+   "value": 24,
+   "detail": true
+  },
+  {
+   "key": "no_skips_parameters",
+   "label": "no-skips: Parameters",
+   "value": 118273,
+   "detail": true
+  },
+  {
+   "key": "no_skips_parameters_min",
+   "label": "no-skips: Parameters, lowest seed",
+   "value": 118273,
+   "detail": true
+  },
+  {
+   "key": "no_skips_parameters_max",
+   "label": "no-skips: Parameters, highest seed",
+   "value": 118273,
+   "detail": true
+  },
+  {
+   "key": "no_skips_mean_iou_min",
+   "label": "no-skips: Mean mask IoU, images with an object, lowest seed",
+   "value": 0.9595030242137025,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "no_skips_mean_iou_max",
+   "label": "no-skips: Mean mask IoU, images with an object, highest seed",
+   "value": 0.973503382907529,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "no_skips_boundary_f1_exact_min",
+   "label": "no-skips: Boundary F1, exact pixel, lowest seed",
+   "value": 0.7624304501134544,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "no_skips_boundary_f1_exact_max",
+   "label": "no-skips: Boundary F1, exact pixel, highest seed",
+   "value": 0.8427873473324702,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "no_skips_boundary_f1_2px_min",
+   "label": "no-skips: Boundary F1, within 2 pixels, lowest seed",
+   "value": 0.9939440099560317,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "no_skips_boundary_f1_2px_max",
+   "label": "no-skips: Boundary F1, within 2 pixels, highest seed",
+   "value": 0.9986056595608146,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "no_skips_pixel_accuracy",
+   "label": "no-skips: Pixel accuracy",
+   "value": 0.9960371017456054,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "no_skips_pixel_accuracy_min",
+   "label": "no-skips: Pixel accuracy, lowest seed",
+   "value": 0.9952754974365234,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "no_skips_pixel_accuracy_max",
+   "label": "no-skips: Pixel accuracy, highest seed",
+   "value": 0.9969110488891602,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "no_skips_background_share",
+   "label": "no-skips: Pixel accuracy of answering background everywhere",
+   "value": 0.8730955123901367,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "no_skips_background_share_min",
+   "label": "no-skips: Pixel accuracy of answering background everywhere, lowest seed",
+   "value": 0.8730955123901367,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "no_skips_background_share_max",
+   "label": "no-skips: Pixel accuracy of answering background everywhere, highest seed",
+   "value": 0.8730955123901367,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "no_skips_false_alarms",
+   "label": "no-skips: Empty images with any foreground",
+   "value": 0.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "no_skips_false_alarms_min",
+   "label": "no-skips: Empty images with any foreground, lowest seed",
+   "value": 0.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "no_skips_false_alarms_max",
+   "label": "no-skips: Empty images with any foreground, highest seed",
+   "value": 0.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "bce_only_val_mean_iou",
+   "label": "bce-only: Mean mask IoU, images with an object",
+   "value": 0.983127870959876,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "bce_only_val_mean_iou_min",
+   "label": "bce-only: Mean mask IoU, images with an object, lowest seed",
+   "value": 0.9815235145807789,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "bce_only_val_mean_iou_max",
+   "label": "bce-only: Mean mask IoU, images with an object, highest seed",
+   "value": 0.9845245802499277,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "bce_only_val_boundary_f1_exact",
+   "label": "bce-only: Boundary F1, exact pixel",
+   "value": 0.910329532761893,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "bce_only_val_boundary_f1_exact_min",
+   "label": "bce-only: Boundary F1, exact pixel, lowest seed",
+   "value": 0.8976220465788765,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "bce_only_val_boundary_f1_exact_max",
+   "label": "bce-only: Boundary F1, exact pixel, highest seed",
+   "value": 0.9196976378424097,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "bce_only_best_epoch",
+   "label": "bce-only: Best epoch",
+   "value": 26.0,
+   "detail": true
+  },
+  {
+   "key": "bce_only_best_epoch_min",
+   "label": "bce-only: Best epoch, lowest seed",
+   "value": 23,
+   "detail": true
+  },
+  {
+   "key": "bce_only_best_epoch_max",
+   "label": "bce-only: Best epoch, highest seed",
+   "value": 30,
+   "detail": true
+  },
+  {
+   "key": "bce_only_parameters",
+   "label": "bce-only: Parameters",
+   "value": 118273,
+   "detail": true
+  },
+  {
+   "key": "bce_only_parameters_min",
+   "label": "bce-only: Parameters, lowest seed",
+   "value": 118273,
+   "detail": true
+  },
+  {
+   "key": "bce_only_parameters_max",
+   "label": "bce-only: Parameters, highest seed",
+   "value": 118273,
+   "detail": true
+  },
+  {
+   "key": "bce_only_mean_iou_min",
+   "label": "bce-only: Mean mask IoU, images with an object, lowest seed",
+   "value": 0.9841417014079266,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "bce_only_mean_iou_max",
+   "label": "bce-only: Mean mask IoU, images with an object, highest seed",
+   "value": 0.9864424782005031,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "bce_only_boundary_f1_exact_min",
+   "label": "bce-only: Boundary F1, exact pixel, lowest seed",
+   "value": 0.9047604295616792,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "bce_only_boundary_f1_exact_max",
+   "label": "bce-only: Boundary F1, exact pixel, highest seed",
+   "value": 0.9220975959788097,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "bce_only_boundary_f1_2px_min",
+   "label": "bce-only: Boundary F1, within 2 pixels, lowest seed",
+   "value": 0.9990637946742442,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "bce_only_boundary_f1_2px_max",
+   "label": "bce-only: Boundary F1, within 2 pixels, highest seed",
+   "value": 1.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "bce_only_pixel_accuracy",
+   "label": "bce-only: Pixel accuracy",
+   "value": 0.9982778549194335,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "bce_only_pixel_accuracy_min",
+   "label": "bce-only: Pixel accuracy, lowest seed",
+   "value": 0.9981479644775391,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "bce_only_pixel_accuracy_max",
+   "label": "bce-only: Pixel accuracy, highest seed",
+   "value": 0.9984493255615234,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "bce_only_background_share",
+   "label": "bce-only: Pixel accuracy of answering background everywhere",
+   "value": 0.8730955123901367,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "bce_only_background_share_min",
+   "label": "bce-only: Pixel accuracy of answering background everywhere, lowest seed",
+   "value": 0.8730955123901367,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "bce_only_background_share_max",
+   "label": "bce-only: Pixel accuracy of answering background everywhere, highest seed",
+   "value": 0.8730955123901367,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "bce_only_false_alarms",
+   "label": "bce-only: Empty images with any foreground",
+   "value": 0.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "bce_only_false_alarms_min",
+   "label": "bce-only: Empty images with any foreground, lowest seed",
+   "value": 0.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "bce_only_false_alarms_max",
+   "label": "bce-only: Empty images with any foreground, highest seed",
+   "value": 0.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "image_only_val_mean_iou",
+   "label": "image-only: Mean mask IoU, images with an object",
+   "value": 0.8589932146728007,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "image_only_val_mean_iou_min",
+   "label": "image-only: Mean mask IoU, images with an object, lowest seed",
+   "value": 0.8219421623634142,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "image_only_val_mean_iou_max",
+   "label": "image-only: Mean mask IoU, images with an object, highest seed",
+   "value": 0.8848109375343537,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "image_only_val_boundary_f1_exact",
+   "label": "image-only: Boundary F1, exact pixel",
+   "value": 0.4859477999989294,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "image_only_val_boundary_f1_exact_min",
+   "label": "image-only: Boundary F1, exact pixel, lowest seed",
+   "value": 0.4409946773652996,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "image_only_val_boundary_f1_exact_max",
+   "label": "image-only: Boundary F1, exact pixel, highest seed",
+   "value": 0.5611049761442939,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "image_only_best_epoch",
+   "label": "image-only: Best epoch",
+   "value": 11.8,
+   "detail": true
+  },
+  {
+   "key": "image_only_best_epoch_min",
+   "label": "image-only: Best epoch, lowest seed",
+   "value": 9,
+   "detail": true
+  },
+  {
+   "key": "image_only_best_epoch_max",
+   "label": "image-only: Best epoch, highest seed",
+   "value": 15,
+   "detail": true
+  },
+  {
+   "key": "image_only_parameters",
+   "label": "image-only: Parameters",
+   "value": 118273,
+   "detail": true
+  },
+  {
+   "key": "image_only_parameters_min",
+   "label": "image-only: Parameters, lowest seed",
+   "value": 118273,
+   "detail": true
+  },
+  {
+   "key": "image_only_parameters_max",
+   "label": "image-only: Parameters, highest seed",
+   "value": 118273,
+   "detail": true
+  },
+  {
+   "key": "image_only_mean_iou_min",
+   "label": "image-only: Mean mask IoU, images with an object, lowest seed",
+   "value": 0.8090501466672183,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "image_only_mean_iou_max",
+   "label": "image-only: Mean mask IoU, images with an object, highest seed",
+   "value": 0.8858903458477322,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "image_only_boundary_f1_exact_min",
+   "label": "image-only: Boundary F1, exact pixel, lowest seed",
+   "value": 0.41400382254922274,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "image_only_boundary_f1_exact_max",
+   "label": "image-only: Boundary F1, exact pixel, highest seed",
+   "value": 0.49473112350710713,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "image_only_boundary_f1_2px_min",
+   "label": "image-only: Boundary F1, within 2 pixels, lowest seed",
+   "value": 0.8691576229118179,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "image_only_boundary_f1_2px_max",
+   "label": "image-only: Boundary F1, within 2 pixels, highest seed",
+   "value": 0.9516461781606738,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "image_only_pixel_accuracy",
+   "label": "image-only: Pixel accuracy",
+   "value": 0.9808599472045898,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "image_only_pixel_accuracy_min",
+   "label": "image-only: Pixel accuracy, lowest seed",
+   "value": 0.9751815795898438,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "image_only_pixel_accuracy_max",
+   "label": "image-only: Pixel accuracy, highest seed",
+   "value": 0.9856786727905273,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "image_only_background_share",
+   "label": "image-only: Pixel accuracy of answering background everywhere",
+   "value": 0.8730955123901367,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "image_only_background_share_min",
+   "label": "image-only: Pixel accuracy of answering background everywhere, lowest seed",
+   "value": 0.8730955123901367,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "image_only_background_share_max",
+   "label": "image-only: Pixel accuracy of answering background everywhere, highest seed",
+   "value": 0.8730955123901367,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "image_only_false_alarms",
+   "label": "image-only: Empty images with any foreground",
+   "value": 0.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "image_only_false_alarms_min",
+   "label": "image-only: Empty images with any foreground, lowest seed",
+   "value": 0.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "image_only_false_alarms_max",
+   "label": "image-only: Empty images with any foreground, highest seed",
+   "value": 0.0,
+   "split": "test",
+   "detail": true
+  }
+ ],
+ "hardware": {
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "platform": "Linux",
+  "vram_gib": 23.4
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "numpy": "2.5.4"
+ },
+ "budget": {
+  "wall_s": 779.771,
+  "mean_s_per_training": 27.7,
+  "peak_vram_mib": 188.8
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "limits": [
+  "Drawn blobs with an easy colour, 256 training and 64 test pictures, five seeds.",
+  "Checked on a CPU for one seed: the standard training took about 4 minutes with 4 threads.",
+  "The graphics card and the processor were shared with other programs, so times are not benchmarks."
+ ],
+ "baseline": "Answering background everywhere is right for the share of pixels shown, and finds nothing.",
+ "failure": {
+  "what": "In the image-only runs the random flips and turns were applied to the picture and not to its mask.",
+  "observed": "Training finished without a complaint and the masks still looked roughly right.",
+  "lesson": "Draw the training pairs exactly as the network receives them. A broken pair shows in the picture and not in the log."
+ }
+}

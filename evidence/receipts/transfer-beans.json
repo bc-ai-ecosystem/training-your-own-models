@@ -1,0 +1,287 @@
+{
+ "id": "transfer-beans",
+ "title": "Real leaves, more and more labels",
+ "page": "image-classifier",
+ "date": "2026-12-24",
+ "question": "With how many labelled pictures does it stop mattering whether the network starts from borrowed features?",
+ "command": "python examples/tiny-ml/compare_transfer.py --data data/beans --out runs/transfer-beans --methods scratch head fine-tune --seeds 0 1 2 3 --final-test",
+ "result": "Borrowed features save labels: frozen, they do as well with 20 pictures per class as the small network does with 80. With 320 per class the two are level.",
+ "metrics": [
+  {
+   "key": "scratch_5",
+   "label": "scratch, 5 images per class",
+   "value": 0.572265625,
+   "split": "test"
+  },
+  {
+   "key": "scratch_20",
+   "label": "scratch, 20 images per class",
+   "value": 0.697265625,
+   "split": "test"
+  },
+  {
+   "key": "scratch_80",
+   "label": "scratch, 80 images per class",
+   "value": 0.798828125,
+   "split": "test"
+  },
+  {
+   "key": "scratch_320",
+   "label": "scratch, 320 images per class",
+   "value": 0.880859375,
+   "split": "test"
+  },
+  {
+   "key": "head_5",
+   "label": "head, 5 images per class",
+   "value": 0.703125,
+   "split": "test"
+  },
+  {
+   "key": "head_20",
+   "label": "head, 20 images per class",
+   "value": 0.798828125,
+   "split": "test"
+  },
+  {
+   "key": "head_80",
+   "label": "head, 80 images per class",
+   "value": 0.845703125,
+   "split": "test"
+  },
+  {
+   "key": "head_320",
+   "label": "head, 320 images per class",
+   "value": 0.88671875,
+   "split": "test"
+  },
+  {
+   "key": "fine-tune_5",
+   "label": "fine-tune, 5 images per class",
+   "value": 0.6796875,
+   "split": "test"
+  },
+  {
+   "key": "fine-tune_20",
+   "label": "fine-tune, 20 images per class",
+   "value": 0.787109375,
+   "split": "test"
+  },
+  {
+   "key": "fine-tune_80",
+   "label": "fine-tune, 80 images per class",
+   "value": 0.87109375,
+   "split": "test"
+  },
+  {
+   "key": "fine-tune_320",
+   "label": "fine-tune, 320 images per class",
+   "value": 0.91796875,
+   "split": "test"
+  },
+  {
+   "key": "largest_class",
+   "label": "Always answering the largest class",
+   "value": 0.3359375,
+   "split": "test"
+  },
+  {
+   "key": "scratch_5_min",
+   "label": "scratch, 5 per class, minimum",
+   "value": 0.5078125,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "scratch_5_max",
+   "label": "scratch, 5 per class, maximum",
+   "value": 0.6328125,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "scratch_20_min",
+   "label": "scratch, 20 per class, minimum",
+   "value": 0.640625,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "scratch_20_max",
+   "label": "scratch, 20 per class, maximum",
+   "value": 0.7421875,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "scratch_80_min",
+   "label": "scratch, 80 per class, minimum",
+   "value": 0.7578125,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "scratch_80_max",
+   "label": "scratch, 80 per class, maximum",
+   "value": 0.8515625,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "scratch_320_min",
+   "label": "scratch, 320 per class, minimum",
+   "value": 0.8671875,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "scratch_320_max",
+   "label": "scratch, 320 per class, maximum",
+   "value": 0.890625,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "head_5_min",
+   "label": "head, 5 per class, minimum",
+   "value": 0.671875,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "head_5_max",
+   "label": "head, 5 per class, maximum",
+   "value": 0.7578125,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "head_20_min",
+   "label": "head, 20 per class, minimum",
+   "value": 0.7734375,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "head_20_max",
+   "label": "head, 20 per class, maximum",
+   "value": 0.8125,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "head_80_min",
+   "label": "head, 80 per class, minimum",
+   "value": 0.8203125,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "head_80_max",
+   "label": "head, 80 per class, maximum",
+   "value": 0.875,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "head_320_min",
+   "label": "head, 320 per class, minimum",
+   "value": 0.8828125,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "head_320_max",
+   "label": "head, 320 per class, maximum",
+   "value": 0.890625,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "fine-tune_5_min",
+   "label": "fine-tune, 5 per class, minimum",
+   "value": 0.640625,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "fine-tune_5_max",
+   "label": "fine-tune, 5 per class, maximum",
+   "value": 0.7578125,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "fine-tune_20_min",
+   "label": "fine-tune, 20 per class, minimum",
+   "value": 0.765625,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "fine-tune_20_max",
+   "label": "fine-tune, 20 per class, maximum",
+   "value": 0.8125,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "fine-tune_80_min",
+   "label": "fine-tune, 80 per class, minimum",
+   "value": 0.7890625,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "fine-tune_80_max",
+   "label": "fine-tune, 80 per class, maximum",
+   "value": 0.90625,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "fine-tune_320_min",
+   "label": "fine-tune, 320 per class, minimum",
+   "value": 0.890625,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "fine-tune_320_max",
+   "label": "fine-tune, 320 per class, maximum",
+   "value": 0.9609375,
+   "split": "test",
+   "detail": true
+  }
+ ],
+ "hardware": {
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "platform": "Linux",
+  "vram_gib": 23.4
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "torchvision": "0.29.2+cu134",
+  "numpy": "2.5.4"
+ },
+ "budget": {
+  "wall_s": 901.47,
+  "peak_vram_mib": 665.0,
+  "peak_reserved_mib": 802.0
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "limits": [
+  "Real photographs, 128 test pictures, so one picture is 0.008. Four seeds. A seed changes the starting weights and which training pictures are used.",
+  "Every combination makes the same number of updates, so in the larger sets each picture is seen fewer times.",
+  "The publisher's split was used as it is. We do not know whether photographs of one plant are in more than one part.",
+  "The graphics card and the processor were shared with other programs, so times are not benchmarks."
+ ],
+ "curve": "transfer-beans",
+ "baseline": "Always answering the largest class: see the last row."
+}

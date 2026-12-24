@@ -1,107 +1,134 @@
-"""Original one-class, at-most-one-object detector. torch2.8 API, neural runtime untested."""
-import argparse, json, hashlib
-from pathlib import Path
+"""Find at most one object: is it there, and which rectangle encloses it?
+
+Reads DATA/{train,val}/images and masks made with --max-objects 1. Boxes come from the masks.
+--grid 4 keeps a 4 x 4 map of features for the output layer. --grid 1 averages it away.
+"""
+import argparse
+import json
+
 import numpy as np
-from PIL import Image
 import torch
+from PIL import Image
 from torch import nn
 from torch.nn import functional as F
-from torch.utils.data import Dataset,DataLoader
-from detector_common import box_from_mask,detection_metrics
+
+from detector_common import box_from_mask, detection_metrics
+from vision_common import (Run, add_run_options, digest, fit, load_config, load_state, metric, parameters, pick,
+                           save_run, start)
+
+SIZE = 96
 
 
 class Detector(nn.Module):
-    def __init__(self):
+    def __init__(self, grid=4):
         super().__init__()
-        self.features=nn.Sequential(nn.Conv2d(3,16,3,padding=1),nn.ReLU(),nn.MaxPool2d(2),
-            nn.Conv2d(16,32,3,padding=1),nn.ReLU(),nn.MaxPool2d(2),
-            nn.Conv2d(32,64,3,padding=1),nn.ReLU(),nn.MaxPool2d(2),nn.AdaptiveAvgPool2d((4,4)))
-        self.head=nn.Linear(64*4*4,5)
-    def forward(self,x):
-        raw=self.head(self.features(x).flatten(1));z=raw[:,1:].sigmoid()
-        low=torch.minimum(z[:,:2],z[:,2:]);high=torch.maximum(z[:,:2],z[:,2:])
-        return raw[:,0],torch.cat([low,high],dim=1)
+
+        def stage(cin, cout):
+            return [nn.Conv2d(cin, cout, 3, padding=1), nn.ReLU(), nn.MaxPool2d(2)]
+
+        self.features = nn.Sequential(*stage(3, 16), *stage(16, 32), *stage(32, 64), nn.AdaptiveAvgPool2d(grid))
+        self.head = nn.Linear(64 * grid * grid, 5)
+
+    def forward(self, x):
+        raw = self.head(self.features(x.float() / 255).flatten(1))
+        corners = raw[:, 1:].sigmoid()
+        low = torch.minimum(corners[:, :2], corners[:, 2:])  # ordered, so width and height
+        high = torch.maximum(corners[:, :2], corners[:, 2:])  # can never be negative
+        return raw[:, 0], torch.cat([low, high], 1)
 
 
 def image_tensor(image):
-    arr=np.asarray(image.convert('RGB').resize((96,96),Image.Resampling.BILINEAR),dtype=np.float32)/255.0
-    return torch.from_numpy(arr.copy()).permute(2,0,1)
+    small = image.convert("RGB").resize((SIZE, SIZE), Image.Resampling.BILINEAR)
+    return torch.from_numpy(np.array(small)).permute(2, 0, 1)
 
 
-class Images(Dataset):
-    def __init__(self,root,split):
-        self.images=sorted((root/split/'images').glob('*.png'));self.mask_root=root/split/'masks'
-        if not self.images:raise ValueError(f'no images for {split}')
-        self.hashes={}
-        for p in self.images:
-            m=self.mask_root/p.name
-            if not m.exists():raise FileNotFoundError(m)
-            for f in [p,m]:self.hashes[str(f.relative_to(root))]=hashlib.sha256(f.read_bytes()).hexdigest()
-    def __len__(self):return len(self.images)
-    def __getitem__(self,i):
-        p=self.images[i]
-        with Image.open(p) as im:
-            original_size=im.size;x=image_tensor(im)
-        with Image.open(self.mask_root/p.name) as mask:
-            if mask.size!=original_size:raise ValueError('image and mask dimensions differ')
-            mask=mask.convert('L')
-            if not set(np.unique(np.asarray(mask))).issubset({0,255}):raise ValueError('mask must use 0 and 255')
-            present,box=box_from_mask(mask)
-        return x,torch.tensor(present,dtype=torch.float32),torch.tensor(box,dtype=torch.float32)
+def load_split(root, split, device):
+    if json.loads((root / "manifest.json").read_text()).get("max_objects") != 1:
+        raise ValueError("this detector answers for one object; make the data with --max-objects 1")
+    files = sorted((root / split / "images").glob("*.png"))
+    if not files:
+        raise ValueError(f"no images in {root / split}")
+    images, present, boxes = [], [], []
+    for path in files:
+        mask = np.asarray(Image.open(root / split / "masks" / path.name).convert("L"))
+        if not set(np.unique(mask)) <= {0, 255}:
+            raise ValueError(f"{path.name}: a mask holds only 0 and 255")
+        there, box = box_from_mask(mask)  # from the full-size mask, before any resizing
+        images.append(image_tensor(Image.open(path)))
+        present.append(there)
+        boxes.append(box)
+    return torch.stack(images).to(device), torch.tensor(present, device=device), torch.tensor(boxes, device=device), files
 
 
-def objective(logits,boxes,present,target):
-    classification=F.binary_cross_entropy_with_logits(logits,present)
-    localization=(F.smooth_l1_loss(boxes,target,reduction='none').mean(1)*present).sum()/present.sum().clamp_min(1)
-    return classification+5.0*localization
+def losses(logits, boxes, present, target):
+    """Is it there: binary cross-entropy on every image. Where: Smooth L1, only when it is there."""
+    objectness = F.binary_cross_entropy_with_logits(logits, present)
+    per_image = F.smooth_l1_loss(boxes, target, reduction="none", beta=0.1).mean(1)
+    where = (per_image * present).sum() / present.sum().clamp_min(1)
+    return objectness, where
 
 
-@torch.no_grad()
-def evaluate(model,loader,device):
-    model.eval();rows=[];objectness_sum=0;box_sum=0;n=0;positives=0
-    for x,y,b in loader:
-        x,y,b=x.to(device),y.to(device),b.to(device);logits,boxes=model(x)
-        objectness_sum+=F.binary_cross_entropy_with_logits(logits,y,reduction='sum').item()
-        box_sum+=(F.smooth_l1_loss(boxes,b,reduction='none').mean(1)*y).sum().item()
-        positives+=int(y.sum().item());n+=len(x)
-        for yy,pp,bb,tt in zip(y.cpu().tolist(),logits.sigmoid().cpu().tolist(),boxes.cpu().tolist(),b.cpu().tolist()):
-            rows.append({'present':yy,'probability':pp,'box':bb,'target_box':tt})
-    return {'loss':objectness_sum/n+5.0*box_sum/max(positives,1),**detection_metrics(rows)}
+def loss_fn(model, x, present, target, weight=5.0):
+    objectness, where = losses(*model(x), present, target)
+    return objectness + weight * where
+
+
+def predict(model, x, batch=64):
+    with torch.inference_mode():
+        parts = [model(part) for part in x.split(batch)]
+    return torch.cat([p[0] for p in parts]), torch.cat([p[1] for p in parts])
+
+
+def scores(model, x, present, target):
+    logits, boxes = predict(model, x)
+    objectness, where = losses(logits, boxes, present, target)
+    rows = [{"present": a, "probability": b, "box": c, "target_box": d} for a, b, c, d in
+            zip(present.tolist(), logits.sigmoid().tolist(), boxes.tolist(), target.tolist())]
+    return {"loss": (objectness + 5.0 * where).item(), **detection_metrics(rows)}
+
+
+def final_scores(run, data, split, device):
+    config = load_config(run, "detector")
+    model = load_state(run, Detector(config["grid"]), device)
+    result = scores(model, *load_split(data, split, device)[:3])
+    return result, [
+        metric("mean_iou", "Mean box IoU, images with an object", result["mean_iou"], split),
+        metric("recall", "Recall at IoU 0.5", result["recall_at_iou_50"], split),
+        metric("precision", "Precision at IoU 0.5", result["precision_at_iou_50"], split),
+        metric("false_alarms", "Empty images with a false alarm", result["false_alarm_rate"], split)]
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--data',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
-    p.add_argument('--epochs',type=int,default=15);p.add_argument('--batch-size',type=int,default=16)
-    p.add_argument('--lr',type=float,default=.001);p.add_argument('--device',choices=['cpu','cuda'],default='cpu')
-    a=p.parse_args()
-    if min(a.epochs,a.batch_size)<1 or a.lr<=0:p.error('positive epochs, batch size and learning rate required')
-    if a.device=='cuda' and not torch.cuda.is_available():p.error('CUDA requested but unavailable')
-    if a.out.exists() and any(a.out.iterdir()):p.error('use a new empty output directory')
-    manifest=json.loads((a.data/'manifest.json').read_text())
-    if manifest.get('max_objects')!=1:raise ValueError('this detector requires data generated with --max-objects 1')
-    torch.manual_seed(42);datasets={s:Images(a.data,s) for s in ['train','val','test']}
-    loaders={s:DataLoader(ds,batch_size=a.batch_size,shuffle=s=='train',num_workers=0,
-              generator=torch.Generator().manual_seed(42)) for s,ds in datasets.items()}
-    m=Detector().to(a.device);opt=torch.optim.AdamW(m.parameters(),lr=a.lr,weight_decay=.0001,foreach=False)
-    a.out.mkdir(parents=True,exist_ok=True)
-    meta={'parameters':sum(p.numel() for p in m.parameters()),'architecture':'original_single_object_cnn_v1','class_names':['foreground object'],
-          'input_size':[96,96],'channels':'RGB','scale':'divide by 255','box_format':'normalized xyxy; exclusive maximum edge',
-          'threshold':.5,'max_objects':1,'dtype':'float32','torch':str(torch.__version__),
-          'epochs':a.epochs,'batch_size':a.batch_size,'lr':a.lr,'box_loss_weight':5.0,'seed':42,
-          'data_hashes':{s:ds.hashes for s,ds in datasets.items()}}
-    (a.out/'config.json').write_text(json.dumps(meta,indent=2));best=float('inf');history=[]
-    for epoch in range(a.epochs):
-        m.train()
-        for x,y,b in loaders['train']:
-            x,y,b=x.to(a.device),y.to(a.device),b.to(a.device);opt.zero_grad(set_to_none=True)
-            logits,boxes=m(x);loss=objective(logits,boxes,y,b)
-            if not torch.isfinite(loss):raise FloatingPointError('nonfinite loss')
-            loss.backward();torch.nn.utils.clip_grad_norm_(m.parameters(),1.0,error_if_nonfinite=True);opt.step()
-        val=evaluate(m,loaders['val'],a.device);row={'epoch':epoch+1,'validation':val};history.append(row);print(json.dumps(row))
-        if val['loss']<best:
-            best=val['loss'];torch.save(m.state_dict(),a.out/'best.pt')
-    m.load_state_dict(torch.load(a.out/'best.pt',map_location=a.device,weights_only=True))
-    result={'history':history,'test':evaluate(m,loaders['test'],a.device)}
-    (a.out/'metrics.json').write_text(json.dumps(result,indent=2));print(json.dumps(result['test'],indent=2))
-if __name__=='__main__':main()
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    add_run_options(p, epochs=60, batch_size=16)
+    p.add_argument("--grid", type=int, default=4, help="cells per side kept for the output layer")
+    a = p.parse_args()
+    device = start(p, a)
+    run = Run(seeds=[a.seed])
+    *train, files = load_split(a.data, "train", device)
+    if a.overfit:
+        train = pick(train, a.overfit)
+        val = train
+        print(f"fitting {a.overfit} images and scoring the same {a.overfit}: this checks the machinery, not the model")
+    else:
+        val = load_split(a.data, "val", device)[:3]
+    model = Detector(a.grid).to(device)
+    print(f"{len(train[0])} training images, {int(train[1].sum())} with an object; {parameters(model):,} parameters")
+    history, state = fit(model, [{"params": list(model.parameters()), "lr": a.lr}], train,
+                         lambda m: scores(m, *val), loss_fn, a.epochs, a.batch_size, a.seed)
+    best = min(history, key=lambda r: r["val"]["loss"])
+    config = {"task": "detector", "grid": a.grid, "input_size": SIZE, "classes": ["object"], "max_objects": 1,
+              "box_format": "x0 y0 x1 y1, fractions of the image, exclusive maximum edge", "threshold": 0.5,
+              "epochs": a.epochs, "batch_size": a.batch_size, "lr": a.lr, "seed": a.seed, "overfit": a.overfit,
+              "parameters": parameters(model), "best_epoch": best["epoch"], "train_digest": digest(files)}
+    save_run(a.out, config, history, state)
+    print("best epoch", best["epoch"], json.dumps(best["val"]))
+    run.save(a.out / "receipt.json", config=config, metrics=[
+        metric("val_mean_iou", "Mean box IoU, images with an object", best["val"]["mean_iou"], "val"),
+        metric("val_recall", "Recall at IoU 0.5", best["val"]["recall_at_iou_50"], "val"),
+        metric("best_epoch", "Best epoch", best["epoch"]),
+        metric("parameters", "Parameters", parameters(model))])
+
+
+if __name__ == "__main__":
+    main()

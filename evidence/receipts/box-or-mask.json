@@ -1,0 +1,64 @@
+{
+ "id": "box-or-mask",
+ "title": "A box from a mask, and a mask from a box",
+ "page": "spatial-outputs",
+ "date": "2026-12-24",
+ "question": "Can a model trained on one kind of label answer the question of the other?",
+ "command": "python examples/tiny-ml/box_or_mask.py --detector runs/one-object/grid-8/seed-0 runs/one-object/grid-8/seed-1 runs/one-object/grid-8/seed-2 --segmenter runs/one-mask/seed-0 runs/one-mask/seed-1 runs/one-mask/seed-2 --data data/one-object --out runs/box-or-mask",
+ "result": "A box drawn around the predicted mask is much better than the box detector's own. A perfect box filled in makes a poor mask.",
+ "metrics": [
+  {
+   "key": "box_central",
+   "label": "Box IoU: the same central box for every picture",
+   "value": 0.1526552407640138,
+   "split": "test"
+  },
+  {
+   "key": "box_direct",
+   "label": "Box IoU: the detector's own box",
+   "value": 0.7019140814863748,
+   "split": "test"
+  },
+  {
+   "key": "box_from_mask",
+   "label": "Box IoU: a box drawn around the segmenter's mask",
+   "value": 0.9630250215317406,
+   "split": "test"
+  },
+  {
+   "key": "mask_direct",
+   "label": "Mask IoU: the segmenter's own mask",
+   "value": 0.9921170945682728,
+   "split": "test"
+  },
+  {
+   "key": "mask_from_box",
+   "label": "Mask IoU: the perfect box, filled in",
+   "value": 0.6506014652099852,
+   "split": "test"
+  }
+ ],
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "numpy": "2.5.4"
+ },
+ "budget": {
+  "wall_s": 14.305
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "limits": [
+  "Three trained detectors (grid 8) and three segmenters, scored on the same 207 test pictures that contain an object.",
+  "The detector sees a picture shrunk to 96 x 96 and the segmenter the full 128 x 128, so the labels are not the only difference.",
+  "The cost of drawing the labels was not measured.",
+  "The graphics card and the processor were shared with other programs, so times are not benchmarks."
+ ]
+}

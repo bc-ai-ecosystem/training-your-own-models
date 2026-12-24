@@ -1,0 +1,440 @@
+{
+ "id": "small-objects",
+ "title": "Small objects, with and without Dice",
+ "page": "spatial-outputs",
+ "date": "2026-12-24",
+ "question": "Does plain cross-entropy miss small objects that a Dice term would find?",
+ "command": "python examples/tiny-ml/repeat.py --out runs/rare --seeds 0 1 2 3 4 --final-data data/rare --variant both \"\" --variant bce-only \"--loss bce\" -- train_segmenter.py --data data/rare --device cpu",
+ "result": "No. Both find the objects. With the Dice term the masks fit better.",
+ "metrics": [
+  {
+   "key": "both_mean_iou",
+   "label": "both: Mean mask IoU, images with an object",
+   "value": 0.95861925549885,
+   "split": "test"
+  },
+  {
+   "key": "both_boundary_f1_exact",
+   "label": "both: Boundary F1, exact pixel",
+   "value": 0.9395514803101929,
+   "split": "test"
+  },
+  {
+   "key": "both_background_share",
+   "label": "both: Pixel accuracy of answering background everywhere",
+   "value": 0.9916763305664062,
+   "split": "test"
+  },
+  {
+   "key": "bce_only_mean_iou",
+   "label": "bce-only: Mean mask IoU, images with an object",
+   "value": 0.9060087133459135,
+   "split": "test"
+  },
+  {
+   "key": "bce_only_boundary_f1_exact",
+   "label": "bce-only: Boundary F1, exact pixel",
+   "value": 0.8366524232836872,
+   "split": "test"
+  },
+  {
+   "key": "bce_only_background_share",
+   "label": "bce-only: Pixel accuracy of answering background everywhere",
+   "value": 0.9916763305664062,
+   "split": "test"
+  },
+  {
+   "key": "both_val_mean_iou",
+   "label": "both: Mean mask IoU, images with an object",
+   "value": 0.9552925126281616,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "both_val_mean_iou_min",
+   "label": "both: Mean mask IoU, images with an object, lowest seed",
+   "value": 0.9380343718734369,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "both_val_mean_iou_max",
+   "label": "both: Mean mask IoU, images with an object, highest seed",
+   "value": 0.966098934538519,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "both_val_boundary_f1_exact",
+   "label": "both: Boundary F1, exact pixel",
+   "value": 0.9339094167767558,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "both_val_boundary_f1_exact_min",
+   "label": "both: Boundary F1, exact pixel, lowest seed",
+   "value": 0.9046111523491567,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "both_val_boundary_f1_exact_max",
+   "label": "both: Boundary F1, exact pixel, highest seed",
+   "value": 0.9526932119669393,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "both_best_epoch",
+   "label": "both: Best epoch",
+   "value": 29.6,
+   "detail": true
+  },
+  {
+   "key": "both_best_epoch_min",
+   "label": "both: Best epoch, lowest seed",
+   "value": 29,
+   "detail": true
+  },
+  {
+   "key": "both_best_epoch_max",
+   "label": "both: Best epoch, highest seed",
+   "value": 30,
+   "detail": true
+  },
+  {
+   "key": "both_parameters",
+   "label": "both: Parameters",
+   "value": 118273,
+   "detail": true
+  },
+  {
+   "key": "both_parameters_min",
+   "label": "both: Parameters, lowest seed",
+   "value": 118273,
+   "detail": true
+  },
+  {
+   "key": "both_parameters_max",
+   "label": "both: Parameters, highest seed",
+   "value": 118273,
+   "detail": true
+  },
+  {
+   "key": "both_mean_iou_min",
+   "label": "both: Mean mask IoU, images with an object, lowest seed",
+   "value": 0.9451927901087509,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "both_mean_iou_max",
+   "label": "both: Mean mask IoU, images with an object, highest seed",
+   "value": 0.9691165042237433,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "both_boundary_f1_exact_min",
+   "label": "both: Boundary F1, exact pixel, lowest seed",
+   "value": 0.9142554323729278,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "both_boundary_f1_exact_max",
+   "label": "both: Boundary F1, exact pixel, highest seed",
+   "value": 0.9561921902181018,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "both_boundary_f1_2px",
+   "label": "both: Boundary F1, within 2 pixels",
+   "value": 1.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "both_boundary_f1_2px_min",
+   "label": "both: Boundary F1, within 2 pixels, lowest seed",
+   "value": 1.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "both_boundary_f1_2px_max",
+   "label": "both: Boundary F1, within 2 pixels, highest seed",
+   "value": 1.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "both_pixel_accuracy",
+   "label": "both: Pixel accuracy",
+   "value": 0.9996831893920899,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "both_pixel_accuracy_min",
+   "label": "both: Pixel accuracy, lowest seed",
+   "value": 0.999577522277832,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "both_pixel_accuracy_max",
+   "label": "both: Pixel accuracy, highest seed",
+   "value": 0.9997634887695312,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "both_background_share_min",
+   "label": "both: Pixel accuracy of answering background everywhere, lowest seed",
+   "value": 0.9916763305664062,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "both_background_share_max",
+   "label": "both: Pixel accuracy of answering background everywhere, highest seed",
+   "value": 0.9916763305664062,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "both_false_alarms",
+   "label": "both: Empty images with any foreground",
+   "value": 0.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "both_false_alarms_min",
+   "label": "both: Empty images with any foreground, lowest seed",
+   "value": 0.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "both_false_alarms_max",
+   "label": "both: Empty images with any foreground, highest seed",
+   "value": 0.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "bce_only_val_mean_iou",
+   "label": "bce-only: Mean mask IoU, images with an object",
+   "value": 0.9074410096449179,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "bce_only_val_mean_iou_min",
+   "label": "bce-only: Mean mask IoU, images with an object, lowest seed",
+   "value": 0.8762541422233765,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "bce_only_val_mean_iou_max",
+   "label": "bce-only: Mean mask IoU, images with an object, highest seed",
+   "value": 0.9478992257738432,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "bce_only_val_boundary_f1_exact",
+   "label": "bce-only: Boundary F1, exact pixel",
+   "value": 0.8375550965688875,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "bce_only_val_boundary_f1_exact_min",
+   "label": "bce-only: Boundary F1, exact pixel, lowest seed",
+   "value": 0.7858786079501332,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "bce_only_val_boundary_f1_exact_max",
+   "label": "bce-only: Boundary F1, exact pixel, highest seed",
+   "value": 0.9189862992648867,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "bce_only_best_epoch",
+   "label": "bce-only: Best epoch",
+   "value": 29.6,
+   "detail": true
+  },
+  {
+   "key": "bce_only_best_epoch_min",
+   "label": "bce-only: Best epoch, lowest seed",
+   "value": 28,
+   "detail": true
+  },
+  {
+   "key": "bce_only_best_epoch_max",
+   "label": "bce-only: Best epoch, highest seed",
+   "value": 30,
+   "detail": true
+  },
+  {
+   "key": "bce_only_parameters",
+   "label": "bce-only: Parameters",
+   "value": 118273,
+   "detail": true
+  },
+  {
+   "key": "bce_only_parameters_min",
+   "label": "bce-only: Parameters, lowest seed",
+   "value": 118273,
+   "detail": true
+  },
+  {
+   "key": "bce_only_parameters_max",
+   "label": "bce-only: Parameters, highest seed",
+   "value": 118273,
+   "detail": true
+  },
+  {
+   "key": "bce_only_mean_iou_min",
+   "label": "bce-only: Mean mask IoU, images with an object, lowest seed",
+   "value": 0.8818754600684147,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "bce_only_mean_iou_max",
+   "label": "bce-only: Mean mask IoU, images with an object, highest seed",
+   "value": 0.9464192093627359,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "bce_only_boundary_f1_exact_min",
+   "label": "bce-only: Boundary F1, exact pixel, lowest seed",
+   "value": 0.7858424696024987,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "bce_only_boundary_f1_exact_max",
+   "label": "bce-only: Boundary F1, exact pixel, highest seed",
+   "value": 0.9197337265270398,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "bce_only_boundary_f1_2px",
+   "label": "bce-only: Boundary F1, within 2 pixels",
+   "value": 0.9994914147692228,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "bce_only_boundary_f1_2px_min",
+   "label": "bce-only: Boundary F1, within 2 pixels, lowest seed",
+   "value": 0.998664593533589,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "bce_only_boundary_f1_2px_max",
+   "label": "bce-only: Boundary F1, within 2 pixels, highest seed",
+   "value": 1.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "bce_only_pixel_accuracy",
+   "label": "bce-only: Pixel accuracy",
+   "value": 0.9992630004882812,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "bce_only_pixel_accuracy_min",
+   "label": "bce-only: Pixel accuracy, lowest seed",
+   "value": 0.9990596771240234,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "bce_only_pixel_accuracy_max",
+   "label": "bce-only: Pixel accuracy, highest seed",
+   "value": 0.9996023178100586,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "bce_only_background_share_min",
+   "label": "bce-only: Pixel accuracy of answering background everywhere, lowest seed",
+   "value": 0.9916763305664062,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "bce_only_background_share_max",
+   "label": "bce-only: Pixel accuracy of answering background everywhere, highest seed",
+   "value": 0.9916763305664062,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "bce_only_false_alarms",
+   "label": "bce-only: Empty images with any foreground",
+   "value": 0.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "bce_only_false_alarms_min",
+   "label": "bce-only: Empty images with any foreground, lowest seed",
+   "value": 0.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "bce_only_false_alarms_max",
+   "label": "bce-only: Empty images with any foreground, highest seed",
+   "value": 0.0,
+   "split": "test",
+   "detail": true
+  }
+ ],
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "numpy": "2.5.4"
+ },
+ "budget": {
+  "wall_s": 3330.375,
+  "mean_s_per_training": 326.1
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "limits": [
+  "Drawn blobs with an easy colour, up to two per picture, 256 training pictures, five seeds.",
+  "Most runs without Dice had their best epoch at or near the end of training, so they may not have finished learning.",
+  "Trained on a CPU. An earlier graphics-card run of the version with Dice, stopped by a full card before the comparison was complete, gave a mean IoU of 0.942.",
+  "The graphics card and the processor were shared with other programs, so times are not benchmarks."
+ ],
+ "baseline": "Answering background everywhere is right for the share of pixels shown, and finds nothing."
+}

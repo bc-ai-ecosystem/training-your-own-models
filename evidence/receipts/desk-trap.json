@@ -1,0 +1,346 @@
+{
+ "id": "desk-trap",
+ "title": "Trained on three desks",
+ "page": "image-classifier",
+ "date": "2026-12-24",
+ "question": "What does a classifier learn when each class was photographed on its own desk?",
+ "command": "python examples/tiny-ml/repeat.py --seeds 0 1 2 3 4 --out runs/desk --final-data data/parts-desk data/parts -- train_image_classifier.py --data data/parts-desk --device cpu",
+ "result": "Nearly perfect on validation and test pictures from the same three desks. On other desks it guesses.",
+ "metrics": [
+  {
+   "key": "val_accuracy",
+   "label": "Accuracy",
+   "value": 1.0,
+   "split": "val"
+  },
+  {
+   "key": "accuracy",
+   "label": "Accuracy, same three desks, mean of 5 seeds",
+   "value": 0.9866666666666667,
+   "split": "test"
+  },
+  {
+   "key": "accuracy_on_parts",
+   "label": "Accuracy, desks of any colour",
+   "value": 0.352,
+   "split": "test"
+  },
+  {
+   "key": "recall_acceptable_on_parts",
+   "label": "Recall, acceptable, on parts",
+   "value": 0.25,
+   "split": "test"
+  },
+  {
+   "key": "recall_bent_on_parts",
+   "label": "Recall, bent, on parts",
+   "value": 0.384,
+   "split": "test"
+  },
+  {
+   "key": "recall_scratched_on_parts",
+   "label": "Recall, scratched, on parts",
+   "value": 0.422,
+   "split": "test"
+  },
+  {
+   "key": "val_accuracy_min",
+   "label": "Accuracy, lowest seed",
+   "value": 1.0,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "val_accuracy_max",
+   "label": "Accuracy, highest seed",
+   "value": 1.0,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "val_macro_f1",
+   "label": "Macro F1",
+   "value": 1.0,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "val_macro_f1_min",
+   "label": "Macro F1, lowest seed",
+   "value": 1.0,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "val_macro_f1_max",
+   "label": "Macro F1, highest seed",
+   "value": 1.0,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "val_loss",
+   "label": "Loss",
+   "value": 0.012096935417503119,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "val_loss_min",
+   "label": "Loss, lowest seed",
+   "value": 0.006845389027148485,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "val_loss_max",
+   "label": "Loss, highest seed",
+   "value": 0.01884286105632782,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "best_epoch",
+   "label": "Best epoch",
+   "value": 12.2,
+   "detail": true
+  },
+  {
+   "key": "best_epoch_min",
+   "label": "Best epoch, lowest seed",
+   "value": 7,
+   "detail": true
+  },
+  {
+   "key": "best_epoch_max",
+   "label": "Best epoch, highest seed",
+   "value": 21,
+   "detail": true
+  },
+  {
+   "key": "parameters",
+   "label": "Parameters",
+   "value": 98115,
+   "detail": true
+  },
+  {
+   "key": "parameters_min",
+   "label": "Parameters, lowest seed",
+   "value": 98115,
+   "detail": true
+  },
+  {
+   "key": "parameters_max",
+   "label": "Parameters, highest seed",
+   "value": 98115,
+   "detail": true
+  },
+  {
+   "key": "accuracy_min",
+   "label": "Accuracy, lowest seed",
+   "value": 0.98,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "accuracy_max",
+   "label": "Accuracy, highest seed",
+   "value": 0.99,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "macro_f1",
+   "label": "Macro F1",
+   "value": 0.9866319889558973,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "macro_f1_min",
+   "label": "Macro F1, lowest seed",
+   "value": 0.979948741142771,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "macro_f1_max",
+   "label": "Macro F1, highest seed",
+   "value": 0.9899651530423138,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "recall_acceptable",
+   "label": "Recall, acceptable",
+   "value": 0.99,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "recall_acceptable_min",
+   "label": "Recall, acceptable, lowest seed",
+   "value": 0.97,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "recall_acceptable_max",
+   "label": "Recall, acceptable, highest seed",
+   "value": 1.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "recall_bent",
+   "label": "Recall, bent",
+   "value": 0.97,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "recall_bent_min",
+   "label": "Recall, bent, lowest seed",
+   "value": 0.96,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "recall_bent_max",
+   "label": "Recall, bent, highest seed",
+   "value": 0.98,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "recall_scratched",
+   "label": "Recall, scratched",
+   "value": 1.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "recall_scratched_min",
+   "label": "Recall, scratched, lowest seed",
+   "value": 1.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "recall_scratched_max",
+   "label": "Recall, scratched, highest seed",
+   "value": 1.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "accuracy_on_parts_min",
+   "label": "Accuracy, on parts, lowest seed",
+   "value": 0.35,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "accuracy_on_parts_max",
+   "label": "Accuracy, on parts, highest seed",
+   "value": 0.3566666666666667,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "macro_f1_on_parts",
+   "label": "Macro F1, on parts",
+   "value": 0.34691270813622294,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "macro_f1_on_parts_min",
+   "label": "Macro F1, on parts, lowest seed",
+   "value": 0.345285450373946,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "macro_f1_on_parts_max",
+   "label": "Macro F1, on parts, highest seed",
+   "value": 0.34833914053426246,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "recall_acceptable_on_parts_min",
+   "label": "Recall, acceptable, on parts, lowest seed",
+   "value": 0.22,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "recall_acceptable_on_parts_max",
+   "label": "Recall, acceptable, on parts, highest seed",
+   "value": 0.29,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "recall_bent_on_parts_min",
+   "label": "Recall, bent, on parts, lowest seed",
+   "value": 0.32,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "recall_bent_on_parts_max",
+   "label": "Recall, bent, on parts, highest seed",
+   "value": 0.45,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "recall_scratched_on_parts_min",
+   "label": "Recall, scratched, on parts, lowest seed",
+   "value": 0.35,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "recall_scratched_on_parts_max",
+   "label": "Recall, scratched, on parts, highest seed",
+   "value": 0.51,
+   "split": "test",
+   "detail": true
+  }
+ ],
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "torchvision": "0.29.2+cu134",
+  "numpy": "2.5.4"
+ },
+ "budget": {
+  "wall_s": 868.5,
+  "mean_s_per_training": 154.2
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "limits": [
+  "Drawn pictures, 200 per class, five seeds.",
+  "The confusion is total here. A partial one is harder to notice.",
+  "The graphics card and the processor were shared with other programs, so times are not benchmarks."
+ ],
+ "baseline": "Guessing gives 0.333.",
+ "failure": {
+  "what": "Each class had its own desk colour in training, validation and test.",
+  "observed": "The score on its own test set gave no warning at all.",
+  "lesson": "A test set that shares the shortcut cannot see it. Test on pictures from a session that was not used for training."
+ }
+}

@@ -1,49 +1,58 @@
-# Training Your Own Models on One 24 GB GPU
+# Companion to *Training Your Own Models on One 24 GB GPU*
 
-This companion accompanies the complete PDF and Markdown textbook. Start with the first-model project. Use the chapter's stated working directory and the README beside each project. The Markdown book and assets are included here so its figures and local links can be opened together.
+The code for the second edition. Run these files, not snippets copied from a page.
 
-## Start without installing anything beyond Python
-
-From this directory:
+## Start with nothing but Python
 
 ```bash
-python --version
 python examples/first-model/train.py --output runs/first
 python examples/first-model/predict.py runs/first/model.json 0.8 -0.4
 ```
 
-This trains a three-parameter model from scratch, evaluates it, writes a JSON model, reloads it, and predicts a fresh input. Python 3.10 or newer is the reference for this dependency-free example.
+That trains a model with three parameters, saves it, and uses it on a new input.
 
-## Project map
+## Then install one environment
 
-- `examples/first-model`: standard-library gradient-descent classifier
-- `examples/tiny-ml`: CPU tabular classification/regression, tiny CNN, image transfer comparison, one-object detection, segmentation and contours
-- `examples/tiny-transformer`: original causal byte transformer, data generator, training/checkpoint recovery, CPU/GPU inference and mask tests
-- `examples/embeddings`: lexical retrieval baseline, neural adaptation, saved index and search
-- `examples/llm`: small-model full fine-tuning, LoRA, QLoRA, continued pretraining, structured-output scoring and CPU/GPU generation
-- `examples/decision_pointer`: dynamic candidate scoring from a small pretrained Qwen backbone, calibration and evaluation
-- `examples/asr`: current small-model speech recognition, audio/transcript validation, WER/CER, training and CPU/GPU transcription
-- `examples/diffusion`: image adaptation and tiny waveform diffusion
-- `examples/architecture_lab`: original CPU-only routing and memory arithmetic for the concluding architecture studies
-- `examples/shared`: memory arithmetic and read-only environment inspection
-- `templates`: a prediction contract, experiment plan, data card and model card to copy for your own work
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
-## Keep environments separate
+The top of `requirements.txt` says how to pick a PyTorch build for your card. The versions listed are the ones the book's runs used, on Linux with an NVIDIA card. Every command in the book starts from this folder.
 
-There is deliberately no global install-everything command. Read each project's requirements and the corresponding book chapter. Install only official packages and model assets from the verified links. Choose an official PyTorch wheel compatible with your operating system, GPU and driver. Do not merge unrelated version pins into one environment.
+## The projects
 
-Exact neural-package versions in these projects are inspected reference targets. They were not all installed together during preparation. Run the local smoke tests, resolve any platform-specific incompatibility deliberately, and save the actual resolved environment after it passes.
+| Folder in `examples/` | Used for |
+|---|---|
+| `first-model` | Three parameters, standard library only |
+| `foundations` | Backward pass by hand, XOR, one-batch check, learning rates, search budgets |
+| `evidence` | Missing inputs, leaky splits, bootstrap intervals, broken runs, resume drill, rechecking a claim |
+| `tiny-ml` | Sensor tables, image classification, boxes, masks and outlines |
+| `tiny-transformer` | A byte-level language model from random weights, masks, memory measurements |
+| `llm` | Adapting a pretrained language model, tools, preferences, distillation |
+| `embeddings` | A tiny text encoder, then an adapted pretrained one |
+| `decision_pointer` | A language model turned into a calibrated chooser |
+| `asr` | Speech recognition for your own vocabulary |
+| `diffusion` | Points, sounds and images from noise |
+| `dynamics` | Models that run on their own predictions |
+| `fluid-solver` | A learned pressure solver, and the formula it rediscovers |
+| `architecture_lab` | Arithmetic for routing and memory in large models |
+| `shared` | Environment check, memory budget, run receipts |
 
-## Honest verification
+`templates/` has pages to copy: experiment plan, prediction contract, data card, model card, run card.
 
-The dependency-free classifier, CPU tabular models, lexical retrieval, data generators, numeric diagnostics, parsing tests, and syntax checks were executed as documented. Neural training and inference paths were source-reviewed and syntax-checked but were not executed with PyTorch or a GPU in the authoring environment. A script that parses is not a tested GPU training recipe. Complete the local forward/backward/update, save/reload, recovery where implemented, maximum-shape, and CPU/GPU inference checks before starting a long run.
+## Check your copy
 
-Per-project verification files and the book's verification appendix identify what was actually checked. Educational synthetic scores describe only the supplied fixtures. No consumer GPU speed, memory peak, or model-quality result is implied by an unexecuted recipe.
+```bash
+python examples/shared/check_environment.py
+python -m unittest discover examples/tiny-transformer
+```
 
-## Artifacts and safety
+Each project has tests that run on a CPU in seconds. The book's appendix *What was run, and what was not* lists every measured run and its limits. Your numbers will differ a little from its receipts. The conclusions should not.
 
-Use a new output directory for a new experiment. Keep original raw data separate from processed data. Do not train on material you lack rights or appropriate consent to use. Do not put credentials in code, configs, model cards, or logs. Review external reporting and upload defaults before running downloaded scripts.
+## Before you train on your own material
 
-Load only trusted serialized checkpoints. Keep action execution separate from model proposals. Validate schemas, permissions and state in deterministic code. These teaching projects do not authorize a model to take consequential actions.
+Use a new output folder for each run. Keep raw data apart from anything derived from it. Train only on material you have the right to use. Load only checkpoints you trust, because some file formats can run code. Let ordinary code decide what a model's suggestion is allowed to do.
 
-No pretrained model weights, third-party repository source trees, or external training datasets are bundled. The small generated fixtures and original teaching implementations are supplied for the projects. Referenced libraries, repositories, models, datasets, and services retain their own licenses and access conditions.
+No pretrained weights or outside datasets are included. Those have their own licenses.

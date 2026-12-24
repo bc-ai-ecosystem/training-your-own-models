@@ -1,0 +1,466 @@
+{
+ "id": "cnn-vs-dense",
+ "title": "Four networks, one assumption",
+ "page": "image-classifier",
+ "date": "2026-12-24",
+ "question": "What does a convolution assume about an image, and what happens when the assumption is true, false, or not quite what the code does?",
+ "command": "python examples/tiny-ml/cnn_vs_dense.py --out runs/cnn-vs-dense",
+ "result": "Trained on shapes in the left half, the convolutional network recognises them just as well in the right half and the dense networks fall to guessing. After a fixed shuffle of the pixels the order is reversed.",
+ "metrics": [
+  {
+   "key": "cnn_seen",
+   "label": "Convolutional: seen",
+   "value": 1.0,
+   "split": "test"
+  },
+  {
+   "key": "cnn_moved",
+   "label": "Convolutional: moved",
+   "value": 0.9996666669845581,
+   "split": "test"
+  },
+  {
+   "key": "cnn_everywhere",
+   "label": "Convolutional: everywhere",
+   "value": 1.0,
+   "split": "test"
+  },
+  {
+   "key": "cnn_scrambled",
+   "label": "Convolutional: scrambled",
+   "value": 0.6570000171661377,
+   "split": "test"
+  },
+  {
+   "key": "cnn_side",
+   "label": "Convolutional: side",
+   "value": 1.0,
+   "split": "test"
+  },
+  {
+   "key": "dense_small_seen",
+   "label": "Dense, same size: seen",
+   "value": 0.8026666760444641,
+   "split": "test"
+  },
+  {
+   "key": "dense_small_moved",
+   "label": "Dense, same size: moved",
+   "value": 0.36666667461395264,
+   "split": "test"
+  },
+  {
+   "key": "dense_small_everywhere",
+   "label": "Dense, same size: everywhere",
+   "value": 0.7456666946411132,
+   "split": "test"
+  },
+  {
+   "key": "dense_small_scrambled",
+   "label": "Dense, same size: scrambled",
+   "value": 0.737333345413208,
+   "split": "test"
+  },
+  {
+   "key": "dense_small_side",
+   "label": "Dense, same size: side",
+   "value": 1.0,
+   "split": "test"
+  },
+  {
+   "key": "dense_large_seen",
+   "label": "Dense, large: seen",
+   "value": 0.9160000205039978,
+   "split": "test"
+  },
+  {
+   "key": "dense_large_moved",
+   "label": "Dense, large: moved",
+   "value": 0.32500001788139343,
+   "split": "test"
+  },
+  {
+   "key": "dense_large_everywhere",
+   "label": "Dense, large: everywhere",
+   "value": 0.8340000152587891,
+   "split": "test"
+  },
+  {
+   "key": "dense_large_scrambled",
+   "label": "Dense, large: scrambled",
+   "value": 0.8340000152587891,
+   "split": "test"
+  },
+  {
+   "key": "dense_large_side",
+   "label": "Dense, large: side",
+   "value": 1.0,
+   "split": "test"
+  },
+  {
+   "key": "cnn_ring_seen",
+   "label": "Convolutional, ring: seen",
+   "value": 0.9996666669845581,
+   "split": "test"
+  },
+  {
+   "key": "cnn_ring_moved",
+   "label": "Convolutional, ring: moved",
+   "value": 0.9996666669845581,
+   "split": "test"
+  },
+  {
+   "key": "cnn_ring_everywhere",
+   "label": "Convolutional, ring: everywhere",
+   "value": 1.0,
+   "split": "test"
+  },
+  {
+   "key": "cnn_ring_scrambled",
+   "label": "Convolutional, ring: scrambled",
+   "value": 0.6513333559036255,
+   "split": "test"
+  },
+  {
+   "key": "cnn_ring_side",
+   "label": "Convolutional, ring: side",
+   "value": 0.4976666808128357,
+   "split": "test"
+  },
+  {
+   "key": "cnn_parameters",
+   "label": "Convolutional: parameters",
+   "value": 24003
+  },
+  {
+   "key": "dense_small_parameters",
+   "label": "Dense, same size: parameters",
+   "value": 24627
+  },
+  {
+   "key": "dense_large_parameters",
+   "label": "Dense, large: parameters",
+   "value": 1575939
+  },
+  {
+   "key": "cnn_ring_parameters",
+   "label": "Convolutional, ring: parameters",
+   "value": 24003,
+   "detail": true
+  },
+  {
+   "key": "cnn_seen_min",
+   "label": "Convolutional: seen, lowest seed",
+   "value": 1.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "cnn_seen_max",
+   "label": "Convolutional: seen, highest seed",
+   "value": 1.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "cnn_moved_min",
+   "label": "Convolutional: moved, lowest seed",
+   "value": 0.9983333349227905,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "cnn_moved_max",
+   "label": "Convolutional: moved, highest seed",
+   "value": 1.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "cnn_everywhere_min",
+   "label": "Convolutional: everywhere, lowest seed",
+   "value": 1.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "cnn_everywhere_max",
+   "label": "Convolutional: everywhere, highest seed",
+   "value": 1.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "cnn_side_min",
+   "label": "Convolutional: side, lowest seed",
+   "value": 1.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "cnn_side_max",
+   "label": "Convolutional: side, highest seed",
+   "value": 1.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "cnn_scrambled_min",
+   "label": "Convolutional: scrambled, lowest seed",
+   "value": 0.6366666555404663,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "cnn_scrambled_max",
+   "label": "Convolutional: scrambled, highest seed",
+   "value": 0.6783333420753479,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "dense_small_seen_min",
+   "label": "Dense, same size: seen, lowest seed",
+   "value": 0.7850000262260437,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "dense_small_seen_max",
+   "label": "Dense, same size: seen, highest seed",
+   "value": 0.8199999928474426,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "dense_small_moved_min",
+   "label": "Dense, same size: moved, lowest seed",
+   "value": 0.2800000011920929,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "dense_small_moved_max",
+   "label": "Dense, same size: moved, highest seed",
+   "value": 0.43833333253860474,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "dense_small_everywhere_min",
+   "label": "Dense, same size: everywhere, lowest seed",
+   "value": 0.7233333587646484,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "dense_small_everywhere_max",
+   "label": "Dense, same size: everywhere, highest seed",
+   "value": 0.7666667103767395,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "dense_small_side_min",
+   "label": "Dense, same size: side, lowest seed",
+   "value": 1.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "dense_small_side_max",
+   "label": "Dense, same size: side, highest seed",
+   "value": 1.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "dense_small_scrambled_min",
+   "label": "Dense, same size: scrambled, lowest seed",
+   "value": 0.6983333230018616,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "dense_small_scrambled_max",
+   "label": "Dense, same size: scrambled, highest seed",
+   "value": 0.7666667103767395,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "dense_large_seen_min",
+   "label": "Dense, large: seen, lowest seed",
+   "value": 0.8916667103767395,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "dense_large_seen_max",
+   "label": "Dense, large: seen, highest seed",
+   "value": 0.9300000071525574,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "dense_large_moved_min",
+   "label": "Dense, large: moved, lowest seed",
+   "value": 0.2666666805744171,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "dense_large_moved_max",
+   "label": "Dense, large: moved, highest seed",
+   "value": 0.3516666889190674,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "dense_large_everywhere_min",
+   "label": "Dense, large: everywhere, lowest seed",
+   "value": 0.7950000166893005,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "dense_large_everywhere_max",
+   "label": "Dense, large: everywhere, highest seed",
+   "value": 0.8633333444595337,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "dense_large_side_min",
+   "label": "Dense, large: side, lowest seed",
+   "value": 1.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "dense_large_side_max",
+   "label": "Dense, large: side, highest seed",
+   "value": 1.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "dense_large_scrambled_min",
+   "label": "Dense, large: scrambled, lowest seed",
+   "value": 0.8016666769981384,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "dense_large_scrambled_max",
+   "label": "Dense, large: scrambled, highest seed",
+   "value": 0.8633333444595337,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "cnn_ring_seen_min",
+   "label": "Convolutional, ring: seen, lowest seed",
+   "value": 0.9983333349227905,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "cnn_ring_seen_max",
+   "label": "Convolutional, ring: seen, highest seed",
+   "value": 1.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "cnn_ring_moved_min",
+   "label": "Convolutional, ring: moved, lowest seed",
+   "value": 0.9983333349227905,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "cnn_ring_moved_max",
+   "label": "Convolutional, ring: moved, highest seed",
+   "value": 1.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "cnn_ring_everywhere_min",
+   "label": "Convolutional, ring: everywhere, lowest seed",
+   "value": 1.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "cnn_ring_everywhere_max",
+   "label": "Convolutional, ring: everywhere, highest seed",
+   "value": 1.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "cnn_ring_side_min",
+   "label": "Convolutional, ring: side, lowest seed",
+   "value": 0.4750000238418579,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "cnn_ring_side_max",
+   "label": "Convolutional, ring: side, highest seed",
+   "value": 0.5266667008399963,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "cnn_ring_scrambled_min",
+   "label": "Convolutional, ring: scrambled, lowest seed",
+   "value": 0.6399999856948853,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "cnn_ring_scrambled_max",
+   "label": "Convolutional, ring: scrambled, highest seed",
+   "value": 0.6650000214576721,
+   "split": "test",
+   "detail": true
+  }
+ ],
+ "hardware": {
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "platform": "Linux",
+  "vram_gib": 23.4
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "torchvision": "0.29.2+cu134",
+  "numpy": "2.5.4"
+ },
+ "budget": {
+  "wall_s": 509.89,
+  "peak_vram_mib": 81.6,
+  "peak_reserved_mib": 126.0
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "limits": [
+  "Drawn shapes of 32 x 32 pixels, 1,500 training images, five seeds.",
+  "The dense networks were given one learning rate and no augmentation. Moving the training shapes about at random would help them.",
+  "The graphics card and the processor were shared with other programs, so times are not benchmarks."
+ ],
+ "baseline": "Guessing gives 0.333 for the shape and 0.500 for the side.",
+ "failure": {
+  "what": "We expected a network that averages over positions to be unable to tell left from right.",
+  "observed": "It was right every time. The zeros beyond the edge of the image tell its filters where the border is. With the image wrapped into a ring it fell to guessing.",
+  "lesson": "Test the assumption in the code, not the one in the textbook."
+ }
+}

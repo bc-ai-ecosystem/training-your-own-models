@@ -1,0 +1,1119 @@
+{
+ "id": "image-classifier",
+ "title": "Acceptable, bent or scratched",
+ "page": "image-classifier",
+ "date": "2026-12-24",
+ "question": "Can a small network learn to sort drawn metal parts from 200 pictures per class, and what limits it?",
+ "command": "python examples/tiny-ml/repeat.py --out runs/parts --seeds 0 1 2 3 4 --final-data data/parts --variant scratch \"\" --variant short-window \"--stages 3\" --variant imagenet \"--backbone mobilenet\" --variant half-size \"--size 48\" --variant augmented \"--augment\" -- train_image_classifier.py --data data/parts",
+ "result": "From random weights the small network finds the scratches and guesses about the bends. A new output layer on a frozen ImageNet network gets nearly everything right.",
+ "metrics": [
+  {
+   "key": "scratch_accuracy",
+   "label": "scratch: Accuracy",
+   "value": 0.6766666666666666,
+   "split": "test"
+  },
+  {
+   "key": "scratch_recall_acceptable",
+   "label": "scratch: Recall, acceptable",
+   "value": 0.45600000000000007,
+   "split": "test"
+  },
+  {
+   "key": "scratch_recall_bent",
+   "label": "scratch: Recall, bent",
+   "value": 0.616,
+   "split": "test"
+  },
+  {
+   "key": "scratch_recall_scratched",
+   "label": "scratch: Recall, scratched",
+   "value": 0.958,
+   "split": "test"
+  },
+  {
+   "key": "short_window_accuracy",
+   "label": "short-window: Accuracy",
+   "value": 0.42333333333333334,
+   "split": "test"
+  },
+  {
+   "key": "imagenet_accuracy",
+   "label": "imagenet: Accuracy",
+   "value": 0.9906666666666666,
+   "split": "test"
+  },
+  {
+   "key": "imagenet_recall_acceptable",
+   "label": "imagenet: Recall, acceptable",
+   "value": 1.0,
+   "split": "test"
+  },
+  {
+   "key": "imagenet_recall_bent",
+   "label": "imagenet: Recall, bent",
+   "value": 1.0,
+   "split": "test"
+  },
+  {
+   "key": "imagenet_recall_scratched",
+   "label": "imagenet: Recall, scratched",
+   "value": 0.9719999999999999,
+   "split": "test"
+  },
+  {
+   "key": "scratch_parameters",
+   "label": "scratch: Parameters",
+   "value": 98115
+  },
+  {
+   "key": "imagenet_parameters",
+   "label": "imagenet: Parameters",
+   "value": 1520931
+  },
+  {
+   "key": "scratch_val_accuracy",
+   "label": "scratch: Accuracy",
+   "value": 0.6644444444444445,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "scratch_val_accuracy_min",
+   "label": "scratch: Accuracy, lowest seed",
+   "value": 0.6333333333333333,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "scratch_val_accuracy_max",
+   "label": "scratch: Accuracy, highest seed",
+   "value": 0.7055555555555556,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "scratch_val_macro_f1",
+   "label": "scratch: Macro F1",
+   "value": 0.6568409469889079,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "scratch_val_macro_f1_min",
+   "label": "scratch: Macro F1, lowest seed",
+   "value": 0.6243697756632637,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "scratch_val_macro_f1_max",
+   "label": "scratch: Macro F1, highest seed",
+   "value": 0.6937506850540109,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "scratch_val_loss",
+   "label": "scratch: Loss",
+   "value": 0.6406823515892028,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "scratch_val_loss_min",
+   "label": "scratch: Loss, lowest seed",
+   "value": 0.611477792263031,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "scratch_val_loss_max",
+   "label": "scratch: Loss, highest seed",
+   "value": 0.6611725091934204,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "scratch_best_epoch",
+   "label": "scratch: Best epoch",
+   "value": 20.6,
+   "detail": true
+  },
+  {
+   "key": "scratch_best_epoch_min",
+   "label": "scratch: Best epoch, lowest seed",
+   "value": 17,
+   "detail": true
+  },
+  {
+   "key": "scratch_best_epoch_max",
+   "label": "scratch: Best epoch, highest seed",
+   "value": 27,
+   "detail": true
+  },
+  {
+   "key": "scratch_parameters_min",
+   "label": "scratch: Parameters, lowest seed",
+   "value": 98115,
+   "detail": true
+  },
+  {
+   "key": "scratch_parameters_max",
+   "label": "scratch: Parameters, highest seed",
+   "value": 98115,
+   "detail": true
+  },
+  {
+   "key": "scratch_accuracy_min",
+   "label": "scratch: Accuracy, lowest seed",
+   "value": 0.6366666666666667,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "scratch_accuracy_max",
+   "label": "scratch: Accuracy, highest seed",
+   "value": 0.7133333333333334,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "scratch_macro_f1",
+   "label": "scratch: Macro F1",
+   "value": 0.6714652337220797,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "scratch_macro_f1_min",
+   "label": "scratch: Macro F1, lowest seed",
+   "value": 0.6330040902964408,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "scratch_macro_f1_max",
+   "label": "scratch: Macro F1, highest seed",
+   "value": 0.7126216579245552,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "scratch_recall_acceptable_min",
+   "label": "scratch: Recall, acceptable, lowest seed",
+   "value": 0.28,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "scratch_recall_acceptable_max",
+   "label": "scratch: Recall, acceptable, highest seed",
+   "value": 0.59,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "scratch_recall_bent_min",
+   "label": "scratch: Recall, bent, lowest seed",
+   "value": 0.41,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "scratch_recall_bent_max",
+   "label": "scratch: Recall, bent, highest seed",
+   "value": 0.83,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "scratch_recall_scratched_min",
+   "label": "scratch: Recall, scratched, lowest seed",
+   "value": 0.92,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "scratch_recall_scratched_max",
+   "label": "scratch: Recall, scratched, highest seed",
+   "value": 0.99,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "short_window_val_accuracy",
+   "label": "short-window: Accuracy",
+   "value": 0.42333333333333334,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "short_window_val_accuracy_min",
+   "label": "short-window: Accuracy, lowest seed",
+   "value": 0.36666666666666664,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "short_window_val_accuracy_max",
+   "label": "short-window: Accuracy, highest seed",
+   "value": 0.48333333333333334,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "short_window_val_macro_f1",
+   "label": "short-window: Macro F1",
+   "value": 0.42150699250210105,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "short_window_val_macro_f1_min",
+   "label": "short-window: Macro F1, lowest seed",
+   "value": 0.355243161094225,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "short_window_val_macro_f1_max",
+   "label": "short-window: Macro F1, highest seed",
+   "value": 0.482485077624053,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "short_window_val_loss",
+   "label": "short-window: Loss",
+   "value": 1.0738189458847045,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "short_window_val_loss_min",
+   "label": "short-window: Loss, lowest seed",
+   "value": 1.035665512084961,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "short_window_val_loss_max",
+   "label": "short-window: Loss, highest seed",
+   "value": 1.106508493423462,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "short_window_best_epoch",
+   "label": "short-window: Best epoch",
+   "value": 24.2,
+   "detail": true
+  },
+  {
+   "key": "short_window_best_epoch_min",
+   "label": "short-window: Best epoch, lowest seed",
+   "value": 2,
+   "detail": true
+  },
+  {
+   "key": "short_window_best_epoch_max",
+   "label": "short-window: Best epoch, highest seed",
+   "value": 40,
+   "detail": true
+  },
+  {
+   "key": "short_window_parameters",
+   "label": "short-window: Parameters",
+   "value": 24003,
+   "detail": true
+  },
+  {
+   "key": "short_window_parameters_min",
+   "label": "short-window: Parameters, lowest seed",
+   "value": 24003,
+   "detail": true
+  },
+  {
+   "key": "short_window_parameters_max",
+   "label": "short-window: Parameters, highest seed",
+   "value": 24003,
+   "detail": true
+  },
+  {
+   "key": "short_window_accuracy_min",
+   "label": "short-window: Accuracy, lowest seed",
+   "value": 0.3466666666666667,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "short_window_accuracy_max",
+   "label": "short-window: Accuracy, highest seed",
+   "value": 0.5,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "short_window_macro_f1",
+   "label": "short-window: Macro F1",
+   "value": 0.4229854466559111,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "short_window_macro_f1_min",
+   "label": "short-window: Macro F1, lowest seed",
+   "value": 0.3332999840031668,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "short_window_macro_f1_max",
+   "label": "short-window: Macro F1, highest seed",
+   "value": 0.5052254404299791,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "short_window_recall_acceptable",
+   "label": "short-window: Recall, acceptable",
+   "value": 0.376,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "short_window_recall_acceptable_min",
+   "label": "short-window: Recall, acceptable, lowest seed",
+   "value": 0.18,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "short_window_recall_acceptable_max",
+   "label": "short-window: Recall, acceptable, highest seed",
+   "value": 0.49,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "short_window_recall_bent",
+   "label": "short-window: Recall, bent",
+   "value": 0.434,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "short_window_recall_bent_min",
+   "label": "short-window: Recall, bent, lowest seed",
+   "value": 0.36,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "short_window_recall_bent_max",
+   "label": "short-window: Recall, bent, highest seed",
+   "value": 0.51,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "short_window_recall_scratched",
+   "label": "short-window: Recall, scratched",
+   "value": 0.4600000000000001,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "short_window_recall_scratched_min",
+   "label": "short-window: Recall, scratched, lowest seed",
+   "value": 0.35,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "short_window_recall_scratched_max",
+   "label": "short-window: Recall, scratched, highest seed",
+   "value": 0.56,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "imagenet_val_accuracy",
+   "label": "imagenet: Accuracy",
+   "value": 0.9922222222222222,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "imagenet_val_accuracy_min",
+   "label": "imagenet: Accuracy, lowest seed",
+   "value": 0.9888888888888889,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "imagenet_val_accuracy_max",
+   "label": "imagenet: Accuracy, highest seed",
+   "value": 0.9944444444444445,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "imagenet_val_macro_f1",
+   "label": "imagenet: Macro F1",
+   "value": 0.9922207558137325,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "imagenet_val_macro_f1_min",
+   "label": "imagenet: Macro F1, lowest seed",
+   "value": 0.9888858016115588,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "imagenet_val_macro_f1_max",
+   "label": "imagenet: Macro F1, highest seed",
+   "value": 0.9944440586151817,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "imagenet_val_loss",
+   "label": "imagenet: Loss",
+   "value": 0.07135386765003204,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "imagenet_val_loss_min",
+   "label": "imagenet: Loss, lowest seed",
+   "value": 0.06980599462985992,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "imagenet_val_loss_max",
+   "label": "imagenet: Loss, highest seed",
+   "value": 0.07251007109880447,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "imagenet_best_epoch",
+   "label": "imagenet: Best epoch",
+   "value": 39.8,
+   "detail": true
+  },
+  {
+   "key": "imagenet_best_epoch_min",
+   "label": "imagenet: Best epoch, lowest seed",
+   "value": 39,
+   "detail": true
+  },
+  {
+   "key": "imagenet_best_epoch_max",
+   "label": "imagenet: Best epoch, highest seed",
+   "value": 40,
+   "detail": true
+  },
+  {
+   "key": "imagenet_parameters_min",
+   "label": "imagenet: Parameters, lowest seed",
+   "value": 1520931,
+   "detail": true
+  },
+  {
+   "key": "imagenet_parameters_max",
+   "label": "imagenet: Parameters, highest seed",
+   "value": 1520931,
+   "detail": true
+  },
+  {
+   "key": "imagenet_accuracy_min",
+   "label": "imagenet: Accuracy, lowest seed",
+   "value": 0.99,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "imagenet_accuracy_max",
+   "label": "imagenet: Accuracy, highest seed",
+   "value": 0.9933333333333333,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "imagenet_macro_f1",
+   "label": "imagenet: Macro F1",
+   "value": 0.9906647329149075,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "imagenet_macro_f1_min",
+   "label": "imagenet: Macro F1, lowest seed",
+   "value": 0.9899977494936362,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "imagenet_macro_f1_max",
+   "label": "imagenet: Macro F1, highest seed",
+   "value": 0.9933326665999934,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "imagenet_recall_acceptable_min",
+   "label": "imagenet: Recall, acceptable, lowest seed",
+   "value": 1.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "imagenet_recall_acceptable_max",
+   "label": "imagenet: Recall, acceptable, highest seed",
+   "value": 1.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "imagenet_recall_bent_min",
+   "label": "imagenet: Recall, bent, lowest seed",
+   "value": 1.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "imagenet_recall_bent_max",
+   "label": "imagenet: Recall, bent, highest seed",
+   "value": 1.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "imagenet_recall_scratched_min",
+   "label": "imagenet: Recall, scratched, lowest seed",
+   "value": 0.97,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "imagenet_recall_scratched_max",
+   "label": "imagenet: Recall, scratched, highest seed",
+   "value": 0.98,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "half_size_val_accuracy",
+   "label": "half-size: Accuracy",
+   "value": 0.5044444444444445,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "half_size_val_accuracy_min",
+   "label": "half-size: Accuracy, lowest seed",
+   "value": 0.3277777777777778,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "half_size_val_accuracy_max",
+   "label": "half-size: Accuracy, highest seed",
+   "value": 0.6333333333333333,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "half_size_val_macro_f1",
+   "label": "half-size: Macro F1",
+   "value": 0.4912886880567453,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "half_size_val_macro_f1_min",
+   "label": "half-size: Macro F1, lowest seed",
+   "value": 0.30775972037531424,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "half_size_val_macro_f1_max",
+   "label": "half-size: Macro F1, highest seed",
+   "value": 0.6194805194805194,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "half_size_val_loss",
+   "label": "half-size: Loss",
+   "value": 1.0070162653923034,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "half_size_val_loss_min",
+   "label": "half-size: Loss, lowest seed",
+   "value": 0.8359965682029724,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "half_size_val_loss_max",
+   "label": "half-size: Loss, highest seed",
+   "value": 1.1115169525146484,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "half_size_best_epoch",
+   "label": "half-size: Best epoch",
+   "value": 10.2,
+   "detail": true
+  },
+  {
+   "key": "half_size_best_epoch_min",
+   "label": "half-size: Best epoch, lowest seed",
+   "value": 2,
+   "detail": true
+  },
+  {
+   "key": "half_size_best_epoch_max",
+   "label": "half-size: Best epoch, highest seed",
+   "value": 20,
+   "detail": true
+  },
+  {
+   "key": "half_size_parameters",
+   "label": "half-size: Parameters",
+   "value": 98115,
+   "detail": true
+  },
+  {
+   "key": "half_size_parameters_min",
+   "label": "half-size: Parameters, lowest seed",
+   "value": 98115,
+   "detail": true
+  },
+  {
+   "key": "half_size_parameters_max",
+   "label": "half-size: Parameters, highest seed",
+   "value": 98115,
+   "detail": true
+  },
+  {
+   "key": "half_size_accuracy",
+   "label": "half-size: Accuracy",
+   "value": 0.488,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "half_size_accuracy_min",
+   "label": "half-size: Accuracy, lowest seed",
+   "value": 0.3466666666666667,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "half_size_accuracy_max",
+   "label": "half-size: Accuracy, highest seed",
+   "value": 0.61,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "half_size_macro_f1",
+   "label": "half-size: Macro F1",
+   "value": 0.47705041305728013,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "half_size_macro_f1_min",
+   "label": "half-size: Macro F1, lowest seed",
+   "value": 0.32317713599801684,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "half_size_macro_f1_max",
+   "label": "half-size: Macro F1, highest seed",
+   "value": 0.6035187811925401,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "half_size_recall_acceptable",
+   "label": "half-size: Recall, acceptable",
+   "value": 0.594,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "half_size_recall_acceptable_min",
+   "label": "half-size: Recall, acceptable, lowest seed",
+   "value": 0.52,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "half_size_recall_acceptable_max",
+   "label": "half-size: Recall, acceptable, highest seed",
+   "value": 0.73,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "half_size_recall_bent",
+   "label": "half-size: Recall, bent",
+   "value": 0.372,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "half_size_recall_bent_min",
+   "label": "half-size: Recall, bent, lowest seed",
+   "value": 0.33,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "half_size_recall_bent_max",
+   "label": "half-size: Recall, bent, highest seed",
+   "value": 0.43,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "half_size_recall_scratched",
+   "label": "half-size: Recall, scratched",
+   "value": 0.49800000000000005,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "half_size_recall_scratched_min",
+   "label": "half-size: Recall, scratched, lowest seed",
+   "value": 0.12,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "half_size_recall_scratched_max",
+   "label": "half-size: Recall, scratched, highest seed",
+   "value": 0.77,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "augmented_val_accuracy",
+   "label": "augmented: Accuracy",
+   "value": 0.6977777777777778,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "augmented_val_accuracy_min",
+   "label": "augmented: Accuracy, lowest seed",
+   "value": 0.6888888888888889,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "augmented_val_accuracy_max",
+   "label": "augmented: Accuracy, highest seed",
+   "value": 0.7111111111111111,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "augmented_val_macro_f1",
+   "label": "augmented: Macro F1",
+   "value": 0.6952573732277166,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "augmented_val_macro_f1_min",
+   "label": "augmented: Macro F1, lowest seed",
+   "value": 0.6822978591916383,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "augmented_val_macro_f1_max",
+   "label": "augmented: Macro F1, highest seed",
+   "value": 0.7098214285714285,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "augmented_val_loss",
+   "label": "augmented: Loss",
+   "value": 0.5090622961521148,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "augmented_val_loss_min",
+   "label": "augmented: Loss, lowest seed",
+   "value": 0.4856904447078705,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "augmented_val_loss_max",
+   "label": "augmented: Loss, highest seed",
+   "value": 0.5266736149787903,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "augmented_best_epoch",
+   "label": "augmented: Best epoch",
+   "value": 36.0,
+   "detail": true
+  },
+  {
+   "key": "augmented_best_epoch_min",
+   "label": "augmented: Best epoch, lowest seed",
+   "value": 26,
+   "detail": true
+  },
+  {
+   "key": "augmented_best_epoch_max",
+   "label": "augmented: Best epoch, highest seed",
+   "value": 40,
+   "detail": true
+  },
+  {
+   "key": "augmented_parameters",
+   "label": "augmented: Parameters",
+   "value": 98115,
+   "detail": true
+  },
+  {
+   "key": "augmented_parameters_min",
+   "label": "augmented: Parameters, lowest seed",
+   "value": 98115,
+   "detail": true
+  },
+  {
+   "key": "augmented_parameters_max",
+   "label": "augmented: Parameters, highest seed",
+   "value": 98115,
+   "detail": true
+  },
+  {
+   "key": "augmented_accuracy",
+   "label": "augmented: Accuracy",
+   "value": 0.666,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "augmented_accuracy_min",
+   "label": "augmented: Accuracy, lowest seed",
+   "value": 0.66,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "augmented_accuracy_max",
+   "label": "augmented: Accuracy, highest seed",
+   "value": 0.6733333333333333,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "augmented_macro_f1",
+   "label": "augmented: Macro F1",
+   "value": 0.6662569522121747,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "augmented_macro_f1_min",
+   "label": "augmented: Macro F1, lowest seed",
+   "value": 0.6615171321053674,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "augmented_macro_f1_max",
+   "label": "augmented: Macro F1, highest seed",
+   "value": 0.672514619883041,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "augmented_recall_acceptable",
+   "label": "augmented: Recall, acceptable",
+   "value": 0.508,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "augmented_recall_acceptable_min",
+   "label": "augmented: Recall, acceptable, lowest seed",
+   "value": 0.41,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "augmented_recall_acceptable_max",
+   "label": "augmented: Recall, acceptable, highest seed",
+   "value": 0.56,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "augmented_recall_bent",
+   "label": "augmented: Recall, bent",
+   "value": 0.506,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "augmented_recall_bent_min",
+   "label": "augmented: Recall, bent, lowest seed",
+   "value": 0.46,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "augmented_recall_bent_max",
+   "label": "augmented: Recall, bent, highest seed",
+   "value": 0.6,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "augmented_recall_scratched",
+   "label": "augmented: Recall, scratched",
+   "value": 0.984,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "augmented_recall_scratched_min",
+   "label": "augmented: Recall, scratched, lowest seed",
+   "value": 0.97,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "augmented_recall_scratched_max",
+   "label": "augmented: Recall, scratched, highest seed",
+   "value": 1.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "cm_acceptable_acceptable",
+   "label": "scratch, seed 0: acceptable answered acceptable",
+   "value": 49,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "cm_acceptable_bent",
+   "label": "scratch, seed 0: acceptable answered bent",
+   "value": 48,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "cm_acceptable_scratched",
+   "label": "scratch, seed 0: acceptable answered scratched",
+   "value": 3,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "cm_bent_acceptable",
+   "label": "scratch, seed 0: bent answered acceptable",
+   "value": 38,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "cm_bent_bent",
+   "label": "scratch, seed 0: bent answered bent",
+   "value": 62,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "cm_bent_scratched",
+   "label": "scratch, seed 0: bent answered scratched",
+   "value": 0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "cm_scratched_acceptable",
+   "label": "scratch, seed 0: scratched answered acceptable",
+   "value": 1,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "cm_scratched_bent",
+   "label": "scratch, seed 0: scratched answered bent",
+   "value": 3,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "cm_scratched_scratched",
+   "label": "scratch, seed 0: scratched answered scratched",
+   "value": 96,
+   "split": "test",
+   "detail": true
+  }
+ ],
+ "hardware": {
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "platform": "Linux",
+  "vram_gib": 23.4
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "torchvision": "0.29.2+cu134",
+  "numpy": "2.5.4"
+ },
+ "budget": {
+  "wall_s": 926.825,
+  "mean_s_per_training": 25.7,
+  "peak_vram_mib": 281.0
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "limits": [
+  "Drawn pictures, not photographs: 200 training, 60 validation and 100 test pictures per class, five seeds.",
+  "The rows for half-size and augmented are in the full record; the exercises use them.",
+  "Checked on a CPU for one seed with 4 threads: scratch took about 2 minutes, and 10 epochs of the ImageNet version 23 seconds.",
+  "The graphics card and the processor were shared with other programs, so times are not benchmarks."
+ ],
+ "baseline": "Guessing gives 0.333.",
+ "curve": "image-classifier",
+ "failure": {
+  "what": "The first edition of this book told readers to train a network with the three stages of the short-window rows, and said that nobody had run it.",
+  "observed": "It is little better than guessing. It looks at 18 x 18 pixels at a time.",
+  "lesson": "Compare the reach of the network with the size of what it must see, and run a recipe before you publish it."
+ }
+}

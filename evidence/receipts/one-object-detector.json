@@ -1,0 +1,681 @@
+{
+ "id": "one-object-detector",
+ "title": "One object, one box",
+ "page": "spatial-outputs",
+ "date": "2026-12-24",
+ "question": "How much of the map of features must reach the output layer before a network can say where an object is?",
+ "command": "python examples/tiny-ml/repeat.py --out runs/one-object --seeds 0 1 2 3 4 --final-data data/one-object --variant grid-1 \"--grid 1\" --variant grid-2 \"--grid 2\" --variant grid-4 \"--grid 4\" --variant grid-8 \"--grid 8\" -- train_detector.py --data data/one-object",
+ "result": "Averaged over the whole image, the features still say that there is an object and no longer where. Each finer grid gives better boxes.",
+ "metrics": [
+  {
+   "key": "grid_1_mean_iou",
+   "label": "grid-1: Mean box IoU, images with an object",
+   "value": 0.12946356065144676,
+   "split": "test"
+  },
+  {
+   "key": "grid_1_recall",
+   "label": "grid-1: Recall at IoU 0.5",
+   "value": 0.05314009661835749,
+   "split": "test"
+  },
+  {
+   "key": "grid_1_false_alarms",
+   "label": "grid-1: Empty images with a false alarm",
+   "value": 0.008163265306122448,
+   "split": "test"
+  },
+  {
+   "key": "grid_4_mean_iou",
+   "label": "grid-4: Mean box IoU, images with an object",
+   "value": 0.6544938741369108,
+   "split": "test"
+  },
+  {
+   "key": "grid_4_recall",
+   "label": "grid-4: Recall at IoU 0.5",
+   "value": 0.8521739130434783,
+   "split": "test"
+  },
+  {
+   "key": "grid_4_false_alarms",
+   "label": "grid-4: Empty images with a false alarm",
+   "value": 0.0,
+   "split": "test"
+  },
+  {
+   "key": "grid_8_mean_iou",
+   "label": "grid-8: Mean box IoU, images with an object",
+   "value": 0.7066216309006332,
+   "split": "test"
+  },
+  {
+   "key": "grid_8_recall",
+   "label": "grid-8: Recall at IoU 0.5",
+   "value": 0.9227053140096618,
+   "split": "test"
+  },
+  {
+   "key": "grid_8_false_alarms",
+   "label": "grid-8: Empty images with a false alarm",
+   "value": 0.0,
+   "split": "test"
+  },
+  {
+   "key": "grid_1_parameters",
+   "label": "grid-1: Parameters",
+   "value": 23909
+  },
+  {
+   "key": "grid_4_parameters",
+   "label": "grid-4: Parameters",
+   "value": 28709
+  },
+  {
+   "key": "grid_8_parameters",
+   "label": "grid-8: Parameters",
+   "value": 44069
+  },
+  {
+   "key": "grid_1_val_mean_iou",
+   "label": "grid-1: Mean box IoU, images with an object",
+   "value": 0.12368241865793314,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "grid_1_val_mean_iou_min",
+   "label": "grid-1: Mean box IoU, images with an object, lowest seed",
+   "value": 0.11925305032922158,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "grid_1_val_mean_iou_max",
+   "label": "grid-1: Mean box IoU, images with an object, highest seed",
+   "value": 0.1272143402309165,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "grid_1_val_recall",
+   "label": "grid-1: Recall at IoU 0.5",
+   "value": 0.0761904761904762,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "grid_1_val_recall_min",
+   "label": "grid-1: Recall at IoU 0.5, lowest seed",
+   "value": 0.05714285714285714,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "grid_1_val_recall_max",
+   "label": "grid-1: Recall at IoU 0.5, highest seed",
+   "value": 0.08571428571428572,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "grid_1_best_epoch",
+   "label": "grid-1: Best epoch",
+   "value": 34.4,
+   "detail": true
+  },
+  {
+   "key": "grid_1_best_epoch_min",
+   "label": "grid-1: Best epoch, lowest seed",
+   "value": 26,
+   "detail": true
+  },
+  {
+   "key": "grid_1_best_epoch_max",
+   "label": "grid-1: Best epoch, highest seed",
+   "value": 45,
+   "detail": true
+  },
+  {
+   "key": "grid_1_parameters_min",
+   "label": "grid-1: Parameters, lowest seed",
+   "value": 23909,
+   "detail": true
+  },
+  {
+   "key": "grid_1_parameters_max",
+   "label": "grid-1: Parameters, highest seed",
+   "value": 23909,
+   "detail": true
+  },
+  {
+   "key": "grid_1_mean_iou_min",
+   "label": "grid-1: Mean box IoU, images with an object, lowest seed",
+   "value": 0.12623814395236943,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "grid_1_mean_iou_max",
+   "label": "grid-1: Mean box IoU, images with an object, highest seed",
+   "value": 0.1328548277489648,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "grid_1_recall_min",
+   "label": "grid-1: Recall at IoU 0.5, lowest seed",
+   "value": 0.04830917874396135,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "grid_1_recall_max",
+   "label": "grid-1: Recall at IoU 0.5, highest seed",
+   "value": 0.057971014492753624,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "grid_1_precision",
+   "label": "grid-1: Precision at IoU 0.5",
+   "value": 0.05315511431488638,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "grid_1_precision_min",
+   "label": "grid-1: Precision at IoU 0.5, lowest seed",
+   "value": 0.04807692307692308,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "grid_1_precision_max",
+   "label": "grid-1: Precision at IoU 0.5, highest seed",
+   "value": 0.05825242718446602,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "grid_1_false_alarms_min",
+   "label": "grid-1: Empty images with a false alarm, lowest seed",
+   "value": 0.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "grid_1_false_alarms_max",
+   "label": "grid-1: Empty images with a false alarm, highest seed",
+   "value": 0.02040816326530612,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "grid_2_val_mean_iou",
+   "label": "grid-2: Mean box IoU, images with an object",
+   "value": 0.5205598083950174,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "grid_2_val_mean_iou_min",
+   "label": "grid-2: Mean box IoU, images with an object, lowest seed",
+   "value": 0.4779990989472886,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "grid_2_val_mean_iou_max",
+   "label": "grid-2: Mean box IoU, images with an object, highest seed",
+   "value": 0.5458047737195307,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "grid_2_val_recall",
+   "label": "grid-2: Recall at IoU 0.5",
+   "value": 0.5809523809523809,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "grid_2_val_recall_min",
+   "label": "grid-2: Recall at IoU 0.5, lowest seed",
+   "value": 0.5142857142857142,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "grid_2_val_recall_max",
+   "label": "grid-2: Recall at IoU 0.5, highest seed",
+   "value": 0.6095238095238096,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "grid_2_best_epoch",
+   "label": "grid-2: Best epoch",
+   "value": 54.8,
+   "detail": true
+  },
+  {
+   "key": "grid_2_best_epoch_min",
+   "label": "grid-2: Best epoch, lowest seed",
+   "value": 48,
+   "detail": true
+  },
+  {
+   "key": "grid_2_best_epoch_max",
+   "label": "grid-2: Best epoch, highest seed",
+   "value": 59,
+   "detail": true
+  },
+  {
+   "key": "grid_2_parameters",
+   "label": "grid-2: Parameters",
+   "value": 24869,
+   "detail": true
+  },
+  {
+   "key": "grid_2_parameters_min",
+   "label": "grid-2: Parameters, lowest seed",
+   "value": 24869,
+   "detail": true
+  },
+  {
+   "key": "grid_2_parameters_max",
+   "label": "grid-2: Parameters, highest seed",
+   "value": 24869,
+   "detail": true
+  },
+  {
+   "key": "grid_2_mean_iou",
+   "label": "grid-2: Mean box IoU, images with an object",
+   "value": 0.5247058495429163,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "grid_2_mean_iou_min",
+   "label": "grid-2: Mean box IoU, images with an object, lowest seed",
+   "value": 0.4877477014448616,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "grid_2_mean_iou_max",
+   "label": "grid-2: Mean box IoU, images with an object, highest seed",
+   "value": 0.550024051408253,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "grid_2_recall",
+   "label": "grid-2: Recall at IoU 0.5",
+   "value": 0.6202898550724638,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "grid_2_recall_min",
+   "label": "grid-2: Recall at IoU 0.5, lowest seed",
+   "value": 0.5845410628019324,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "grid_2_recall_max",
+   "label": "grid-2: Recall at IoU 0.5, highest seed",
+   "value": 0.6714975845410628,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "grid_2_precision",
+   "label": "grid-2: Precision at IoU 0.5",
+   "value": 0.6208573706674171,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "grid_2_precision_min",
+   "label": "grid-2: Precision at IoU 0.5, lowest seed",
+   "value": 0.587378640776699,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "grid_2_precision_max",
+   "label": "grid-2: Precision at IoU 0.5, highest seed",
+   "value": 0.6714975845410628,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "grid_2_false_alarms",
+   "label": "grid-2: Empty images with a false alarm",
+   "value": 0.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "grid_2_false_alarms_min",
+   "label": "grid-2: Empty images with a false alarm, lowest seed",
+   "value": 0.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "grid_2_false_alarms_max",
+   "label": "grid-2: Empty images with a false alarm, highest seed",
+   "value": 0.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "grid_4_val_mean_iou",
+   "label": "grid-4: Mean box IoU, images with an object",
+   "value": 0.6447367823730568,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "grid_4_val_mean_iou_min",
+   "label": "grid-4: Mean box IoU, images with an object, lowest seed",
+   "value": 0.6292903663347381,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "grid_4_val_mean_iou_max",
+   "label": "grid-4: Mean box IoU, images with an object, highest seed",
+   "value": 0.6747334259394073,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "grid_4_val_recall",
+   "label": "grid-4: Recall at IoU 0.5",
+   "value": 0.8800000000000001,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "grid_4_val_recall_min",
+   "label": "grid-4: Recall at IoU 0.5, lowest seed",
+   "value": 0.8380952380952381,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "grid_4_val_recall_max",
+   "label": "grid-4: Recall at IoU 0.5, highest seed",
+   "value": 0.9142857142857143,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "grid_4_best_epoch",
+   "label": "grid-4: Best epoch",
+   "value": 56.2,
+   "detail": true
+  },
+  {
+   "key": "grid_4_best_epoch_min",
+   "label": "grid-4: Best epoch, lowest seed",
+   "value": 54,
+   "detail": true
+  },
+  {
+   "key": "grid_4_best_epoch_max",
+   "label": "grid-4: Best epoch, highest seed",
+   "value": 59,
+   "detail": true
+  },
+  {
+   "key": "grid_4_parameters_min",
+   "label": "grid-4: Parameters, lowest seed",
+   "value": 28709,
+   "detail": true
+  },
+  {
+   "key": "grid_4_parameters_max",
+   "label": "grid-4: Parameters, highest seed",
+   "value": 28709,
+   "detail": true
+  },
+  {
+   "key": "grid_4_mean_iou_min",
+   "label": "grid-4: Mean box IoU, images with an object, lowest seed",
+   "value": 0.6301986228290555,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "grid_4_mean_iou_max",
+   "label": "grid-4: Mean box IoU, images with an object, highest seed",
+   "value": 0.6862899005397818,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "grid_4_recall_min",
+   "label": "grid-4: Recall at IoU 0.5, lowest seed",
+   "value": 0.8019323671497585,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "grid_4_recall_max",
+   "label": "grid-4: Recall at IoU 0.5, highest seed",
+   "value": 0.8985507246376812,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "grid_4_precision",
+   "label": "grid-4: Precision at IoU 0.5",
+   "value": 0.855438300267342,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "grid_4_precision_min",
+   "label": "grid-4: Precision at IoU 0.5, lowest seed",
+   "value": 0.8058252427184466,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "grid_4_precision_max",
+   "label": "grid-4: Precision at IoU 0.5, highest seed",
+   "value": 0.8985507246376812,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "grid_4_false_alarms_min",
+   "label": "grid-4: Empty images with a false alarm, lowest seed",
+   "value": 0.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "grid_4_false_alarms_max",
+   "label": "grid-4: Empty images with a false alarm, highest seed",
+   "value": 0.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "grid_8_val_mean_iou",
+   "label": "grid-8: Mean box IoU, images with an object",
+   "value": 0.6976670251729297,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "grid_8_val_mean_iou_min",
+   "label": "grid-8: Mean box IoU, images with an object, lowest seed",
+   "value": 0.6803060164851117,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "grid_8_val_mean_iou_max",
+   "label": "grid-8: Mean box IoU, images with an object, highest seed",
+   "value": 0.7234631268972016,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "grid_8_val_recall",
+   "label": "grid-8: Recall at IoU 0.5",
+   "value": 0.900952380952381,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "grid_8_val_recall_min",
+   "label": "grid-8: Recall at IoU 0.5, lowest seed",
+   "value": 0.8666666666666667,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "grid_8_val_recall_max",
+   "label": "grid-8: Recall at IoU 0.5, highest seed",
+   "value": 0.9428571428571428,
+   "split": "val",
+   "detail": true
+  },
+  {
+   "key": "grid_8_best_epoch",
+   "label": "grid-8: Best epoch",
+   "value": 51.8,
+   "detail": true
+  },
+  {
+   "key": "grid_8_best_epoch_min",
+   "label": "grid-8: Best epoch, lowest seed",
+   "value": 48,
+   "detail": true
+  },
+  {
+   "key": "grid_8_best_epoch_max",
+   "label": "grid-8: Best epoch, highest seed",
+   "value": 55,
+   "detail": true
+  },
+  {
+   "key": "grid_8_parameters_min",
+   "label": "grid-8: Parameters, lowest seed",
+   "value": 44069,
+   "detail": true
+  },
+  {
+   "key": "grid_8_parameters_max",
+   "label": "grid-8: Parameters, highest seed",
+   "value": 44069,
+   "detail": true
+  },
+  {
+   "key": "grid_8_mean_iou_min",
+   "label": "grid-8: Mean box IoU, images with an object, lowest seed",
+   "value": 0.6860782958227447,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "grid_8_mean_iou_max",
+   "label": "grid-8: Mean box IoU, images with an object, highest seed",
+   "value": 0.7413018548740652,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "grid_8_recall_min",
+   "label": "grid-8: Recall at IoU 0.5, lowest seed",
+   "value": 0.8840579710144928,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "grid_8_recall_max",
+   "label": "grid-8: Recall at IoU 0.5, highest seed",
+   "value": 0.966183574879227,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "grid_8_precision",
+   "label": "grid-8: Precision at IoU 0.5",
+   "value": 0.9262464237137096,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "grid_8_precision_min",
+   "label": "grid-8: Precision at IoU 0.5, lowest seed",
+   "value": 0.8883495145631068,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "grid_8_precision_max",
+   "label": "grid-8: Precision at IoU 0.5, highest seed",
+   "value": 0.966183574879227,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "grid_8_false_alarms_min",
+   "label": "grid-8: Empty images with a false alarm, lowest seed",
+   "value": 0.0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "grid_8_false_alarms_max",
+   "label": "grid-8: Empty images with a false alarm, highest seed",
+   "value": 0.0,
+   "split": "test",
+   "detail": true
+  }
+ ],
+ "hardware": {
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "platform": "Linux",
+  "vram_gib": 23.4
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "numpy": "2.5.4"
+ },
+ "budget": {
+  "wall_s": 793.147,
+  "mean_s_per_training": 33.3,
+  "peak_vram_mib": 97.2
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "limits": [
+  "Drawn blobs with an easy colour, one per picture, 512 training pictures, five seeds.",
+  "A finer grid also means more parameters in the output layer. The two effects were not separated.",
+  "Checked on a CPU for one seed: the grid-8 training took 75 seconds with 4 threads.",
+  "The graphics card and the processor were shared with other programs, so times are not benchmarks."
+ ],
+ "baseline": "The same central box for every picture, half the image wide, overlaps the true box by 0.153 on average (receipt box-or-mask).",
+ "failure": {
+  "what": "The network with a grid of 1 trained normally.",
+  "observed": "Its loss fell and it hardly ever raised a false alarm on an empty picture, but almost none of its boxes were in the right place.",
+  "lesson": "Look at each part of a combined loss separately. One half can be solved while the other half is impossible."
+ }
+}
