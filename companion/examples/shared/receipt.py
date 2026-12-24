@@ -23,7 +23,7 @@ PACKAGES = ["torch", "torchvision", "torchaudio", "transformers", "peft", "trl",
 def metric(key, label, value, split="", unit="", digits=None, detail=False):
     """detail=True keeps a value in the full record but out of the summary table."""
     row = {"key": key, "label": label, "value": value, "split": split, "unit": unit, "digits": digits, "detail": detail}
-    return {k: v for k, v in row.items() if v not in ("", None, False) or k == "value"}
+    return {k: v for k, v in row.items() if k == "value" or not (v == "" or v is None or v is False)}
 
 
 def versions():

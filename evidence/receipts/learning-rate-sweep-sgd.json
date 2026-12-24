@@ -1,0 +1,492 @@
+{
+ "id": "learning-rate-sweep-sgd",
+ "title": "The same sweep with plain gradient descent",
+ "page": "training-loop",
+ "date": "2026-12-24",
+ "question": "Which learning rates train the spiral network well with SGD?",
+ "command": "python examples/foundations/learning_rate_sweep.py --out runs/lr-sweep-sgd --optimizer sgd",
+ "result": "The best constant rate was 0.3 (0.908). At 0.001 it reached only 0.413.",
+ "metrics": [
+  {
+   "key": "constant_1e-05",
+   "label": "Rate 1e-05, constant: mean accuracy",
+   "value": 0.32899999618530273,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "constant_0.0001",
+   "label": "Rate 0.0001, constant: mean accuracy",
+   "value": 0.32366666197776794,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "constant_0.0003",
+   "label": "Rate 0.0003, constant: mean accuracy",
+   "value": 0.38799999952316283,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "constant_0.001",
+   "label": "Rate 0.001, constant: mean accuracy",
+   "value": 0.4133333325386047,
+   "split": "validation"
+  },
+  {
+   "key": "constant_0.003",
+   "label": "Rate 0.003, constant: mean accuracy",
+   "value": 0.5523333311080932,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "constant_0.01",
+   "label": "Rate 0.01, constant: mean accuracy",
+   "value": 0.5676666617393493,
+   "split": "validation"
+  },
+  {
+   "key": "constant_0.03",
+   "label": "Rate 0.03, constant: mean accuracy",
+   "value": 0.5706666588783265,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "constant_0.1",
+   "label": "Rate 0.1, constant: mean accuracy",
+   "value": 0.7366666674613953,
+   "split": "validation"
+  },
+  {
+   "key": "constant_0.3",
+   "label": "Rate 0.3, constant: mean accuracy",
+   "value": 0.9079999923706055,
+   "split": "validation"
+  },
+  {
+   "key": "constant_1",
+   "label": "Rate 1, constant: mean accuracy",
+   "value": 0.856333327293396,
+   "split": "validation"
+  },
+  {
+   "key": "constant_3",
+   "label": "Rate 3, constant: mean accuracy",
+   "value": 0.3383333384990692,
+   "split": "validation"
+  },
+  {
+   "key": "cosine_1e-05",
+   "label": "Rate 1e-05, cosine: mean accuracy",
+   "value": 0.3286666631698608,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "cosine_0.0001",
+   "label": "Rate 0.0001, cosine: mean accuracy",
+   "value": 0.3253333330154419,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "cosine_0.0003",
+   "label": "Rate 0.0003, cosine: mean accuracy",
+   "value": 0.34099999666213987,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "cosine_0.001",
+   "label": "Rate 0.001, cosine: mean accuracy",
+   "value": 0.4056666672229767,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "cosine_0.003",
+   "label": "Rate 0.003, cosine: mean accuracy",
+   "value": 0.45333333015441896,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "cosine_0.01",
+   "label": "Rate 0.01, cosine: mean accuracy",
+   "value": 0.5736666798591614,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "cosine_0.03",
+   "label": "Rate 0.03, cosine: mean accuracy",
+   "value": 0.5553333282470703,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "cosine_0.1",
+   "label": "Rate 0.1, cosine: mean accuracy",
+   "value": 0.6190000057220459,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "cosine_0.3",
+   "label": "Rate 0.3, cosine: mean accuracy",
+   "value": 0.8259999990463257,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "cosine_1",
+   "label": "Rate 1, cosine: mean accuracy",
+   "value": 0.9453333258628845,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "cosine_3",
+   "label": "Rate 3, cosine: mean accuracy",
+   "value": 0.36233333945274354,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "constant_1e-05_worst",
+   "label": "Rate 1e-05, constant: worst start",
+   "value": 0.3083333373069763,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "constant_1e-05_best",
+   "label": "Rate 1e-05, constant: best start",
+   "value": 0.351666659116745,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "constant_0.0001_worst",
+   "label": "Rate 0.0001, constant: worst start",
+   "value": 0.30666667222976685,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "constant_0.0001_best",
+   "label": "Rate 0.0001, constant: best start",
+   "value": 0.3383333384990692,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "constant_0.0003_worst",
+   "label": "Rate 0.0003, constant: worst start",
+   "value": 0.3233333230018616,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "constant_0.0003_best",
+   "label": "Rate 0.0003, constant: best start",
+   "value": 0.46000000834465027,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "constant_0.001_worst",
+   "label": "Rate 0.001, constant: worst start",
+   "value": 0.3233333230018616,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "constant_0.001_best",
+   "label": "Rate 0.001, constant: best start",
+   "value": 0.5183333158493042,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "constant_0.003_worst",
+   "label": "Rate 0.003, constant: worst start",
+   "value": 0.4950000047683716,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "constant_0.003_best",
+   "label": "Rate 0.003, constant: best start",
+   "value": 0.6083333492279053,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "constant_0.01_worst",
+   "label": "Rate 0.01, constant: worst start",
+   "value": 0.528333306312561,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "constant_0.01_best",
+   "label": "Rate 0.01, constant: best start",
+   "value": 0.628333330154419,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "constant_0.03_worst",
+   "label": "Rate 0.03, constant: worst start",
+   "value": 0.5566666722297668,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "constant_0.03_best",
+   "label": "Rate 0.03, constant: best start",
+   "value": 0.5883333086967468,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "constant_0.1_worst",
+   "label": "Rate 0.1, constant: worst start",
+   "value": 0.7183333039283752,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "constant_0.1_best",
+   "label": "Rate 0.1, constant: best start",
+   "value": 0.7583333253860474,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "constant_0.3_worst",
+   "label": "Rate 0.3, constant: worst start",
+   "value": 0.871666669845581,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "constant_0.3_best",
+   "label": "Rate 0.3, constant: best start",
+   "value": 0.9433333277702332,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "constant_1_worst",
+   "label": "Rate 1, constant: worst start",
+   "value": 0.7166666388511658,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "constant_1_best",
+   "label": "Rate 1, constant: best start",
+   "value": 0.9300000071525574,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "constant_3_worst",
+   "label": "Rate 3, constant: worst start",
+   "value": 0.3383333384990692,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "constant_3_best",
+   "label": "Rate 3, constant: best start",
+   "value": 0.3383333384990692,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "cosine_1e-05_worst",
+   "label": "Rate 1e-05, cosine: worst start",
+   "value": 0.3083333373069763,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "cosine_1e-05_best",
+   "label": "Rate 1e-05, cosine: best start",
+   "value": 0.3499999940395355,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "cosine_0.0001_worst",
+   "label": "Rate 0.0001, cosine: worst start",
+   "value": 0.31166666746139526,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "cosine_0.0001_best",
+   "label": "Rate 0.0001, cosine: best start",
+   "value": 0.3383333384990692,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "cosine_0.0003_worst",
+   "label": "Rate 0.0003, cosine: worst start",
+   "value": 0.31333333253860474,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "cosine_0.0003_best",
+   "label": "Rate 0.0003, cosine: best start",
+   "value": 0.3866666555404663,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "cosine_0.001_worst",
+   "label": "Rate 0.001, cosine: worst start",
+   "value": 0.3233333230018616,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "cosine_0.001_best",
+   "label": "Rate 0.001, cosine: best start",
+   "value": 0.4749999940395355,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "cosine_0.003_worst",
+   "label": "Rate 0.003, cosine: worst start",
+   "value": 0.3883333206176758,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "cosine_0.003_best",
+   "label": "Rate 0.003, cosine: best start",
+   "value": 0.5083333253860474,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "cosine_0.01_worst",
+   "label": "Rate 0.01, cosine: worst start",
+   "value": 0.5149999856948853,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "cosine_0.01_best",
+   "label": "Rate 0.01, cosine: best start",
+   "value": 0.6150000095367432,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "cosine_0.03_worst",
+   "label": "Rate 0.03, cosine: worst start",
+   "value": 0.5299999713897705,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "cosine_0.03_best",
+   "label": "Rate 0.03, cosine: best start",
+   "value": 0.5933333039283752,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "cosine_0.1_worst",
+   "label": "Rate 0.1, cosine: worst start",
+   "value": 0.6050000190734863,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "cosine_0.1_best",
+   "label": "Rate 0.1, cosine: best start",
+   "value": 0.6349999904632568,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "cosine_0.3_worst",
+   "label": "Rate 0.3, cosine: worst start",
+   "value": 0.8066666722297668,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "cosine_0.3_best",
+   "label": "Rate 0.3, cosine: best start",
+   "value": 0.8500000238418579,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "cosine_1_worst",
+   "label": "Rate 1, cosine: worst start",
+   "value": 0.9350000023841858,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "cosine_1_best",
+   "label": "Rate 1, cosine: best start",
+   "value": 0.9583333134651184,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "cosine_3_worst",
+   "label": "Rate 3, cosine: worst start",
+   "value": 0.3383333384990692,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "cosine_3_best",
+   "label": "Rate 3, cosine: best start",
+   "value": 0.4583333432674408,
+   "split": "validation",
+   "detail": true
+  }
+ ],
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "numpy": "2.5.4"
+ },
+ "budget": {
+  "wall_s": 57.965
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "limits": [
+  "Synthetic data made by a rule we wrote. It says nothing about performance on a real problem.",
+  "Five random starts per rate, 500 updates each, batch of 64. The useful range moves with every one of those choices."
+ ],
+ "baseline": "Guessing scores about 0.33.",
+ "curve": "learning-rate-sweep-sgd"
+}

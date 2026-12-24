@@ -1,25 +1,38 @@
 # Model card
 
-## Purpose
-Intended task, application boundary, supported input/output contract, and unsupported uses.
+For somebody who wants to use this model and has never met you. For one training run, use `run-card.md`.
 
-## Architecture and starting point
-Model class, total and trainable parameter counts, base repository and immutable revision, tokenizer/processor, output head, context/resolution/duration limits.
+- **Name, version, date, contact:**
+- **It does:**
+- **It is not for:**
 
-## Training
-From-scratch, full fine-tuning, head-only, adapter or other method; data-card link; optimizer, numeric policy, batch/accumulation, learning-rate schedule, steps and token/sample budget.
+## Using it
+- **Input: fields, units, limits, and the preparation it needs:**
+- **Output, and what a score of 0.9 means:** (was calibration checked?)
+- **When it declines, or should be ignored:**
+- **Files, command, and one example with the expected answer:**
+- **Hardware it was tried on, memory, time per input:**
 
-## Evaluation
-Baseline, held-out split method, primary metric, guardrails, counts, slice results, calibration/abstention policy, and representative failures.
+## What it is
+- **Kind of model, size, starting model with exact revision:**
+- **Trained on:** (link to the data card)
+- **Trained how:** (link to the run card)
 
-## Measured resources
-Hardware, actual environment, peak memory, throughput, total time and storage. Distinguish measured values from estimates or untested expectations.
+## How well it works
+| | Baseline | This model | Difference, 95% interval | Cases, groups |
+|---|---:|---:|---|---|
+| Primary metric | | | | |
+| Worst slice: | | | | |
+| Guardrail: | | | | |
 
-## Inference and export
-Required files, CPU and GPU commands, preprocessing, dtype/runtime support, decoding, export equivalence tests, quantization changes and known limitations.
+- **Same system with the learning switched off:**
+- **How often the test set was opened before this number:**
+- **Tested on the shipped version, after export or compression:** (yes, no, difference)
+- **Three typical failures:**
+- **Not tested:**
 
-## Rights and security
-Model/code/data licenses, access restrictions, consent needs, trusted-loading requirements, external reporting behavior and action-permission boundary.
+## Rights and safety
+Licence of the model, of the starting model and of the data. What the model must not be allowed to do without a person.
 
-## Maintenance
-Version, owner/contact if desired, monitoring, update criteria, rollback artifact and retirement plan.
+## Afterwards
+How we will notice that it is getting worse, what we go back to, and when it should be retired.

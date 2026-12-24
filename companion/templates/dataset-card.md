@@ -1,22 +1,36 @@
-# Dataset card
+# Data card
 
-## Purpose and scope
-Task, intended users, deployment population, and unsupported uses.
+- **Name, version, date:**
+- **For this task, and not for:**
 
-## Provenance and permissions
-Sources, collection dates, ownership or license, consent when required, redistribution rules, and retention/deletion needs. Do not include credentials.
+## Where it came from
+| Source | Collected | What allows us to train on it | May we publish the data? The weights? |
+|---|---|---|---|
+| | | | |
 
-## Representation and labels
-Schema, units, encoding, label policy, annotator instructions, uncertainty policy, transformations and augmentation assumptions.
+Personal details removed, and consent where people are recognisable:
 
-## Splits and leakage controls
-Independent grouping unit, train/validation/calibration/test roles, chronological or source boundaries, exact and near-duplicate checks, learned preprocessing fitted only on training data.
+## What is in it
+| Part | Rows | Independent groups | Rows per label | SHA-256 of the file |
+|---|---:|---:|---|---|
+| train | | | | |
+| validation | | | | |
+| test | | | | |
 
-## Coverage
-Counts of independent units and examples, target distribution, input-length or duration distribution, important slices, missing regimes and known biases.
+- **`group` is:** (customer, session, site, document)
+- **How the held-out groups were produced, and whether any is a new *kind*:**
+- **Search for duplicates across parts, and what it found:**
+- **Preparation learned from training data only:** (averages, vocabularies, column choices)
 
-## Quality checks
-Schema validation, manual sample review, label agreement, corruption checks, privacy minimization, and processed-data inspection.
+## Labels
+- **Rules used, and who applied them:**
+- **Agreement between two people, on how many items:**
+- **A test with known answers, and its result:**
 
-## Version
-Dataset version, transformation code revision, hashes of every split, and changes from the previous version.
+## What is missing
+Situations, groups or kinds that are absent or rare:
+
+## Checked by eye, after preparation
+Ten random records and ten strange ones, by whom, on what date:
+
+## Changes since the last version

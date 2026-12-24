@@ -1,109 +1,219 @@
 <a id="read-and-control-the-training-loop"></a>
 # Read and control the training loop
 
+You have a dataset, a loss and a network. You start training and get a column of numbers. Are they good? If they are not, there are thirty settings you could change, and most of them are not the problem.
+
+This chapter gives you an order to work in: prove the loop can learn at all, find a learning rate, and only then tune anything else. It uses a toy problem that trains in under a second on a CPU, so that you can make every mistake quickly.
+
+> **Principle.** Check the machinery before you tune it. A loop that cannot memorise 32 examples has a bug, and no setting will repair it.
+>
+> **Use it when** you start any new network, dataset or loss. **It misleads when** you stop there. Memorising a batch shows that the gradient flows. It says nothing about whether the labels are right or the model works on new data.
+
 <a id="inspect-one-update-before-tuning-a-hundred-settings"></a>
-## Inspect one update before tuning a hundred settings
+## Inspect one update
 
-After your first neural run, open its training loop. Find where the batch is created, where the model runs, where the loss is calculated, where backward is called, and where the optimizer updates weights. Print the shapes and dtypes once. Print how many parameters require gradients. Those few checks answer more useful questions than changing a dozen unfamiliar flags.
+The toy problem is three spiral arms on a plane. Two numbers in, one of three classes out, and no straight line will separate them. The network has two hidden layers of 64 units. Open `examples/foundations/spirals.py` and find these five lines in `fit`:
 
-The byte-transformer loop uses fixed-length windows, so each microbatch contains the same number of target positions. The loss is averaged over those positions. Dividing by the accumulation count makes the accumulated gradient an average across equal-size microbatches. This simple accounting becomes more subtle when sequence lengths and supervised-token counts differ.
+```python
+logits = model(x[rows])                  # forward: [batch, 3]
+loss = F.cross_entropy(logits, y[rows])  # one number, averaged over the batch
+opt.zero_grad()
+loss.backward()                          # a gradient for every parameter
+opt.step()                               # the update
+```
 
-Suppose one microbatch contains 100 supervised tokens and another contains 1,000. Averaging their mean losses equally gives each microbatch equal influence, so each token in the shorter batch counts ten times as much. If your objective is an average over supervised tokens, accumulate summed losses with a correct total-token denominator or use a trainer whose normalization matches that objective. State what is being averaged.
+Before you train any network for longer than a minute, print these once and check them against what you expect:
 
-<a id="batch-size-is-a-statistical-and-systems-choice"></a>
-## Batch size is a statistical and systems choice
+- The shape and dtype of the input, the output and the target
+- One decoded example: the actual input, beside the actual label
+- The first loss. Before training, a classifier with K classes should cost about ln K: 0.693 for two, 1.099 for three, 2.303 for ten. Far above that means it starts out confidently wrong. Far below means the answer is leaking in
+- The number of parameters that will be trained, and that each of them has a gradient which is finite and not all zeros
 
-A batch is a group of examples used together. A microbatch is the group processed in one forward/backward pass. The effective batch is the group contributing to one parameter update. On one GPU with equal microbatches, effective examples = microbatch size times accumulation steps.
+<a id="what-is-the-average-over"></a>
+### What is the average over?
 
-For variable-length text, examples per update can be misleading. Record input tokens and supervised tokens as well. Two batches of eight examples can differ greatly if one contains short labels and the other contains long answers. Packing multiple short sequences into a longer block can improve utilization, but only if the boundary and attention behavior match the intended objective.
+The loss you see is a mean, so ask what it is a mean of. Take two batches. The first has 2 examples with a mean loss of 3.0. The second has 8 examples with a mean loss of 1.0. The mean of the two means is 2.0. The mean over the ten examples is (2 × 3.0 + 8 × 1.0) / 10 = 1.4.
 
-A larger effective batch can make gradients less noisy, but it can also change optimization behavior and the number of updates at a fixed token budget. Do not increase batch size, learning rate, and training duration together and then attribute a change to one of them. Start with a feasible microbatch, choose an effective token budget per update, and compare controlled changes.
+Neither is wrong, but they are different numbers and they train different models. In the first, each example in the small batch counts four times as much as one in the large batch. This happens in practice with the last, short batch of a validation set, which is why the scripts here add up losses and divide by the count at the end. With text, where examples have different lengths, it matters all the time. {{Ch:sequence-training}} deals with that.
+
+<a id="overfit-one-batch-first"></a>
+## Overfit one batch first
+
+Take 32 examples and train on the same 32 again and again. A healthy network of any reasonable size should drive the loss to almost zero. It is allowed to memorise: that is the test.
+
+Now break the loop on purpose, four ways:
+
+```bash
+python examples/foundations/one_batch_check.py --out runs/one-batch
+```
+
+- **Softmax twice.** The network's scores go through softmax before a loss that applies softmax itself. A very common bug, because both halves look right on their own
+- **Gradients never cleared.** Each update uses the sum of all gradients so far
+- **Last layer only.** The optimizer was handed one layer's parameters instead of the whole model's
+- **Labels shuffled.** Inputs and labels were sorted differently somewhere, and no longer belong together
+
+Which of the four will the one-batch check catch? Decide before you look.
+
+{{receipt:one-batch-check}}
+
+The healthy loop ends at {{m:one-batch-check:healthy_loss}}. Three of the bugs are caught: their loss stops well above zero, and you know something is wrong after a second of training.
+
+**Softmax twice** deserves a closer look, because the loss curve gives it away exactly. The loss's own softmax now receives numbers between 0 and 1. The best it can be handed is 1 for the right class and 0 for the other two, and that gives a probability of e / (e + 2) = 0.58. So the loss can never go below ln(1 + 2/e) = 0.551, however long you train. Most of the ten runs stick a little higher, near 0.61, with two of the 32 examples on the wrong side. Once the network is sure of a wrong answer, its softmax is almost flat there, and hardly any gradient is left to bring it back. A loss that settles on a floor you can compute is a clue. Work out what the floor would be for the mistake you suspect.
+
+Now look at that bug's accuracy after normal training: {{m:one-batch-check:double_softmax_acc}}, as good as the healthy loop. On this easy problem the picked classes come out right. Only the loss tells you, and if you had watched accuracy alone you would have shipped it, with probabilities that mean nothing.
+
+**Shuffled labels** pass the check. The network memorises 32 wrong labels as happily as 32 right ones. Then it scores {{m:one-batch-check:shuffled_labels_acc}} on validation, where guessing gets about 0.33. The one-batch check cannot see this. Reading ten decoded examples with their labels can, which is why that is on the list above.
+
+<a id="what-the-loss-curve-tells-you"></a>
+## What the loss curve tells you
+
+| You see | Suspect first |
+|---|---|
+| Flat at ln K from the start | No gradient is reaching the parameters, the learning rate is far too small, or the inputs do not contain the answer |
+| Falls, then flat well above zero on one repeated batch | A wrong loss, frozen layers, or a model that cannot express the answer |
+| Jumps up and does not come back, or becomes `nan` | Learning rate too high, or a broken example |
+| Training falls, validation falls with it | Keep going |
+| Training falls, validation turns and rises | Overfitting: stop there, then look at the data |
+| Validation far better than training | Regularisation that is only active in training, or examples shared between the sets |
+| Repeating saw-tooth | Data that is not shuffled, or one odd group of examples |
+
+A batch loss is noisy because each batch is different. Plot an average over the last few dozen updates, and use the validation loss for decisions. {{Ch:diagnosis}} takes over when the table does not settle it.
 
 <a id="learning-rate-and-schedule"></a>
 ## Learning rate and schedule
 
-The learning rate scales parameter updates. In a pretrained model, too large a rate can destroy useful behavior quickly. In a randomly initialized model, too small a rate can make learning inefficient. The appropriate range depends on architecture, optimizer, batch, numeric precision, initialization, data, and which parameters are trainable.
+The learning rate is the first setting to tune and often the only one that needs it. Too low and the run is over before the model has learned much. Too high and each step lands somewhere the gradient never described.
 
-Warmup gradually increases the learning rate during early updates. It can help avoid abrupt early changes while optimizer statistics develop. A schedule then changes the rate over time, such as linear decay or cosine decay. A schedule is usually defined over optimizer steps, not the number of microbatches. If you change accumulation, check whether the scheduler still covers the intended number of updates.
+Try a wide range, spaced by multiplying: 0.0001, 0.001, 0.01. Stepping by adding wastes most of the trials at one end.
 
-A resume must preserve scheduler position and its original total-step plan if exact continuation is intended. Extending a run from 1,000 to 2,000 steps while recomputing a cosine schedule can change the rate at the same nominal step. That may be a valid new experiment, but it is not an invisible continuation of the old one.
+```bash
+python examples/foundations/learning_rate_sweep.py --out runs/lr-sweep
+```
 
-Do a short learning-rate comparison using a fixed validation procedure. If loss becomes nonfinite or jumps sharply, stop and inspect rather than allowing the run to continue indefinitely. A smaller rate may help, but first rule out malformed inputs, empty supervision, bad masks, or numeric problems.
+Guess first: across how many powers of ten will this network train well?
+
+{{receipt:learning-rate-sweep}}
+
+![Accuracy is low at both ends of the range and flat and high in the middle, with wide spread between random starts at the high end](assets/figures/learning-rate-sweep.svg)
+
+With a constant rate, everything from 0.001 to 0.1 works: two powers of ten. That is typical of a small, easy problem, and it is why a coarse sweep is enough. Do not spend trials choosing between 0.01 and 0.012.
+
+The two ends fail differently. **Too low**, the loss falls smoothly and is simply unfinished. At 0.00001 the network has hardly left its starting point. **Too high**, the loss jumps about and the results are a lottery: at a rate of 1, the worst of five starts got {{m:learning-rate-sweep:constant_1_worst}} and the best {{m:learning-rate-sweep:constant_1_best}}. Anyone who tried only the lucky start would call that rate fine. When repeating a run changes the answer a lot, try a lower rate. And if your best rate is the lowest or highest one you tried, you have not found the best rate. Widen the range.
+
+A **schedule** changes the rate during the run. The common shape has two parts. **Warm-up** climbs from near zero over the first few percent of the updates, while the optimizer's running averages are still based on very few batches. **Decay** then lowers the rate, often along a cosine curve, so that the last updates are small enough to settle.
+
+In the sweep the scheduled runs reached {{m:learning-rate-sweep:cosine_0.03}} at their best against {{m:learning-rate-sweep:constant_0.03}} for a constant rate, and they still worked at 0.3, where the constant rate was slipping. They did worse at 0.001, because a decaying rate covers only about half the distance. So sweep again after you add a schedule. None of this is free of the toy: the direction is common, the size is this problem's.
+
+A schedule is defined over a number of updates. If you extend a finished cosine run from 1,000 to 2,000 updates, the rate at update 900 is no longer what it was. That is a new experiment, not a continuation.
 
 <a id="optimizer-parameters"></a>
-## Optimizer parameters
+## The optimizer
 
-AdamW's beta1 controls the smoothing of the first-moment estimate, a running estimate related to gradient direction. beta2 controls smoothing of the second-moment estimate, related to squared gradient magnitude. Values close to one retain longer history. epsilon is a small stabilizing term in the denominator. These values affect update behavior; they are not accuracy thresholds.
+Plain gradient descent uses one learning rate for everything. **AdamW** keeps two running averages per parameter, one of recent gradients and one of their squares, and divides the first by the square root of the second. Parameters with small gradients and parameters with large ones then move at a similar pace. It is a good default, and most of the projects here use it. [F02](#source-f02)
 
-Weight decay applies a shrinking tendency to parameters. It can act as regularization, but its effect depends on learning rate and which parameters receive it. Many recipes exclude bias and normalization parameters from decay. Copying only the headline decay value while changing parameter groups is not the same experiment.
+Its settings, in the order you are likely to touch them:
 
-Gradient clipping limits the norm or magnitude of a gradient before the update. Global-norm clipping preserves direction while reducing the size of an unusually large gradient vector. Log the norm before clipping; constant heavy clipping can signal an unstable setup. Clipping is a guardrail, not proof that an otherwise bad learning rate is safe.
+- **Weight decay** pulls every parameter slightly towards zero at each update. 0.01 is PyTorch's default. Many recipes leave biases and normalisation layers out of it
+- **beta1 and beta2** set how long the two averages remember. The defaults are 0.9 and 0.999. Leave them alone at first
+- **epsilon** keeps the division from blowing up when the second average is near zero
 
-In FP16 mixed precision with a gradient scaler, unscale gradients before clipping. Keep scaling consistent across accumulated microbatches and update the scaler at effective-batch boundaries. PyTorch's AMP examples spell out these ordering requirements. BF16 often uses a different policy, so do not copy an FP16 scaler loop mechanically. [F12](#source-f12)
+A learning rate only means something together with its optimizer. Run the same sweep with plain gradient descent, here called SGD, and the good range moves up: 0.3 is the best constant rate, and 0.001, which was fine for AdamW, learns almost nothing. The receipt for that sweep is below.
 
-<a id="precision-policy-and-autocast"></a>
-## Precision policy and autocast
+{{receipt:learning-rate-sweep-sgd}}
 
-Autocast chooses lower-precision computation for supported operations while preserving higher precision where the framework's policy requires it. It does not necessarily change the dtype of stored model parameters or optimizer state. The byte-transformer and pointer examples explicitly keep FP32 parameters and AdamW state while optionally using BF16 autocast on compatible CUDA hardware.
+So a recipe that says "learning rate 0.001" without naming the optimizer has told you very little.
 
-FP16 and BF16 both use two bytes, but divide their bits differently between range and precision. BF16 has a much wider exponent range than FP16 and lower significand precision. A model that works with one can fail or behave differently with the other. FP16 training often uses gradient scaling to keep small gradients representable; the scaler and clipping order must be correct. Do not assume a GPU supports a format merely because its model name contains RTX. Check the actual device and backend.
+**Gradient clipping** shortens the gradient when its total length passes a limit, keeping its direction. It protects a run from one bad batch. Log the length before clipping. If the clip acts on nearly every update, it has become your real learning rate, and something else needs fixing.
 
-A quantized four-bit frozen base is a separate storage strategy. It does not mean that all activations, adapters, gradients, or optimizer states are four-bit. Write down the dtype of each state category when budgeting or comparing recipes. [F12](#source-f12)
+<a id="batch-size-is-a-statistical-and-systems-choice"></a>
+## Batch size
 
-<a id="dropout-and-other-regularization"></a>
-## Dropout and other regularization
+A batch is the group of examples behind one update. A larger one gives a steadier gradient and keeps the GPU busier. It also uses more memory and gives you fewer updates per pass through the data.
 
-Dropout randomly suppresses selected activations during training according to a probability. It should be disabled during ordinary evaluation. Its purpose is not to make outputs random at inference. A model with dropout left active can appear inconsistent even under deterministic decoding.
-
-Data augmentation creates modified training inputs that should preserve the intended target. Flipping an image may preserve an object label but invalidate left-versus-right labels. Cropping can remove the target object. Adding noise to audio may preserve event identity up to a point but destroy intelligibility. An augmentation is valid only when its label-preservation assumption is valid.
-
-Early stopping chooses a checkpoint when validation performance stops improving under a predefined rule. Patience is the number of evaluations tolerated without sufficient improvement. Choose the monitored metric and minimum meaningful change in advance. If your validation set is small and noisy, reacting to every tiny fluctuation can select unstable results.
-
-Regularization cannot compensate for a fundamentally incorrect target. A model trained on mislabeled masks will not learn the intended boundary because dropout is well chosen. Inspect data before making optimization more elaborate.
-
-<a id="attention-masks-and-loss-masks-solve-different-problems"></a>
-## Attention masks and loss masks solve different problems
-
-An attention mask controls which input positions can influence each representation. A causal mask prevents future-token access. A padding mask excludes nonexistent padded input positions from attention. A custom branch mask may isolate independent questions sharing a context.
-
-A loss mask controls which predictions contribute to the training objective. In assistant-only fine-tuning, prompt positions may be visible to attention while excluded from loss. Padding targets are commonly assigned an ignore index such as -100 for cross-entropy. That value is a convention of the loss implementation, not a token that should be inserted into the actual input vocabulary. [F13](#source-f13)
-
-A training batch can have a correct attention mask and an incorrect loss mask. For example, it may teach the model to reproduce user prompts rather than only the assistant response. It can also contain no supervised tokens after truncation, producing meaningless or nonfinite loss. Count valid target positions and inspect decoded supervised spans.
-
-Do not blindly set all occurrences of an end-of-sequence token to ignored when padding uses the same ID. Real end-of-sequence targets may then disappear from supervision, weakening stopping behavior. Construct masks from actual padding positions and the intended response spans, not from a simplistic equality test that erases legitimate tokens.
-
-<a id="packing-and-truncation-are-modeling-decisions"></a>
-## Packing and truncation are modeling decisions
-
-Packing combines short examples to use a context window efficiently. If unrelated examples can attend to each other, the training distribution includes cross-example context that may not exist in deployment. Some objectives allow a continuous stream; others need boundaries or block-diagonal attention. Know which your trainer implements.
-
-Truncation discards tokens beyond a length limit. It can remove the answer, the tool schema, or the evidence needed to answer. A model trained on such examples may appear to learn impossible tasks. Log how many records are truncated, from which side, and how many supervised tokens remain. Reject or deliberately transform examples when the task would no longer make sense.
-
-Padding extends shorter sequences to a common length with placeholder positions. It adds computation unless the implementation handles variable lengths efficiently. Bucketing similar lengths can reduce waste. However, a padding optimization is not worth a silent change to target semantics.
+Start with the largest batch that fits with room to spare, then leave it. When you change it, the good learning rate moves too, so sweep the rate again before you conclude anything. If the batch you want does not fit, you can add up gradients over several smaller ones. That is **gradient accumulation**, and {{ch:sequence-training}} covers it.
 
 <a id="epochs-steps-and-stopping"></a>
-## Epochs steps and stopping
+## Epochs, steps and stopping
 
-An epoch means one pass through a defined dataset, usually after shuffling. Streaming or weighted sampling may not have a simple epoch interpretation. Steps count parameter updates. Samples and tokens count presentations. Report the quantities that actually define your experiment.
+A **step** is one update. An **epoch** is one pass through the training set. With 10,000 examples and a batch of 20, an epoch is 500 steps. Say which one you mean, and report steps when you compare runs with different batch sizes.
 
-If a dataset has 10,000 examples and an effective batch of 20 with no dropped remainder, one epoch is about 500 updates. With different-length examples, the token count per epoch is another useful quantity. If sampling with replacement, a given example may appear more than once before another is seen.
+More steps improve the fit to the training set and can harm the fit to everything else. **Early stopping** keeps the checkpoint with the best validation score and gives up after a set number of checks without improvement. Decide that number, and the smallest improvement you would care about, before the run. With a small validation set the score wobbles, and a rule that reacts to every wobble picks a lucky moment, not a good model.
 
-More epochs can improve fit and then worsen generalization. A small instruction dataset repeated many times can teach formatting quickly while causing memorization or forgetting. Preserve checkpoints and compare outputs. Do not assume the last checkpoint is best because it consumed the most computation.
+<a id="dropout-and-other-regularization"></a>
+## Regularisation
+
+Anything that makes memorising harder, so that the model has to find something more general, is **regularisation**. In rough order of usefulness:
+
+- **More independent examples.** Nothing below competes with this
+- **Augmentation**: changed copies of the inputs whose label stays true. Mirroring a photo of a screw is fine. Mirroring a photo of the letter b is not. The test is always whether the label survives
+- **Stopping early**, as above
+- **Weight decay**
+- **Dropout**: switch off a random fraction of the activations at each training update. It must be off when you evaluate, and `model.eval()` does that. Forgetting it gives different answers for the same input and a validation score that is worse than it should be
+
+Add one when you see training and validation separate, and not before. None of them can repair wrong labels.
+
+<a id="precision-policy-and-autocast"></a>
+## Precision
+
+Numbers can be stored in fewer bits to save memory and time. **FP32** uses 32 and is the safe choice. **BF16** uses 16, with the same range as FP32 and much coarser steps. **FP16** also uses 16, with finer steps and a much smaller range, so small gradients can vanish to zero.
+
+**Autocast** keeps the parameters in FP32 and does the heavy arithmetic in the smaller format, operation by operation:
+
+```python
+with torch.autocast("cuda", dtype=torch.bfloat16):
+    loss = loss_fn(model(x), y)
+loss.backward()
+```
+
+Use BF16 on a card that supports it in hardware, which {{title:workspace}} shows you how to check. FP16 also needs **loss scaling**: multiply the loss before the backward pass and divide the gradients after it, before clipping. PyTorch's examples give the exact order. [F12](#source-f12)
+
+If a loss becomes `nan`, run the same step in FP32. That tells you in a minute whether precision is the cause.
 
 <a id="a-controlled-tuning-sequence"></a>
-## A controlled tuning sequence
+## A tuning sequence you can defend
 
-First verify one-batch overfitting on a tiny clean subset. The model should be able to reduce loss substantially when repeatedly shown the same examples, unless the objective or architecture makes that impossible. Failure here points to pipeline, gradient, target, or capacity issues. Success proves only that the model can fit those examples.
+1. Overfit one batch.
+2. Run a short baseline with ordinary settings on all the data. Save its validation score.
+3. Sweep the learning rate, a factor of three or ten apart, with short runs.
+4. Run longer at the best rate, watching where training and validation separate.
+5. Change one other thing, for a reason you wrote down first. Usually it is the data.
+6. Run the finalist with several seeds, then score the test set once.
 
-Next run a short representative baseline configuration. Change one major factor at a time: learning rate, data quality, number of updates, trainable modules, or context length. Record the hypothesis for each change. Prefer a small number of interpretable comparisons over a large blind sweep that you cannot afford to evaluate properly.
+Keep the losing runs. A list of what did not help is worth as much as the winner.
 
-Finally select the candidate using validation metrics and guardrails, then run the final test once. Save the failed experiments' summaries too. Knowing which assumptions failed is part of the reusable result.
+<a id="spend-a-fixed-search-budget"></a>
+### Spend a fixed search budget
+
+Searching settings is an experiment too, and it has rules:
+
+- **Fix the number of trials before you start.** Stopping when you see a number you like is a way of choosing your own answer
+- **Give every method the same number.** A new idea with 50 trials against a baseline with 1 mostly measures patience
+- **Prefer random settings to a grid.** Usually one or two settings matter and you do not know which. A 4 by 4 grid tries only four learning rates in sixteen runs. Sixteen random draws try sixteen. [G01](#source-g01)
+- **Choose on validation data, and report how many trials you ran.** The best of many is partly the luckiest of many
+
+The last two can be measured. This spends 16 trials on a grid and 16 at random over learning rate and weight decay, twenty times over, with a validation set of only 100 examples. Then it scores each winner on 5,000 fresh ones:
+
+```bash
+python examples/foundations/search_budget.py --out runs/search
+```
+
+{{receipt:search-budget}}
+
+Two results, one large and one small.
+
+The large one: the winners scored {{m:search-budget:grid_validation}} and {{m:search-budget:random_validation}} on the validation set that chose them, and {{m:search-budget:grid_fresh}} and {{m:search-budget:random_fresh}} on fresh data. Nobody cheated. Picking the highest of sixteen noisy scores picks good settings and good luck together, and the luck does not come with you. That gap is why the test set stays shut until the choosing is over.
+
+The small one: random search found the better model in {{m:search-budget:random_wins}} repeats, and on average the two are close. The least lucky grid did worse than the least lucky random search, {{m:search-budget:grid_worst}} against {{m:search-budget:random_worst}}, which is where a grid's weakness should show: when its few rates fall badly, all of its trials fall badly with them. With one setting that matters and a wide range of good values, almost any search works. The case for random search grows with the number of settings, which this test did not try.
 
 <a id="exercises-7"></a>
-## Exercises
+## Try it
 
-A run has microbatch size 2 and accumulation 8. It logs 300 optimizer steps. How many example presentations occurred if every microbatch is full? The answer is 4,800. Explain why that does not tell you the number of unique examples.
+1. Run the sweep with `--optimizer sgd`. Predict whether the best rate will be higher or lower than AdamW's, and by how much.
+2. In `one_batch_check.py`, add a variant that forgets `loss.backward()`. Predict the one-batch loss to two decimals before you run it.
+3. Run the sweep with `--batch 8`, so that each update sees 8 examples instead of 64. Which end of the range of good rates moves?
+4. A different kind of data: you train a model on 40,000 product reviews to predict 1 to 5 stars. Its loss sits at 1.61 for 2,000 steps. What does that number tell you, and what are the first three things you check?
 
-Create two artificial microbatches with different numbers of supervised tokens. Calculate the difference between averaging their mean losses and averaging all token losses. Decide which objective your project intends.
+<a id="training-loop-checkpoint"></a>
+## Checkpoint
 
-Print one example's attention mask and supervised target positions. Explain why the model may attend to a user question while receiving no loss for reproducing that question.
+You can say what the first loss of a new classifier should be, and what it means to fail the one-batch check. Given a tuned result, your first question is how many trials it took.

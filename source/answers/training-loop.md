@@ -1,0 +1,9 @@
+### Read and control the training loop
+
+**SGD.** Higher, by a factor of ten or more. AdamW divides each update by the recent size of the gradient, so its steps are about as large as the learning rate itself. Plain gradient descent multiplies the rate by the gradient, which is often small, so it needs a larger rate to cover the same distance. In the chapter's sweep its best constant rate was 0.3, with {{m:learning-rate-sweep-sgd:constant_0.3}}.
+
+**No backward pass.** The loss stays at its starting value, close to ln 3 = 1.10, for all 500 updates. The parameters have no gradients, so the optimizer skips them without complaint. A loss that is flat to the last decimal place on a repeated batch means that nothing is moving at all, which is a different fault from learning slowly.
+
+**Smaller batches.** The upper end moves down. Eight examples give a noisier gradient, and a large step in a noisy direction does more harm. In our run with a batch of 8, a constant rate of 0.3 fell to {{m:learning-rate-sweep-batch-8:constant_0.3}}, where a batch of 64 still managed {{m:learning-rate-sweep:constant_0.3}}. The lower end moves too, but less: at 0.001 it went from {{m:learning-rate-sweep:constant_0.001}} to {{m:learning-rate-sweep-batch-8:constant_0.001}}.
+
+**Stuck at 1.61.** That is ln 5, the price of knowing nothing about a five-way choice. The model is giving every review the same even answer. Check first that a repeated batch of 32 can be memorised. Then print one decoded review beside its label, to see that the text arrives at all and is not cut off or empty. Then check that the parameters have gradients and that the learning rate is not a thousand times too small. If the reviews were mostly 5 stars, a model that had learned only the proportions would already be below 1.61, so it has not even learned that.

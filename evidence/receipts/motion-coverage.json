@@ -1,0 +1,117 @@
+{
+ "id": "motion-coverage",
+ "title": "More varied data helps where it is relevant",
+ "page": "dynamics-and-rollouts",
+ "question": "With the same budget, what do waves in both directions buy over waves in one?",
+ "date": "2026-12-24",
+ "command": "python examples/dynamics/coverage.py --final-test --output runs/coverage",
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "numpy": "2.5.4"
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "budget": {
+  "wall_s": 132.134
+ },
+ "metrics": [
+  {
+   "key": "narrow_right",
+   "label": "Trained on right-moving waves only",
+   "value": 0.28330684590693445,
+   "split": "moving right at 0.5 to 1.5 cells a step",
+   "digits": 2
+  },
+  {
+   "key": "narrow_right_range",
+   "label": "Trained on right-moving waves only, smallest to largest seed",
+   "value": "0.28 to 0.29",
+   "split": "moving right at 0.5 to 1.5 cells a step",
+   "detail": true
+  },
+  {
+   "key": "narrow_left",
+   "label": "Trained on right-moving waves only",
+   "value": 1.928257722487501,
+   "split": "moving left at 0.5 to 1.5 cells a step",
+   "digits": 2
+  },
+  {
+   "key": "narrow_left_range",
+   "label": "Trained on right-moving waves only, smallest to largest seed",
+   "value": "1.91 to 1.94",
+   "split": "moving left at 0.5 to 1.5 cells a step",
+   "detail": true
+  },
+  {
+   "key": "narrow_fast",
+   "label": "Trained on right-moving waves only",
+   "value": 1.3646528907722213,
+   "split": "moving right at 1.5 to 2 cells a step",
+   "digits": 2
+  },
+  {
+   "key": "narrow_fast_range",
+   "label": "Trained on right-moving waves only, smallest to largest seed",
+   "value": "1.19 to 1.48",
+   "split": "moving right at 1.5 to 2 cells a step",
+   "detail": true
+  },
+  {
+   "key": "varied_right",
+   "label": "Trained on both directions",
+   "value": 0.4172663576114562,
+   "split": "moving right at 0.5 to 1.5 cells a step",
+   "digits": 2
+  },
+  {
+   "key": "varied_right_range",
+   "label": "Trained on both directions, smallest to largest seed",
+   "value": "0.38 to 0.45",
+   "split": "moving right at 0.5 to 1.5 cells a step",
+   "detail": true
+  },
+  {
+   "key": "varied_left",
+   "label": "Trained on both directions",
+   "value": 0.3821191399747229,
+   "split": "moving left at 0.5 to 1.5 cells a step",
+   "digits": 2
+  },
+  {
+   "key": "varied_left_range",
+   "label": "Trained on both directions, smallest to largest seed",
+   "value": "0.29 to 0.48",
+   "split": "moving left at 0.5 to 1.5 cells a step",
+   "detail": true
+  },
+  {
+   "key": "varied_fast",
+   "label": "Trained on both directions",
+   "value": 0.9961479610266256,
+   "split": "moving right at 1.5 to 2 cells a step",
+   "digits": 2
+  },
+  {
+   "key": "varied_fast_range",
+   "label": "Trained on both directions, smallest to largest seed",
+   "value": "0.85 to 1.08",
+   "split": "moving right at 1.5 to 2 cells a step",
+   "detail": true
+  }
+ ],
+ "result": "On left-moving waves the error falls from 1.93 to 0.38. On right-moving waves it rises from 0.28 to 0.42. Faster waves stay out of reach.",
+ "baseline": "The network trained on right-moving waves only, with the same updates and number of waves.",
+ "limits": [
+  "Three seeds, 200 test waves of each kind, 16 steps. A flat line scores 1.",
+  "All networks were told the speed and trained on true inputs. With a larger budget the loss on right-moving waves might vanish; that was not tested."
+ ]
+}

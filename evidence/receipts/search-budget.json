@@ -1,0 +1,104 @@
+{
+ "id": "search-budget",
+ "title": "Sixteen trials on a grid, sixteen at random",
+ "page": "training-loop",
+ "date": "2026-12-24",
+ "question": "With a fixed budget, does random search beat a grid, and how honest is the winner's score?",
+ "command": "python examples/foundations/search_budget.py --out runs/search",
+ "result": "Winners scored 0.954 (grid) and 0.949 (random) where they were chosen, and 0.928 and 0.932 on 5,000 fresh examples.",
+ "metrics": [
+  {
+   "key": "trials",
+   "label": "Trials given to each method, each repeat",
+   "value": 16
+  },
+  {
+   "key": "grid_validation",
+   "label": "Grid: winner's accuracy where it was chosen",
+   "value": 0.9544999986886978,
+   "split": "validation"
+  },
+  {
+   "key": "grid_fresh",
+   "label": "Grid: the same winner on 5,000 fresh examples",
+   "value": 0.9278299957513809,
+   "split": "fresh"
+  },
+  {
+   "key": "grid_worst",
+   "label": "Grid: least lucky repeat",
+   "value": 0.8794000148773193,
+   "split": "fresh"
+  },
+  {
+   "key": "random_validation",
+   "label": "Random: winner's accuracy where it was chosen",
+   "value": 0.9489999949932099,
+   "split": "validation"
+  },
+  {
+   "key": "random_fresh",
+   "label": "Random: the same winner on 5,000 fresh examples",
+   "value": 0.9316799998283386,
+   "split": "fresh"
+  },
+  {
+   "key": "random_worst",
+   "label": "Random: least lucky repeat",
+   "value": 0.9025999903678894,
+   "split": "fresh"
+  },
+  {
+   "key": "random_wins",
+   "label": "Repeats where random search found the better model",
+   "value": 10,
+   "split": "fresh",
+   "unit": "of 20"
+  }
+ ],
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "numpy": "2.5.4"
+ },
+ "budget": {
+  "wall_s": 271.707
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19
+ ],
+ "limits": [
+  "Synthetic data made by a rule we wrote. It says nothing about performance on a real problem.",
+  "Two settings, one of which hardly matters. A search over many settings could come out differently.",
+  "100 validation examples, few on purpose, to make the selection effect visible.",
+  "Each repeat moves the range of learning rates, by an amount fixed by its seed."
+ ],
+ "failure": {
+  "what": "A first version kept the range fixed and used an easier problem.",
+  "observed": "Every winner scored about 1.0, and the grid looked good because one of its four columns happened to sit on a good rate.",
+  "lesson": "A comparison of search methods can be decided by where you happened to put the grid."
+ }
+}

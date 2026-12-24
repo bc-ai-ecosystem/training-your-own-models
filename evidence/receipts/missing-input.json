@@ -1,0 +1,99 @@
+{
+ "id": "missing-input",
+ "title": "A model cannot recover an input it was not given",
+ "page": "task-design",
+ "question": "Does a model that predicts how a sliding liquid slows down need to be told the viscosity?",
+ "date": "2026-12-24",
+ "command": "python examples/evidence/missing_input.py --out runs/missing-input",
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "numpy": "2.5.4"
+ },
+ "seeds": [],
+ "budget": {
+  "wall_s": 0.506
+ },
+ "metrics": [
+  {
+   "key": "floor",
+   "label": "Unavoidable error on one of the two flows without the viscosity",
+   "value": 88.14908863714753,
+   "split": "both flows",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "blind_worst",
+   "label": "Worst end error of the fitted law without the viscosity",
+   "value": 613.2989065528105,
+   "split": "test",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "viscosity_exponent",
+   "label": "Exponent found for viscosity (physics: 1)",
+   "value": 1.0006173826928844,
+   "split": "train",
+   "digits": 4
+  },
+  {
+   "key": "waves_exponent",
+   "label": "Exponent found for waves (physics: 2)",
+   "value": 1.9803670380298493,
+   "split": "train",
+   "digits": 4
+  },
+  {
+   "key": "cases",
+   "label": "Test cases",
+   "value": 16,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "rate_pass",
+   "label": "Cases with the decay rate within 5%",
+   "value": 16,
+   "split": "test"
+  },
+  {
+   "key": "end_pass",
+   "label": "Cases with the end speed within 1%",
+   "value": 11,
+   "split": "test"
+  },
+  {
+   "key": "worst_rate_error",
+   "label": "Rate error in the worst case",
+   "value": 2.581188461922357,
+   "split": "test",
+   "unit": "%",
+   "digits": 2
+  },
+  {
+   "key": "worst_end_error",
+   "label": "End speed error in the same case",
+   "value": 8.494257956563503,
+   "split": "test",
+   "unit": "%",
+   "digits": 2
+  }
+ ],
+ "result": "Without the viscosity, any model is at least 88.1% wrong on one of two flows. With it, a two-exponent law gets the rate right in every test case and still misses the final speed in some.",
+ "baseline": "The fitted law from the same runs with the viscosity column removed.",
+ "failure": {
+  "what": "Every test case passed the 5% check on the rate.",
+  "observed": "In the thickest liquid with the most waves, a rate error of 2.58% had grown to 8.49% of the remaining speed after two seconds.",
+  "lesson": "Test the quantity you need, at the time you need it."
+ },
+ "limits": [
+  "The data comes from a small simulator inside the script, and the error is measured against that simulator, not against a real liquid.",
+  "One simple kind of motion with known boundaries. The fit has no random part, so there are no seeds."
+ ],
+ "curve": "missing-input"
+}

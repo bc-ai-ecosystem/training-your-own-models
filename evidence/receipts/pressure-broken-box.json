@@ -1,0 +1,122 @@
+{
+ "id": "pressure-broken-box",
+ "title": "Where one gain per pattern stops working",
+ "page": "fluid-solver",
+ "question": "What happens when the box contains a solid block, or a layer 100 times denser?",
+ "date": "2026-12-24",
+ "command": "python examples/fluid-solver/break_it.py --output runs/break",
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "numpy": "2.5.4"
+ },
+ "seeds": [
+  7
+ ],
+ "budget": {
+  "wall_s": 129.256
+ },
+ "metrics": [
+  {
+   "key": "empty_fit",
+   "label": "Empty box: pressure error, gains fitted to this scene",
+   "value": "5e-11",
+   "split": "new noise"
+  },
+  {
+   "key": "empty_left",
+   "label": "Empty box: leftover source, 1 is all of it",
+   "value": "6e-11",
+   "split": "new noise"
+  },
+  {
+   "key": "empty_more",
+   "label": "Empty box: pressure error with four times the data",
+   "value": "6e-11",
+   "split": "new noise",
+   "detail": true
+  },
+  {
+   "key": "empty_cg",
+   "label": "Empty box: conjugate gradient rounds",
+   "value": 80,
+   "split": "new noise"
+  },
+  {
+   "key": "empty_cg_helped",
+   "label": "Empty box: rounds with the empty-box formula helping",
+   "value": 1,
+   "split": "new noise"
+  },
+  {
+   "key": "block_fit",
+   "label": "Solid block inside: pressure error, gains fitted to this scene",
+   "value": "7.3%",
+   "split": "new noise"
+  },
+  {
+   "key": "block_left",
+   "label": "Solid block inside: leftover source, 1 is all of it",
+   "value": "0.072",
+   "split": "new noise"
+  },
+  {
+   "key": "block_more",
+   "label": "Solid block inside: pressure error with four times the data",
+   "value": "6.9%",
+   "split": "new noise"
+  },
+  {
+   "key": "block_cg",
+   "label": "Solid block inside: conjugate gradient rounds",
+   "value": 99,
+   "split": "new noise"
+  },
+  {
+   "key": "block_cg_helped",
+   "label": "Solid block inside: rounds with the empty-box formula helping",
+   "value": 7,
+   "split": "new noise"
+  },
+  {
+   "key": "layer_fit",
+   "label": "Lower half 100 times denser: pressure error, gains fitted to this scene",
+   "value": "74.3%",
+   "split": "new noise"
+  },
+  {
+   "key": "layer_left",
+   "label": "Lower half 100 times denser: leftover source, 1 is all of it",
+   "value": "34",
+   "split": "new noise"
+  },
+  {
+   "key": "layer_more",
+   "label": "Lower half 100 times denser: pressure error with four times the data",
+   "value": "71.1%",
+   "split": "new noise"
+  },
+  {
+   "key": "layer_cg",
+   "label": "Lower half 100 times denser: conjugate gradient rounds",
+   "value": 621,
+   "split": "new noise"
+  },
+  {
+   "key": "layer_cg_helped",
+   "label": "Lower half 100 times denser: rounds with the empty-box formula helping",
+   "value": 26,
+   "split": "new noise"
+  }
+ ],
+ "result": "The error rises to 7.3% with a block and 74.3% with a layer, and four times the data hardly helps. As a helper inside conjugate gradients, the empty-box formula cuts 621 rounds to 26.",
+ "baseline": "Conjugate gradients without help, which solve every scene.",
+ "limits": [
+  "One seed, one block, one layer, 16 cells a side.",
+  "Rounds are counted, not time. A helped round costs more than a plain one."
+ ]
+}

@@ -1,0 +1,214 @@
+{
+ "id": "modal-pressure",
+ "title": "A pressure solver that found the formula",
+ "page": "fluid-solver",
+ "question": "If one gain per pattern is fitted to solved examples, how good is it, and what are the gains?",
+ "date": "2026-12-24",
+ "command": "python examples/fluid-solver/modal_pressure.py --output runs/modal",
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "numpy": "2.5.4"
+ },
+ "seeds": [
+  7
+ ],
+ "budget": {
+  "wall_s": 5.842
+ },
+ "metrics": [
+  {
+   "key": "gains",
+   "label": "Fitted gains",
+   "value": 4095
+  },
+  {
+   "key": "fit_ms",
+   "label": "Time to fit",
+   "value": 4.011135009932332,
+   "unit": "ms",
+   "digits": 1
+  },
+  {
+   "key": "learned_noise",
+   "label": "Learned gains: pressure error",
+   "value": "5.3e-11",
+   "split": "new noise"
+  },
+  {
+   "key": "learned_noise_left",
+   "label": "Learned gains: leftover source",
+   "value": "6.0e-11",
+   "split": "new noise",
+   "detail": true
+  },
+  {
+   "key": "formula_noise",
+   "label": "Formula: pressure error",
+   "value": "6.4e-13",
+   "split": "new noise"
+  },
+  {
+   "key": "formula_noise_left",
+   "label": "Formula: leftover source",
+   "value": "3.7e-15",
+   "split": "new noise",
+   "detail": true
+  },
+  {
+   "key": "cg_noise",
+   "label": "Conjugate gradients, stopped at 1e-6: pressure error",
+   "value": "7.9e-07",
+   "split": "new noise"
+  },
+  {
+   "key": "cg_noise_left",
+   "label": "Conjugate gradients, stopped at 1e-6: leftover source",
+   "value": "6.3e-07",
+   "split": "new noise",
+   "detail": true
+  },
+  {
+   "key": "zero_noise",
+   "label": "No pressure at all: pressure error",
+   "value": "1.0e+00",
+   "split": "new noise",
+   "detail": true
+  },
+  {
+   "key": "zero_noise_left",
+   "label": "No pressure at all: leftover source",
+   "value": "1.0e+00",
+   "split": "new noise",
+   "detail": true
+  },
+  {
+   "key": "cg_steps_noise",
+   "label": "Conjugate gradient rounds to 1e-6",
+   "value": 80,
+   "split": "new noise",
+   "detail": true
+  },
+  {
+   "key": "learned_blobs",
+   "label": "Learned gains: pressure error",
+   "value": "2.7e-11",
+   "split": "smooth blobs, never seen in training"
+  },
+  {
+   "key": "learned_blobs_left",
+   "label": "Learned gains: leftover source",
+   "value": "1.1e-10",
+   "split": "smooth blobs, never seen in training",
+   "detail": true
+  },
+  {
+   "key": "formula_blobs",
+   "label": "Formula: pressure error",
+   "value": "4.0e-14",
+   "split": "smooth blobs, never seen in training"
+  },
+  {
+   "key": "formula_blobs_left",
+   "label": "Formula: leftover source",
+   "value": "1.7e-14",
+   "split": "smooth blobs, never seen in training",
+   "detail": true
+  },
+  {
+   "key": "cg_blobs",
+   "label": "Conjugate gradients, stopped at 1e-6: pressure error",
+   "value": "5.7e-08",
+   "split": "smooth blobs, never seen in training"
+  },
+  {
+   "key": "cg_blobs_left",
+   "label": "Conjugate gradients, stopped at 1e-6: leftover source",
+   "value": "6.7e-07",
+   "split": "smooth blobs, never seen in training",
+   "detail": true
+  },
+  {
+   "key": "zero_blobs",
+   "label": "No pressure at all: pressure error",
+   "value": "1.0e+00",
+   "split": "smooth blobs, never seen in training",
+   "detail": true
+  },
+  {
+   "key": "zero_blobs_left",
+   "label": "No pressure at all: leftover source",
+   "value": "1.0e+00",
+   "split": "smooth blobs, never seen in training",
+   "detail": true
+  },
+  {
+   "key": "cg_steps_blobs",
+   "label": "Conjugate gradient rounds to 1e-6",
+   "value": 78,
+   "split": "smooth blobs, never seen in training"
+  },
+  {
+   "key": "ms_learned",
+   "label": "Learned gains: one solve, fastest of 60",
+   "value": 0.4842729977099225,
+   "split": "CPU",
+   "unit": "ms",
+   "digits": 2
+  },
+  {
+   "key": "ms_formula",
+   "label": "Formula: one solve, fastest of 60",
+   "value": 0.1967009884538129,
+   "split": "CPU",
+   "unit": "ms",
+   "digits": 2
+  },
+  {
+   "key": "ms_cg",
+   "label": "Conjugate gradients to 1e-6: one solve, fastest of 60",
+   "value": 8.473093010252342,
+   "split": "CPU",
+   "unit": "ms",
+   "digits": 2
+  },
+  {
+   "key": "first_learned",
+   "label": "First four gains, learned",
+   "value": "26.021717, 6.568536, 2.966824, 1.707107",
+   "detail": true
+  },
+  {
+   "key": "first_formula",
+   "label": "First four gains, formula",
+   "value": "26.021717, 6.568536, 2.966824, 1.707107",
+   "detail": true
+  },
+  {
+   "key": "apart_max",
+   "label": "Largest relative gap between a learned gain and the formula",
+   "value": "4.8e-10"
+  },
+  {
+   "key": "apart_median",
+   "label": "Median relative gap",
+   "value": "4.2e-11"
+  }
+ ],
+ "result": "The 4,095 fitted gains solve new boxes to 2.7e-11. They equal the known formula to 4.8e-10.",
+ "baseline": "Conjugate gradients stopped at 1e-6, and the formula, which needs no training.",
+ "limits": [
+  "An empty, sealed box of 16 cells a side with one fluid. Nothing here holds for obstacles.",
+  "Conjugate gradients were run without a helper, in plain Python with PyTorch. A tuned solver would be faster.",
+  "Other programs kept the computer busy, so read the time as an upper bound."
+ ],
+ "failure": {
+  "what": "The fitted model beat the classical solver on accuracy and time.",
+  "observed": "The formula did the same calculation in the same time (0.20 ms against 0.48 ms), slightly more exactly, with no examples.",
+  "lesson": "Compare with the best method that needs no training, not only with the one you replaced."
+ }
+}

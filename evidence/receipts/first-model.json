@@ -1,0 +1,84 @@
+{
+ "id": "first-model",
+ "title": "Three parameters, two classes",
+ "page": "first-model",
+ "date": "2026-12-24",
+ "question": "Can a model with three adjustable values learn a straight-line rule from 200 examples?",
+ "command": "python examples/first-model/train.py --output runs/first",
+ "result": "Validation loss fell from 0.693 to 0.134, and 0.96 of the validation examples came out right.",
+ "metrics": [
+  {
+   "key": "val_loss_before",
+   "label": "Loss before training",
+   "value": 0.6931471805599458,
+   "split": "validation"
+  },
+  {
+   "key": "val_loss",
+   "label": "Loss after training",
+   "value": 0.1342458695024441,
+   "split": "validation"
+  },
+  {
+   "key": "val_acc",
+   "label": "Accuracy after training",
+   "value": 0.96,
+   "split": "validation",
+   "digits": 2
+  },
+  {
+   "key": "train_loss",
+   "label": "Training loss after training",
+   "value": 0.12173648300524828,
+   "split": "train",
+   "detail": true
+  },
+  {
+   "key": "test_acc",
+   "label": "Accuracy, final test",
+   "value": 0.985,
+   "split": "test"
+  },
+  {
+   "key": "test_loss",
+   "label": "Loss, final test",
+   "value": 0.11722357458950372,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "val_loss_50",
+   "label": "Loss after 50 steps instead",
+   "value": 0.29211716857670506,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "val_loss_slow",
+   "label": "Loss after 400 steps at rate 0.05 instead",
+   "value": 0.3180803809808841,
+   "split": "validation",
+   "detail": true
+  }
+ ],
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7"
+ },
+ "budget": {
+  "wall_s": 0.139
+ },
+ "seeds": [
+  101
+ ],
+ "limits": [
+  "Synthetic data made by a rule we wrote. It says nothing about performance on a real problem.",
+  "One training sample and one starting point.",
+  "The test score comes from evaluate.py, run once afterwards."
+ ],
+ "baseline": "Before training every example gets 0.5, which costs 0.693.",
+ "curve": "first-model"
+}

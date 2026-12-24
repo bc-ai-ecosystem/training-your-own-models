@@ -1,210 +1,234 @@
 <a id="project-train-a-3d-fluid-pressure-solver"></a>
 # Project: train a 3D fluid pressure solver
 
+A fluid simulator spends most of its time on one calculation: finding the pressure. You would like a model to do it faster. In October 2026 this book trained one, and the simulation ran four times faster with no error anyone could see. Then somebody asked what the 32,767 trained numbers actually were.
+
+> **Principle.** Before you celebrate a model that works, find out what it learned. If it has rediscovered a formula, use the formula. Learning earns its place where the formula stops.
+>
+> **Use it when** a model replaces a calculation whose structure people have studied. **It misleads when** you read "a formula exists" as "the work was wasted". Knowing exactly where a formula fails tells you what to train next.
+
+You can do the whole project on a CPU in a few minutes. It needs no simulator and no knowledge of fluids beyond this page. The large experiment it comes from is told at the end, as a case from October.
+
 <a id="physics-start-with-the-job"></a>
-## Start with the job the model will replace
+## The job: push the fluid back
 
-A fluid simulator stores a state, advances that state through a small time interval, checks the candidate result, and publishes the accepted new state. For an incompressible flow, pressure helps prevent fluid from accumulating or disappearing inside a cell. A useful AI acceleration project begins by naming one expensive stage and preserving the surrounding numerical contracts.
+Water does not squeeze. If a simulator moves the water in a sealed box for a moment and is not careful, some cells end up with too much and their neighbours with too little. Pressure is what corrects this. It pushes fluid out of the crowded cells and into the empty ones until every cell is exactly full. The step is called the **projection**. The simulator repeats it in every frame.
 
-This project trains a pressure prediction model and inserts it into a real three-dimensional simulation. The numerical reference is [Rheon](https://github.com/MrScripty/Rheon), a Rust fluid toolkit. The executable companion is the separate [Rheon Surrogate Lab](https://github.com/MrScripty/rheon-surrogate-lab). Its `probes/trajectory` and `scripts/trajectory_model.py` are the authoritative implementation for this chapter. Earlier pressure-only experiments in that repository are historical; their small isolated fields did not establish acceleration of a complete simulation.
+So the job has a clear input and output. In: for each cell, how much too much fluid flows in, the **source**. Out: for each cell, a pressure. The rule that ties them together is local. Fluid is pushed through each face from the higher pressure to the lower, and for every cell, what the pressure pushes out must equal its source.
 
-The current executable files are included in the book's [3D physics companion](../downloads/rheon-physics-companion.zip). Use that download if the lab's public checkout still contains only its earlier pressure experiment. The book update does not imply that new source was pushed to GitHub.
-
-The supported scene is deliberately precise: a sealed one-metre cube, a uniform 32 × 32 × 32 grid, density 1.25 kg/m³, and a time interval of 1/60 second. Prescribed acceleration injects momentum in all three directions. A passive concentration field makes the flow visible. It is a marker carried by fluid that fills the entire box. It is not a liquid surface or a changing liquid volume. This example does not implement obstacles, viscosity, variable density, moving walls, gas compression, splashes or surface tension.
-
-The measured candidate has 32,767 trainable parameters. A suggested starting size such as 500 million is a capacity hypothesis, not a physical requirement. Here the fixed pressure operator has a structure that makes one coefficient per nonconstant global mode sufficient. Increasing this count without changing the task supplies no missing geometry or physics. This is a narrowly scoped learned linear operator, rather than a large neural simulator that learns all dynamics.
-
-Learning pressure inside a conventional simulation is an established research direction. Tompson and colleagues used a convolutional network for pressure projection in two and three dimensions. Their architecture and experimental results differ from this example. Fourier neural operators are another operator-learning family; the modal regression below is simpler than a multilayer FNO and makes no claim to its resolution or parameter generalization. [Tompson et al., 2017](https://proceedings.mlr.press/v70/tompson17a.html), [Li et al., 2021](https://arxiv.org/abs/2010.08895v3).
-
-<a id="physics-understand-the-fields"></a>
-## Understand what a three-dimensional field contains
-
-A cell-centred scalar assigns one number to each of 32³ = 32,768 cells. Pressure is stored there. Concentration is another cell-centred scalar. Velocity uses a staggered MAC grid: its X component is stored on X-normal faces, its Y component on Y-normal faces, and its Z component on Z-normal faces. Each component therefore has 33 × 32 × 32 = 33,792 values, with the longer axis depending on the component.
-
-The simulation stores velocities and concentration as float32, pressure and the pressure right-hand side as float64. The array order has X varying fastest: `i + nx * (j + ny * k)`. A flattened cell field reshapes to `[z, y, x]` in NumPy or PyTorch. Do not reshape a face component as if it had the cell shape. Equal element counts also do not make differently placed fields interchangeable.
-
-At a sealed wall, the normal velocity is zero. Let `u*` be the candidate velocity after advection and forcing. In this Rheon operator, the pressure system is `K p = b`. The operator sums differences in pressure across neighbouring cells, with a coefficient `face_area / (density * distance)`. The right-hand side sums inward minus outward velocity flux, divided by the time interval. It has units m³/s². Pressure has units pascals.
-
-After predicting pressure, velocity is corrected by the pressure gradient:
+Try it with three cells in a row and sealed ends. The first cell has one unit too much, the last one unit too little:
 
 ```text
-u_new = u* - (dt / density) * gradient(p)
+source      1     0    -1
+pressure    1     0    -1      one unit is pushed across each face
 ```
 
-The sign and geometry must match the implementation that created the labels. A pressure model trained with the opposite sign can minimize its own incorrectly defined loss and still push fluid in the wrong direction.
+Check it. Across the first face the pressure drops by 1, so one unit leaves the first cell. Across the second face it drops by 1 again, so one unit passes through the middle and arrives in the last cell. Every cell is right.
 
-Pressure in this closed box is determined only up to an additive constant. Adding the same number to every cell leaves its gradient unchanged. The reference sets cell zero to zero. The model subtracts its predicted cell-zero value. For pressure accuracy, compare mean-centred fields so the metric does not mistake a harmless gauge difference for a physics error.
+Now add 5 to all three pressures. The drops do not change, so nothing about the flow does. A constant pushes nothing. This is the **nullspace** of the problem: the part of the answer that has no effect. Compare two pressures only after removing their averages, or you will count a harmless constant as an error.
 
-<a id="physics-generate-real-trajectories"></a>
-## Generate the data from real simulation trajectories
+In a big box the difficulty shows. The rule is local, and its answer is not. A push at one end is felt at the other, because each cell passes it on.
 
-The native probe calls Rheon's public velocity advection, pressure solve, velocity correction and tracer advection functions. Each frame begins from the previous accepted state. Training data are saved at the point immediately before projection: the real preprojection right-hand side is the input, and Rheon's pressure is the target. Do not infer the input from the corrected velocity. Projection has already removed information from that field.
+<a id="how-the-classical-solver-works"></a>
+### How it is done without learning
 
-The fixed source follows a seed-dependent moving centre. Its smooth acceleration is accompanied by small deterministic broadband stirring. This is part of the declared scene for every split and every solver. The stirring excites high-frequency pressure modes, so a mode is not left untrained merely because a smooth plume barely uses it.
+The classical method is **conjugate gradients**. Guess a pressure, measure how much source is left over, improve the guess, repeat until the leftover is small enough. [Q19](#source-q19) It needs no training, works for boxes of any shape, and can tell you how wrong it still is. It also takes many rounds, because each round passes the news only one cell further.
 
-The split is by whole trajectory: seeds 100–111 supply 12 training trajectories with eight frames each; seeds 500 and 501 supply validation trajectories with 60 frames each; seeds 900–903 supply test trajectories with 120 frames each. All frames from a trajectory stay together. Adjacent frames are strongly related; randomly splitting neighbouring frames would make a generalization claim misleading.
+A rough, cheap answer can point each round in a better direction. Such a helper is a **preconditioner**, and the method is then written **PCG**. Two common helpers are **Jacobi**, which divides each cell by its own number, and symmetric Gauss-Seidel, **SGS**, which sweeps through the cells in order and back.
 
-These test seeds check new forcing realizations within the declared scene family. They do not test new boundary types, grids or geometries. The saved manifest records grid, units, seeds, timing reports, runtime version and source/binary hashes. The checkpoint and test conditions are frozen before any test trajectory is generated.
+<a id="a-network-that-cannot-see-far-enough"></a>
+## First attempt: a network that cannot see far enough
+
+The natural idea is a small convolutional network. The source goes in as a 3D picture, the pressure comes out as another. The lab began there, and so do we.
+
+```bash
+python examples/fluid-solver/local_network.py --output runs/local
+```
+
+{{receipt:pressure-local-network}}
+
+The training loss falls, and the pressure is useless. The run contains two tests that explain why, and neither needs a test set.
+
+**Push at one end and look at the other.** The true pressure in the far corner changes. The network's prediction there changes by {{m:pressure-local-network:far}}. Not nearly zero: zero. Three layers of 3×3×3 convolutions see three cells in each direction, and the box is 16 wide. The answer is outside the picture. Training longer cannot help, and neither can more data.
+
+**Push nowhere.** With no source, the pressure must be flat. The network invents one, at {{m:pressure-local-network:silence}} of the size of a normal field. It has not learned that nothing comes from nothing.
+
+Look also at the last pair of numbers, for smooth sources. The pressure error is {{m:pressure-local-network:error_blobs}}, better than the 1 of predicting nothing. The leftover source is {{m:pressure-local-network:left_blobs}}, *worse* than predicting nothing. The simulator never looks at the pressure itself. It feels the differences between neighbours, and small bumps in the pressure make large differences. Score what the rest of the program will use.
+
+The lab's own first network failed the same way, on 11 October 2026. On the one example it was fitted to, the training loss had fallen by a factor of about 10,000. The pressure error was 3.3%, which sounds nearly done. Yet the flow it produced broke the simulator's limit on created and destroyed fluid by a factor of 52,108. Trained on eight examples and tried on four new ones, a second network had an error of 4.4, where predicting no pressure at all scores 1. With no source it invented a pressure. At a distance it saw exactly nothing. [Q14](#source-q14)
+
+You *can* give a network a view of the whole box, with more layers, with coarser copies of the picture, or with global patterns. People have done all three. [Q16](#source-q16) [Q17](#source-q17) We take the last, because this box makes it easy.
 
 <a id="physics-learn-global-pressure"></a>
-## Learn the global pressure response
+## Second attempt: patterns that fill the box
 
-Pressure depends on the entire connected fluid domain. A tiny local convolution cannot generally infer the effect of distant flux from an insufficient receptive field. The first lab's local CNN failed its numerical checks. This example uses a global cosine basis tailored to the uniform sealed box.
-
-In one dimension, the orthonormal basis contains cosine values at cell centres:
+Any field in the box can be written as a sum of patterns: waves with one bend across the box, two bends, three. For three cells in a row there are three patterns.
 
 ```text
-Q[k, i] = sqrt(2 / n) * cos(pi * k * (i + 0.5) / n)
-Q[0, i] is additionally divided by sqrt(2)
+flat          1     1     1
+one bend      1     0    -1
+two bends     1    -2     1
 ```
 
-Apply this basis along X, Y and Z. A basis coefficient describes the contribution of one global spatial pattern. Transforming the field does not supply a pressure solution: the model still has to learn how strongly each input mode should affect pressure.
+You have met the second. As a source it needed a pressure of exactly the same shape, times 1. Try the third: the source (1, −2, 1) is balanced by the pressure (1, −2, 1) times one third. Do check it. Each pattern goes in and comes out as itself, only stretched. The stretching factor is its **gain**. The flat pattern has none. It is the constant that pushes nothing.
 
-The model has a trainable gain for every nonconstant 3D mode. Transform the right-hand side, multiply each modal coefficient by its learned gain, transform back, and apply the gauge. The constant mode is omitted because it is the pressure nullspace. There are `n³ - 1` trainable gains.
+In a cube, a pattern is a wave in one direction times a wave in the second times a wave in the third. A cube of 16 cells a side has 4,096 of them, and all but the flat one need a gain. That is the model: take the source apart into patterns, multiply each by its gain, put it together again. It sees the whole box by construction, and with no source it answers with no pressure.
 
-This is supervised linear regression. For training examples indexed by `t`, let `x[t,k]` be input mode `k` and `y[t,k]` its target pressure mode. The least-squares fit is:
+<a id="physics-generate-real-trajectories"></a>
+### Learn the gains from examples
+
+We need examples with answers. Make random sources, and let conjugate gradients find each pressure. That solver is the teacher. For each pattern, the training data say how much source went in and how much pressure came out, once per example. The best gain for a pattern is a [least-squares](#some-models-can-be-solved-instead-of-trained) slope:
 
 ```text
-gain[k] = sum_t(x[t,k] * y[t,k]) / sum_t(x[t,k] * x[t,k])
+gain = sum over examples (source amount × pressure amount) / sum over examples (source amount²)
 ```
 
-The denominator measures training excitation. A zero denominator means that mode was not learned; reject the training run. Nonfinite or nonpositive gains are also rejected in this fixed positive pressure operator. The calculation uses only training trajectories. It contains no analytic inverse eigenvalues, validation labels or test labels.
-
-Training does not require gradient descent when a closed-form optimum is available. `ModalPressure` is a PyTorch `nn.Module` with a real `nn.Parameter`, but its fit uses supervised sufficient statistics rather than Adam. There are zero optimizer steps and no optimizer-state memory. This is still a fitted model: without the learned coefficients, its predictions fail the physical acceptance gate. Report the method plainly rather than describing a least-squares fit as a deep-network training run.
-
-At inference, there is no Rheon pressure solve, analytic inverse, access to teacher pressure, or PCG correction of the learned result. Rheon still performs velocity advection, forcing, gradient correction, tracer transport and acceptance checks. The model therefore replaces a meaningful numerical stage while retaining the simulator's other operations.
-
-An analytic spectral inverse is available for this particular box. Learning it is useful as a controlled end-to-end example; it does not establish an advantage over that analytic method. If an analytic solver already meets a production task, use it. To extend the learned contract to obstacles or variable coefficients, the current fixed diagonal gains are insufficient: collect those conditions as inputs and labels, use an architecture with enough global context, and repeat the entire validation and rollout benchmark.
+There is no optimizer and no learning rate. It is still training: the numbers come from examples, and without examples there are none. If a pattern never appears in the training sources, the denominator is zero and its gain is unknown. The program refuses to go on.
 
 <a id="physics-run-through-pumas"></a>
-## Run through Pumas Library's managed PyTorch
+### Run it
 
-Select the installed PyTorch **v2.14.0** runtime in Pumas Library. This project uses the Python environment managed by Pumas; it does not install packages into your system Python or treat the weights as a language model. In the measured environment, the actual package is `2.14.0+cu132`, Python is 3.14.7, and the device is an RTX 5090 Laptop GPU with 24,463 MiB VRAM.
+```bash
+python examples/fluid-solver/modal_pressure.py --output runs/modal
+```
 
-The launcher reads Pumas' `launcher-root.json`, verifies `.active-version-torch`, and probes the managed interpreter's actual PyTorch version. An explicit `--pumas-root` supports another installation location. It does not change the active runtime. This is an executable adapter to the managed interpreter, not a claim that Pumas' image-generation or chat interface natively serves fluid fields.
+You need Python with PyTorch, the same as everywhere in this book. If [Pumas Library](#tools) manages a PyTorch for you, its interpreter works too.
 
-Keep sibling checkouts named `Rheon` and `rheon-surrogate-lab`. The trajectory probe's path dependency refers to the sibling Rheon checkout. The v2 experiment used Rheon commit `2209012bc5f902693d0f695ec1c2d854126af317`; exact numerical-source hashes are recorded because unrelated local documentation changes existed in that checkout. Verify your current source against the receipt or make a clearly labelled replication with a new provenance record.
+{{receipt:modal-pressure}}
 
-Extract the physics companion into a new working directory. It creates `rheon-surrogate-lab`. In that same working directory, obtain the reference checkout:
+The model trained on noise alone and never saw a smooth source. It gets smooth sources right to {{m:modal-pressure:learned_blobs}}. (The part after the *e* counts the zeros: 1e-3 is a thousandth, 1e-6 a millionth.) One solve takes {{m:modal-pressure:ms_learned}} where conjugate gradients, stopped at a far looser accuracy, take {{m:modal-pressure:ms_cg}}. If you stopped reading here, you would have a success to report.
+
+<a id="what-the-model-learned"></a>
+## Read what it learned
+
+Most trained models cannot be read. This one can: every number has a meaning. Print the first few gains, and they look tidy. Here are the patterns with one, two, three and four bends along one side of the box:
+
+> {{m:modal-pressure:first_learned}}
+
+Go back to the three cells. One bend had gain 1, two bends had one third. Is there a rule? For a row of *n* cells, a wave with *k* bends has
+
+```text
+gain = 1 / (2 − 2 cos(π k / n))
+```
+
+With n = 3 and k = 1: cos(60°) is one half, so the gain is 1 / (2 − 1) = 1. With k = 2: cos(120°) is minus one half, and the gain is 1/3. In a cube, add up the three terms for the three directions before dividing. With n = 16 and k = 1, 2, 3, 4 along one side, the formula gives
+
+> {{m:modal-pressure:first_formula}}
+
+The largest gap between any of the {{m:modal-pressure:gains}} learned gains and the formula is {{m:modal-pressure:apart_max}}, relative. That is as exact as the teacher's own answers were.
+
+The model did not *approximate* the solution. It found the known one. Mathematicians have used these patterns, under the name of the discrete cosine transform, for exactly this kind of problem for decades. [Q18](#source-q18) Now look at the table again. The formula and the learned model take the same time, because they are the same calculation. The formula needed no examples and no teacher, works for a box of any size, and is slightly more accurate.
+
+So **if your box is empty and sealed, use the formula.** Do not train this model for work.
+
+<a id="the-october-gains"></a>
+### The October model, read the same way
+
+The large model of October 2026 had 32,767 gains, for a cube of 32 cells a side, fitted to labels from a real fluid simulator. This book's first edition said that a formula "is available for this particular box" and moved on. It did not compare.
+
+The weights are in the archive, so we can.
+
+```bash
+python examples/fluid-solver/read_october.py rheon-physics-companion.zip --output runs/october
+```
+
+{{receipt:october-fluid-solver}}
+
+![The 32,767 gains saved in October 2026, drawn against how strongly each pattern bends. On logarithmic scales every dot lies on the straight line of the formula.](assets/figures/october-gains.svg)
+
+*Every dot is a trained number (overlapping dots are left out). The line is the formula.*
+
+After one common factor, the largest gap is {{m:october-fluid-solver:apart_max}}. Even the factor is no mystery. It is {{m:october-fluid-solver:factor}}, and the experiment had a density of 1.25 with 32 cells to the metre: 1.25 × 32 = 40. It only converts the units.
+
+The comparison takes four lines of code. Make it a habit. When a small model works suspiciously well, plot what it learned against what you already know.
+
+<a id="where-the-formula-stops"></a>
+## Now break it
+
+The patterns work because every cell of the box is like every other. Put a solid block inside, or fill the lower half with something 100 times denser, and a pattern that goes in no longer comes out as itself. It comes out as a mixture. One gain per pattern cannot say that, however good the gains are.
+
+```bash
+python examples/fluid-solver/break_it.py --output runs/break
+```
+
+{{receipt:pressure-broken-box}}
+
+The gains were fitted afresh for each scene, on examples of that scene. In the empty box they are perfect. With the block, the error is {{m:pressure-broken-box:block_fit}}. Four times as many examples leave it at {{m:pressure-broken-box:block_more}}. That is how you recognise a model of the wrong shape: more data does not move the error. In the layered box the pressure looks poor, and what the simulator feels is much worse: the leftover source is {{m:pressure-broken-box:layer_left}} times the source it was meant to remove.
+
+Conjugate gradients solve all three scenes. They need {{m:pressure-broken-box:layer_cg}} rounds for the layered one, but they get there, and they know when they have arrived.
+
+<a id="guess-with-one-method-check-with-the-other"></a>
+### Let one method guess and the other check
+
+The run tried one more thing. The formula for the *empty* box is wrong for the other two. Used as the helper inside conjugate gradients, it cuts the rounds from {{m:pressure-broken-box:block_cg}} to {{m:pressure-broken-box:block_cg_helped}} with the block, and from {{m:pressure-broken-box:layer_cg}} to {{m:pressure-broken-box:layer_cg_helped}} with the layers. The final answer is as accurate as ever, because the solver still checks the leftover and does not stop until it is small.
+
+That is a pattern worth stealing. A fast method that is roughly right proposes. A slow method that knows the rule corrects. A poor proposal costs time, and it cannot cost accuracy. (A helped round takes longer than a plain one, so time the whole solve before you decide.)
+
+It is also a natural place for learning: train the proposer. It must then beat proposers that nobody trained. The lab tried a small network inside such a solver. Over 7,200 steps it took 100,596 rounds, and the untrained version took 100,814. [Q10](#source-q10)
+
+So what would learning still be for? For boxes with obstacles that move, fluids that mix, surfaces that splash: places where nobody has a formula and the classical rounds are expensive. Every one of those needs new inputs, new examples and a model that can mix patterns. The formula has told you exactly where to begin.
+
+<a id="the-october-case"></a>
+## The October case: a whole simulation
+
+This part is a report. The numbers come from the receipts of the first edition's experiment, made on 12 October 2026, and were read from the archive for this edition. [Q13](#source-q13)
+
+<a id="physics-understand-the-fields"></a>
+**The scene.** A sealed cube, one metre wide, 32 cells a side, steps of 1/60 second. A prescribed force stirs the fluid, and a dye shows where it goes. Dye and pressure live in the middle of each cell. Speeds live on the faces between cells, one direction per face, because flow through a face is what fills or empties a cell. There were no obstacles, no viscosity and no surface. Rheon, a fluid simulator written in Rust, did everything except the pressure. The dye was moved by the **semi-Lagrangian** method: look upstream from each cell, and copy what was there. Flow never crossed more than one cell in a step. That ratio is the **Courant number**, and here it had to stay below 1.
+
+**The data.** 96 frames from 12 simulated runs, with the random stirring reaching even the finest patterns. Whole runs were kept together, so no test frame had a neighbour in training: other runs for validation, four more for the test.
+
+<a id="physics-check-accuracy-over-time"></a>
+**The accuracy.** The model solved the pressure inside the simulation for 120 frames, with [every frame built on the last](#one-good-step-is-not-a-good-simulation). The speeds never differed from those of the classical run by more than {{m:october-fluid-solver:velocity}}, relative. The simulator checked every frame for created or destroyed fluid, and would have stopped at a bad one. It never had to. You now know why.
+
+<a id="physics-benchmark-the-whole-simulation"></a>
+### Why four times faster, and not seventy
+
+In the pressure step alone, the model brought {{m:october-fluid-solver:frame_pressure}} down to 2 ms, about seventy times faster. The whole simulation became {{m:october-fluid-solver:speedup}} faster.
+
+[Amdahl's law](#speed-up-the-whole-not-the-part) explains it, and it could have been worked out before any training. Pressure took {{m:october-fluid-solver:share}} of a classical frame. The other 22.6% was moving speeds and dye, and the model does not touch it. With free pressure the best possible gain is 1 / 0.226, or {{m:october-fluid-solver:ceiling}}. The run got {{m:october-fluid-solver:speedup}}. There was nothing left to win from the pressure.
+
+That also settles whether the GPU mattered. In a later comparison the model ran once on the GPU and once on the CPU. It took {{m:october-fluid-solver:call_parallel}} per frame on one and {{m:october-fluid-solver:call_cpu}} on the other, copying included, in a frame of about 15 ms. A GPU makes the calculation fast. When the calculation is this small, nobody notices.
+
+The later comparison reports larger speedups, and they deserve a careful reader. With several CPU threads the learned version was {{m:october-fluid-solver:speedup_parallel}} faster than the Jacobi solver and {{m:october-fluid-solver:speedup_parallel_sgs}} faster than SGS. How can that beat a ceiling of {{m:october-fluid-solver:ceiling}}? The ceiling was for one thread. With eight, the rest of the frame shrank and pressure became a larger share. Always ask which version a speedup is measured against. The weaker rival gives the prettier number, and the strongest rival, the formula, was not in the race at all.
+
+A rival of that kind, exact and untrained, did race later. The lab went on to train 35 models that predict the complete next state of the fluid. [A fixed GPU version of the simulator's own arithmetic beat all 35](#beat-the-best-simple-method), in accuracy and in time, with a median time 7.6 to 31 times lower. The test used 64 cases from small boxes the models had already seen, one short prediction at a time. [Q15](#source-q15) On boxes where nothing is in the way, there was nothing for learning to add.
+
+<a id="physics-memory-and-quantization"></a>
+### Precision and memory
+
+This model keeps its numbers in 64 bits, because the simulator checks them to many digits. It is small enough that nobody cares: the file is 272 KB, and the fit used about 250 MB of GPU memory. Making the weights smaller, as one does with [language models](#export-quantize-and-verify-instead-of-assuming), would gain nothing and cost the digits. Ask what limits you before you compress.
+
+<a id="physics-reproduction-acceptance"></a>
+### If you want to repeat October
+
+The first edition's [physics companion](../downloads/rheon-physics-companion.zip) is kept as an archive. It needs Rust 1.92 and a copy of Rheon beside it. Its own launcher accepts exactly one version of PyTorch, 2.14.0 as installed by Pumas Library, and refuses all others. You do not need the launcher. Any Python with PyTorch and NumPy can run the script behind it:
 
 ```sh
+unzip rheon-physics-companion.zip
 git clone https://github.com/MrScripty/Rheon.git Rheon
 git -C Rheon checkout 2209012bc5f902693d0f695ec1c2d854126af317
 cd rheon-surrogate-lab
+CARGO_TARGET_DIR="$PWD/target" cargo build --release --locked --manifest-path probes/trajectory/Cargo.toml
+python scripts/trajectory_experiment.py train runs/my-fluid --device cpu
+python scripts/trajectory_experiment.py evaluate runs/my-fluid
 ```
 
-The Rust prerequisite is the pinned 1.92.0 toolchain, which `rust-toolchain.toml` selects through rustup. Pumas supplies PyTorch 2.14 and NumPy. Keep the unpacked `scripts`, `probes`, `viewer` and toolchain file together; this is a complete small project, not a request to reconstruct source from printed fragments.
+For this edition the build and the training step were repeated this way, on a CPU, and gave the same gains. The evaluation, which runs sixty simulations of 120 frames to compare times, was not repeated.
 
-The original timed driver is preserved with the historical receipts. The current companion fixes a process-cleanup race after rejected predictions; weights and numerical kernels are unchanged. Historical hashes identify the original bytes, while new runs record their current driver. A source hash mismatch must be explained and preserved, never silently rewritten to make a receipt appear current.
+You have succeeded when every frame passes the simulator's own check, when the test runs never entered the fit, and when the speedup is computed from complete frames. A fast model that fails the check has failed. So has an accurate one that is slower.
 
-From the lab root:
+<a id="try-it-fluid-solver"></a>
+## Try it
 
-```sh
-export CARGO_TARGET_DIR="$PWD/target"
-cargo build --release --locked --manifest-path probes/trajectory/Cargo.toml
-python3 scripts/pumas_trajectory.py
-python3 scripts/pumas_trajectory.py train runs/my-fluid --device cuda
-python3 scripts/pumas_trajectory.py evaluate runs/my-fluid
-python3 scripts/package_trajectory_viewer.py runs/my-fluid/evaluation
-python3 -m http.server 8098 --bind 127.0.0.1
-```
+> **Try it.** Predict first, then run.
+>
+> 1. **Too few examples.** The model fits {{m:modal-pressure:gains}} gains. How many solved examples does it need? Try `--examples 1`. Why does it still work, when 1 is so much smaller than 4,095?
+> 2. **A deeper network.** Give `local_network.py` eight layers with `--layers 8`. The box is 16 cells wide. Does the push at the near end now reach the far corner? What would you need?
+> 3. **A ceiling.** With eight threads, pressure took {{m:october-fluid-solver:share_sgs8}} of a frame of the SGS version. What is the largest possible speedup? Compare it with the {{m:october-fluid-solver:speedup_parallel_sgs}} that was measured.
+> 4. **Not a fluid.** Somebody trains a network on two years of invoices to predict the amount due from the net amount, the tax rate and the discount. It is accurate to a tenth of a cent. What would you check before putting it into use, and what would you put into use?
 
-Open `http://127.0.0.1:8098/viewer/?run=my-fluid`. Output directories must be new; the scripts refuse to replace an experiment. The first Cargo build needs the pinned small Rust dependencies. The training and inference scripts use PyTorch and NumPy already available in the managed environment.
+<a id="checkpoint-fluid-solver"></a>
+## Checkpoint
 
-If `torch.cuda.is_available()` is false, inspect device access as well as the installed build. The authoring Codex sandbox did not expose `/dev/nvidia*`; an approved host execution could access the same installed GPU and runtime. That is different from having no GPU or needing a driver reinstall. On your own machine, run the launcher from a terminal with normal GPU access.
-
-Use `model.eval()` and `torch.inference_mode()` for predictions. CUDA work is asynchronous, so a CPU clock around a launch alone is not a completed-inference measurement. This driver copies the prediction back to CPU before handing it to Rust; that transfer waits for the result. It explicitly synchronizes CUDA around standalone training and warmup measurements. [PyTorch CUDA semantics](https://docs.pytorch.org/docs/2.14/notes/cuda.html).
-
-<a id="physics-check-accuracy-over-time"></a>
-## Check accuracy over time, not just one predicted field
-
-Each AI trajectory starts from the same zero state and receives the same prescribed forcing as its numerical reference. Every AI frame then uses its own previous accepted velocity and concentration. No teacher state is supplied between steps. This is an independent rollout, which exposes accumulated error that a sequence of teacher-forced single-step predictions would hide.
-
-Use several metrics with explicit definitions:
-
-- Relative velocity L2 error: `||u_AI - u_reference||₂ / ||u_reference||₂`, concatenating all three full MAC face arrays.
-- Relative tracer L2 error and tracer RMSE, measured on every cell.
-- Mean-centred relative pressure L2 error.
-- Full pressure residual, including the gauge cell, relative to the right-hand side.
-- Maximum divergence computed from the corrected stored float32 faces, rather than inferred only from a float64 pressure residual.
-
-Both paths must pass a maximum stored-divergence gate of `1e-5 s⁻¹` and full relative-residual gate of `1e-5`. Native PCG is configured more strictly, with relative residual `1e-8`, absolute residual `1e-12`, and predicted divergence `1e-7 s⁻¹`. This extra native work must be stated in interpreting the timing. The model does not silently repair a failed prediction: it rejects the step. Concentration must remain finite and in [0,1], and the declared Courant measure must stay at most one.
-
-In the completed first benchmark, the AI's largest observed relative residual was `6.73e-9`, so every measured AI frame also met the reference's stricter relative-residual tolerance. Across all four independent test trajectories, maximum corrected AI divergence was `1.43e-6 s⁻¹`, and maximum relative tracer error was `5.89e-8`. The independent artifact audit recomputes errors using float64 norms; the original receipt used a float32 reference norm, causing only a small reduction-precision difference in the last reported digits.
-
-Do not convert an error to a generic “physics accuracy percentage.” Relative L2 agreement measures this discretized numerical reference, not experimental truth, turbulence fidelity or conservation of liquid mass. The passive tracer advection here is semi-Lagrangian and is not a conservative liquid-volume method.
-
-The 120-frame test contains two seconds of simulated time per seed. The initial test rollouts produced maximum relative velocity errors from `8.23e-8` to `8.89e-8` across the four seeds. These small errors are plausible because the fixed-box inverse is diagonal in the chosen basis; they do not imply the same accuracy on unmodelled physics. Full arrays and per-frame errors are saved so the comparison can be recomputed.
-
-<a id="physics-benchmark-the-whole-simulation"></a>
-## Benchmark the whole simulation and show its timeline
-
-The relevant time begins before requesting a frame and ends after receiving its accepted result. Counting only matrix multiplications would omit advection, Python/Rust transfer, GPU transfer, pressure-gradient correction and error checks. This experiment times complete 120-frame rollouts with a resident model. Each rollout includes native process startup, all physics stages, inference, transfers, qualification, result parsing and native teardown. It excludes Python imports, model construction, explicit warmup, recording the full visualization arrays and rendering. Those are separate costs, not zero costs.
-
-Compare both Rheon Jacobi PCG and symmetric Gauss–Seidel PCG. Rotate method order across five repetitions and four seeds. Report medians and preserve every repetition, rather than selecting a favourable frame. The first native probe is single-threaded. The separate `trajectory-parallel` probe enables Rheon's real parallel kernels, tunes thread counts using validation seed 500 only, and records a separate frozen CPU-execution comparison. A single-thread timing should never be advertised as a comparison against every possible CPU configuration.
-
-The completed single-thread native benchmark recorded median complete 120-frame times of 22.01 seconds for Jacobi, 19.08 seconds for SGS and 5.18 seconds for the learned path. The learned path was therefore 4.25× faster than Jacobi and 3.69× faster than SGS in that declared setting. This is time to compute two seconds of simulated flow, not a claim to real-time 60 fps. The learned path performed zero PCG iterations; pressure accounted for about 77% of the Jacobi reference's native frame calculation time. Timing varies with hardware, OS scheduling and background activity. Full repetitions remain in `evaluation/result.json`.
-
-For the separate parallel comparison, build the second native probe and run the driver with the managed interpreter printed by the launcher:
-
-```sh
-cargo build --release --locked --manifest-path probes/trajectory-parallel/Cargo.toml
-PATH_TO_PUMAS_PYTHON scripts/trajectory_parallel.py runs/my-fluid
-```
-
-It tunes thread counts 1, 2, 4, 8 and 16 on validation data, freezes those choices, then records three complete repetitions on the four declared test seeds. Its results belong to `parallel/result.json`, with a separate timing scope. They do not overwrite the first benchmark or change its checkpoint.
-
-On the measured machine, validation selected four native CPU threads for Jacobi and eight for SGS and the learned path's remaining Rheon stages. Median complete 120-frame wall times were 16.35 seconds, 9.67 seconds and 1.76 seconds respectively. That is 9.30× faster than Jacobi and 5.50× faster than SGS. The comparison includes each solver's selected thread count; it does not force the numerical reference to remain single-threaded. There is no universal speed guarantee for other processors, scenes, resolutions or memory layouts.
-
-An independent full-field replay at those selected thread counts compared all four test seeds against both CPU implementations. Its worst relative velocity L2 error across both references was `9.00e-8`. All 4,320 timed parallel frames passed the stored-divergence gate and the strict observed `1e-8` relative-residual tolerance. This extends the accuracy evidence to the execution settings used in the parallel speed comparison.
-
-The comparisons above run model inference on the RTX GPU while Rheon runs on the CPU. Their speedups combine an algorithm change with hardware acceleration. To separate those effects, the unchanged checkpoint was also evaluated entirely on CPU, with every method using eight native CPU threads and the model using eight PyTorch CPU threads. CUDA devices were hidden before importing PyTorch, and every model parameter and buffer was checked to reside on CPU.
-
-Across three balanced repetitions and the same four 120-frame trajectories, median complete times were **15.21 seconds for Jacobi, 9.39 seconds for SGS and 1.86 seconds for CPU model inference plus Rheon**. The learned path was **8.20× / 5.06× faster** in this CPU-only comparison. All 4,320 timed frames met the observed strict relative-residual and stored-divergence gates. Separate full-field replay against both references found worst relative velocity L2 error `9.00e-8`. The timing includes CPU inference and process transfer; imports, model setup, warmup and rendering remain separate. These are previously exposed seeds used to compare execution backends; no weights were refitted.
-
-The CPU control supports acceleration over Rheon's iterative pressure solvers on the same hardware. The sealed box also admits an analytic spectral inverse. A comparison against that method would be needed to claim a benefit from learning over the best applicable nonlearned algorithm.
-
-Run the CPU-only comparison through the selected Pumas interpreter:
-
-```sh
-python3 scripts/pumas_trajectory.py cpu-compare runs/my-fluid runs/my-fluid/cpu-only-8threads --threads 8
-PATH_TO_PUMAS_PYTHON scripts/trajectory_cpu_viewer.py runs/my-fluid runs/my-fluid/cpu-only-8threads
-```
-
-The comparison destination must be new. Its freeze and verified result record the CPU device, matching thread limits, hashes, per-frame gates, accuracy and timings. The viewer defaults to the CPU-only comparison; its Comparison selector also exposes the earlier GPU recording with an explicit device label.
-
-The viewport replays recorded accepted states; it does not perform fluid calculations in JavaScript. Orange and teal show the same passive concentration quantity from the CPU and learned rollouts. Orbit either camera to view the data from another angle; scrub or play the timeline to move through accepted frames. Calculation time, pressure-stage time and corrected divergence accompany each selected frame.
-
-The compact display export keeps voxel positions whose concentration exceeds 0.025 and rounds display opacity to five decimal places. It preserves the original full numeric artifacts, which are used for accuracy. Thresholded display pixels must never become training labels or numerical validation data.
-
-<a id="physics-memory-and-quantization"></a>
-## Measure memory and keep numerical precision deliberate
-
-The measured CUDA fit allocated a peak of 261,103,616 bytes in PyTorch tensors and reserved 264,241,152 bytes in its CUDA allocator. The Python training process peaked at 1,495,904,256 bytes RSS. This is far below the requested 20 GB training budget, with a small 266 KB checkpoint. The receipt separately records inference peaks and the complete-rollout timing. Native buffers and browser display memory are separate from model tensors.
-
-The full inference/evaluation process, including saved-trajectory comparisons and visualization export, peaked at 1,995,051,008 bytes RSS. Its CUDA allocator peaked at 35,930,112 allocated bytes and 37,748,736 reserved bytes, below the requested 8 GB inference budget. An observed GPU-process sample was 410 MiB including CUDA overhead; that sample is not claimed as a continuous peak. These measurements describe this fit and evaluation, not arbitrary larger grids or differently implemented models.
-
-PyTorch's allocated and reserved peaks do not include every CUDA context, driver or third-party allocation. Use a GPU process monitor alongside allocator measurements, and state the measurement scope. An observed host GPU-memory sample is a sample, not a proven continuous peak. [PyTorch peak allocation API](https://docs.pytorch.org/docs/2.14/generated/torch.cuda.memory.max_memory_allocated.html), [PyTorch memory profiler scope](https://docs.pytorch.org/docs/stable/torch_cuda_memory).
-
-This model uses float64 deliberately and already fits well below an 8 GB inference budget. Four-bit quantization is therefore unnecessary. `Q4_K_M` is not a general PyTorch tensor dtype or an automatic export format for arbitrary physics networks. Do not promise that a GGUF language-model quantization recipe can quantize this module. If a different physics model needs reduced precision, export it through a supported backend and repeat residual, stored-divergence, rollout-accuracy and completed-inference timing checks. A smaller weight file is not sufficient evidence.
-
-<a id="physics-reproduction-acceptance"></a>
-## Know when your reproduction has succeeded
-
-Run the independent eight-cell-per-axis integration checks before the full experiment. They fit on actual Rheon labels, replay an unseen trajectory, verify zero response, linearity and pressure gauge, check a nonlocal response, and confirm that untrained coefficients are rejected:
-
-```sh
-PATH_TO_PUMAS_PYTHON -m unittest discover -s scripts -p 'test_trajectory_model.py' -v
-PATH_TO_PUMAS_PYTHON scripts/verify_trajectory_results.py runs/my-fluid
-PATH_TO_PUMAS_PYTHON scripts/verify_parallel_results.py runs/my-fluid
-cargo fmt --manifest-path probes/trajectory/Cargo.toml --check
-cargo clippy --locked --manifest-path probes/trajectory/Cargo.toml -- -D warnings
-```
-
-Replace `PATH_TO_PUMAS_PYTHON` with the interpreter path printed by the launcher. Do not copy that author's machine-specific path into your own setup.
-
-The parallel verifier requires the completed optional parallel benchmark. It independently replays full fields at each selected thread count and compares both CPU pressure implementations against the AI trajectory; it does not refit the model.
-
-A completed run has a training dataset, a checkpoint, a freeze record, full test fields, a timing receipt, and a working 3D timeline. Check the hashes, inspect every rejected or incomplete run, confirm test seeds never entered fitting, and compute speedup from the declared complete timing scope. If the learned path is slower, the model failed the acceleration objective even if its pressure error is small. If it is fast but fails divergence or rollout gates, it failed the solver objective. Both findings are useful evidence for deciding what to change next.
-
-The broader lesson is to learn an explicitly defined physical operation, preserve units and field placement, and test the operation inside its real repeated use. To build a more general solver, widen the physical contract and collect corresponding data before widening the claims.
+> **Checkpoint.** You can name two tests that need no test set and expose a model of the wrong shape. You can compute the largest possible speedup before you train. And when a model works, you ask what it learned.

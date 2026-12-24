@@ -1,0 +1,287 @@
+{
+ "id": "sensor-tabular",
+ "title": "Fault alerts from four readings",
+ "page": "sensor-project",
+ "date": "2026-12-24",
+ "question": "Can four readings rank machines by the chance of a fault, better than knowing the fault rate alone?",
+ "command": "python examples/tiny-ml/train_tabular.py --out runs/classification",
+ "result": "Boosting was chosen on 40 validation machines and scored an average precision of 0.683 on 60 test machines, where guessing scores 0.300.",
+ "metrics": [
+  {
+   "key": "val_constant",
+   "label": "Constant: average precision",
+   "value": 0.24,
+   "split": "validation"
+  },
+  {
+   "key": "val_logistic",
+   "label": "Logistic: average precision",
+   "value": 0.6807960154440733,
+   "split": "validation"
+  },
+  {
+   "key": "val_boosting",
+   "label": "Boosting: average precision",
+   "value": 0.7014502875566151,
+   "split": "validation"
+  },
+  {
+   "key": "threshold",
+   "label": "Alert threshold",
+   "value": 0.33999999999999997,
+   "split": "validation",
+   "digits": 2
+  },
+  {
+   "key": "test_ap",
+   "label": "Average precision, final test",
+   "value": 0.682702757666395,
+   "split": "test"
+  },
+  {
+   "key": "test_fault_rate",
+   "label": "Fault rate, which guessing would score",
+   "value": 0.3,
+   "split": "test"
+  },
+  {
+   "key": "precision",
+   "label": "Precision at the threshold",
+   "value": 0.6626506024096386,
+   "split": "test"
+  },
+  {
+   "key": "recall",
+   "label": "Recall at the threshold",
+   "value": 0.6111111111111112,
+   "split": "test"
+  },
+  {
+   "key": "test_auc",
+   "label": "ROC-AUC, final test",
+   "value": 0.7938359788359788,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "brier",
+   "label": "Brier score",
+   "value": 0.15119360110279467,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "tp",
+   "label": "Faults alerted",
+   "value": 55,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "fn",
+   "label": "Faults missed",
+   "value": 35,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "fp",
+   "label": "False alerts",
+   "value": 28,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "tn",
+   "label": "Correct silences",
+   "value": 182,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "alerts",
+   "label": "Alerts",
+   "value": 83,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "faults",
+   "label": "Faults",
+   "value": 90,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "claim_0",
+   "label": "Average claim, fifth 1",
+   "value": 0.065403061510368,
+   "split": "test",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "seen_0",
+   "label": "Observed rate, fifth 1",
+   "value": 0.11666666666666667,
+   "split": "test",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "claim_1",
+   "label": "Average claim, fifth 2",
+   "value": 0.11722085566984998,
+   "split": "test",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "seen_1",
+   "label": "Observed rate, fifth 2",
+   "value": 0.13333333333333333,
+   "split": "test",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "claim_2",
+   "label": "Average claim, fifth 3",
+   "value": 0.18728628686778465,
+   "split": "test",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "seen_2",
+   "label": "Observed rate, fifth 3",
+   "value": 0.18333333333333332,
+   "split": "test",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "claim_3",
+   "label": "Average claim, fifth 4",
+   "value": 0.3172051416215301,
+   "split": "test",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "seen_3",
+   "label": "Observed rate, fifth 4",
+   "value": 0.3333333333333333,
+   "split": "test",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "claim_4",
+   "label": "Average claim, fifth 5",
+   "value": 0.6725699858733124,
+   "split": "test",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "seen_4",
+   "label": "Observed rate, fifth 5",
+   "value": 0.7333333333333333,
+   "split": "test",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "val_faults",
+   "label": "Val faults",
+   "value": 48,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "val_alerts_25",
+   "label": "Val alerts 25",
+   "value": 72,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "val_missed_25",
+   "label": "Val missed 25",
+   "value": 12,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "val_cost_25",
+   "label": "Val cost 25",
+   "value": 120,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "val_alerts_chosen",
+   "label": "Val alerts chosen",
+   "value": 54,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "val_missed_chosen",
+   "label": "Val missed chosen",
+   "value": 14,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "val_cost_chosen",
+   "label": "Val cost chosen",
+   "value": 110,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "seed7_constant",
+   "label": "Seed 7, constant: average precision",
+   "value": 0.2,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "seed7_logistic",
+   "label": "Seed 7, logistic: average precision",
+   "value": 0.49270823963033733,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "seed7_boosting",
+   "label": "Seed 7, boosting: average precision",
+   "value": 0.5088989518046423,
+   "split": "validation",
+   "detail": true
+  }
+ ],
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "scikit-learn": "1.10.0",
+  "numpy": "2.5.4"
+ },
+ "budget": {
+  "wall_s": 2.584
+ },
+ "seeds": [
+  42
+ ],
+ "limits": [
+  "Synthetic data made by a rule we wrote. It says nothing about performance on a real problem.",
+  "One seed and one split. The test machines were also scored for the first edition, so this is not their first use.",
+  "The gap between boosting and logistic regression is within the noise; see the next receipt."
+ ],
+ "baseline": "Constant prediction 0.240, logistic regression 0.681, on validation."
+}

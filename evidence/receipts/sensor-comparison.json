@@ -1,0 +1,231 @@
+{
+ "id": "sensor-comparison",
+ "title": "Boosting against logistic regression, asked three ways",
+ "page": "sensor-project",
+ "date": "2026-12-24",
+ "question": "Does boosting beat logistic regression on the sensor project, or was the first run lucky?",
+ "command": "python examples/foundations/compare_tabular.py --out runs/compare",
+ "result": "The first run's gap of 0.021 has a 95% interval from -0.050 to 0.087. On 2,000 fresh machines boosting won only 1 of 20 repeats.",
+ "metrics": [
+  {
+   "key": "first_gap",
+   "label": "First run: boosting minus logistic, 40 machines",
+   "value": 0.020654272112541783,
+   "split": "validation"
+  },
+  {
+   "key": "first_low",
+   "label": "First run: 95% interval, low end",
+   "value": -0.050348326303556484,
+   "split": "validation"
+  },
+  {
+   "key": "first_high",
+   "label": "First run: 95% interval, high end",
+   "value": 0.08708195946488873,
+   "split": "validation"
+  },
+  {
+   "key": "first_fresh_gap",
+   "label": "First run: the same gap on 2,000 fresh machines",
+   "value": -0.005730663813069525,
+   "split": "fresh"
+  },
+  {
+   "key": "val_wins",
+   "label": "Repeats boosting won on 40 machines",
+   "value": 12,
+   "split": "validation",
+   "unit": "of 20"
+  },
+  {
+   "key": "val_min",
+   "label": "Smallest gap across repeats",
+   "value": -0.08337888615513989,
+   "split": "validation"
+  },
+  {
+   "key": "val_max",
+   "label": "Largest gap across repeats",
+   "value": 0.07895783531717693,
+   "split": "validation"
+  },
+  {
+   "key": "fresh_wins",
+   "label": "Repeats boosting won on 2,000 machines",
+   "value": 1,
+   "split": "fresh",
+   "unit": "of 20"
+  },
+  {
+   "key": "fresh_mean",
+   "label": "Mean gap on 2,000 machines",
+   "value": -0.005501863882048591,
+   "split": "fresh"
+  },
+  {
+   "key": "fresh_min",
+   "label": "Smallest gap on 2,000 machines",
+   "value": -0.0198826162103396,
+   "split": "fresh",
+   "detail": true
+  },
+  {
+   "key": "fresh_max",
+   "label": "Largest gap on 2,000 machines",
+   "value": 0.00751639335218468,
+   "split": "fresh",
+   "detail": true
+  },
+  {
+   "key": "ceiling",
+   "label": "Scoring with the true probabilities",
+   "value": 0.6829311091804005,
+   "split": "fresh"
+  },
+  {
+   "key": "logistic_60",
+   "label": "Logistic trained on 60 machines",
+   "value": 0.6217990313277659,
+   "split": "fresh",
+   "detail": true
+  },
+  {
+   "key": "logistic_120",
+   "label": "Logistic trained on 120 machines",
+   "value": 0.6384601111601038,
+   "split": "fresh",
+   "detail": true
+  },
+  {
+   "key": "logistic_240",
+   "label": "Logistic trained on 240 machines",
+   "value": 0.6451517812218182,
+   "split": "fresh",
+   "detail": true
+  },
+  {
+   "key": "logistic_480",
+   "label": "Logistic trained on 480 machines",
+   "value": 0.6470024095763366,
+   "split": "fresh",
+   "detail": true
+  },
+  {
+   "key": "logistic_960",
+   "label": "Logistic trained on 960 machines",
+   "value": 0.6477591059095019,
+   "split": "fresh",
+   "detail": true
+  },
+  {
+   "key": "logistic_1920",
+   "label": "Logistic trained on 1920 machines",
+   "value": 0.6481696858615121,
+   "split": "fresh",
+   "detail": true
+  },
+  {
+   "key": "logistic_3840",
+   "label": "Logistic trained on 3840 machines",
+   "value": 0.6487164490520924,
+   "split": "fresh",
+   "detail": true
+  },
+  {
+   "key": "boosting_60",
+   "label": "Boosting trained on 60 machines",
+   "value": 0.5755759736864429,
+   "split": "fresh",
+   "detail": true
+  },
+  {
+   "key": "boosting_120",
+   "label": "Boosting trained on 120 machines",
+   "value": 0.6134019618342037,
+   "split": "fresh",
+   "detail": true
+  },
+  {
+   "key": "boosting_240",
+   "label": "Boosting trained on 240 machines",
+   "value": 0.6379976129751853,
+   "split": "fresh",
+   "detail": true
+  },
+  {
+   "key": "boosting_480",
+   "label": "Boosting trained on 480 machines",
+   "value": 0.6522638322938492,
+   "split": "fresh",
+   "detail": true
+  },
+  {
+   "key": "boosting_960",
+   "label": "Boosting trained on 960 machines",
+   "value": 0.6627812691641799,
+   "split": "fresh",
+   "detail": true
+  },
+  {
+   "key": "boosting_1920",
+   "label": "Boosting trained on 1920 machines",
+   "value": 0.6677098246528779,
+   "split": "fresh",
+   "detail": true
+  },
+  {
+   "key": "boosting_3840",
+   "label": "Boosting trained on 3840 machines",
+   "value": 0.6705567822318141,
+   "split": "fresh",
+   "detail": true
+  }
+ ],
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "scikit-learn": "1.10.0",
+  "numpy": "2.5.4"
+ },
+ "budget": {
+  "wall_s": 115.266
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19
+ ],
+ "limits": [
+  "Synthetic data made by a rule we wrote. It says nothing about performance on a real problem.",
+  "Each repeat uses 240 training machines. With 480 or more, boosting is the better model.",
+  "On real data you cannot make 2,000 more machines to check."
+ ],
+ "baseline": "Scoring with the true fault probabilities gives 0.683, the ceiling.",
+ "failure": {
+  "what": "The first edition reported boosting's 0.703 against 0.681 as its result.",
+  "observed": "On 40 validation machines the winner is close to a coin toss: boosting won 12 of 20 repeats.",
+  "lesson": "Put an interval on a difference before you act on it."
+ },
+ "curve": "sensor-comparison"
+}

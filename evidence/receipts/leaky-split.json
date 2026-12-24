@@ -1,0 +1,151 @@
+{
+ "id": "leaky-split",
+ "title": "The same models under two splits",
+ "page": "data",
+ "question": "Does splitting rows at random, when each machine has several rows, change the score and the choice of model?",
+ "date": "2026-12-24",
+ "command": "python examples/evidence/leaky_split.py --out runs/leaky-split",
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "numpy": "2.5.4"
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49
+ ],
+ "budget": {
+  "wall_s": 3.551
+ },
+ "metrics": [
+  {
+   "key": "random_nearest",
+   "label": "Nearest neighbour, split by random rows",
+   "value": 0.90515625,
+   "split": "held out"
+  },
+  {
+   "key": "random_line",
+   "label": "Straight line, split by random rows",
+   "value": 0.71515625,
+   "split": "held out"
+  },
+  {
+   "key": "whole_nearest",
+   "label": "Nearest neighbour, split by whole machines",
+   "value": 0.58828125,
+   "split": "held out"
+  },
+  {
+   "key": "whole_line",
+   "label": "Straight line, split by whole machines",
+   "value": 0.67671875,
+   "split": "held out"
+  },
+  {
+   "key": "new_nearest",
+   "label": "Nearest neighbour, on machines nobody has seen",
+   "value": 0.577375,
+   "split": "1,000 new machines"
+  },
+  {
+   "key": "new_line",
+   "label": "Straight line, on machines nobody has seen",
+   "value": 0.6612325000000001,
+   "split": "1,000 new machines"
+  },
+  {
+   "key": "fooled",
+   "label": "Datasets where the random split preferred nearest neighbour",
+   "value": 50,
+   "split": "held out"
+  },
+  {
+   "key": "fooled_group",
+   "label": "Datasets where the machine split preferred it",
+   "value": 8,
+   "split": "held out"
+  },
+  {
+   "key": "nearest_better",
+   "label": "Datasets where it was better on new machines",
+   "value": 0,
+   "split": "1,000 new machines"
+  },
+  {
+   "key": "datasets",
+   "label": "Datasets drawn",
+   "value": 50,
+   "detail": true
+  },
+  {
+   "key": "saved_gain",
+   "label": "Gain of the line over nearest neighbour for the saved pair of models",
+   "value": 0.09787500000000005,
+   "split": "1,000 new machines",
+   "detail": true
+  }
+ ],
+ "result": "The random split preferred nearest neighbour in 50 of 50 datasets. On new machines it was the better model in 0.",
+ "baseline": "A straight line fitted by least squares.",
+ "failure": {
+  "what": "Nearest neighbour looked excellent.",
+  "observed": "It scored 0.905 on held-out rows and 0.577 on new machines.",
+  "lesson": "A model that memorizes wins on a test that contains what it memorized."
+ },
+ "limits": [
+  "Invented data, built so that rows from one machine resemble each other. How large the gap is in real data depends on how alike the repeats are.",
+  "80 machines with 8 readings each. The scores are averages over 50 datasets."
+ ]
+}

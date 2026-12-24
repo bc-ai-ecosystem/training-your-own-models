@@ -1,0 +1,118 @@
+{
+ "id": "one-batch-check",
+ "title": "One healthy loop and four broken ones",
+ "page": "training-loop",
+ "date": "2026-12-24",
+ "question": "Which bugs does overfitting one batch catch?",
+ "command": "python examples/foundations/one_batch_check.py --out runs/one-batch",
+ "result": "Three of the four. The healthy loop reached 0.0001. Shuffled labels reached 0.0048 and passed the check, then scored 0.397 on validation.",
+ "metrics": [
+  {
+   "key": "healthy_loss",
+   "label": "Nothing wrong: loss on one repeated batch",
+   "value": 0.00012639645519811892,
+   "split": "train",
+   "digits": 4
+  },
+  {
+   "key": "healthy_acc",
+   "label": "Nothing wrong: accuracy after normal training",
+   "value": 0.9900000095367432,
+   "split": "validation"
+  },
+  {
+   "key": "double_softmax_loss",
+   "label": "Softmax applied before a loss that applies it again: loss on one repeated batch",
+   "value": 0.5997569561004639,
+   "split": "train",
+   "digits": 4
+  },
+  {
+   "key": "double_softmax_acc",
+   "label": "Softmax applied before a loss that applies it again: accuracy after normal training",
+   "value": 0.987500011920929,
+   "split": "validation"
+  },
+  {
+   "key": "never_cleared_loss",
+   "label": "Gradients never cleared between updates: loss on one repeated batch",
+   "value": 0.9609820008277893,
+   "split": "train",
+   "digits": 4
+  },
+  {
+   "key": "never_cleared_acc",
+   "label": "Gradients never cleared between updates: accuracy after normal training",
+   "value": 0.5535000026226043,
+   "split": "validation"
+  },
+  {
+   "key": "last_layer_only_loss",
+   "label": "Optimizer given only the last layer: loss on one repeated batch",
+   "value": 0.2775934189558029,
+   "split": "train",
+   "digits": 4
+  },
+  {
+   "key": "last_layer_only_acc",
+   "label": "Optimizer given only the last layer: accuracy after normal training",
+   "value": 0.745333331823349,
+   "split": "validation"
+  },
+  {
+   "key": "shuffled_labels_loss",
+   "label": "Labels paired with the wrong inputs: loss on one repeated batch",
+   "value": 0.004825409315526485,
+   "split": "train",
+   "digits": 4
+  },
+  {
+   "key": "shuffled_labels_acc",
+   "label": "Labels paired with the wrong inputs: accuracy after normal training",
+   "value": 0.39716666340827944,
+   "split": "validation"
+  },
+  {
+   "key": "floor",
+   "label": "Lowest loss possible with softmax applied twice",
+   "value": 0.5514447139320511,
+   "detail": true
+  }
+ ],
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "numpy": "2.5.4"
+ },
+ "budget": {
+  "wall_s": 41.407
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "limits": [
+  "Synthetic data made by a rule we wrote. It says nothing about performance on a real problem.",
+  "Ten random starts on one easy three-class problem. On a harder one the same bugs do more or less damage.",
+  "The bugs were planted on purpose."
+ ],
+ "baseline": "Even guessing costs 1.099 and scores about 0.33.",
+ "failure": {
+  "what": "Softmax applied twice left validation accuracy at 0.988, as good as the healthy loop.",
+  "observed": "Only the loss showed it, by stopping at 0.5998. It cannot go below 0.551.",
+  "lesson": "Watch the loss as well as the accuracy, and know what its floor should be."
+ },
+ "curve": "one-batch-check"
+}

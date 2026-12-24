@@ -1,0 +1,113 @@
+{
+ "id": "bootstrap-comparison",
+ "title": "A comparison of two models by independent machine",
+ "page": "evaluation",
+ "question": "Is the straight line better than nearest neighbour by at least five points on this one test set?",
+ "date": "2026-12-24",
+ "command": "python examples/evidence/bootstrap_compare.py compare runs/leaky-split/predictions.csv --baseline nearest --candidate line --group machine --margin 0.05 --out runs/bootstrap",
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "numpy": "2.5.4"
+ },
+ "seeds": [
+  0
+ ],
+ "budget": {
+  "wall_s": 0.093
+ },
+ "metrics": [
+  {
+   "key": "cases",
+   "label": "Test cases",
+   "value": 128,
+   "split": "test"
+  },
+  {
+   "key": "groups",
+   "label": "Independent groups",
+   "value": 16,
+   "split": "test"
+  },
+  {
+   "key": "baseline",
+   "label": "Accuracy, nearest",
+   "value": 0.53125,
+   "split": "test"
+  },
+  {
+   "key": "candidate",
+   "label": "Accuracy, line",
+   "value": 0.78125,
+   "split": "test"
+  },
+  {
+   "key": "candidate_only",
+   "label": "Only the candidate right",
+   "value": 50,
+   "split": "test"
+  },
+  {
+   "key": "baseline_only",
+   "label": "Only the baseline right",
+   "value": 18,
+   "split": "test"
+  },
+  {
+   "key": "difference",
+   "label": "Paired difference",
+   "value": 0.25,
+   "split": "test"
+  },
+  {
+   "key": "low",
+   "label": "95% interval by group, low end",
+   "value": -0.0078125,
+   "split": "test"
+  },
+  {
+   "key": "high",
+   "label": "95% interval by group, high end",
+   "value": 0.484375,
+   "split": "test"
+  },
+  {
+   "key": "row_low",
+   "label": "Interval if rows were independent, low end",
+   "value": 0.1328125,
+   "split": "test"
+  },
+  {
+   "key": "row_high",
+   "label": "Interval if rows were independent, high end",
+   "value": 0.3671875,
+   "split": "test"
+  },
+  {
+   "key": "verdict",
+   "label": "Decision",
+   "value": "inconclusive",
+   "split": "test"
+  },
+  {
+   "key": "margin",
+   "label": "Smallest gain worth having",
+   "value": 0.05,
+   "detail": true
+  }
+ ],
+ "result": "The line leads by 0.250 on 128 rows, but they come from 16 machines, and the outcome of the rule is: inconclusive.",
+ "baseline": "Nearest neighbour, on the same cases.",
+ "failure": {
+  "what": "Resampling rows instead of machines gave a much narrower interval.",
+  "observed": "It ran from 0.133 to 0.367 and would have led to adopting the candidate.",
+  "lesson": "Resample whatever is independent."
+ },
+ "limits": [
+  "One dataset, the one saved by leaky_split.py with seed 0.",
+  "With so few machines, even the interval by machine is probably somewhat too narrow."
+ ]
+}

@@ -4,6 +4,7 @@ source/book.json owns the order. Chapter numbers are derived from it, so prose n
 writes a number: it uses the macros below, which are expanded here.
 
   {{contents}}            linked table of contents
+  {{runs}}                every receipt as a table, then the chapters that have none
   {{answers}}             source/answers/<slug>.md for every page, in book order
   {{ch:slug}} {{Ch:slug}} "chapter 12" / "Chapter 12" (or appendix/title), linked
   {{title:slug}}          linked title
@@ -141,6 +142,22 @@ def contents(pages: list[Page]) -> str:
     return "\n".join(lines).strip()
 
 
+def runs_table(pages: list[Page], receipts: dict[str, dict]) -> str:
+    """What was run and what was not, taken from the receipts so it cannot drift from them."""
+    lines, without = ["| Run | Where it is used | Date | Machine | Time |", "|---|---|---|---|---|"], []
+    for page in pages:
+        mine = [r for r in receipts.values() if r["page"] == page.slug]
+        for r in mine:
+            seconds = r.get("budget", {}).get("wall_s")
+            lines.append(f"| {r['title']} | [{page.name}](#{page.anchor}) | {r['date']} | {r.get('hardware', {}).get('device', '')} | "
+                         f"{duration(seconds) if seconds is not None else ''} |")
+        if page.kind == "chapter" and not mine:
+            without.append(f"- [{page.heading}](#{page.anchor})")
+    if without:
+        lines += ["", "These chapters have no run behind them in this edition:", "", *without]
+    return "\n".join(lines)
+
+
 def _expand(pages: list[Page], receipts: dict[str, dict]) -> None:
     by_slug = {page.slug: page for page in pages}
 
@@ -149,6 +166,8 @@ def _expand(pages: list[Page], receipts: dict[str, dict]) -> None:
         try:
             if match[1] == "contents":
                 return contents(pages)
+            if match[1] == "runs":
+                return runs_table(pages, receipts)
             if match[1] == "answers":
                 files = [ROOT / f"source/answers/{page.slug}.md" for page in pages]
                 return "\n\n".join(MACRO.sub(lambda m: replace(m, "answers"), f.read_text().strip()) for f in files if f.exists())

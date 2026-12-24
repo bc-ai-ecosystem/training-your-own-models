@@ -1,0 +1,102 @@
+{
+ "id": "pressure-local-network",
+ "title": "A network that cannot see far enough",
+ "page": "fluid-solver",
+ "question": "Can a small convolutional network find the pressure in a sealed box?",
+ "date": "2026-12-24",
+ "command": "python examples/fluid-solver/local_network.py --output runs/local",
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "numpy": "2.5.4"
+ },
+ "seeds": [
+  7
+ ],
+ "budget": {
+  "wall_s": 157.868
+ },
+ "metrics": [
+  {
+   "key": "parameters",
+   "label": "Trained parameters",
+   "value": 7809
+  },
+  {
+   "key": "loss_first",
+   "label": "Training loss, first update",
+   "value": 0.8822029829025269,
+   "split": "train",
+   "digits": 3
+  },
+  {
+   "key": "loss_last",
+   "label": "Training loss, last update",
+   "value": 0.2331814020872116,
+   "split": "train",
+   "digits": 3
+  },
+  {
+   "key": "error_noise",
+   "label": "Pressure error",
+   "value": 0.721179593579332,
+   "split": "new noise",
+   "digits": 2
+  },
+  {
+   "key": "left_noise",
+   "label": "Leftover source",
+   "value": 0.8400627250243955,
+   "split": "new noise",
+   "digits": 2
+  },
+  {
+   "key": "error_blobs",
+   "label": "Pressure error",
+   "value": 0.5696640244555748,
+   "split": "smooth blobs",
+   "digits": 2
+  },
+  {
+   "key": "left_blobs",
+   "label": "Leftover source",
+   "value": 2.6736512434941337,
+   "split": "smooth blobs",
+   "digits": 2
+  },
+  {
+   "key": "far",
+   "label": "Change predicted at the far corner after a push at the near one",
+   "value": 0.0,
+   "digits": 1
+  },
+  {
+   "key": "far_true",
+   "label": "True change there, against another far corner",
+   "value": "1.7e-04",
+   "detail": true
+  },
+  {
+   "key": "silence",
+   "label": "Pressure invented when nothing is pushed, share of a normal field",
+   "value": 0.17900037717231576,
+   "digits": 3
+  }
+ ],
+ "result": "No. On new smooth sources the pressure is 0.57 off and leaves 2.67 times the source behind, where doing nothing leaves 1.",
+ "baseline": "No pressure at all, which scores 1 on both measures.",
+ "limits": [
+  "One seed, one size of network, 600 updates. A network that sees the whole box was not tried.",
+  "Other programs kept the computer busy, so read the time as an upper bound."
+ ],
+ "failure": {
+  "what": "The training loss fell, so the network was learning something.",
+  "observed": "A push at one end changed its prediction in the far corner by exactly 0.0. With no push at all it still invented a pressure.",
+  "lesson": "Ask questions with known answers before you train longer."
+ },
+ "curve": "pressure-local-network"
+}

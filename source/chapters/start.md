@@ -4,62 +4,64 @@
 Vibe Authored by Dr.Puma
 
 <a id="a-project-first-handbook-for-practical-local-training-and-architecture"></a>
-## A project first handbook for practical local training and architecture
-
-Original edition dated 2 October 2026; the fluid project added 12 October 2026. The first 40 chapters retain their original verification scope. The fluid project records a separate measured CUDA fluid-model experiment.
-
 <a id="what-this-book-will-help-you-do"></a>
 ## What this book will help you do
 
-You can build useful machine learning systems on one consumer NVIDIA RTX GPU with 24 GB of video memory. You can train small models from random initial weights, adapt pretrained language and diffusion models, learn embeddings for search, and build narrowly focused classifiers and segmenters. The useful first question is what you want the system to do. The model and training method follow from that decision.
+You have one good graphics card and something you would like a computer to do. This book takes you from a model with three parameters, trained in a second, to language, vision, speech, sound, image and physics models trained on that card.
 
-This book starts before the usual tutorial starts. It explains what a parameter is, what a tensor contains, how examples become a loss, why a gradient changes a model, how to choose training material, and what would count as evidence that training worked. You do not need prior knowledge of neural architecture. You will need to become comfortable editing a text file, running a command, and inspecting output. The early chapters teach those habits in small steps.
+You need to be comfortable editing a text file and typing a command. You do not need to know what a neural network is. By the end you should be able to say what your model was given, what it was asked to predict, what changed during training, and why you believe it got better.
 
-The practical language-model full-training examples remain at one billion parameters or below, usually far below. Language models from one to three billion parameters are an advanced planning envelope, not a promise that ordinary full-parameter training will fit or that pretraining them is a sensible first project. Image and audio pipelines may contain a trainable backbone plus separate frozen encoders or decoders; their complete component and memory inventory is stated explicitly rather than hidden behind a backbone size label. A small randomly initialized model and a pretrained model of the same size begin with very different capabilities. Fitting either model in memory does not make their training budgets equivalent.
-
-The recurring goal is to turn a specified input into a desired output. That includes generating language, returning a structured tool call, mapping a question and documents to relevant passages, turning noise and a condition into an image or audio clip, assigning a class to a record, or labeling pixels. The book also explains when the proposed mapping cannot be learned reliably: the input may omit necessary information, the target may be inconsistent, the examples may not represent future cases, or the desired answer may change after training.
-
-The companion contains complete files rather than expecting you to reconstruct a project from fragments printed across pages. Read the explanation first, inspect the corresponding file, then run the smallest check. Code in a PDF is useful for understanding; the companion files are the authoritative copy for execution.
+You will train small models from random weights and adapt larger ones that somebody else pretrained. The language models here have under a billion parameters, usually far under. You will also meet the cases where training is the wrong tool: when a formula, a search or a rule does the job, or when the answer is not in the input at all.
 
 <a id="the-most-important-distinction"></a>
-## The most important distinction
+## Three questions, never one
 
-Three questions must be answered separately:
+> **Principle.** Whether a model fits, whether it trains in the time you have, and whether it can learn the job are three separate questions.
+>
+> **Use it when** someone says a model "runs on 24 GB", including you. **It misleads when** you stop after the first yes.
 
-- Can the model and the selected training procedure fit in available memory?
-- Can the computer process enough examples within your time, storage, and power budget?
-- Can those examples teach the behavior you will actually evaluate?
+- **Fit.** Do the model and everything training keeps beside it fit in the card's memory?
+- **Throughput.** Can the machine get through enough examples in the time, disk and electricity you have?
+- **Signal.** Do those examples contain what the model needs to learn the behavior you will test?
 
-A positive answer to one does not answer the others. Loading three billion four-bit weights says little about the memory required to update three billion parameters. A completed training job says little about whether the dataset contained the right signal. A lower training loss says little about whether a model works on genuinely new examples.
-
-The most productive beginner progresses through experiments that separate these questions. First make a tiny pipeline work. Then establish a trustworthy comparison. Only then increase model capacity, data, context length, image resolution, or duration.
+Loading three billion compressed weights says little about training them. A finished run says little about whether the data held the answer. A falling loss says little about new cases. Most disappointing projects got a yes to one question and assumed the other two.
 
 <a id="how-to-read-the-book"></a>
 ## How to read the book
 
-Start with the three-parameter classifier and run it before trying to understand every term. The projects then move through sensor prediction, image classification, masks, a tiny language model, embeddings, pretrained language adaptation, decision models, image generation, and sound generation. Theory appears when a project needs it, and later projects revisit it in greater depth. The concluding architecture studies explain larger families without presenting them as one-card training recipes.
+Each chapter asks a question, states the principle that answers it, works a small example you can check by hand, and then runs a project. Read in order if you are new. The first part, *How learning works*, is what everything after it stands on.
 
-For image or audio work, the common foundations still matter. The diffusion chapters introduce the different representation and prediction objective; a next-token training recipe does not become a diffusion recipe by changing the input file extension.
+After that you can choose:
 
-For an arbitrary input-to-output problem, start with the task specification and focused machine-learning chapters. A classifier, a regression model, a retrieval system, or a deterministic parser may solve the job more directly than an LLM. The fact that a language model can emit your desired output format does not establish that it is the right model.
+| You want to | Read the first part, then |
+|---|---|
+| Sort, count or outline things in photos | {{ch:image-classifier}}, {{ch:spatial-outputs}} |
+| Understand language models from the inside | {{ch:sequence-models}} to {{ch:memory-and-compute}} |
+| Change how an existing language model behaves | {{ch:memory-and-compute}}, then {{ch:reading-a-model}} to {{ch:preferences-and-distillation}} |
+| Search your own documents, or route decisions | {{ch:retrieval}}, {{ch:decisions}} |
+| Work with speech, sound or pictures | {{ch:speech}} to {{ch:image-adapter}} |
+| Predict how something moves or changes over time | {{ch:dynamics-and-rollouts}}, {{ch:fluid-solver}} |
+| Teach a group for a day | {{ch:first-model}}, {{ch:parameters-and-networks}}, {{ch:task-design}}, {{ch:data}}, {{ch:evaluation}}, with the browser labs |
 
-The practical projects are followed by an advanced study of larger architecture families. Those systems exceed the one-card training scope; their purpose here is to explain design choices you can now understand.
+If you already run models at home, your instincts about memory come from using them, not training them. Read {{ch:memory-and-compute}} early.
 
-For a reader who already runs local inference, pay particular attention to training-state memory, loss masking, leakage, optimizer steps, and export equivalence. Those are common places where intuition from inference becomes misleading.
+Before each exercise, write down what you expect. Being wrong on paper is the fastest way to learn in this book.
 
 <a id="evidence-and-execution-labels"></a>
-## Evidence and execution labels
+## What the evidence means
 
-This edition distinguishes four kinds of material. A documented capability is supported by an official model card, implementation, paper, or library reference. A worked calculation is arithmetic under stated assumptions. A starting configuration is a proposed experiment, not a benchmark. A measured result is explicitly tied to the environment where it was observed.
+A box marked **Run receipt** reports something that was run on a real machine for this edition: the command, the hardware, the time, the peak memory, the result, and one thing that went wrong. The web edition shows the learning curve. Every other number is arithmetic you can check, or comes from a source listed in [Works cited](#works-cited).
 
-Dependency-free companion examples are executable without a GPU. The validation appendix records which checks were actually run. The GPU recipes in the first edition were not trained on the reader's RTX card while preparing the original edition, and no wall-clock or peak-memory estimate should be read as a measurement from that card. Exact GPU model, display use, driver, package build, attention implementation, sequence lengths, and optimizer behavior can change the outcome.
+{{Ch:verification}} lists all the runs, and the chapters that have none. The runs are small on purpose. They show that a method works and what to look for. They do not promise you the same speed or the same scores.
 
-Software and model repositories evolve. The reference recipes use named versions or describe how to capture an immutable revision. A floating main branch and a mutable model name are not sufficient to reproduce a result. Use the environment ledger, archive the actual resolved revision, and keep a separate environment for each project family.
+Names of current models and versions go out of date fastest, so they carry a date.
 
 <a id="your-first-success-criterion"></a>
-## Your first success criterion
+## Your first success
 
-Your first success is not a model that seems impressive. It is a training run you can explain: what it was given, what it was asked to predict, which values were changed, what the loss meant, how the comparison was made, and where the resulting files are. When you can answer those questions, you have a foundation on which better models can be built.
+It will not be an impressive model. It will be a run you can explain: what went in, what was predicted, which numbers moved, what the loss meant, what you compared it with, and where the files are. Turn to {{ch:first-model}} and have it in ten minutes.
+
+This is the second edition. The first edition, from October 2026, had many projects that had never been run. It stays available on the downloads page. This one reorders the book around its principles and runs what it teaches. Two sibling books go further where this one stops: [Dataset Production](https://mrscripty.github.io/dataset-production/book/) on making the data, and [Practical Data Analysis](https://mrscripty.github.io/practical-data-analysis/) on reading the numbers.
 
 <a id="book-contents"></a>
 ## Book contents

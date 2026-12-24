@@ -1,0 +1,217 @@
+{
+ "id": "conserved-but-wrong",
+ "title": "Keeping the total is not keeping the shape",
+ "page": "dynamics-and-rollouts",
+ "question": "Does a rule that keeps the total amount of dye also keep the forecast right?",
+ "date": "2026-12-24",
+ "command": "python examples/dynamics/conserve.py --final-test --output runs/conserve",
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "numpy": "2.5.4"
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "budget": {
+  "wall_s": 29.697
+ },
+ "metrics": [
+  {
+   "key": "quarter_total",
+   "label": "128 moves of 0.25 cell: total dye, started at 3",
+   "value": 3.0,
+   "split": "exact arithmetic",
+   "digits": 6
+  },
+  {
+   "key": "quarter_peak",
+   "label": "128 moves of 0.25 cell: highest cell, started at 1",
+   "value": 0.2403151375574929,
+   "split": "exact arithmetic",
+   "digits": 2
+  },
+  {
+   "key": "half_total",
+   "label": "64 moves of 0.5 cell: total dye, started at 3",
+   "value": 3.0,
+   "split": "exact arithmetic",
+   "digits": 6
+  },
+  {
+   "key": "half_peak",
+   "label": "64 moves of 0.5 cell: highest cell, started at 1",
+   "value": 0.2920192458652361,
+   "split": "exact arithmetic",
+   "digits": 2
+  },
+  {
+   "key": "whole_total",
+   "label": "32 moves of 1.0 cell: total dye, started at 3",
+   "value": 3.0,
+   "split": "exact arithmetic",
+   "digits": 6
+  },
+  {
+   "key": "whole_peak",
+   "label": "32 moves of 1.0 cell: highest cell, started at 1",
+   "value": 1.0,
+   "split": "exact arithmetic",
+   "digits": 2
+  },
+  {
+   "key": "plain_first",
+   "label": "No rule about the total: total off after 1 step",
+   "value": 0.011082499520853162,
+   "split": "test",
+   "unit": "%",
+   "digits": 3
+  },
+  {
+   "key": "plain_last",
+   "label": "No rule about the total: total off after 400 steps",
+   "value": 3.445919632911682,
+   "split": "test",
+   "unit": "%",
+   "digits": 3
+  },
+  {
+   "key": "plain_early",
+   "label": "No rule about the total: ripple error after 100 steps",
+   "value": 0.2779282561578049,
+   "split": "test",
+   "digits": 2
+  },
+  {
+   "key": "plain_late",
+   "label": "No rule about the total: ripple error after 400 steps",
+   "value": 1.1625189300049381,
+   "split": "test",
+   "digits": 1
+  },
+  {
+   "key": "plain_ends",
+   "label": "No rule about the total: ripple error after 400 steps, each seed",
+   "value": "1.3, 1.1, 1.1, 1.1",
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "plain_energy",
+   "label": "No rule about the total: ripple energy after 400 steps, share of the truth",
+   "value": 1.3599491253089038,
+   "split": "test",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "soft_first",
+   "label": "Penalty for changing the total: total off after 1 step",
+   "value": 0.005488757626153529,
+   "split": "test",
+   "unit": "%",
+   "digits": 3
+  },
+  {
+   "key": "soft_last",
+   "label": "Penalty for changing the total: total off after 400 steps",
+   "value": 6.497756719589233,
+   "split": "test",
+   "unit": "%",
+   "digits": 3
+  },
+  {
+   "key": "soft_early",
+   "label": "Penalty for changing the total: ripple error after 100 steps",
+   "value": 0.6097371364439592,
+   "split": "test",
+   "digits": 2
+  },
+  {
+   "key": "soft_late",
+   "label": "Penalty for changing the total: ripple error after 400 steps",
+   "value": 1.661002121404766,
+   "split": "test",
+   "digits": 1
+  },
+  {
+   "key": "soft_ends",
+   "label": "Penalty for changing the total: ripple error after 400 steps, each seed",
+   "value": "1.1, 1.5, 1.4, 2.6",
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "soft_energy",
+   "label": "Penalty for changing the total: ripple energy after 400 steps, share of the truth",
+   "value": 3.0807431578153155,
+   "split": "test",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "hard_first",
+   "label": "Moves dye between neighbours only: total off after 1 step",
+   "value": 1.321897912021086e-06,
+   "split": "test",
+   "unit": "%",
+   "digits": 3
+  },
+  {
+   "key": "hard_last",
+   "label": "Moves dye between neighbours only: total off after 400 steps",
+   "value": 2.7888557383448642e-06,
+   "split": "test",
+   "unit": "%",
+   "digits": 3
+  },
+  {
+   "key": "hard_early",
+   "label": "Moves dye between neighbours only: ripple error after 100 steps",
+   "value": 0.29227265789317086,
+   "split": "test",
+   "digits": 2
+  },
+  {
+   "key": "hard_late",
+   "label": "Moves dye between neighbours only: ripple error after 400 steps",
+   "value": 5.600226171235639,
+   "split": "test",
+   "digits": 1
+  },
+  {
+   "key": "hard_ends",
+   "label": "Moves dye between neighbours only: ripple error after 400 steps, each seed",
+   "value": "7.7, 1.2, 2.8, 10.7",
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "hard_energy",
+   "label": "Moves dye between neighbours only: ripple energy after 400 steps, share of the truth",
+   "value": 64.47335376780039,
+   "split": "test",
+   "digits": 1,
+   "detail": true
+  }
+ ],
+ "result": "Moving dye only between neighbours keeps the total exactly. Its ripples are no better after 100 steps (0.29 against 0.28) and worse after 400 (5.6 against 1.2).",
+ "baseline": "The same network with no rule about the total.",
+ "limits": [
+  "Four seeds, 200 test waves. The errors at 400 steps differ a lot between seeds: see the full record.",
+  "One penalty strength was reported. In development a ten times stronger one was worse still.",
+  "The averaging rule is exact arithmetic with no training."
+ ],
+ "failure": {
+  "what": "A penalty for changing the total worked for one step.",
+  "observed": "It halved the drift of a single step. After 400 steps the total was off by 6.498%, against 3.446% with no rule.",
+  "lesson": "A penalty acts on what training sees. Training saw single steps."
+ }
+}

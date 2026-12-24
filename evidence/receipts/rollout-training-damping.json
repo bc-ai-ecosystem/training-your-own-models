@@ -1,0 +1,215 @@
+{
+ "id": "rollout-training-damping",
+ "title": "Training on its own predictions can win by going flat",
+ "page": "dynamics-and-rollouts",
+ "question": "When a network cannot know the speed of the wave, does training it on its own predictions help?",
+ "date": "2026-12-24",
+ "command": "python examples/dynamics/rollout_training.py --final-test --output runs/rollout-training",
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "numpy": "2.5.4"
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "budget": {
+  "wall_s": 384.028
+ },
+ "metrics": [
+  {
+   "key": "flat_error",
+   "label": "A flat line: error",
+   "value": 1.0,
+   "split": "test",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "truth_error",
+   "label": "Trained on true inputs, speed hidden: error",
+   "value": 1.2812577165730663,
+   "split": "test",
+   "digits": 2
+  },
+  {
+   "key": "truth_error_range",
+   "label": "Trained on true inputs, speed hidden: error, smallest to largest seed",
+   "value": "1.26 to 1.30",
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "truth_energy",
+   "label": "Trained on true inputs, speed hidden: energy",
+   "value": 0.7700385932488374,
+   "split": "test",
+   "digits": 2
+  },
+  {
+   "key": "truth_energy_range",
+   "label": "Trained on true inputs, speed hidden: energy, smallest to largest seed",
+   "value": "0.71 to 0.83",
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "truth_direction",
+   "label": "Trained on true inputs, speed hidden: direction",
+   "value": -0.024061511750523835,
+   "split": "test",
+   "digits": 2
+  },
+  {
+   "key": "truth_direction_range",
+   "label": "Trained on true inputs, speed hidden: direction, smallest to largest seed",
+   "value": "-0.03 to -0.02",
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "own_error",
+   "label": "Trained on its own predictions, speed hidden: error",
+   "value": 1.0322831547540183,
+   "split": "test",
+   "digits": 2
+  },
+  {
+   "key": "own_error_range",
+   "label": "Trained on its own predictions, speed hidden: error, smallest to largest seed",
+   "value": "1.03 to 1.04",
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "own_energy",
+   "label": "Trained on its own predictions, speed hidden: energy",
+   "value": 0.0840917479210718,
+   "split": "test",
+   "digits": 2
+  },
+  {
+   "key": "own_energy_range",
+   "label": "Trained on its own predictions, speed hidden: energy, smallest to largest seed",
+   "value": "0.07 to 0.10",
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "own_direction",
+   "label": "Trained on its own predictions, speed hidden: direction",
+   "value": 0.005203054598309093,
+   "split": "test",
+   "digits": 2
+  },
+  {
+   "key": "own_direction_range",
+   "label": "Trained on its own predictions, speed hidden: direction, smallest to largest seed",
+   "value": "0.00 to 0.01",
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "truth_told_error",
+   "label": "Trained on true inputs, told the speed: error",
+   "value": 0.5571539238002375,
+   "split": "test",
+   "digits": 2
+  },
+  {
+   "key": "truth_told_error_range",
+   "label": "Trained on true inputs, told the speed: error, smallest to largest seed",
+   "value": "0.55 to 0.58",
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "truth_told_energy",
+   "label": "Trained on true inputs, told the speed: energy",
+   "value": 1.152508278775587,
+   "split": "test",
+   "digits": 2
+  },
+  {
+   "key": "truth_told_energy_range",
+   "label": "Trained on true inputs, told the speed: energy, smallest to largest seed",
+   "value": "1.12 to 1.18",
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "truth_told_direction",
+   "label": "Trained on true inputs, told the speed: direction",
+   "value": 0.8329871055151283,
+   "split": "test",
+   "digits": 2
+  },
+  {
+   "key": "truth_told_direction_range",
+   "label": "Trained on true inputs, told the speed: direction, smallest to largest seed",
+   "value": "0.82 to 0.84",
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "own_told_error",
+   "label": "Trained on its own predictions, told the speed: error",
+   "value": 0.5035454541922039,
+   "split": "test",
+   "digits": 2
+  },
+  {
+   "key": "own_told_error_range",
+   "label": "Trained on its own predictions, told the speed: error, smallest to largest seed",
+   "value": "0.42 to 0.62",
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "own_told_energy",
+   "label": "Trained on its own predictions, told the speed: energy",
+   "value": 0.8673669919040242,
+   "split": "test",
+   "digits": 2
+  },
+  {
+   "key": "own_told_energy_range",
+   "label": "Trained on its own predictions, told the speed: energy, smallest to largest seed",
+   "value": "0.83 to 0.91",
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "own_told_direction",
+   "label": "Trained on its own predictions, told the speed: direction",
+   "value": 0.8521754780519759,
+   "split": "test",
+   "digits": 2
+  },
+  {
+   "key": "own_told_direction_range",
+   "label": "Trained on its own predictions, told the speed: direction, smallest to largest seed",
+   "value": "0.78 to 0.90",
+   "split": "test",
+   "detail": true
+  }
+ ],
+ "result": "With the speed hidden, training on its own predictions lowers the error from 1.28 to 1.03 by removing the wave: 0.08 of the energy is left. Being told the speed helps far more.",
+ "baseline": "The same network trained on true inputs, with the same updates, model calls, waves and targets. A flat line scores error 1, energy 0.",
+ "limits": [
+  "Three seeds, 200 test waves, 32 steps, which is twice the length used in training.",
+  "The hidden speed is a clean cause of the damping. Other systems can damp for other reasons, such as a network that is too small."
+ ],
+ "failure": {
+  "what": "Training on its own predictions had the lower error in all three seeds.",
+  "observed": "Its waves kept 0.08 of the true energy, and their direction was 0.01, which is no better than chance.",
+  "lesson": "Report size and direction beside the error."
+ },
+ "curve": "rollout-training-damping"
+}

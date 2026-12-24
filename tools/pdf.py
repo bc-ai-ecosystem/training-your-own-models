@@ -58,6 +58,8 @@ def document(pages: list[book.Page], homes: dict[str, str], numbers: dict[str, i
                 node.extract()
         for link in soup.find_all("a", href=True):  # one document: every internal link is a plain fragment
             link["href"] = re.sub(r"^[a-z0-9-]+\.html#", "#", link["href"])
+            if link["href"].startswith("../"):  # a download or a page that only the site has
+                link["href"] = BROWSER + link["href"][3:]
         for picture in soup.find_all("img"):
             picture["src"] = image(picture["src"].removeprefix("../"))
             picture.attrs.pop("loading", None)

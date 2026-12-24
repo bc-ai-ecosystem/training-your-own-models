@@ -1,0 +1,241 @@
+{
+ "id": "xor-network",
+ "title": "Nine models on the XOR labels",
+ "page": "parameters-and-networks",
+ "date": "2026-12-24",
+ "question": "What has to change for the XOR rule to be learned: more units, a bend, a different start, or a better input?",
+ "command": "python examples/foundations/xor_network.py --out runs/xor",
+ "result": "The straight line stays at 0.360. With x1*x2 as a third input it reaches 0.990 from every start. Networks need a bend and a random start, and more units succeed more often: 8, 16 and 19 of 20 starts with 4, 8 and 16 units.",
+ "metrics": [
+  {
+   "key": "line_median",
+   "label": "Straight line, 3 parameters: median accuracy",
+   "value": 0.36000001430511475,
+   "split": "validation"
+  },
+  {
+   "key": "line_worst",
+   "label": "Straight line, 3 parameters: worst start",
+   "value": 0.36000001430511475,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "line_solved",
+   "label": "Straight line, 3 parameters: starts reaching 95%",
+   "value": 0,
+   "split": "validation",
+   "unit": "of 20",
+   "detail": true
+  },
+  {
+   "key": "product_median",
+   "label": "Straight line given x1*x2 as a third input: median accuracy",
+   "value": 0.9900000095367432,
+   "split": "validation"
+  },
+  {
+   "key": "product_worst",
+   "label": "Straight line given x1*x2 as a third input: worst start",
+   "value": 0.9900000095367432,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "product_solved",
+   "label": "Straight line given x1*x2 as a third input: starts reaching 95%",
+   "value": 20,
+   "split": "validation",
+   "unit": "of 20"
+  },
+  {
+   "key": "no_relu_median",
+   "label": "8 hidden units, no nonlinearity: median accuracy",
+   "value": 0.36000001430511475,
+   "split": "validation"
+  },
+  {
+   "key": "no_relu_worst",
+   "label": "8 hidden units, no nonlinearity: worst start",
+   "value": 0.36000001430511475,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "no_relu_solved",
+   "label": "8 hidden units, no nonlinearity: starts reaching 95%",
+   "value": 0,
+   "split": "validation",
+   "unit": "of 20",
+   "detail": true
+  },
+  {
+   "key": "zeros_median",
+   "label": "8 hidden units, every weight starts at 0: median accuracy",
+   "value": 0.4699999988079071,
+   "split": "validation"
+  },
+  {
+   "key": "zeros_worst",
+   "label": "8 hidden units, every weight starts at 0: worst start",
+   "value": 0.4699999988079071,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "zeros_solved",
+   "label": "8 hidden units, every weight starts at 0: starts reaching 95%",
+   "value": 0,
+   "split": "validation",
+   "unit": "of 20",
+   "detail": true
+  },
+  {
+   "key": "same_median",
+   "label": "8 hidden units, every weight starts at 0.5: median accuracy",
+   "value": 0.6399999856948853,
+   "split": "validation"
+  },
+  {
+   "key": "same_worst",
+   "label": "8 hidden units, every weight starts at 0.5: worst start",
+   "value": 0.6399999856948853,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "same_solved",
+   "label": "8 hidden units, every weight starts at 0.5: starts reaching 95%",
+   "value": 0,
+   "split": "validation",
+   "unit": "of 20",
+   "detail": true
+  },
+  {
+   "key": "relu_2_median",
+   "label": "2 hidden units, random start: median accuracy",
+   "value": 0.6499999761581421,
+   "split": "validation"
+  },
+  {
+   "key": "relu_2_worst",
+   "label": "2 hidden units, random start: worst start",
+   "value": 0.36000001430511475,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "relu_2_solved",
+   "label": "2 hidden units, random start: starts reaching 95%",
+   "value": 0,
+   "split": "validation",
+   "unit": "of 20"
+  },
+  {
+   "key": "relu_4_median",
+   "label": "4 hidden units, random start: median accuracy",
+   "value": 0.8100000023841858,
+   "split": "validation"
+  },
+  {
+   "key": "relu_4_worst",
+   "label": "4 hidden units, random start: worst start",
+   "value": 0.36000001430511475,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "relu_4_solved",
+   "label": "4 hidden units, random start: starts reaching 95%",
+   "value": 8,
+   "split": "validation",
+   "unit": "of 20"
+  },
+  {
+   "key": "relu_8_median",
+   "label": "8 hidden units, random start: median accuracy",
+   "value": 0.9700000286102295,
+   "split": "validation"
+  },
+  {
+   "key": "relu_8_worst",
+   "label": "8 hidden units, random start: worst start",
+   "value": 0.800000011920929,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "relu_8_solved",
+   "label": "8 hidden units, random start: starts reaching 95%",
+   "value": 16,
+   "split": "validation",
+   "unit": "of 20"
+  },
+  {
+   "key": "relu_16_median",
+   "label": "16 hidden units, random start: median accuracy",
+   "value": 0.9700000286102295,
+   "split": "validation"
+  },
+  {
+   "key": "relu_16_worst",
+   "label": "16 hidden units, random start: worst start",
+   "value": 0.8100000023841858,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "relu_16_solved",
+   "label": "16 hidden units, random start: starts reaching 95%",
+   "value": 19,
+   "split": "validation",
+   "unit": "of 20"
+  }
+ ],
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "numpy": "2.5.4"
+ },
+ "budget": {
+  "wall_s": 238.16
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19
+ ],
+ "limits": [
+  "Synthetic data made by a rule we wrote. It says nothing about performance on a real problem.",
+  "20 random starts, one training sample, one learning rate for every model.",
+  "Another learning rate or optimizer would change how many starts succeed."
+ ],
+ "baseline": "The straight line from the previous chapter, 0.360.",
+ "failure": {
+  "what": "Four hidden units can solve this exactly with weights chosen by hand.",
+  "observed": "Training found such weights from only 8 of 20 starts, and from none with two units.",
+  "lesson": "That a network can express an answer does not mean training will find it."
+ },
+ "curve": "xor-network"
+}

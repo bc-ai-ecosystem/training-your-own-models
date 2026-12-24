@@ -1,12 +1,19 @@
 # Your first trained model
 
-Python standard library only, Python 3.10+. From this directory:
+Three parameters, learned by a loop you can read in one sitting. Python 3.10 or newer and nothing else. Run from the companion's top folder:
 
 ```bash
-python train.py --output run
-python predict.py run/model.json 0.8 -0.4
+python examples/first-model/train.py --output runs/first
+python examples/first-model/predict.py runs/first/model.json 0.8 -0.4
+python examples/first-model/evaluate.py runs/first          # the test set; works once per model
+python examples/first-model/train.py --labels xor --output runs/first-xor
+python -m unittest discover -s examples/first-model
 ```
 
-The two-feature classifier learns three parameters from 200 synthetic training examples, checks separate validation examples, writes a JSON artifact, reloads it and evaluates a fixed final test set. The default executed result was validation loss 0.1342458695, validation accuracy 0.96, test accuracy 0.985. These are toy-data results only.
+Expected: validation loss falls from 0.693 to about 0.134 on the default labels. With `--labels xor` it does not fall, and the run finishes normally and says so. No straight line fits that rule; `examples/foundations/xor_network.py` does.
 
-Use a new output directory for a new experiment. `--steps` controls full-batch updates and `--learning-rate` controls update scale. The saved feature order is x1 then x2. The standard-library implementation intentionally has no GPU backend. It is a complete CPU inference path for a problem this small.
+| File | Does |
+|---|---|
+| `train.py` | Makes the data, trains, saves `model.json`, `metrics.json` and `receipt.json` |
+| `predict.py` | Loads a saved model and predicts one input |
+| `evaluate.py` | Scores a finished model on the test set, once |

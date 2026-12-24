@@ -1,0 +1,96 @@
+{
+ "id": "sensor-regression",
+ "title": "Hours remaining from the same readings",
+ "page": "sensor-project",
+ "date": "2026-12-24",
+ "question": "How far off is a predicted number of hours?",
+ "command": "python examples/tiny-ml/train_tabular.py --task regression --out runs/regression",
+ "result": "On the test machines the chosen model was 15.5 hours off on average.",
+ "metrics": [
+  {
+   "key": "val_constant",
+   "label": "Constant: mean absolute error, hours",
+   "value": 43.32665271880883,
+   "split": "validation",
+   "digits": 2
+  },
+  {
+   "key": "val_ridge",
+   "label": "Ridge: mean absolute error, hours",
+   "value": 17.56630087305847,
+   "split": "validation",
+   "digits": 2
+  },
+  {
+   "key": "val_boosting",
+   "label": "Boosting: mean absolute error, hours",
+   "value": 17.75654622996724,
+   "split": "validation",
+   "digits": 2
+  },
+  {
+   "key": "test_mae",
+   "label": "Mean absolute error, final test",
+   "value": 15.506090224002158,
+   "split": "test",
+   "unit": "hours",
+   "digits": 1
+  },
+  {
+   "key": "test_rmse",
+   "label": "Root mean squared error",
+   "value": 20.190174348145437,
+   "split": "test",
+   "unit": "hours",
+   "digits": 1
+  },
+  {
+   "key": "test_r2",
+   "label": "R²",
+   "value": 0.8702866462592777,
+   "split": "test"
+  },
+  {
+   "key": "old_ridge",
+   "label": "Ridge under scikit-learn 1.7.2",
+   "value": 17.56630087305847,
+   "split": "validation",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "old_boosting",
+   "label": "Boosting under scikit-learn 1.7.2",
+   "value": 17.489280198439047,
+   "split": "validation",
+   "digits": 2,
+   "detail": true
+  }
+ ],
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "scikit-learn": "1.10.0",
+  "numpy": "2.5.4"
+ },
+ "budget": {
+  "wall_s": 1.73
+ },
+ "seeds": [
+  42
+ ],
+ "limits": [
+  "Synthetic data made by a rule we wrote. It says nothing about performance on a real problem.",
+  "One seed and one split.",
+  "The scikit-learn 1.7.2 values come from a second run in another environment."
+ ],
+ "baseline": "Always answering the training average: 43.33 hours on validation.",
+ "failure": {
+  "what": "The same script, data and seed picked a different winner under scikit-learn 1.7.2.",
+  "observed": "There boosting reached 17.49 validation hours against 17.57 for ridge. Under the version used here it reached 17.76.",
+  "lesson": "A gap that a library update can reverse is not a result."
+ }
+}

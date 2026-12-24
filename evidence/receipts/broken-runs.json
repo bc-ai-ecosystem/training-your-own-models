@@ -1,0 +1,277 @@
+{
+ "id": "broken-runs",
+ "title": "Six quiet mistakes and the test that finds each",
+ "page": "diagnosis",
+ "question": "Do six common mistakes show in the score, and does one test per boundary find each of them?",
+ "date": "2026-12-24",
+ "command": "python examples/evidence/broken_runs.py --out runs/broken-runs",
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "numpy": "2.5.4"
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "budget": {
+  "wall_s": 23.779
+ },
+ "metrics": [
+  {
+   "key": "healthy_reported",
+   "label": "Nothing wrong: accuracy the trainer reports",
+   "value": 0.9465000033378601,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "healthy_train_loss",
+   "label": "Nothing wrong: training loss at the end",
+   "value": 0.07659976286813618,
+   "split": "train",
+   "detail": true
+  },
+  {
+   "key": "healthy_in_use",
+   "label": "Nothing wrong: accuracy in use",
+   "value": 0.9442999958992004,
+   "split": "fresh data"
+  },
+  {
+   "key": "healthy_labels_agree",
+   "label": "labels_agree on this run",
+   "value": 1.0,
+   "split": "test of one boundary",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "healthy_first_loss_ratio",
+   "label": "first_loss_ratio on this run",
+   "value": 1.0107025863006185,
+   "split": "test of one boundary",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "healthy_input_mismatch",
+   "label": "input_mismatch on this run",
+   "value": 0.0,
+   "split": "test of one boundary",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "healthy_unexplained_drop",
+   "label": "unexplained_drop on this run",
+   "value": 0.0,
+   "split": "test of one boundary",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "healthy_smallest_change",
+   "label": "smallest_change on this run",
+   "value": 1.109222376346588,
+   "split": "test of one boundary",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "healthy_gradient_ratio",
+   "label": "gradient_ratio on this run",
+   "value": 1.0000000682398604,
+   "split": "test of one boundary",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "shuffled_labels_reported",
+   "label": "Labels joined to the wrong rows: accuracy the trainer reports",
+   "value": 0.2437999963760376,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "shuffled_labels_train_loss",
+   "label": "Labels joined to the wrong rows: training loss at the end",
+   "value": 1.32562739610672,
+   "split": "train",
+   "detail": true
+  },
+  {
+   "key": "shuffled_labels_in_use",
+   "label": "Labels joined to the wrong rows: accuracy in use",
+   "value": 0.24400000274181366,
+   "split": "fresh data"
+  },
+  {
+   "key": "shuffled_labels_labels_agree",
+   "label": "labels_agree on this run",
+   "value": 0.2899999976158142,
+   "split": "test of one boundary",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "summed_loss_reported",
+   "label": "Loss summed over the batch, not averaged: accuracy the trainer reports",
+   "value": 0.2488999992609024,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "summed_loss_train_loss",
+   "label": "Loss summed over the batch, not averaged: training loss at the end",
+   "value": 117.67053489685058,
+   "split": "train",
+   "detail": true
+  },
+  {
+   "key": "summed_loss_in_use",
+   "label": "Loss summed over the batch, not averaged: accuracy in use",
+   "value": 0.2552000045776367,
+   "split": "fresh data"
+  },
+  {
+   "key": "summed_loss_first_loss_ratio",
+   "label": "first_loss_ratio on this run",
+   "value": 64.68496552323958,
+   "split": "test of one boundary",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "raw_inputs_at_use_reported",
+   "label": "Inputs scaled in training, not at prediction: accuracy the trainer reports",
+   "value": 0.9465000033378601,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "raw_inputs_at_use_train_loss",
+   "label": "Inputs scaled in training, not at prediction: training loss at the end",
+   "value": 0.07659976286813618,
+   "split": "train",
+   "detail": true
+  },
+  {
+   "key": "raw_inputs_at_use_in_use",
+   "label": "Inputs scaled in training, not at prediction: accuracy in use",
+   "value": 0.2528999984264374,
+   "split": "fresh data"
+  },
+  {
+   "key": "raw_inputs_at_use_input_mismatch",
+   "label": "input_mismatch on this run",
+   "value": 1526.1481201171875,
+   "split": "test of one boundary",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "leaked_column_reported",
+   "label": "A column written after the answer was known: accuracy the trainer reports",
+   "value": 1.0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "leaked_column_train_loss",
+   "label": "A column written after the answer was known: training loss at the end",
+   "value": 0.0022051200235728174,
+   "split": "train",
+   "detail": true
+  },
+  {
+   "key": "leaked_column_in_use",
+   "label": "A column written after the answer was known: accuracy in use",
+   "value": 0.28159999251365664,
+   "split": "fresh data"
+  },
+  {
+   "key": "leaked_column_unexplained_drop",
+   "label": "unexplained_drop on this run",
+   "value": 0.6361328125,
+   "split": "test of one boundary",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "layer_not_updated_reported",
+   "label": "Layer replaced after the optimizer was built: accuracy the trainer reports",
+   "value": 0.7424000024795532,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "layer_not_updated_train_loss",
+   "label": "Layer replaced after the optimizer was built: training loss at the end",
+   "value": 0.5182104858756066,
+   "split": "train",
+   "detail": true
+  },
+  {
+   "key": "layer_not_updated_in_use",
+   "label": "Layer replaced after the optimizer was built: accuracy in use",
+   "value": 0.7498999953269958,
+   "split": "fresh data"
+  },
+  {
+   "key": "layer_not_updated_smallest_change",
+   "label": "smallest_change on this run",
+   "value": 0.0,
+   "split": "test of one boundary",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "backward_loss_reported",
+   "label": "Loss.backward(loss) instead of loss.backward(): accuracy the trainer reports",
+   "value": 0.9543999910354615,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "backward_loss_train_loss",
+   "label": "Loss.backward(loss) instead of loss.backward(): training loss at the end",
+   "value": 0.14713978931307795,
+   "split": "train",
+   "detail": true
+  },
+  {
+   "key": "backward_loss_in_use",
+   "label": "Loss.backward(loss) instead of loss.backward(): accuracy in use",
+   "value": 0.9525999903678894,
+   "split": "fresh data"
+  },
+  {
+   "key": "backward_loss_gradient_ratio",
+   "label": "gradient_ratio on this run",
+   "value": 1.4158113259080276,
+   "split": "test of one boundary",
+   "digits": 2,
+   "detail": true
+  }
+ ],
+ "result": "No run crashed. The leaked column reported 1.000 and scored 0.282 in use. Each test rang for its own mistake only, on every seed.",
+ "baseline": "The same network and data without a mistake.",
+ "failure": {
+  "what": "The run with loss.backward(loss) reported 0.954.",
+  "observed": "The healthy run reported 0.947, so the score gave no hint of the wrong gradient.",
+  "lesson": "A score cannot prove that the training code is right."
+ },
+ "limits": [
+  "A small network on invented data with four classes, averaged over five seeds. How much a mistake costs depends on the task.",
+  "The runs use plain gradient descent with momentum. With AdamW the summed loss does little visible harm."
+ ],
+ "curve": "broken-runs"
+}

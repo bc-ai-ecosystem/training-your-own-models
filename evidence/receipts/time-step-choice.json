@@ -1,0 +1,250 @@
+{
+ "id": "time-step-choice",
+ "title": "Many small predictions or a few large ones",
+ "page": "dynamics-and-rollouts",
+ "question": "Is it better to cover 400 steps in many small predictions or a few large ones?",
+ "date": "2026-12-24",
+ "command": "python examples/dynamics/time_step.py --final-test --output runs/time-step",
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "numpy": "2.5.4"
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "budget": {
+  "wall_s": 33.292
+ },
+ "metrics": [
+  {
+   "key": "five_1_one",
+   "label": "Five numbers by least squares: one prediction",
+   "value": 0.0009207765365726968,
+   "split": "jumps of 1",
+   "unit": "%",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "five_1",
+   "label": "Five numbers by least squares: whole run",
+   "value": "0.5%",
+   "split": "400 jumps of 1"
+  },
+  {
+   "key": "state_1_one",
+   "label": "Network that predicts the next wave: one prediction",
+   "value": 1.6105569128444908,
+   "split": "jumps of 1",
+   "unit": "%",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "state_1",
+   "label": "Network that predicts the next wave: whole run",
+   "value": "226.7%",
+   "split": "400 jumps of 1"
+  },
+  {
+   "key": "change_1_one",
+   "label": "Network that predicts the change: one prediction",
+   "value": 0.07736096573634868,
+   "split": "jumps of 1",
+   "unit": "%",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "change_1",
+   "label": "Network that predicts the change: whole run",
+   "value": "29.5%",
+   "split": "400 jumps of 1"
+  },
+  {
+   "key": "growth_1",
+   "label": "Five numbers: strongest growth of any ripple per use (1 humps)",
+   "value": 0.9994998458315284,
+   "split": "jumps of 1",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "five_5_one",
+   "label": "Five numbers by least squares: one prediction",
+   "value": 0.001869512704961202,
+   "split": "jumps of 5",
+   "unit": "%",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "five_5",
+   "label": "Five numbers by least squares: whole run",
+   "value": "0.2%",
+   "split": "80 jumps of 5"
+  },
+  {
+   "key": "state_5_one",
+   "label": "Network that predicts the next wave: one prediction",
+   "value": 1.7057304806928373,
+   "split": "jumps of 5",
+   "unit": "%",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "state_5",
+   "label": "Network that predicts the next wave: whole run",
+   "value": "151.8%",
+   "split": "80 jumps of 5"
+  },
+  {
+   "key": "change_5_one",
+   "label": "Network that predicts the change: one prediction",
+   "value": 0.3911334950003514,
+   "split": "jumps of 5",
+   "unit": "%",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "change_5",
+   "label": "Network that predicts the change: whole run",
+   "value": "30.1%",
+   "split": "80 jumps of 5"
+  },
+  {
+   "key": "growth_5",
+   "label": "Five numbers: strongest growth of any ripple per use (1 humps)",
+   "value": 0.9975006017271902,
+   "split": "jumps of 5",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "five_20_one",
+   "label": "Five numbers by least squares: one prediction",
+   "value": 0.07907971669215497,
+   "split": "jumps of 20",
+   "unit": "%",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "five_20",
+   "label": "Five numbers by least squares: whole run",
+   "value": "exploded",
+   "split": "20 jumps of 20"
+  },
+  {
+   "key": "state_20_one",
+   "label": "Network that predicts the next wave: one prediction",
+   "value": 1.9100268903817639,
+   "split": "jumps of 20",
+   "unit": "%",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "state_20",
+   "label": "Network that predicts the next wave: whole run",
+   "value": "53.9%",
+   "split": "20 jumps of 20"
+  },
+  {
+   "key": "change_20_one",
+   "label": "Network that predicts the change: one prediction",
+   "value": 1.4410843842443042,
+   "split": "jumps of 20",
+   "unit": "%",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "change_20",
+   "label": "Network that predicts the change: whole run",
+   "value": "28.7%",
+   "split": "20 jumps of 20"
+  },
+  {
+   "key": "growth_20",
+   "label": "Five numbers: strongest growth of any ripple per use (16 humps)",
+   "value": 7.218548470942449,
+   "split": "jumps of 20",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "five_80_one",
+   "label": "Five numbers by least squares: one prediction",
+   "value": 39.32083562292456,
+   "split": "jumps of 80",
+   "unit": "%",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "five_80",
+   "label": "Five numbers by least squares: whole run",
+   "value": "exploded",
+   "split": "5 jumps of 80"
+  },
+  {
+   "key": "state_80_one",
+   "label": "Network that predicts the next wave: one prediction",
+   "value": 14.394924640408883,
+   "split": "jumps of 80",
+   "unit": "%",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "state_80",
+   "label": "Network that predicts the next wave: whole run",
+   "value": "1167.1%",
+   "split": "5 jumps of 80"
+  },
+  {
+   "key": "change_80_one",
+   "label": "Network that predicts the change: one prediction",
+   "value": 18.735992764454178,
+   "split": "jumps of 80",
+   "unit": "%",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "change_80",
+   "label": "Network that predicts the change: whole run",
+   "value": "1424.1%",
+   "split": "5 jumps of 80"
+  },
+  {
+   "key": "growth_80",
+   "label": "Five numbers: strongest growth of any ripple per use (16 humps)",
+   "value": 587.8617731391805,
+   "split": "jumps of 80",
+   "digits": 3,
+   "detail": true
+  }
+ ],
+ "result": "The network that predicts the next wave improves from 226.7% to 53.9% when each prediction covers 20 steps. At 80 steps both networks fail, where the wave moves further than they can see.",
+ "baseline": "Five numbers fitted by least squares, at the same four sizes.",
+ "limits": [
+  "Three seeds per network and size. The number of updates was the same for all sizes, so the larger jumps are not given extra training.",
+  "\"Exploded\" means an error above 10,000%."
+ ],
+ "failure": {
+  "what": "At jumps of 20, the five numbers had the best single prediction.",
+  "observed": "One prediction was 0.08% off. The free run exploded, because the fit multiplies a fine ripple, absent from the data, by 7.219 at every use.",
+  "lesson": "A one-step score cannot see an instability. A free run can."
+ }
+}

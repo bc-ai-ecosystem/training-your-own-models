@@ -1,22 +1,47 @@
 # Prediction contract
 
-## Job
-What useful decision, estimate, ranking, mask, text, image, or audio output should the system produce?
+One page, written before choosing a model. Delete the hints as you fill it in.
 
-## Inputs
-List exact fields, units, file formats, sample rates or tokenization assumptions. State when each input becomes available. Identify missing values and unsupported inputs.
+## The task
+- **One example is:** (one product, one shop, one day)
+- **The answer is needed at:** (18:00 the evening before)
+- **What somebody does with the answer:**
 
-## Outputs
-Define types, allowed values, schema, coordinate system, or generated-output constraints. Separate a model score from an application action.
+## Input
+| Field | Unit or format | When does this value exist? | If it is missing |
+|---|---|---|---|
+| | | | |
 
-## Targets
-Define correctness and ambiguous cases. Provide a positive example, easy negative, hard negative, and abstention case.
+Remove every field that does not exist yet at the moment above.
+- **Could an expert answer from these fields alone?**
+- **Known cases with the same input and different answers:**
 
-## Architecture and data relationship
-Explain how the model representation and objective can learn the desired mapping from the available labels. State what information is absent or what dependencies exceed its context.
+## Output
+- **Form and allowed values:**
+- **What the recorded target really measures, and how it differs from what we want:** (sales, not demand)
+- **When the system should say "I don't know":**
 
-## Evaluation
-Name the baseline, primary metric, guardrails, slices, split unit, and final held-out test. Define acceptable error consequences and an abstention policy.
+## Mistakes
+| Mistake | What it costs |
+|---|---|
+| Too high, or a false alarm | |
+| Too low, or a miss | |
+| No answer | |
 
-## Deployment
-Name the CPU/GPU runtime, input-size limits, preprocessing, output validation, permissions, monitoring, and rollback path.
+## The score to beat
+- **What we do today, or the best simple method:**
+- **Its score, on which cases:**
+- **Smallest gain worth having:**
+- **We stop if:**
+
+## Fair test
+- **The thing that repeats, and must stay together (`group`):**
+- **What is held out, and the claim this supports:**
+
+## Four examples
+| Kind | Input | Right answer | Why |
+|---|---|---|---|
+| Ordinary | | | |
+| Easy negative | | | |
+| Hard negative | | | |
+| Should decline | | | |

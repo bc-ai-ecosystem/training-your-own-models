@@ -1,0 +1,24 @@
+# The one environment the second edition was tested in: Python 3.14 on Linux, CUDA 13.4, December 2026.
+# PyTorch first, from the index that matches your driver (https://pytorch.org/get-started/locally/):
+#   pip install torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cu134
+# then: pip install -r requirements.txt
+# examples/first-model needs nothing but Python.
+torch==2.15.0
+torchvision==0.29.2
+transformers==5.22.2
+accelerate==1.15.0
+peft==0.21.2
+trl==1.20.0
+datasets==5.2.0
+diffusers==0.43.0
+sentence-transformers==6.3.0
+bitsandbytes==0.51.0
+safetensors==0.8.0
+scikit-learn==1.10.0
+scipy==1.18.1
+numpy==2.5.4
+matplotlib==3.11.2
+pillow==13.0.0
+soundfile==0.14.0
+jiwer==4.0.0
+onnxruntime==1.32.0

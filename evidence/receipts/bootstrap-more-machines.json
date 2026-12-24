@@ -1,0 +1,107 @@
+{
+ "id": "bootstrap-more-machines",
+ "title": "The same comparison with five times as many machines",
+ "page": "evaluation",
+ "question": "Does the interval settle the question when there are 80 test machines instead of 16?",
+ "date": "2026-12-24",
+ "command": "python examples/evidence/bootstrap_compare.py compare runs/leaky-400/predictions.csv --baseline nearest --candidate line --group machine --margin 0.05 --out runs/bootstrap-400",
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "numpy": "2.5.4"
+ },
+ "seeds": [
+  0
+ ],
+ "budget": {
+  "wall_s": 0.149
+ },
+ "metrics": [
+  {
+   "key": "cases",
+   "label": "Test cases",
+   "value": 640,
+   "split": "test"
+  },
+  {
+   "key": "groups",
+   "label": "Independent groups",
+   "value": 80,
+   "split": "test"
+  },
+  {
+   "key": "baseline",
+   "label": "Accuracy, nearest",
+   "value": 0.625,
+   "split": "test"
+  },
+  {
+   "key": "candidate",
+   "label": "Accuracy, line",
+   "value": 0.734375,
+   "split": "test"
+  },
+  {
+   "key": "candidate_only",
+   "label": "Only the candidate right",
+   "value": 134,
+   "split": "test"
+  },
+  {
+   "key": "baseline_only",
+   "label": "Only the baseline right",
+   "value": 64,
+   "split": "test"
+  },
+  {
+   "key": "difference",
+   "label": "Paired difference",
+   "value": 0.109375,
+   "split": "test"
+  },
+  {
+   "key": "low",
+   "label": "95% interval by group, low end",
+   "value": 0.0375,
+   "split": "test"
+  },
+  {
+   "key": "high",
+   "label": "95% interval by group, high end",
+   "value": 0.1796875,
+   "split": "test"
+  },
+  {
+   "key": "row_low",
+   "label": "Interval if rows were independent, low end",
+   "value": 0.06875,
+   "split": "test"
+  },
+  {
+   "key": "row_high",
+   "label": "Interval if rows were independent, high end",
+   "value": 0.1515625,
+   "split": "test"
+  },
+  {
+   "key": "verdict",
+   "label": "Decision",
+   "value": "adopt the candidate",
+   "split": "test"
+  },
+  {
+   "key": "margin",
+   "label": "Smallest gain worth having",
+   "value": 0.05,
+   "detail": true
+  }
+ ],
+ "result": "The lead is 0.109, the interval runs from 0.037 to 0.180, and the outcome of the rule is: adopt the candidate.",
+ "baseline": "Nearest neighbour, on the same cases.",
+ "limits": [
+  "One dataset. Both models were also trained on five times as many machines."
+ ]
+}

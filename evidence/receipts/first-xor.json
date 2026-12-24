@@ -1,0 +1,70 @@
+{
+ "id": "first-xor",
+ "title": "The same model on XOR labels",
+ "page": "first-model",
+ "date": "2026-12-24",
+ "question": "Can the same three-parameter model learn that class 1 means the signs differ?",
+ "command": "python examples/first-model/train.py --labels xor --output runs/first-xor",
+ "result": "No. Training loss ended at 0.6930 and validation loss at 0.6951, slightly worse than before training.",
+ "metrics": [
+  {
+   "key": "val_loss_before",
+   "label": "Loss before training",
+   "value": 0.6931471805599458,
+   "split": "validation",
+   "digits": 4
+  },
+  {
+   "key": "val_loss",
+   "label": "Loss after training",
+   "value": 0.69508037071196,
+   "split": "validation",
+   "digits": 4
+  },
+  {
+   "key": "val_acc",
+   "label": "Accuracy after training",
+   "value": 0.36,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "train_loss",
+   "label": "Training loss after training",
+   "value": 0.6929915434748501,
+   "split": "train",
+   "digits": 4
+  },
+  {
+   "key": "train_loss_4000",
+   "label": "Training loss after 4,000 steps instead",
+   "value": 0.6929915434748498,
+   "split": "train",
+   "digits": 4
+  }
+ ],
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7"
+ },
+ "budget": {
+  "wall_s": 0.136
+ },
+ "seeds": [
+  101
+ ],
+ "limits": [
+  "Synthetic data made by a rule we wrote. It says nothing about performance on a real problem.",
+  "One training sample. The first edition's script stopped with an error here, because it insisted that the loss must improve."
+ ],
+ "baseline": "Knowing nothing costs 0.6931.",
+ "failure": {
+  "what": "This run is the failure.",
+  "observed": "All three parameters stayed near zero, and ten times as many steps left the training loss at 0.6930.",
+  "lesson": "The loop had converged. The model could not express the rule."
+ },
+ "curve": "first-xor"
+}

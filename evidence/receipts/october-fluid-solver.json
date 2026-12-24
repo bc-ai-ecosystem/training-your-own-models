@@ -1,0 +1,213 @@
+{
+ "id": "october-fluid-solver",
+ "title": "The October 2026 fluid model, read again",
+ "page": "fluid-solver",
+ "question": "What did the 32,767 gains of the first edition contain, and where did the time go?",
+ "date": "2026-12-24",
+ "command": "python examples/fluid-solver/read_october.py rheon-physics-companion.zip --output runs/october",
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "numpy": "2.5.4"
+ },
+ "seeds": [],
+ "budget": {
+  "wall_s": 0.322
+ },
+ "metrics": [
+  {
+   "key": "gains",
+   "label": "Saved gains",
+   "value": 32767
+  },
+  {
+   "key": "factor",
+   "label": "Common factor between saved gains and formula",
+   "value": 40.00000000044184,
+   "digits": 4
+  },
+  {
+   "key": "apart_max",
+   "label": "Largest relative gap after that factor",
+   "value": "1.8e-07"
+  },
+  {
+   "key": "apart_median",
+   "label": "Median relative gap",
+   "value": "2.0e-09"
+  },
+  {
+   "key": "frame_jacobi",
+   "label": "Classical frame (Jacobi), mean",
+   "value": 180.672381645,
+   "split": "1 CPU thread",
+   "unit": "ms",
+   "digits": 1
+  },
+  {
+   "key": "frame_pressure",
+   "label": "of which pressure",
+   "value": 139.88605085541667,
+   "split": "1 CPU thread",
+   "unit": "ms",
+   "digits": 1
+  },
+  {
+   "key": "frame_learned",
+   "label": "Learned frame, mean",
+   "value": 42.303109133333336,
+   "split": "1 CPU thread + GPU",
+   "unit": "ms",
+   "digits": 1
+  },
+  {
+   "key": "share",
+   "label": "Pressure's share of the classical frame",
+   "value": 77.42525425401007,
+   "split": "1 CPU thread",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "ceiling",
+   "label": "Best possible speedup if pressure were free",
+   "value": 4.429728738706327,
+   "split": "arithmetic",
+   "unit": "times",
+   "digits": 2
+  },
+  {
+   "key": "speedup",
+   "label": "Measured speedup, 120 frames",
+   "value": 4.2513440250187875,
+   "split": "1 CPU thread + GPU",
+   "unit": "times",
+   "digits": 2
+  },
+  {
+   "key": "speedup_sgs",
+   "label": "Measured speedup against the better classical solver (SGS)",
+   "value": 3.686069240580903,
+   "split": "1 CPU thread + GPU",
+   "unit": "times",
+   "digits": 2
+  },
+  {
+   "key": "seconds_jacobi",
+   "label": "120 frames, jacobi",
+   "value": 22.005502722488018,
+   "split": "1 CPU thread",
+   "unit": "s",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "seconds_sgs",
+   "label": "120 frames, sgs",
+   "value": 19.079567833498004,
+   "split": "1 CPU thread",
+   "unit": "s",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "seconds_learned",
+   "label": "120 frames, learned",
+   "value": 5.176128441496985,
+   "split": "1 CPU thread",
+   "unit": "s",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "call_parallel",
+   "label": "Model call with transfers, per frame",
+   "value": 0.5307946994637152,
+   "split": "several CPU threads + GPU",
+   "unit": "ms",
+   "digits": 2
+  },
+  {
+   "key": "speedup_parallel",
+   "label": "Speedup over Jacobi",
+   "value": 9.298729395864497,
+   "split": "several CPU threads + GPU",
+   "unit": "times",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "speedup_parallel_sgs",
+   "label": "Speedup over SGS",
+   "value": 5.497375163464821,
+   "split": "several CPU threads + GPU",
+   "unit": "times",
+   "digits": 2
+  },
+  {
+   "key": "call_cpu",
+   "label": "Model call with transfers, per frame",
+   "value": 0.7646116773685208,
+   "split": "8 CPU threads, no GPU",
+   "unit": "ms",
+   "digits": 2
+  },
+  {
+   "key": "speedup_cpu",
+   "label": "Speedup over Jacobi",
+   "value": 8.196969155684759,
+   "split": "8 CPU threads, no GPU",
+   "unit": "times",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "speedup_cpu_sgs",
+   "label": "Speedup over SGS",
+   "value": 5.059118207452919,
+   "split": "8 CPU threads, no GPU",
+   "unit": "times",
+   "digits": 2
+  },
+  {
+   "key": "share_sgs8",
+   "label": "Pressure's share of the SGS frame",
+   "value": 82.79254594907279,
+   "split": "8 CPU threads",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "ceiling_sgs8",
+   "label": "Best possible speedup over SGS",
+   "value": 5.811434957434136,
+   "split": "8 CPU threads, arithmetic",
+   "unit": "times",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "velocity",
+   "label": "Largest relative velocity error over 120 frames, 4 test runs",
+   "value": "8.9e-08",
+   "split": "against the classical solver"
+  }
+ ],
+ "result": "The saved gains are the known formula times 40.0000, to 1.8e-07. Pressure was 77.4% of a frame, which allows 4.43 times at most; the simulation became 4.25 times faster.",
+ "baseline": "Two classical solvers inside the same simulator. The formula was not timed in October.",
+ "limits": [
+  "This receipt is computed from records saved on 12 October 2026, on an RTX 5090 Laptop GPU and its CPU. The simulation was not timed again.",
+  "Speed errors are disagreement with the classical simulation, not with real fluid.",
+  "The classical solver ran with 1 thread in the first comparison. The later ones chose thread counts per method on validation runs."
+ ],
+ "failure": {
+  "what": "The first edition mentioned that a formula exists and did not compare the gains with it.",
+  "observed": "The comparison takes four lines and shows a largest gap of 1.8e-07.",
+  "lesson": "Read what a small model learned before you explain why it works."
+ }
+}

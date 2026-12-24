@@ -1,0 +1,209 @@
+{
+ "id": "one-step-vs-rollout",
+ "title": "One good step is not a good simulation",
+ "page": "dynamics-and-rollouts",
+ "question": "Does a network that predicts one step almost perfectly give a usable free run?",
+ "date": "2026-12-24",
+ "command": "python examples/dynamics/one_step.py --final-test --output runs/one-step",
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "numpy": "2.5.4"
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "budget": {
+  "wall_s": 66.044
+ },
+ "metrics": [
+  {
+   "key": "stay_state",
+   "label": "Persistence (nothing changes): state error, one step",
+   "value": 4.211997642332749,
+   "split": "test",
+   "unit": "%",
+   "digits": 2
+  },
+  {
+   "key": "stay_change",
+   "label": "Persistence (nothing changes): error of the change, one step",
+   "value": 100.0,
+   "split": "test",
+   "unit": "%",
+   "digits": 0
+  },
+  {
+   "key": "stay_free",
+   "label": "Persistence (nothing changes): error after 400 steps alone",
+   "value": 276.2717216064489,
+   "split": "test",
+   "unit": "%",
+   "digits": 0
+  },
+  {
+   "key": "stay_energy",
+   "label": "Persistence (nothing changes): energy after 400 steps, share of the truth",
+   "value": 6.197323158378461,
+   "split": "test",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "stay_direction",
+   "label": "Persistence (nothing changes): direction after 400 steps",
+   "value": -0.3028955273809417,
+   "split": "test",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "five_state",
+   "label": "Five numbers by least squares: state error, one step",
+   "value": 0.0009207765365726968,
+   "split": "test",
+   "unit": "%",
+   "digits": 2
+  },
+  {
+   "key": "five_change",
+   "label": "Five numbers by least squares: error of the change, one step",
+   "value": 0.02509687495941529,
+   "split": "test",
+   "unit": "%",
+   "digits": 2
+  },
+  {
+   "key": "five_free",
+   "label": "Five numbers by least squares: error after 400 steps alone",
+   "value": 0.4561531179611362,
+   "split": "test",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "five_energy",
+   "label": "Five numbers by least squares: energy after 400 steps, share of the truth",
+   "value": 0.9999721065297387,
+   "split": "test",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "five_direction",
+   "label": "Five numbers by least squares: direction after 400 steps",
+   "value": 0.9999894024771698,
+   "split": "test",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "state_state",
+   "label": "Network that predicts the next wave: state error, one step",
+   "value": 1.6105569128444908,
+   "split": "test",
+   "unit": "%",
+   "digits": 2
+  },
+  {
+   "key": "state_change",
+   "label": "Network that predicts the next wave: error of the change, one step",
+   "value": 39.87651467323303,
+   "split": "test",
+   "unit": "%",
+   "digits": 0
+  },
+  {
+   "key": "state_free",
+   "label": "Network that predicts the next wave: error after 400 steps alone",
+   "value": 226.73419938919483,
+   "split": "test",
+   "unit": "%",
+   "digits": 0
+  },
+  {
+   "key": "state_energy",
+   "label": "Network that predicts the next wave: energy after 400 steps, share of the truth",
+   "value": 8.299523843031515,
+   "split": "test",
+   "digits": 1
+  },
+  {
+   "key": "state_direction",
+   "label": "Network that predicts the next wave: direction after 400 steps",
+   "value": 0.55626702525595,
+   "split": "test",
+   "digits": 2
+  },
+  {
+   "key": "state_seeds",
+   "label": "Network that predicts the next wave: error after 400 steps, each seed",
+   "value": "240%, 227%, 213%",
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "change_state",
+   "label": "Network that predicts the change: state error, one step",
+   "value": 0.07736096573634868,
+   "split": "test",
+   "unit": "%",
+   "digits": 2
+  },
+  {
+   "key": "change_change",
+   "label": "Network that predicts the change: error of the change, one step",
+   "value": 1.9185364246368408,
+   "split": "test",
+   "unit": "%",
+   "digits": 0
+  },
+  {
+   "key": "change_free",
+   "label": "Network that predicts the change: error after 400 steps alone",
+   "value": 29.532724548264305,
+   "split": "test",
+   "unit": "%",
+   "digits": 0
+  },
+  {
+   "key": "change_energy",
+   "label": "Network that predicts the change: energy after 400 steps, share of the truth",
+   "value": 1.0558245911378923,
+   "split": "test",
+   "digits": 1
+  },
+  {
+   "key": "change_direction",
+   "label": "Network that predicts the change: direction after 400 steps",
+   "value": 0.9514058391884477,
+   "split": "test",
+   "digits": 2
+  },
+  {
+   "key": "change_seeds",
+   "label": "Network that predicts the change: error after 400 steps, each seed",
+   "value": "31%, 32%, 25%",
+   "split": "test",
+   "detail": true
+  }
+ ],
+ "result": "A network with 1.61% error on one step ends 227% wrong after 400 steps on its own output. Predicting the change instead gives 30%, and five numbers found by least squares give 0.5%.",
+ "baseline": "Persistence, and five numbers fitted by least squares to the same kind of waves.",
+ "limits": [
+  "Three seeds and 200 test waves. The error is the average over waves and seeds.",
+  "The true motion is simple and linear, which is why five numbers are enough. On another system the ranking can differ."
+ ],
+ "failure": {
+  "what": "The network that predicts the next wave looked 98% accurate.",
+  "observed": "Of the change between two steps it got 40% wrong, and its free run ended with 8.3 times the true energy.",
+  "lesson": "Score the change, and score the free run."
+ },
+ "curve": "one-step-vs-rollout"
+}

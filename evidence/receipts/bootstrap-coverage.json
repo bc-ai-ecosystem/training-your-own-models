@@ -1,0 +1,84 @@
+{
+ "id": "bootstrap-coverage",
+ "title": "How often a 95% interval contains the truth",
+ "page": "evaluation",
+ "question": "When rows come in related groups, does it matter whether rows or groups are resampled?",
+ "date": "2026-12-24",
+ "command": "python examples/evidence/bootstrap_compare.py coverage --out runs/bootstrap-coverage",
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "numpy": "2.5.4"
+ },
+ "seeds": [
+  0,
+  1999
+ ],
+ "budget": {
+  "wall_s": 29.841
+ },
+ "metrics": [
+  {
+   "key": "group_5",
+   "label": "5 groups of 8, resampling groups",
+   "value": 84.3,
+   "split": "simulated",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "row_5",
+   "label": "5 groups of 8, resampling rows",
+   "value": 70.3,
+   "split": "simulated",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "group_16",
+   "label": "16 groups of 8, resampling groups",
+   "value": 92.15,
+   "split": "simulated",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "row_16",
+   "label": "16 groups of 8, resampling rows",
+   "value": 74.45,
+   "split": "simulated",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "group_50",
+   "label": "50 groups of 8, resampling groups",
+   "value": 94.55,
+   "split": "simulated",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "row_50",
+   "label": "50 groups of 8, resampling rows",
+   "value": 74.6,
+   "split": "simulated",
+   "unit": "%",
+   "digits": 1
+  }
+ ],
+ "result": "Resampling groups contained the true difference in 94.5% of trials with 50 groups. Resampling rows managed 74.6%.",
+ "baseline": "The 95% that the interval promises.",
+ "failure": {
+  "what": "Resampling groups also fell short when there were few of them.",
+  "observed": "With five groups it contained the truth in 84.3% of trials.",
+  "lesson": "A handful of groups cannot tell you how uncertain you are."
+ },
+ "limits": [
+  "Simulated differences with one chosen amount of similarity inside each group. With other data the shortfall will differ.",
+  "2,000 trials for each row of the table. In each trial the interval used 1,000 draws."
+ ]
+}

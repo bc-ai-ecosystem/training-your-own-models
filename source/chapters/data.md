@@ -1,92 +1,158 @@
 <a id="build-a-dataset-that-teaches-the-job"></a>
 # Build a dataset that teaches the job
 
+You have a page that says what goes in and what comes out. Now you need examples, and the obvious plan is to collect as many as possible. That plan fails in three ways. The examples may disagree with each other. They may be many copies of a few. And the test you set aside may contain what the model has already seen, so your score is good and your model is not.
+
+> **Principle.** A dataset is a claim about the cases you will meet. Count independent sources, not rows, and keep each source on one side of the split.
+>
+> **Use it when** you collect, split, copy, augment or generate anything. **It misleads when** you group by a convenient ID that is not the thing that repeats. The group must match the promise you want to make: new customers, new recordings, next month.
+
+This chapter covers what a trainer must know. The craft of labelling, licensing and releasing a dataset fills a book of its own, [Dataset Production](https://mrscripty.github.io/dataset-production/book/), and this one will point there instead of repeating it.
+
 <a id="start-with-twenty-examples-you-can-defend"></a>
 ## Start with twenty examples you can defend
 
-Before collecting thousands of records, write twenty real examples of the task. For each, record the input available at prediction time, the desired output, why that output is correct, the source, and a grouping identifier. Read them as if you were a new annotator. If the target is unclear to a careful person, training is unlikely to resolve the ambiguity reliably.
+Before collecting thousands, write twenty real examples by hand. For each one, note the input, the right answer, *why* it is right, and where it came from.
 
-Consider a support-message router with labels billing, delivery, and other. 'Where is my order?' is delivery. 'I was charged twice' is billing. 'Please cancel the order because it is late' exposes an ambiguity: should the router prioritize cancellation, delivery, or the team that owns the action? You need an annotation policy. Adding more examples without deciding the policy creates contradictory supervision.
+Take a router for support messages with three labels: billing, delivery and other. "Where is my order?" is delivery. "I was charged twice" is billing. "Please cancel the order because it is late" stops you. Is it about cancelling, about delivery, or about whichever team can act? You need a rule, and a hundred more examples will not supply one. They will contain both answers, and the model will learn to be undecided.
 
-Write the policy next to the data. Define each label, inclusion and exclusion cases, tie-breaking rules, treatment of missing information, and when to use an unknown or abstain label. Include examples that distinguish easily confused categories. A label definition that only restates its name is not enough.
+Write the rules next to the data. For each label, say what belongs, what does not, what wins in a tie, and what to do when the message says too little. If two careful people still disagree about a case after reading the rules, fix the rules or add an "unclear" label.
 
-For a generated response, the target policy may specify facts that must be included, claims that must not be invented, formatting, length, tone, and what to do when evidence is absent. For an image mask, it must specify which pixels belong to the object and how to treat occlusion. For audio, it must specify segment boundaries, sample rate, loudness handling, and whether silence is meaningful.
+Twenty examples is also the size at which you still read every one. Keep them. They become the diagnostic set in {{ch:diagnosis}}, the rows whose answers you know by heart.
 
 <a id="a-practical-record-format"></a>
 ## A practical record format
 
-JSON Lines stores one JSON object per line. It is convenient because a program can read records one at a time, and one malformed line can be identified precisely. Here is a task-neutral pattern:
+JSON Lines stores one record per line. A program can read it a line at a time, and an error message can name the line that is broken.
 
 ```json
-{"id":"ticket_0042","group_id":"customer_17","input":"I was charged twice","target":"billing","source":"owned_support_export","split":"train"}
+{"id": "ticket_0042", "group": "customer_17", "input": "I was charged twice", "target": "billing", "source": "owned_support_export", "split": "train"}
 ```
 
-The id identifies the record. group_id identifies related records that must be handled together when splitting. input is what the model receives. target is what it should learn to produce. source records provenance. split indicates the assigned partition. Keep extra metadata outside the model-visible input unless it will genuinely be available at prediction time.
+`id` names the record. `group` names the thing that repeats, here the customer, and decides which records must stay together. `input` is what the model receives and `target` is what it should produce. `source` says where the record came from. `split` says which part it was given to. This book uses the same names everywhere, sometimes with `input` replaced by more specific fields.
 
-The eventual trainer may require a different schema, such as messages for chat fine-tuning or image and text fields for diffusion. Maintain a clean canonical dataset and a reproducible conversion step. Do not repeatedly edit the only copy to satisfy each new trainer's expectations.
+Everything outside `input` is for you. Never let the model see it by accident.
 
-A schema validator should check required fields, types, allowed labels, empty values, unique IDs, valid paths, and length limits. It should fail loudly on malformed records rather than silently skipping a large fraction. Log rejected records with a reason, taking care not to expose private contents unnecessarily.
+Check every record with a script before training: required fields, allowed labels, unique IDs, files that exist, lengths within limits. Make the script stop on a bad record. A loader that quietly skips what it cannot read may be training on half your data.
+
+Keep one clean master file. When a trainer wants another layout, convert a copy.
 
 <a id="split-related-things-before-making-derivatives"></a>
 ## Split related things before making derivatives
 
-Training data teaches parameters. Validation data guides experiment choices. Test data supports a final estimate after choices are fixed. The exact percentages depend on dataset size and task diversity; a mechanical 80/10/10 split is not always appropriate. A test set of ten rare cases may be too small to tell you much, regardless of its percentage.
+Training data teaches the model. **Validation** data helps you choose between versions. **Test** data gives the final estimate, once, after the choices are made. All three must be drawn from cases that are independent of each other, and rows seldom are.
 
-The split unit is often larger than one row. Keep messages from the same conversation together. Keep crops and augmented versions of the same image together. Keep clips from the same recording session together. Keep questions derived from the same document together when the intended test is generalization to new documents. Otherwise nearly identical information can appear on both sides of the evaluation boundary.
+Ten messages from one customer share a writing style, a product and a problem. Five crops of one photograph share the photograph. Frames of one video, clips of one recording session, questions written about one document, paraphrases of one sentence: in every case, seeing one row gives away something about the others. If they land on both sides of the split, the test asks the model to recognise instead of to predict. This is called **leakage**.
 
-A time-based split is useful when the deployed system will face future data. A source-based split tests transfer to new sources. A person- or device-based split can test whether the system works beyond the individuals or equipment seen during training. Pick the split that matches the intended claim.
+So split first, by group, and only then crop, paraphrase or augment. The group follows from the claim:
 
-Deduplication must operate across the eventual boundaries. Exact hashes catch identical bytes, but near duplicates may differ only in whitespace, a timestamp, a crop, or a paraphrase. Use normalization appropriate to the modality and inspect suspiciously similar pairs. Do not normalize away meaningful distinctions, such as case in identifiers or punctuation in code, merely to increase duplicate counts.
+| You want to say | Keep together | Hold out |
+|---|---|---|
+| It works for new customers | everything from one customer | whole customers |
+| It works on new recordings | everything from one session | whole sessions |
+| It works at a new site | everything from one site | whole sites |
+| It will work next month | everything from one period | the most recent period |
 
-Data leakage also occurs when preprocessing learns from evaluation data. A scaler's mean, a feature selector's decisions, a learned tokenizer for a strict from-scratch experiment, or a vocabulary fitted to all records may incorporate information from outside the training partition. Fit learned preprocessing on training data, then apply it unchanged to validation and test data. [F09](#source-f09)
+The percentages matter less than the counts. A test set with ten rare cases tells you little, whether it is 10% of the data or 50%.
+
+<a id="watch-a-split-lie"></a>
+### Watch a split lie
+
+`leaky_split.py` invents 80 machines with eight readings each. The task is to flag machines that will fail. One sensor carries a real but modest signal. Each machine also has readings of its own that look alike, as readings from one machine do.
+
+Two models compete. **Nearest neighbour** finds the most similar training reading and copies its answer. The **straight line** is a weighted sum of the sensors. Both are scored twice, once after a random split of the rows and once after a split of whole machines. Then comes the part you can never do at home: both are tried on a thousand new machines.
+
+```bash
+python examples/evidence/leaky_split.py --out runs/leaky-split
+```
+
+{{receipt:leaky-split}}
+
+With the random split, nearest neighbour scores {{m:leaky-split:random_nearest}}. It looks like the clear winner. On new machines it scores {{m:leaky-split:new_nearest}}, not much better than a coin. It had not learned what failure looks like. It had learned what each machine looks like, and looked up the answer.
+
+The random split did more than flatter the score. It chose the wrong model, in {{m:leaky-split:fooled}} of {{m:leaky-split:datasets}} datasets. The split by machine chose wrongly in {{m:leaky-split:fooled_group}}, because its test sets were small. It was sometimes unlucky. The random split was always wrong.
+
+One warning sign needs no experiment. If a model that memorizes does best on your test, ask what it is recognising.
+
+<a id="three-quieter-leaks"></a>
+### Three quieter leaks
+
+**Duplicates.** The same item arrives from two sources, or twice with a different timestamp. Exact copies are found by comparing file hashes. Near copies need a comparison suited to the data and a person to look at the closest pairs. Do not clean away differences that matter, such as capital letters in part numbers.
+
+**Preparation that looked ahead.** An average used to fill gaps, a list of useful columns, a vocabulary: each is learned from data. Learn it from training data only, then apply it unchanged to the rest. [F09](#source-f09)
+
+**Columns from the future.** A field that is filled in after the outcome is known gives the answer away. {{Ch:task-design}} explains the question to ask of every column, and {{ch:diagnosis}} shows what such a run looks like.
+
+<a id="new-variants-are-not-new-kinds"></a>
+## New variants are not new kinds
+
+A group split can be done correctly and still promise too much. The Rheon surrogate lab ran a study of water and air with a model that imitates a fluid simulator. It kept 24 final cases aside, all with starting conditions the model had never met. No case appeared twice. The split was clean.
+
+Later somebody counted what the cases were made of. All of them, in training, development and final test, came from the same eight scene generators. In 15 of the 24 final cases, as in 43 of the 67 training cases, the only obstacle was a single solid box. The study had tested new *variants* of eight known scenes. It had not tested a new kind of scene, and the lab wrote exactly that at the top of its results. [H03](#source-h03)
+
+The same happens with documents that share a template, photographs taken in one room, and questions written by one person in one afternoon. Before you say "it generalizes", list how the held-out cases were *produced*. If you want to claim new kinds, hold out a whole kind.
+
+<a id="audit-the-labels-before-training"></a>
+## Audit the labels before training
+
+A model learns your labels, including their mistakes, and it is scored against them, so the score will not complain. Labels need their own test, on cases where you know the answer without them.
+
+The lab's labels came from a simulator, which sounds safer than people. The test was a slab of water, half a metre thick, sliding one metre through a channel at a uniform speed. Nothing should mix. The slab should arrive with edges as sharp as it started with. It arrived smeared: 75% of the channel was now filled with something between water and air. And the total amount of water was still exactly right, 0.125 cubic metres, so the check everybody runs had passed. [H04](#source-h04)
+
+A model trained on those runs would have learned to smear, and would have been praised for it. The lab stopped building large datasets with that method until the reference was fixed.
+
+Copy the idea, whatever your labels are:
+
+- Find cases where the answer is known for certain, and see whether the labels agree.
+- Test the property you care about, here a sharp edge, as well as the total that is easy to check.
+- Have a second person label fifty items without seeing the first labels. If the two agree on 85% of them, do not expect a model to be measured as better than that.
+- Look again after preparation. Cropping, cutting and format changes break labels that were fine.
+
+[Dataset Production](https://mrscripty.github.io/dataset-production/book/#chapter-labels-measurements) treats labels as measurements and goes much further.
 
 <a id="teach-the-difficult-cases-on-purpose"></a>
 ## Teach the difficult cases on purpose
 
-A dataset should represent both common situations and important failure modes. If 95 percent of support messages are delivery questions, a model that always predicts delivery can look accurate while being useless for billing. Count examples per class and per important slice. A slice might be language, source, message length, image lighting, audio noise level, or tool type.
+If 95 of 100 support messages are about delivery, a model that always answers "delivery" is right 95% of the time and useless for billing. Count examples per label, and per **slice**: a part of the data that matters by itself, such as one language, night photographs, or long messages.
 
-Do not correct imbalance mechanically before asking what deployment will look like. Oversampling a rare class changes how often its examples influence training. Class weights change how much its errors contribute to loss. Thresholds change decision behavior after prediction. These are different interventions. Evaluate under the actual operating distribution as well as on deliberately balanced diagnostic sets.
+Rare cases can be helped in three ways, and they are different tools. Showing them more often changes what the model practises. Weighting their loss changes how much each mistake counts. Moving the decision threshold changes nothing in the model, only what you do with its output. Whichever you use, test on the mix you expect in real use as well as on a balanced one.
 
-Negative examples matter. A retrieval model needs plausible irrelevant passages, not only obviously unrelated ones. A tool-calling assistant needs cases where no tool is appropriate and cases where required arguments are missing. A visual classifier needs backgrounds and confusing non-target objects. A segmentation model needs empty scenes if it will encounter them. Without such examples, the model may learn that every input demands the positive behavior.
-
-Hard negatives are examples that resemble a correct case but are wrong for a specific reason. They can be powerful, but they must be correctly labeled. A supposed negative that is actually relevant damages the learning signal. Review a sample manually before scaling mined negatives.
+A model also has to learn when *not* to act. Include photographs with no object, questions that need no tool, requests with a missing order number. Without them it learns that every input deserves a yes. The most useful of these are **hard negatives**, which look right and are wrong for one clear reason. Read a sample of them yourself: a "negative" that is actually correct teaches the opposite of what you want.
 
 <a id="synthetic-data-is-a-tool-with-a-contract"></a>
 ## Synthetic data is a tool with a contract
 
-Synthetic data can isolate a concept, cover a rare structured case, or create cheap preliminary tests. The first classifier in this book uses it because the exact rule is known. The image and audio exercises use original procedural examples so you can learn the pipeline without scraping uncertain material.
+Many projects in this book train on data a script invented. That is good for learning, because you know the true rule and can see whether the model found it. It is also good for rare cases and for testing a pipeline.
 
-Synthetic data is not automatically representative. A classifier may learn the generator's punctuation or naming conventions rather than the intended meaning. A model trained on generated answers can inherit the generator's errors and stylistic habits. Ten paraphrases of one source are not ten independent sources.
+It proves nothing about the world. A model can learn the generator's habits instead of the task, and a test set from the same generator will not notice. If a larger model writes your examples, yours inherits its mistakes and its style. Ten paraphrases of one source are one source, so they share one `group`.
 
-When using a larger model to generate training material, preserve the prompt, model/version, sampling settings, source evidence, validation procedure, and applicable terms. Verify factual and structural claims rather than trusting fluency. Do not allow the generator to see held-out answers and then treat its outputs as independent training examples. Keep related generated variants in one split group.
-
-Use a small human-reviewed anchor set to assess whether generated material teaches the intended behavior. Increase synthetic volume only after the first trained comparison improves on real held-out cases. If performance improves only on synthetic tests from the same generator, report that narrower result.
+Keep the generator, its settings and its version with the data. Have a person check a sample. Then judge the result on a small set of real cases that no generator touched. If the gain appears only on generated tests, say so in those words.
 
 <a id="rights-privacy-and-consent-are-dataset-properties"></a>
-## Rights privacy and consent are dataset properties
+## Rights, privacy and consent are dataset properties
 
-Record where each source came from, what rights or permission support its use, whether redistribution is allowed, and whether derivative model artifacts have additional conditions. Publicly accessible content is not automatically unrestricted training material. An open-weight model may have a license with conditions different from an open-source software license.
+For every source, record what allows you to use it. "It was on the internet" is not a permission. There are four separate questions: may you train on it, may you publish the data, may you publish the weights, may you sell the result? They can have four different answers. Read the terms of the exact dataset and model version you use. This book cannot decide a legal question for you.
 
-Separate the questions of permission to train, permission to publish data, permission to publish weights, and permission to deploy a commercial service. They can have different answers. Read the exact model and dataset terms for the pinned revision and intended use. This book provides a workflow for checking those terms, not a legal determination for a particular dataset.
-
-Minimize personal information. Remove identifiers that the task does not need. Use de-identified or synthetic records for early experiments. A model may memorize unusual training strings, so removing a private source file after training does not establish that the information is absent from the weights. If strict deletion or access control is required, a retrieval store with explicit records may be easier to govern than parameter updates.
-
-For voices and identifiable people, obtain appropriate consent for the intended use. Do not assume permission to record implies permission to train a generative model or imitate a person. For children or sensitive domains, additional safeguards and legal obligations may apply; use authoritative guidance for the relevant jurisdiction and project.
+Remove personal details the task does not need, before training. A model can memorize an unusual string, and deleting the file afterwards does not delete it from the weights. If something may have to be erased one day, keep it in a store you can edit and let the model look it up. For voices and faces, permission to record is not permission to train, and still less to imitate.
 
 <a id="build-a-data-card-before-the-long-run"></a>
 ## Build a data card before the long run
 
-A useful data card states the task, source types, collection dates, rights, consent basis where applicable, preprocessing, split method, counts, length distributions, label distribution, known gaps, and intended uses. It should also state prohibited or unsupported uses and who reviewed the labels.
+A **data card** is one page that lets somebody else, or you in six months, know what the data is: what it is for, where it came from, how it was split and by which group, how many independent groups and rows it has, what is missing from it, and who checked the labels. The companion has a form in `templates/dataset-card.md`.
 
-Save the exact processed files or reproducible transformation recipe. Compute hashes of split files. If you later change cleaning or labels, assign a new dataset version. 'The same dataset' is not a sufficient experiment description when its contents have changed.
+Put the hash of each split file on the card. A hash is a short code computed from the contents, and it changes when a single character does. "The same dataset" then becomes something you can check. {{Ch:run-records}} shows how.
 
-Inspect at least a small random sample and a deliberately difficult sample after preprocessing, not only before it. Decoding errors, truncation, broken chat templates, swapped label IDs, and misaligned image masks often appear in the processed representation. Print or render examples at the point where the model will consume them.
+Before the long run, print ten random records and the ten strangest, *after* all preparation, exactly as the model will receive them. Swapped labels, cut-off text and masks that no longer fit the picture are obvious to the eye and invisible in a loss curve.
 
 <a id="exercises-3"></a>
-## Exercises
+## Try it
 
-Create twenty examples for a task you care about. Find two that could reasonably receive different labels from different annotators. Rewrite the policy until the disagreement can be resolved consistently, or add an explicit uncertain category.
+1. In `leaky_split.py`, readings from one machine differ by a noise of 0.3. Raise it to 1.0. Predict what happens to nearest neighbour's score under the random split, and to its score on new machines. Then run it.
+2. You have 5,000 photographs of 200 plants, taken by 6 people, and want to recognise the species of plants in other people's gardens. Name the group. Which claim could you not support, whatever you choose?
+3. For your own task, write one positive example, one easy negative, one hard negative and one case where the model should decline to answer. If you cannot find the last one, you have not found the edge of your task yet.
+4. Think of one check on your labels in which you know the right answer without the labels.
 
-Choose a grouping rule. Explain why splitting individual rows would be misleading for your data. Then state exactly what your held-out result will claim: new messages from known users, new users, future documents, new recording sessions, or something else.
+<a id="checkpoint-data"></a>
+## Checkpoint
 
-Write one positive example, one easy negative, one hard negative, and one case that should trigger abstention. If you cannot identify the abstention case, your deployment boundary is probably underspecified.
+You can name the thing that repeats in your data, say what your held-out score will promise and what it will not, and point to one test your labels have passed.

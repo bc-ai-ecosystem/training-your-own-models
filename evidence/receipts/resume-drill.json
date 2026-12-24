@@ -1,0 +1,98 @@
+{
+ "id": "resume-drill",
+ "title": "Four ways to resume one run",
+ "page": "run-records",
+ "question": "Does a resumed run end with the same weights as a run that was never interrupted?",
+ "date": "2026-12-24",
+ "command": "python examples/evidence/resume_drill.py --out runs/resume-drill",
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "numpy": "2.5.4"
+ },
+ "seeds": [
+  0
+ ],
+ "budget": {
+  "wall_s": 43.457
+ },
+ "metrics": [
+  {
+   "key": "loss_straight",
+   "label": "Never interrupted: loss",
+   "value": 0.29533106088638306,
+   "split": "validation",
+   "digits": 4
+  },
+  {
+   "key": "loss_nothing",
+   "label": "Left out nothing: loss",
+   "value": 0.29533106088638306,
+   "split": "validation",
+   "digits": 4
+  },
+  {
+   "key": "loss_random",
+   "label": "Left out random state: loss",
+   "value": 0.2989909052848816,
+   "split": "validation",
+   "digits": 4
+  },
+  {
+   "key": "loss_optimizer",
+   "label": "Left out optimizer: loss",
+   "value": 0.29770180583000183,
+   "split": "validation",
+   "digits": 4
+  },
+  {
+   "key": "loss_everything",
+   "label": "Left out everything but the weights: loss",
+   "value": 0.21207760274410248,
+   "split": "validation",
+   "digits": 4
+  },
+  {
+   "key": "gap_nothing",
+   "label": "Left out nothing: largest weight difference",
+   "value": 0.0,
+   "split": "against the uninterrupted run",
+   "digits": 4
+  },
+  {
+   "key": "gap_random",
+   "label": "Left out random state: largest weight difference",
+   "value": 0.03517775237560272,
+   "split": "against the uninterrupted run",
+   "digits": 4
+  },
+  {
+   "key": "gap_optimizer",
+   "label": "Left out optimizer: largest weight difference",
+   "value": 0.05688595026731491,
+   "split": "against the uninterrupted run",
+   "digits": 4
+  },
+  {
+   "key": "gap_everything",
+   "label": "Left out everything but the weights: largest weight difference",
+   "value": 0.17747464776039124,
+   "split": "against the uninterrupted run",
+   "digits": 4
+  }
+ ],
+ "result": "With everything saved, the weights were identical. With anything left out, the run resumed without an error and ended somewhere else.",
+ "baseline": "The same run without an interruption.",
+ "failure": {
+  "what": "The checkpoint that held only the weights gave the lowest loss.",
+  "observed": "It had forgotten the step number, started again from zero, and trained for 600 updates instead of 400.",
+  "lesson": "A broken resume can look like an improvement."
+ },
+ "limits": [
+  "One seed, one small model, on the CPU of one computer. On a GPU even a complete checkpoint may not repeat bit for bit."
+ ]
+}
