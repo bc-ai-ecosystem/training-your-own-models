@@ -67,7 +67,7 @@ Check it with the misplaced wave: q = 1 and c = 0 give error² = 2. The first te
 
 If errors come from feeding back, take fewer, larger steps. One prediction of 20 steps feeds back once where twenty predictions feed back twenty times. The price is a harder prediction, and a model that cannot see far enough cannot make it at all.
 
-It also changes *what* is computed, even with a perfect rule. Put one full cell of dye on the ring and move it right by averaging neighbours, the way many simulators do. To move a quarter of a cell, each cell keeps three quarters of its dye and hands one quarter on. Do that twice:
+It also changes *what* is computed, even with a perfect rule. Put one full cell of dye on the ring and move it right by averaging neighbors, the way many simulators do. To move a quarter of a cell, each cell keeps three quarters of its dye and hands one quarter on. Do that twice:
 
 ```text
 start                         0       1       0       0
@@ -77,7 +77,7 @@ after another quarter         0       0.5625  0.375   0.0625
 one move of half a cell       0       0.5     0.5     0
 ```
 
-Both conserve the dye. Both move its centre by exactly half a cell. They are different answers. Two half-steps are not one full step, so a model trained on one kind of step is not a drop-in replacement for the other.
+Both conserve the dye. Both move its center by exactly half a cell. They are different answers. Two half-steps are not one full step, so a model trained on one kind of step is not a drop-in replacement for the other.
 
 Now the wave again, over the same 400 steps, in jumps of 1, 5, 20 and 80:
 

@@ -5,7 +5,7 @@
  "date": "2026-12-24",
  "question": "What does a convolution assume about an image, and what happens when the assumption is true, false, or not quite what the code does?",
  "command": "python examples/tiny-ml/cnn_vs_dense.py --out runs/cnn-vs-dense",
- "result": "Trained on shapes in the left half, the convolutional network recognises them just as well in the right half and the dense networks fall to guessing. After a fixed shuffle of the pixels the order is reversed.",
+ "result": "Trained on shapes in the left half, the convolutional network recognizes them just as well in the right half and the dense networks fall to guessing. After a fixed shuffle of the pixels the order is reversed.",
  "metrics": [
   {
    "key": "cnn_seen",

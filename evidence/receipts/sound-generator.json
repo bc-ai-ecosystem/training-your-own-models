@@ -5,7 +5,7 @@
  "date": "2026-12-24",
  "question": "Can a small network, trained from random weights in minutes, generate the three sounds, over their whole range, without copying?",
  "command": "python examples/diffusion/tiny_audio_ddpm.py train --data data/tiny_sfx --out runs/audio",
- "result": "All 192 generated clips were recognised as the class asked for, and none was closer to the training set than real held-out clips are. Pings came out shorter and quieter than real ones, over a faint background noise.",
+ "result": "All 192 generated clips were recognized as the class asked for, and none was closer to the training set than real held-out clips are. Pings came out shorter and quieter than real ones, over a faint background noise.",
  "metrics": [
   {
    "key": "parameters",
@@ -14,7 +14,7 @@
   },
   {
    "key": "thump_right",
-   "label": "Generated thumps recognised",
+   "label": "Generated thumps recognized",
    "value": 100.0,
    "split": "generated",
    "unit": "%",
@@ -22,7 +22,7 @@
   },
   {
    "key": "ping_right",
-   "label": "Generated pings recognised",
+   "label": "Generated pings recognized",
    "value": 100.0,
    "split": "generated",
    "unit": "%",
@@ -30,7 +30,7 @@
   },
   {
    "key": "hiss_right",
-   "label": "Generated hisses recognised",
+   "label": "Generated hisses recognized",
    "value": 100.0,
    "split": "generated",
    "unit": "%",
@@ -1639,7 +1639,7 @@
  "baseline": "Real held-out clips measured in the same way, and the recipe of the first edition (see sound-generator-recipes).",
  "failure": {
   "what": "The recipe printed in the first edition had never been run on a GPU.",
-  "observed": "Its loss fell smoothly, and few of its pings were recognised as pings. Many clips also sat on a large offset.",
+  "observed": "Its loss fell smoothly, and few of its pings were recognized as pings. Many clips also sat on a large offset.",
   "lesson": "Measure finished samples of every class before you believe a loss."
  },
  "settings": {

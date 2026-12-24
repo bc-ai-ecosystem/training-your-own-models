@@ -7,14 +7,14 @@ You have a page that says what goes in and what comes out. Now you need examples
 >
 > **Use it when** you collect, split, copy, augment or generate anything. **It misleads when** you group by a convenient ID that is not the thing that repeats. The group must match the promise you want to make: new customers, new recordings, next month.
 
-This chapter covers what a trainer must know. The craft of labelling, licensing and releasing a dataset fills a book of its own, [Dataset Production](https://mrscripty.github.io/dataset-production/book/), and this one will point there instead of repeating it.
+This chapter covers what a trainer must know. The craft of labeling, licensing and releasing a dataset fills a book of its own, [Dataset Production](https://mrscripty.github.io/dataset-production/book/), and this one will point there instead of repeating it.
 
 <a id="start-with-twenty-examples-you-can-defend"></a>
 ## Start with twenty examples you can defend
 
 Before collecting thousands, write twenty real examples by hand. For each one, note the input, the right answer, *why* it is right, and where it came from.
 
-Take a router for support messages with three labels: billing, delivery and other. "Where is my order?" is delivery. "I was charged twice" is billing. "Please cancel the order because it is late" stops you. Is it about cancelling, about delivery, or about whichever team can act? You need a rule, and a hundred more examples will not supply one. They will contain both answers, and the model will learn to be undecided.
+Take a router for support messages with three labels: billing, delivery and other. "Where is my order?" is delivery. "I was charged twice" is billing. "Please cancel the order because it is late" stops you. Is it about canceling, about delivery, or about whichever team can act? You need a rule, and a hundred more examples will not supply one. They will contain both answers, and the model will learn to be undecided.
 
 Write the rules next to the data. For each label, say what belongs, what does not, what wins in a tie, and what to do when the message says too little. If two careful people still disagree about a case after reading the rules, fix the rules or add an "unclear" label.
 
@@ -42,7 +42,7 @@ Keep one clean master file. When a trainer wants another layout, convert a copy.
 
 Training data teaches the model. **Validation** data helps you choose between versions. **Test** data gives the final estimate, once, after the choices are made. All three must be drawn from cases that are independent of each other, and rows seldom are.
 
-Ten messages from one customer share a writing style, a product and a problem. Five crops of one photograph share the photograph. Frames of one video, clips of one recording session, questions written about one document, paraphrases of one sentence: in every case, seeing one row gives away something about the others. If they land on both sides of the split, the test asks the model to recognise instead of to predict. This is called **leakage**.
+Ten messages from one customer share a writing style, a product and a problem. Five crops of one photograph share the photograph. Frames of one video, clips of one recording session, questions written about one document, paraphrases of one sentence: in every case, seeing one row gives away something about the others. If they land on both sides of the split, the test asks the model to recognize instead of to predict. This is called **leakage**.
 
 So split first, by group, and only then crop, paraphrase or augment. The group follows from the claim:
 
@@ -60,7 +60,7 @@ The percentages matter less than the counts. A test set with ten rare cases tell
 
 `leaky_split.py` invents 80 machines with eight readings each. The task is to flag machines that will fail. One sensor carries a real but modest signal. Each machine also has readings of its own that look alike, as readings from one machine do.
 
-Two models compete. **Nearest neighbour** finds the most similar training reading and copies its answer. The **straight line** is a weighted sum of the sensors. Both are scored twice, once after a random split of the rows and once after a split of whole machines. Then comes the part you can never do at home: both are tried on a thousand new machines.
+Two models compete. **Nearest neighbor** finds the most similar training reading and copies its answer. The **straight line** is a weighted sum of the sensors. Both are scored twice, once after a random split of the rows and once after a split of whole machines. Then comes the part you can never do at home: both are tried on a thousand new machines.
 
 ```bash
 python examples/evidence/leaky_split.py --out runs/leaky-split
@@ -68,11 +68,11 @@ python examples/evidence/leaky_split.py --out runs/leaky-split
 
 {{receipt:leaky-split}}
 
-With the random split, nearest neighbour scores {{m:leaky-split:random_nearest}}. It looks like the clear winner. On new machines it scores {{m:leaky-split:new_nearest}}, not much better than a coin. It had not learned what failure looks like. It had learned what each machine looks like, and looked up the answer.
+With the random split, nearest neighbor scores {{m:leaky-split:random_nearest}}. It looks like the clear winner. On new machines it scores {{m:leaky-split:new_nearest}}, not much better than a coin. It had not learned what failure looks like. It had learned what each machine looks like, and looked up the answer.
 
 The random split did more than flatter the score. It chose the wrong model, in {{m:leaky-split:fooled}} of {{m:leaky-split:datasets}} datasets. The split by machine chose wrongly in {{m:leaky-split:fooled_group}}, because its test sets were small. It was sometimes unlucky. The random split was always wrong.
 
-One warning sign needs no experiment. If a model that memorizes does best on your test, ask what it is recognising.
+One warning sign needs no experiment. If a model that memorizes does best on your test, ask what it is recognizing.
 
 <a id="three-quieter-leaks"></a>
 ### Three quieter leaks
@@ -97,7 +97,7 @@ The same happens with documents that share a template, photographs taken in one 
 
 A model learns your labels, including their mistakes, and it is scored against them, so the score will not complain. Labels need their own test, on cases where you know the answer without them.
 
-The lab's labels came from a simulator, which sounds safer than people. The test was a slab of water, half a metre thick, sliding one metre through a channel at a uniform speed. Nothing should mix. The slab should arrive with edges as sharp as it started with. It arrived smeared: 75% of the channel was now filled with something between water and air. And the total amount of water was still exactly right, 0.125 cubic metres, so the check everybody runs had passed. [H04](#source-h04)
+The lab's labels came from a simulator, which sounds safer than people. The test was a slab of water, half a meter thick, sliding one meter through a channel at a uniform speed. Nothing should mix. The slab should arrive with edges as sharp as it started with. It arrived smeared: 75% of the channel was now filled with something between water and air. And the total amount of water was still exactly right, 0.125 cubic meters, so the check everybody runs had passed. [H04](#source-h04)
 
 A model trained on those runs would have learned to smear, and would have been praised for it. The lab stopped building large datasets with that method until the reference was fixed.
 
@@ -115,7 +115,7 @@ Copy the idea, whatever your labels are:
 
 If 95 of 100 support messages are about delivery, a model that always answers "delivery" is right 95% of the time and useless for billing. Count examples per label, and per **slice**: a part of the data that matters by itself, such as one language, night photographs, or long messages.
 
-Rare cases can be helped in three ways, and they are different tools. Showing them more often changes what the model practises. Weighting their loss changes how much each mistake counts. Moving the decision threshold changes nothing in the model, only what you do with its output. Whichever you use, test on the mix you expect in real use as well as on a balanced one.
+Rare cases can be helped in three ways, and they are different tools. Showing them more often changes what the model practices. Weighting their loss changes how much each mistake counts. Moving the decision threshold changes nothing in the model, only what you do with its output. Whichever you use, test on the mix you expect in real use as well as on a balanced one.
 
 A model also has to learn when *not* to act. Include photographs with no object, questions that need no tool, requests with a missing order number. Without them it learns that every input deserves a yes. The most useful of these are **hard negatives**, which look right and are wrong for one clear reason. Read a sample of them yourself: a "negative" that is actually correct teaches the opposite of what you want.
 
@@ -147,8 +147,8 @@ Before the long run, print ten random records and the ten strangest, *after* all
 <a id="exercises-3"></a>
 ## Try it
 
-1. In `leaky_split.py`, readings from one machine differ by a noise of 0.3. Raise it to 1.0. Predict what happens to nearest neighbour's score under the random split, and to its score on new machines. Then run it.
-2. You have 5,000 photographs of 200 plants, taken by 6 people, and want to recognise the species of plants in other people's gardens. Name the group. Which claim could you not support, whatever you choose?
+1. In `leaky_split.py`, readings from one machine differ by a noise of 0.3. Raise it to 1.0. Predict what happens to nearest neighbor's score under the random split, and to its score on new machines. Then run it.
+2. You have 5,000 photographs of 200 plants, taken by 6 people, and want to recognize the species of plants in other people's gardens. Name the group. Which claim could you not support, whatever you choose?
 3. For your own task, write one positive example, one easy negative, one hard negative and one case where the model should decline to answer. If you cannot find the last one, you have not found the edge of your task yet.
 4. Think of one check on your labels in which you know the right answer without the labels.
 

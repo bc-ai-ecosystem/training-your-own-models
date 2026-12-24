@@ -16,7 +16,7 @@ Before training, let the simplest plausible system answer the test cases, and sa
 |---|---|
 | Choose a label | Always the most common label; a few keyword rules |
 | Predict a number | The training average, or last week's value |
-| Find a document | Count shared words, and favour rare ones |
+| Find a document | Count shared words, and favor rare ones |
 | Generate text or images | The pretrained model, untouched, with a careful prompt |
 | Predict what happens next | Nothing changes |
 
@@ -139,7 +139,7 @@ Find out by removing only the learning. Set the learning rate to zero, or train 
 The lab did this with a fluid model in which a network adds corrections to a fixed calculation. Its two trained versions had average worst-case speed errors of 4.01% and 3.92%. With the corrections switched off, the error was 3.74%. [H02](#source-h02) The network had been trained, and on that measure the system was slightly better without it. Comparing the two trained versions with each other could never have shown this.
 
 <a id="test-behavior-outside-the-easiest-distribution"></a>
-## Test behaviour, not only averages
+## Test behavior, not only averages
 
 An average says how often the model is right. Paired tests say *why*.
 

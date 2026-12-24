@@ -55,7 +55,7 @@ A quick test of whether it is finished: give the page and one input to a careful
 
 Here is the most expensive mistake on that page. It produces a model that trains, runs and can never work.
 
-The Rheon surrogate lab trains models to imitate a fluid simulator. One of its experiments looks at the simplest motion a liquid can have: in a layer one metre deep, some depths slide left and others right, and friction between the layers slowly stops them. How fast it stops depends on the **viscosity**, the thickness of the liquid. Honey stops sooner than water.
+The Rheon surrogate lab trains models to imitate a fluid simulator. One of its experiments looks at the simplest motion a liquid can have: in a layer one meter deep, some depths slide left and others right, and friction between the layers slowly stops them. How fast it stops depends on the **viscosity**, the thickness of the liquid. Honey stops sooner than water.
 
 The lab started two simulations with exactly the same speeds at every depth. One liquid had no viscosity, the other had some. After two seconds the first was still moving at full speed and the second had 4.3% of its speed left. Now ask a model to predict the speeds after two seconds, and give it only the starting speeds. It receives the same numbers in both cases, so it must give the same answer in both cases, and the right answers are far apart. Whatever it says, it is at least 91.8% wrong about one of them. That figure comes from the two right answers alone. No model was involved in computing it, so no model can beat it. [H02](#source-h02)
 
@@ -117,7 +117,7 @@ The shape of the answer you want decides how a model represents it, and that dec
 | A label for every position in a sequence | one label distribution per position | cross-entropy on real positions | Padding must not count as a target |
 | A sequence of any length | tokens with an end marker | next-token cross-entropy | Several outputs may be right; exact match misleads |
 | An unordered set of objects | slots, each with a class and a location | matching first, then class and location losses | An arbitrary order in the labels teaches contradictions |
-| A ranked list | a score for each query and document | pairwise or contrastive ranking loss | A document nobody labelled may still be relevant |
+| A ranked list | a score for each query and document | pairwise or contrastive ranking loss | A document nobody labeled may still be relevant |
 
 If the output has two parts, the losses are added with a weight: `total = first + weight * second`. That weight is an exchange rate between two kinds of mistake. Write down what it means, or it will be chosen by whichever loss has the larger units.
 
@@ -130,7 +130,7 @@ Notice that no row names an architecture. A neural network earns its place when 
 
 A project can fail in four separate places. Passing one gate says nothing about the next, so take them in order.
 
-1. **Data.** The examples are valid, clearly labelled, allowed to be used, and split so that the test is fair. {{Ch:data}}.
+1. **Data.** The examples are valid, clearly labeled, allowed to be used, and split so that the test is fair. {{Ch:data}}.
 2. **Correctness.** A tiny run learns, and a saved model gives the same answers after loading. {{Ch:training-loop}} and {{ch:diagnosis}}.
 3. **Feasibility.** The real run fits in memory, time and disk, measured and not guessed. {{Ch:memory-and-compute}}.
 4. **Quality.** On held-out cases the model beats the baseline by enough to matter. {{Ch:evaluation}}.

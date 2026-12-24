@@ -12,11 +12,11 @@ Someone types "Walter is burning up again". The article they need is titled "Bad
 
 An **embedding model** reads a text and returns one list of numbers, always the same length. Think of the list as a direction. Texts that belong together should point in nearly the same direction.
 
-Scaling every vector to length one is called **L2 normalisation**. After it, the **cosine similarity** of two texts is their dot product: 1 for the same direction, 0 for unrelated directions. Searching is then simple. Compute a vector for every document once and store them. For each question compute one vector, take the dot products, sort.
+Scaling every vector to length one is called **L2 normalization**. After it, the **cosine similarity** of two texts is their dot product: 1 for the same direction, 0 for unrelated directions. Searching is then simple. Compute a vector for every document once and store them. For each question compute one vector, take the dot products, sort.
 
 A network produces one vector per token, so something has to turn many into one. That step is **pooling**. **Mean pooling** averages the real tokens and leaves out the padding. **Last-token pooling** takes the final token, which in a causal model has read all the others. A pretrained model was trained with one of these. Use that one.
 
-"Similar" has no fixed meaning. Two photographs can show the same product, the same colour or the same room. The pairs you train on decide which of these the vectors will mean.
+"Similar" has no fixed meaning. Two photographs can show the same product, the same color or the same room. The pairs you train on decide which of these the vectors will mean.
 
 <a id="contrastive-learning-turns-a-batch-into-a-classification-problem"></a>
 ## Contrastive learning turns a batch into a classification problem
@@ -29,7 +29,7 @@ Take three questions and their three documents. Compute all nine similarities:
 | question 2 | 0.96 | **0.60** | 0.80 |
 | question 3 | 0.60 | 0.00 | **1.00** |
 
-The pairs that belong together are on the diagonal. Now treat each row as a small exam: which of these three documents is yours? The right answer for row i is document i, and everything else in the row is a **negative**. No one labelled the negatives. They are there because they were in the batch.
+The pairs that belong together are on the diagonal. Now treat each row as a small exam: which of these three documents is yours? The right answer for row i is document i, and everything else in the row is a **negative**. No one labeled the negatives. They are there because they were in the batch.
 
 Multiply the row by a **scale**, apply softmax, and take −ln of the probability on the diagonal. With scale 5:
 
@@ -63,7 +63,7 @@ Before touching a pretrained model, watch the idea work where nothing else can e
 
 `tiny_encoder.py` writes its own data. A document is three words from a manual: `faucet leaking bathroom`. A question is three words from a customer: `loo tap dripping`. There are 12 things, 12 faults and 12 places, with two words for each on each side, and no word is ever used on both sides. Keyword search scores exactly zero for every pair, right or wrong.
 
-The encoder looks up one vector of 64 numbers per word, averages the three, passes them through a small network and normalises. {{m:tiny-encoder:parameters}} parameters, all random at the start. It is told which question goes with which document and nothing else. The 1,728 combinations of thing, fault and place are divided: 1,200 for training, 200 for validation, 328 for the test. So a test document is a combination it has never met, made from words that it has.
+The encoder looks up one vector of 64 numbers per word, averages the three, passes them through a small network and normalizes. {{m:tiny-encoder:parameters}} parameters, all random at the start. It is told which question goes with which document and nothing else. The 1,728 combinations of thing, fault and place are divided: 1,200 for training, 200 for validation, 328 for the test. So a test document is a combination it has never met, made from words that it has.
 
 ```bash
 cd examples/embeddings
@@ -160,7 +160,7 @@ There are 768 training pairs, all of them jargon, for 192 articles about 24 mach
 <a id="what-the-keyword-baseline-represents"></a>
 ### Start with keyword search
 
-**TF-IDF** counts the words of each document and gives rare words more weight than common ones. Ours also counts neighbouring pairs of words. No network, no GPU, and you can see why each result came up.
+**TF-IDF** counts the words of each document and gives rare words more weight than common ones. Ours also counts neighboring pairs of words. No network, no GPU, and you can see why each result came up.
 
 <a id="fresh-environment-for-the-cpu-retrieval-baseline"></a>
 ```bash
@@ -177,7 +177,7 @@ The model is Qwen3-Embedding-0.6B, 596 million parameters, trained by its makers
 
 - A question gets an instruction in front: `Instruct: {task}`, a new line, then `Query:` and the question. A document gets nothing.
 - Pooling takes the last token, so padding goes on the left.
-- Vectors have 1,024 numbers and are normalised.
+- Vectors have 1,024 numbers and are normalized.
 
 Break one of these and nothing crashes. The results just get worse. If you change the model, look all three up again.
 
@@ -223,7 +223,7 @@ Right article first, out of 360:
 
 Read the table by column.
 
-**Codes.** Keyword search is perfect and everything else is worse. An error code is a string to match. If a question contains one, send it to keyword search and stop there. You can recognise a code with one line of ordinary code.
+**Codes.** Keyword search is perfect and everything else is worse. An error code is a string to match. If a question contains one, send it to keyword search and stop there. You can recognize a code with one line of ordinary code.
 
 **Plain English.** The untouched embedder does what keyword search cannot, though it is no wizard: {{m:embedding-adaptation:untouched-plain-top1}} first, {{m:embedding-adaptation:untouched-plain-recall@5}} in the first five.
 

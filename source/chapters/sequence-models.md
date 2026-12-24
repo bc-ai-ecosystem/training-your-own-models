@@ -171,7 +171,7 @@ Where do the right answers come from? From the text itself, moved by one place. 
 | 2 | 12, 34 | 56 |
 | 3 | 12, 34, 56 | 78 |
 
-One pass gives three predictions and three losses, and nobody labelled anything. The causal mask is what makes this honest: position 1 is in the same calculation as the token it must predict, and cannot see it.
+One pass gives three predictions and three losses, and nobody labeled anything. The causal mask is what makes this honest: position 1 is in the same calculation as the token it must predict, and cannot see it.
 
 The loss at a position is the negative logarithm of the probability given to the right token, the same cross-entropy you used for classes. Its unit here is **nats** per token. A model that spreads its guess evenly over 256 bytes scores ln 256 = 5.55. A perfect one scores 0, and text that contains real surprises never lets it get there.
 
@@ -185,7 +185,7 @@ In training, all the right tokens are known, so all positions are predicted at o
 The loop has controls of its own. None of them changes a weight.
 
 - **Greedy decoding** takes the top score every time.
-- **Temperature** divides the logits before softmax. Below 1, the favourites gain. Above 1, the long shots do.
+- **Temperature** divides the logits before softmax. Below 1, the favorites gain. Above 1, the long shots do.
 - **Top-k** and **top-p** throw away the unlikely tail before drawing: keep k tokens, or keep the fewest tokens whose probabilities add up to p.
 
 Rerunning the model on the whole text for each token repeats work, because the keys and values of old positions do not change. A **KV cache** stores them. It is fast, and it takes memory that grows with length. Training does not use it, so memory seen while generating tells you nothing about memory for training.

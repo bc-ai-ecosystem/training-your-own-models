@@ -16,8 +16,8 @@ They look like three grades of the same question. They are three different outpu
 |---|---|---|
 | Class | What kind of image this is | Where anything is |
 | Box | A class and an enclosing rectangle per object | Which pixels inside it are object |
-| Semantic mask | A class for every pixel | Where one object ends and its touching neighbour begins |
-| Instance masks | A separate mask per object | Hidden parts, unless they were labelled |
+| Semantic mask | A class for every pixel | Where one object ends and its touching neighbor begins |
+| Instance masks | A separate mask per object | Hidden parts, unless they were labeled |
 | Outline | A closed curve you can measure or cut along | Anything the mask it came from got wrong |
 
 ![The same generated picture with three targets: one label, one box, and one mask](assets/vision-output-contracts.png)
@@ -55,7 +55,7 @@ y: 2 / 10 = 0.2   to  ( 5 + 1) / 10 = 0.6
 
 The `+ 1` matters. The box ends at the far edge of the last pixel, one past its index. This is an **exclusive** maximum, and it makes the width come out as 10 pixels, which is what it is. Dividing by the image size gives fractions that survive a resize.
 
-Not every tool counts this way. Point labels often use pixel centres divided by W − 1, so that the last pixel is exactly 1. Both are sensible. Mixing them shifts your labels by up to a pixel, which no error message will report. The first exercise puts a price on it.
+Not every tool counts this way. Point labels often use pixel centers divided by W − 1, so that the last pixel is exactly 1. Both are sensible. Mixing them shifts your labels by up to a pixel, which no error message will report. The first exercise puts a price on it.
 
 About a fifth of the pictures are empty, with nothing to find. They teach the network to say so. Their box is a row of zeros that the loss must ignore. If you feed the script a mask with several objects, you get one box around all of them. That is a legal rectangle and a different task, so the trainer refuses data whose manifest does not say `"max_objects": 1`.
 
@@ -141,7 +141,7 @@ The + 1 keeps an empty picture from dividing by zero. For a target of 4 pixels a
 
 The objects have no right way up, so the trainer flips and turns the pictures to get more variety from them. Every such move must be applied to the mask too. We will leave that out on purpose in a moment, to see what the mistake looks like.
 
-If you resize masks, use nearest-neighbour. Smooth interpolation invents labels between the classes, such as a pixel that is 40% part.
+If you resize masks, use nearest-neighbor. Smooth interpolation invents labels between the classes, such as a pixel that is 40% part.
 
 <a id="train-the-segmenter"></a>
 ### Train it, and break it three ways
@@ -162,7 +162,7 @@ python examples/tiny-ml/repeat.py --out runs/masks --seeds 0 1 2 3 4 --final-dat
 
 {{receipt:segmenter}}
 
-Did you put the unpaired one last? Most people do. Fewer expect how *good* it is. It never saw a correct pair unless the random move happened to do nothing, and it still overlaps the truth by {{m:segmenter:image_only_mean_iou}}. Blobs near the middle of a picture cover much of the same ground after a flip, and colour does the rest. No error, no crash, a respectable score, and a bug that costs you every good edge. If your segmenter is stuck at "not bad", draw ten training pictures with their masks on top, exactly as the network receives them.
+Did you put the unpaired one last? Most people do. Fewer expect how *good* it is. It never saw a correct pair unless the random move happened to do nothing, and it still overlaps the truth by {{m:segmenter:image_only_mean_iou}}. Blobs near the middle of a picture cover much of the same ground after a flip, and color does the rest. No error, no crash, a respectable score, and a bug that costs you every good edge. If your segmenter is stuck at "not bad", draw ten training pictures with their masks on top, exactly as the network receives them.
 
 **Without skips**, IoU drops from {{m:segmenter:standard_mean_iou}} to {{m:segmenter:no_skips_mean_iou}}. You might call that a tie. The exact boundary score drops from {{m:segmenter:standard_boundary_f1_exact}} to {{m:segmenter:no_skips_boundary_f1_exact}}. The network still knows where the object is, and no longer where it ends, which is what the skips were for. Both versions have the same number of parameters.
 
@@ -181,7 +181,7 @@ python examples/tiny-ml/box_or_mask.py --detector runs/box --segmenter runs/one-
 
 {{receipt:box-or-mask}}
 
-Draw a box around the predicted mask, and it is far better than the box from the network that was trained on boxes. The segmenter had 16,384 labelled pixels per picture to learn from, and the detector had five numbers. It also worked at full resolution. The other direction is hopeless: fill in the *perfect* box, and as a mask it scores {{m:box-or-mask:mask_from_box}}, because a third of the box is desk.
+Draw a box around the predicted mask, and it is far better than the box from the network that was trained on boxes. The segmenter had 16,384 labeled pixels per picture to learn from, and the detector had five numbers. It also worked at full resolution. The other direction is hopeless: fill in the *perfect* box, and as a mask it scores {{m:box-or-mask:mask_from_box}}, because a third of the box is desk.
 
 So if drawing masks is cheap for you, draw masks. If a mask takes a person two minutes and a box five seconds, the comparison is another one: twenty-four boxes against one mask, for the same money. We have not tested that.
 
@@ -200,7 +200,7 @@ python examples/tiny-ml/mask_metrics.py
 
 The two squares share 95 columns and cover 97, so the IoU is 95/97 = 0.979. Now look only at the outline, one pixel thick. The top and bottom edges still lie on top of each other, apart from their ends. The left and right edges miss completely. Exactly half of the outline pixels agree: an exact-pixel **boundary F1** of 0.50. Allow a tolerance of one pixel and it is 1.00 again.
 
-Same prediction, three scores: 0.979, 0.50 and 1.00. None of them is wrong. Area grows with the square of an object's size and the outline only in proportion to it, so on large objects IoU hardly notices the edge. If you count fruit, that is fine. If a laser follows the line, it is not, and you need the error in the unit that matters, such as millimetres on the material.
+Same prediction, three scores: 0.979, 0.50 and 1.00. None of them is wrong. Area grows with the square of an object's size and the outline only in proportion to it, so on large objects IoU hardly notices the edge. If you count fruit, that is fine. If a laser follows the line, it is not, and you need the error in the unit that matters, such as millimeters on the material.
 
 Boundary F1 as computed here is the fraction of predicted outline pixels near the true outline, and the fraction of true outline pixels near the predicted one, combined as in {{ch:evaluation}}. *Near* means within a square of so many pixels. State the tolerance whenever you state the score. A related measure called Boundary IoU was proposed for the same reason and gives different numbers. [M08](#source-m08)
 
@@ -227,19 +227,19 @@ Put them in the same layout and all the scripts here will read them: `train`, `v
 The effort is in the labels, and before you draw the hundredth one, write down where the edge *is*. Does the outline include the shadow, the blurred rim, the part hidden behind a finger? Have two people label the same twenty pictures and score one against the other with `mask_metrics.py`. No model can be shown to be better than that number.
 
 - Split by scene or session, then cut into crops, never the other way round. {{Ch:data}} shows what the wrong order does
-- Leave unlabelled pixels out of the loss. Calling them background teaches the network that they are
+- Leave unlabeled pixels out of the loss. Calling them background teaches the network that they are
 - Include pictures with nothing in them, and the sizes, holes and touching objects you will meet
 - If thin parts get lost, try a higher resolution before a deeper network
 
 <a id="when-a-detector-or-pretrained-segmenter-is-the-right-next-step"></a>
 ### When to stop building your own
 
-Our detector finds one object. For several objects per picture, start from a pretrained detector or instance segmenter. The torchvision tutorial fine-tunes one on a small dataset. [M10](#source-m10) Three habits from this chapter carry over: look up the box convention (torchvision's detectors take pixels as `[x0, y0, x1, y1]` and reserve label 0 for the background), pass empty pictures as empty lists of boxes and not as invented ones, and check which score a published number uses. **Average precision** at IoU 0.5 and the average over stricter bars, which the COCO benchmark uses, are different numbers for the same model. The licence of the code does not cover the weights. [M11](#source-m11)
+Our detector finds one object. For several objects per picture, start from a pretrained detector or instance segmenter. The torchvision tutorial fine-tunes one on a small dataset. [M10](#source-m10) Three habits from this chapter carry over: look up the box convention (torchvision's detectors take pixels as `[x0, y0, x1, y1]` and reserve label 0 for the background), pass empty pictures as empty lists of boxes and not as invented ones, and check which score a published number uses. **Average precision** at IoU 0.5 and the average over stricter bars, which the COCO benchmark uses, are different numbers for the same model. The license of the code does not cover the weights. [M11](#source-m11)
 
 <a id="exercises-spatial-outputs"></a>
 ## Try it
 
-1. An object fills columns 20 to 39 of a picture 128 pixels wide. Write its left and right edge as fractions, once with exclusive edges and once with pixel centres divided by W − 1. Your trainer expects the first and receives the second. How much of the object's width does the label still cover? Do it again for an object 4 pixels wide.
+1. An object fills columns 20 to 39 of a picture 128 pixels wide. Write its left and right edge as fractions, once with exclusive edges and once with pixel centers divided by W − 1. Your trainer expects the first and receives the second. How much of the object's width does the label still cover? Do it again for an object 4 pixels wide.
 2. Train the detector with `--grid 2`. Before you run it, place its validation IoU between the results for grids 1 and 4 in the table above. Then say what a 32 × 32 grid would cost: the output layer needs 64 × cells × 5 weights.
 3. Make a dataset of small objects with `make_shapes.py --scale 0.3 --max-objects 2 --out data/rare` and train the segmenter on it twice, with `--loss bce` and with the default. Which one do you expect to lose more objects?
 4. A different kind of data. You have an hour of audio and want to know *when* a doorbell rings. Describe the three outputs that correspond to class, box and mask. For each, name the label a person would have to make, the loss, and what the network must not average away.

@@ -100,7 +100,7 @@
   }
  ],
  "result": "The lead is 0.109, the interval runs from 0.037 to 0.180, and the outcome of the rule is: adopt the candidate.",
- "baseline": "Nearest neighbour, on the same cases.",
+ "baseline": "Nearest neighbor, on the same cases.",
  "limits": [
   "One dataset. Both models were also trained on five times as many machines."
  ]

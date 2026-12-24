@@ -45,7 +45,7 @@ Do one round by hand. Take one example, `x1 = 0.8`, `x2 = -0.4`, correct class 1
 | New score | 0.2 × 0.8 + (-0.1) × (-0.4) + 0.25 | 0.45 |
 | New probability | sigmoid(0.45) | 0.61 |
 
-The model went from "no idea" to "leaning towards class 1", which is correct. That is learning. Everything later in this book is a larger version of that table.
+The model went from "no idea" to "leaning toward class 1", which is correct. That is learning. Everything later in this book is a larger version of that table.
 
 <a id="run-it"></a>
 ## Run it
@@ -65,7 +65,7 @@ Open `runs/first/model.json` in a text editor. There are your two weights and a 
 
 ![A slanted straight line separates circles from triangles, with a few points on the wrong side](assets/first-boundary.png)
 
-The line the model learned, drawn over the validation examples. Shape and colour show the correct class. The points near the line are the hard ones.
+The line the model learned, drawn over the validation examples. Shape and color show the correct class. The points near the line are the hard ones.
 
 <a id="what-went-in-and-what-came-out"></a>
 ## What went in and what came out
@@ -136,7 +136,7 @@ The random seeds are fixed, so you should get the same numbers as the receipt. T
 <a id="xor-where-a-straight-line-fails"></a>
 ## XOR, where a straight line fails
 
-Now change the rule. Class 1 when `x1` and `x2` have different signs, class 0 when they match. Programmers call this **XOR**. On paper it is four squares, coloured like a chessboard. You could teach it to a child in a minute.
+Now change the rule. Class 1 when `x1` and `x2` have different signs, class 0 when they match. Programmers call this **XOR**. On paper it is four squares, colored like a chessboard. You could teach it to a child in a minute.
 
 Guess what the validation loss will do, then run it:
 

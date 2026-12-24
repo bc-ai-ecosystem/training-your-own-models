@@ -3,7 +3,7 @@
  "title": "Guidance on the sound generator",
  "page": "sound-generator",
  "date": "2026-12-24",
- "question": "What does stronger guidance change when every class is already recognised?",
+ "question": "What does stronger guidance change when every class is already recognized?",
  "command": "python examples/diffusion/tiny_audio_ddpm.py sample --checkpoint runs/audio/step-6000.pt --n 64 --guidance 3 --out samples/audio-g3",
  "result": "Pings came closer to real ones in length and loudness. Hisses came out too loud.",
  "metrics": [

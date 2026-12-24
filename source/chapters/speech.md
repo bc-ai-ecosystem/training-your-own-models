@@ -13,7 +13,7 @@ You are building an offline tool for workshop notes. Someone says "replace the O
 
 **Automatic speech recognition (ASR)** turns recorded speech into written words. The model here is Qwen3-ASR-0.6B, which its makers publish under Apache-2.0 with a documented training path [S01](#source-s01) [S25](#source-s25). The "0.6B" counts only the language half. With the part that listens, the file holds 782,426,112 parameters. (The first edition said 938 million. That count included one shared table twice.)
 
-Several neighbouring jobs need other tools:
+Several neighboring jobs need other tools:
 
 - **Diarization** says who spoke when. A transcript does not.
 - **Forced alignment** estimates when each known word was said. It does not check that the words are right.
@@ -76,11 +76,11 @@ During training the model always gets the correct earlier words, whatever it wou
 <a id="start-small-then-earn-more-data"></a>
 ### The practice set, and what its voices are not
 
-You need recordings you may use. Colleagues' voices are personal data: ask first, write down what they agreed to, and remember that a trained model can keep names and phrases from its training clips. Permission to record a meeting is not permission to train on it, publish it, or send it to someone's API. *Dataset Production* covers consent and licences in full.
+You need recordings you may use. Colleagues' voices are personal data: ask first, write down what they agreed to, and remember that a trained model can keep names and phrases from its training clips. Permission to record a meeting is not permission to train on it, publish it, or send it to someone's API. *Dataset Production* covers consent and licenses in full.
 
 So that you can run the project today, the companion includes 384 short clips. **Every voice in them is synthetic.** A text-to-speech model, Kokoro-82M under Apache-2.0, read written sentences aloud in 17 of its built-in voices [S26](#source-s26). Do not use a tool like this to copy a real person's voice, for this project or any other.
 
-A second, separate check set comes from another program, MMS-TTS English. Its licence is CC-BY-NC-4.0: **no commercial use** [S27](#source-s27). You can leave it out with `--skip-mms`. We use it only to test, never to train.
+A second, separate check set comes from another program, MMS-TTS English. Its license is CC-BY-NC-4.0: **no commercial use** [S27](#source-s27). You can leave it out with `--skip-mms`. We use it only to test, never to train.
 
 Nobody was recorded for this book, and the manifest marks every clip `synthetic_voice`. Such voices have hard limits. They are clean, close and patient. They never mumble, never turn away from the microphone, and never speak over a compressor. A gain here says the method works. It does not say your colleagues will be understood. For that you need your colleagues.
 
@@ -114,7 +114,7 @@ For your own project, start with 20 to 50 clips to prove that the steps work. A 
 <a id="preserve-transcript-policy"></a>
 ### Decide how words are written down
 
-Is it "M8" or "M eight"? Do you write "um"? If half the labels say one and half say the other, the model is told both are right and the score punishes it either way. Decide before labelling, write the decision down, and keep the original label when you change one. Do not strip accents or merge letters of another writing system to make a score look better.
+Is it "M8" or "M eight"? Do you write "um"? If half the labels say one and half say the other, the model is told both are right and the score punishes it either way. Decide before labeling, write the decision down, and keep the original label when you change one. Do not strip accents or merge letters of another writing system to make a score look better.
 
 <a id="environment-and-artifact-plan"></a>
 <a id="run-preparation"></a>
@@ -277,7 +277,7 @@ One vendor's name can cover models for quite different jobs. Cohere is a good ex
 | Command A+ 05-2026 | Text and images to text | 218B in total, 25B used per token, Apache-2.0 [S10](#source-s10) |
 | Embed v5.0, Rerank v4.0 | Vectors; ranking | Offered as services; no public weights found [S07](#source-s07) |
 
-Four separate questions hide behind "can I use it?": may you download it, does the licence allow your use, does the code support training, and does it fit your card. An open licence does not remove a download form, and an API does not give you weights to train.
+Four separate questions hide behind "can I use it?": may you download it, does the license allow your use, does the code support training, and does it fit your card. An open license does not remove a download form, and an API does not give you weights to train.
 
 <a id="what-cohere-transcribe-actually-does"></a>
 ### What Cohere Transcribe actually does

@@ -5,11 +5,11 @@
  "date": "2026-12-24",
  "question": "Which change repaired the first edition's recipe: a longer reach, the velocity target, or scaling the clips?",
  "command": "python examples/diffusion/tiny_audio_ddpm.py train --data data/tiny_sfx --out runs/first --target noise --gain 1 --dilations 1 2 4 8 --batch 4 --steps 10000",
- "result": "With all three changes every generated ping was recognised, in three seeds; with the first recipe few were. Taking the gain out again hurt most, then the velocity target. The longer reach hardly mattered to recognition.",
+ "result": "With all three changes every generated ping was recognized, in three seeds; with the first recipe few were. Taking the gain out again hurt most, then the velocity target. The longer reach hardly mattered to recognition.",
  "metrics": [
   {
    "key": "first_ping",
-   "label": "First recipe: pings recognised",
+   "label": "First recipe: pings recognized",
    "value": 17.1875,
    "split": "mean of 3 seeds",
    "unit": "%",
@@ -17,7 +17,7 @@
   },
   {
    "key": "firstgain_ping",
-   "label": "First recipe plus gain: pings recognised",
+   "label": "First recipe plus gain: pings recognized",
    "value": 34.375,
    "split": "1 seed",
    "unit": "%",
@@ -25,7 +25,7 @@
   },
   {
    "key": "short_ping",
-   "label": "New recipe, short reach: pings recognised",
+   "label": "New recipe, short reach: pings recognized",
    "value": 96.875,
    "split": "1 seed",
    "unit": "%",
@@ -33,7 +33,7 @@
   },
   {
    "key": "nogain_ping",
-   "label": "New recipe, no gain: pings recognised",
+   "label": "New recipe, no gain: pings recognized",
    "value": 62.5,
    "split": "1 seed",
    "unit": "%",
@@ -41,7 +41,7 @@
   },
   {
    "key": "noise_ping",
-   "label": "New recipe, noise target: pings recognised",
+   "label": "New recipe, noise target: pings recognized",
    "value": 89.0625,
    "split": "1 seed",
    "unit": "%",
@@ -49,7 +49,7 @@
   },
   {
    "key": "new_ping",
-   "label": "New recipe: pings recognised",
+   "label": "New recipe: pings recognized",
    "value": 100.0,
    "split": "mean of 3 seeds",
    "unit": "%",
@@ -153,7 +153,7 @@
   },
   {
    "key": "first_thump",
-   "label": "First recipe: thumps recognised",
+   "label": "First recipe: thumps recognized",
    "value": 69.27083333333333,
    "split": "mean of 3 seeds",
    "unit": "%",
@@ -162,7 +162,7 @@
   },
   {
    "key": "first_thump_lowest",
-   "label": "First recipe: thumps recognised, lowest seed",
+   "label": "First recipe: thumps recognized, lowest seed",
    "value": 51.5625,
    "split": "validation",
    "unit": "%",
@@ -171,7 +171,7 @@
   },
   {
    "key": "first_thump_highest",
-   "label": "First recipe: thumps recognised, highest seed",
+   "label": "First recipe: thumps recognized, highest seed",
    "value": 84.375,
    "split": "validation",
    "unit": "%",
@@ -180,7 +180,7 @@
   },
   {
    "key": "first_ping_lowest",
-   "label": "First recipe: pings recognised, lowest seed",
+   "label": "First recipe: pings recognized, lowest seed",
    "value": 10.9375,
    "split": "validation",
    "unit": "%",
@@ -189,7 +189,7 @@
   },
   {
    "key": "first_ping_highest",
-   "label": "First recipe: pings recognised, highest seed",
+   "label": "First recipe: pings recognized, highest seed",
    "value": 26.5625,
    "split": "validation",
    "unit": "%",
@@ -198,7 +198,7 @@
   },
   {
    "key": "first_hiss",
-   "label": "First recipe: hisses recognised",
+   "label": "First recipe: hisses recognized",
    "value": 100.0,
    "split": "mean of 3 seeds",
    "unit": "%",
@@ -207,7 +207,7 @@
   },
   {
    "key": "first_hiss_lowest",
-   "label": "First recipe: hisses recognised, lowest seed",
+   "label": "First recipe: hisses recognized, lowest seed",
    "value": 100.0,
    "split": "validation",
    "unit": "%",
@@ -216,7 +216,7 @@
   },
   {
    "key": "first_hiss_highest",
-   "label": "First recipe: hisses recognised, highest seed",
+   "label": "First recipe: hisses recognized, highest seed",
    "value": 100.0,
    "split": "validation",
    "unit": "%",
@@ -261,7 +261,7 @@
   },
   {
    "key": "firstgain_thump",
-   "label": "First recipe plus gain: thumps recognised",
+   "label": "First recipe plus gain: thumps recognized",
    "value": 57.8125,
    "split": "1 seed",
    "unit": "%",
@@ -270,7 +270,7 @@
   },
   {
    "key": "firstgain_hiss",
-   "label": "First recipe plus gain: hisses recognised",
+   "label": "First recipe plus gain: hisses recognized",
    "value": 100.0,
    "split": "1 seed",
    "unit": "%",
@@ -279,7 +279,7 @@
   },
   {
    "key": "short_thump",
-   "label": "New recipe, short reach: thumps recognised",
+   "label": "New recipe, short reach: thumps recognized",
    "value": 100.0,
    "split": "1 seed",
    "unit": "%",
@@ -288,7 +288,7 @@
   },
   {
    "key": "short_hiss",
-   "label": "New recipe, short reach: hisses recognised",
+   "label": "New recipe, short reach: hisses recognized",
    "value": 100.0,
    "split": "1 seed",
    "unit": "%",
@@ -297,7 +297,7 @@
   },
   {
    "key": "nogain_thump",
-   "label": "New recipe, no gain: thumps recognised",
+   "label": "New recipe, no gain: thumps recognized",
    "value": 79.6875,
    "split": "1 seed",
    "unit": "%",
@@ -306,7 +306,7 @@
   },
   {
    "key": "nogain_hiss",
-   "label": "New recipe, no gain: hisses recognised",
+   "label": "New recipe, no gain: hisses recognized",
    "value": 100.0,
    "split": "1 seed",
    "unit": "%",
@@ -315,7 +315,7 @@
   },
   {
    "key": "noise_thump",
-   "label": "New recipe, noise target: thumps recognised",
+   "label": "New recipe, noise target: thumps recognized",
    "value": 95.3125,
    "split": "1 seed",
    "unit": "%",
@@ -324,7 +324,7 @@
   },
   {
    "key": "noise_hiss",
-   "label": "New recipe, noise target: hisses recognised",
+   "label": "New recipe, noise target: hisses recognized",
    "value": 100.0,
    "split": "1 seed",
    "unit": "%",
@@ -333,7 +333,7 @@
   },
   {
    "key": "new_thump",
-   "label": "New recipe: thumps recognised",
+   "label": "New recipe: thumps recognized",
    "value": 99.47916666666667,
    "split": "mean of 3 seeds",
    "unit": "%",
@@ -342,7 +342,7 @@
   },
   {
    "key": "new_thump_lowest",
-   "label": "New recipe: thumps recognised, lowest seed",
+   "label": "New recipe: thumps recognized, lowest seed",
    "value": 98.4375,
    "split": "validation",
    "unit": "%",
@@ -351,7 +351,7 @@
   },
   {
    "key": "new_thump_highest",
-   "label": "New recipe: thumps recognised, highest seed",
+   "label": "New recipe: thumps recognized, highest seed",
    "value": 100.0,
    "split": "validation",
    "unit": "%",
@@ -360,7 +360,7 @@
   },
   {
    "key": "new_ping_lowest",
-   "label": "New recipe: pings recognised, lowest seed",
+   "label": "New recipe: pings recognized, lowest seed",
    "value": 100.0,
    "split": "validation",
    "unit": "%",
@@ -369,7 +369,7 @@
   },
   {
    "key": "new_ping_highest",
-   "label": "New recipe: pings recognised, highest seed",
+   "label": "New recipe: pings recognized, highest seed",
    "value": 100.0,
    "split": "validation",
    "unit": "%",
@@ -378,7 +378,7 @@
   },
   {
    "key": "new_hiss",
-   "label": "New recipe: hisses recognised",
+   "label": "New recipe: hisses recognized",
    "value": 100.0,
    "split": "mean of 3 seeds",
    "unit": "%",
@@ -387,7 +387,7 @@
   },
   {
    "key": "new_hiss_lowest",
-   "label": "New recipe: hisses recognised, lowest seed",
+   "label": "New recipe: hisses recognized, lowest seed",
    "value": 100.0,
    "split": "validation",
    "unit": "%",
@@ -396,7 +396,7 @@
   },
   {
    "key": "new_hiss_highest",
-   "label": "New recipe: hisses recognised, highest seed",
+   "label": "New recipe: hisses recognized, highest seed",
    "value": 100.0,
    "split": "validation",
    "unit": "%",

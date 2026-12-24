@@ -12,7 +12,7 @@ You can do the whole project on a CPU in a few minutes. It needs no simulator an
 <a id="physics-start-with-the-job"></a>
 ## The job: push the fluid back
 
-Water does not squeeze. If a simulator moves the water in a sealed box for a moment and is not careful, some cells end up with too much and their neighbours with too little. Pressure is what corrects this. It pushes fluid out of the crowded cells and into the empty ones until every cell is exactly full. The step is called the **projection**. The simulator repeats it in every frame.
+Water does not squeeze. If a simulator moves the water in a sealed box for a moment and is not careful, some cells end up with too much and their neighbors with too little. Pressure is what corrects this. It pushes fluid out of the crowded cells and into the empty ones until every cell is exactly full. The step is called the **projection**. The simulator repeats it in every frame.
 
 So the job has a clear input and output. In: for each cell, how much too much fluid flows in, the **source**. Out: for each cell, a pressure. The rule that ties them together is local. Fluid is pushed through each face from the higher pressure to the lower, and for every cell, what the pressure pushes out must equal its source.
 
@@ -53,7 +53,7 @@ The training loss falls, and the pressure is useless. The run contains two tests
 
 **Push nowhere.** With no source, the pressure must be flat. The network invents one, at {{m:pressure-local-network:silence}} of the size of a normal field. It has not learned that nothing comes from nothing.
 
-Look also at the last pair of numbers, for smooth sources. The pressure error is {{m:pressure-local-network:error_blobs}}, better than the 1 of predicting nothing. The leftover source is {{m:pressure-local-network:left_blobs}}, *worse* than predicting nothing. The simulator never looks at the pressure itself. It feels the differences between neighbours, and small bumps in the pressure make large differences. Score what the rest of the program will use.
+Look also at the last pair of numbers, for smooth sources. The pressure error is {{m:pressure-local-network:error_blobs}}, better than the 1 of predicting nothing. The leftover source is {{m:pressure-local-network:left_blobs}}, *worse* than predicting nothing. The simulator never looks at the pressure itself. It feels the differences between neighbors, and small bumps in the pressure make large differences. Score what the rest of the program will use.
 
 The lab's own first network failed the same way, on 11 October 2026. On the one example it was fitted to, the training loss had fallen by a factor of about 10,000. The pressure error was 3.3%, which sounds nearly done. Yet the flow it produced broke the simulator's limit on created and destroyed fluid by a factor of 52,108. Trained on eight examples and tried on four new ones, a second network had an error of 4.4, where predicting no pressure at all scores 1. With no source it invented a pressure. At a distance it saw exactly nothing. [Q14](#source-q14)
 
@@ -138,7 +138,7 @@ python examples/fluid-solver/read_october.py rheon-physics-companion.zip --outpu
 
 *Every dot is a trained number (overlapping dots are left out). The line is the formula.*
 
-After one common factor, the largest gap is {{m:october-fluid-solver:apart_max}}. Even the factor is no mystery. It is {{m:october-fluid-solver:factor}}, and the experiment had a density of 1.25 with 32 cells to the metre: 1.25 × 32 = 40. It only converts the units.
+After one common factor, the largest gap is {{m:october-fluid-solver:apart_max}}. Even the factor is no mystery. It is {{m:october-fluid-solver:factor}}, and the experiment had a density of 1.25 with 32 cells to the meter: 1.25 × 32 = 40. It only converts the units.
 
 The comparison takes four lines of code. Make it a habit. When a small model works suspiciously well, plot what it learned against what you already know.
 
@@ -153,7 +153,7 @@ python examples/fluid-solver/break_it.py --output runs/break
 
 {{receipt:pressure-broken-box}}
 
-The gains were fitted afresh for each scene, on examples of that scene. In the empty box they are perfect. With the block, the error is {{m:pressure-broken-box:block_fit}}. Four times as many examples leave it at {{m:pressure-broken-box:block_more}}. That is how you recognise a model of the wrong shape: more data does not move the error. In the layered box the pressure looks poor, and what the simulator feels is much worse: the leftover source is {{m:pressure-broken-box:layer_left}} times the source it was meant to remove.
+The gains were fitted afresh for each scene, on examples of that scene. In the empty box they are perfect. With the block, the error is {{m:pressure-broken-box:block_fit}}. Four times as many examples leave it at {{m:pressure-broken-box:block_more}}. That is how you recognize a model of the wrong shape: more data does not move the error. In the layered box the pressure looks poor, and what the simulator feels is much worse: the leftover source is {{m:pressure-broken-box:layer_left}} times the source it was meant to remove.
 
 Conjugate gradients solve all three scenes. They need {{m:pressure-broken-box:layer_cg}} rounds for the layered one, but they get there, and they know when they have arrived.
 
@@ -174,9 +174,9 @@ So what would learning still be for? For boxes with obstacles that move, fluids 
 This part is a report. The numbers come from the receipts of the first edition's experiment, made on 12 October 2026, and were read from the archive for this edition. [Q13](#source-q13)
 
 <a id="physics-understand-the-fields"></a>
-**The scene.** A sealed cube, one metre wide, 32 cells a side, steps of 1/60 second. A prescribed force stirs the fluid, and a dye shows where it goes. Dye and pressure live in the middle of each cell. Speeds live on the faces between cells, one direction per face, because flow through a face is what fills or empties a cell. There were no obstacles, no viscosity and no surface. Rheon, a fluid simulator written in Rust, did everything except the pressure. The dye was moved by the **semi-Lagrangian** method: look upstream from each cell, and copy what was there. Flow never crossed more than one cell in a step. That ratio is the **Courant number**, and here it had to stay below 1.
+**The scene.** A sealed cube, one meter wide, 32 cells a side, steps of 1/60 second. A prescribed force stirs the fluid, and a dye shows where it goes. Dye and pressure live in the middle of each cell. Speeds live on the faces between cells, one direction per face, because flow through a face is what fills or empties a cell. There were no obstacles, no viscosity and no surface. Rheon, a fluid simulator written in Rust, did everything except the pressure. The dye was moved by the **semi-Lagrangian** method: look upstream from each cell, and copy what was there. Flow never crossed more than one cell in a step. That ratio is the **Courant number**, and here it had to stay below 1.
 
-**The data.** 96 frames from 12 simulated runs, with the random stirring reaching even the finest patterns. Whole runs were kept together, so no test frame had a neighbour in training: other runs for validation, four more for the test.
+**The data.** 96 frames from 12 simulated runs, with the random stirring reaching even the finest patterns. Whole runs were kept together, so no test frame had a neighbor in training: other runs for validation, four more for the test.
 
 <a id="physics-check-accuracy-over-time"></a>
 **The accuracy.** The model solved the pressure inside the simulation for 120 frames, with [every frame built on the last](#one-good-step-is-not-a-good-simulation). The speeds never differed from those of the classical run by more than {{m:october-fluid-solver:velocity}}, relative. The simulator checked every frame for created or destroyed fluid, and would have stopped at a bad one. It never had to. You now know why.

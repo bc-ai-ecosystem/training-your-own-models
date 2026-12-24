@@ -3,7 +3,7 @@
  "title": "Real leaves, more and more labels",
  "page": "image-classifier",
  "date": "2026-12-24",
- "question": "With how many labelled pictures does it stop mattering whether the network starts from borrowed features?",
+ "question": "With how many labeled pictures does it stop mattering whether the network starts from borrowed features?",
  "command": "python examples/tiny-ml/compare_transfer.py --data data/beans --out runs/transfer-beans --methods scratch head fine-tune --seeds 0 1 2 3 --final-test",
  "result": "Borrowed features save labels: frozen, they do as well with 20 pictures per class as the small network does with 80. With 320 per class the two are level.",
  "metrics": [

@@ -37,14 +37,14 @@
   },
   {
    "key": "base_layout_object",
-   "label": "Asked-for object, new count and paper colour: unchanged model",
+   "label": "Asked-for object, new count and paper color: unchanged model",
    "value": 1,
    "split": "test",
    "unit": "of 2"
   },
   {
    "key": "adapter_layout_object",
-   "label": "Asked-for object, new count and paper colour: adapter",
+   "label": "Asked-for object, new count and paper color: adapter",
    "value": 0,
    "split": "test",
    "unit": "of 2"
@@ -157,7 +157,7 @@
   },
   {
    "key": "val_500_layout_object",
-   "label": "Asked-for object, new count and paper colour: 500 updates",
+   "label": "Asked-for object, new count and paper color: 500 updates",
    "value": 0,
    "split": "validation",
    "unit": "of 2",
@@ -165,7 +165,7 @@
   },
   {
    "key": "val_500_layout_style",
-   "label": "Card style, new count and paper colour: 500 updates",
+   "label": "Card style, new count and paper color: 500 updates",
    "value": 2,
    "split": "validation",
    "unit": "of 2",
@@ -221,7 +221,7 @@
   },
   {
    "key": "val_1000_layout_object",
-   "label": "Asked-for object, new count and paper colour: 1000 updates",
+   "label": "Asked-for object, new count and paper color: 1000 updates",
    "value": 0,
    "split": "validation",
    "unit": "of 2",
@@ -229,7 +229,7 @@
   },
   {
    "key": "val_1000_layout_style",
-   "label": "Card style, new count and paper colour: 1000 updates",
+   "label": "Card style, new count and paper color: 1000 updates",
    "value": 2,
    "split": "validation",
    "unit": "of 2",
@@ -285,7 +285,7 @@
   },
   {
    "key": "val_1500_layout_object",
-   "label": "Asked-for object, new count and paper colour: 1500 updates",
+   "label": "Asked-for object, new count and paper color: 1500 updates",
    "value": 0,
    "split": "validation",
    "unit": "of 2",
@@ -293,7 +293,7 @@
   },
   {
    "key": "val_1500_layout_style",
-   "label": "Card style, new count and paper colour: 1500 updates",
+   "label": "Card style, new count and paper color: 1500 updates",
    "value": 2,
    "split": "validation",
    "unit": "of 2",

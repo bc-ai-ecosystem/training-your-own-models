@@ -6,4 +6,4 @@
 
 **Shapes.** `[16, 128]`, then `[16, 128, 64]`. The IDs are integers, because they are row numbers in a table and there is no row 12.5. The vectors are floating-point parameters, so training can move them by small amounts.
 
-**Falls.** The change in height over the last half second, or the largest drop within a second, makes a fall stand out with one threshold. A network that sees one height at a time could never learn it: 1.2 metres may be a phone in a pocket or a phone on its way to the floor. The information is in the order of the readings, so the input must contain several of them.
+**Falls.** The change in height over the last half second, or the largest drop within a second, makes a fall stand out with one threshold. A network that sees one height at a time could never learn it: 1.2 meters may be a phone in a pocket or a phone on its way to the floor. The information is in the order of the readings, so the input must contain several of them.

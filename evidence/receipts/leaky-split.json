@@ -71,7 +71,7 @@
  "metrics": [
   {
    "key": "random_nearest",
-   "label": "Nearest neighbour, split by random rows",
+   "label": "Nearest neighbor, split by random rows",
    "value": 0.90515625,
    "split": "held out"
   },
@@ -83,7 +83,7 @@
   },
   {
    "key": "whole_nearest",
-   "label": "Nearest neighbour, split by whole machines",
+   "label": "Nearest neighbor, split by whole machines",
    "value": 0.58828125,
    "split": "held out"
   },
@@ -95,7 +95,7 @@
   },
   {
    "key": "new_nearest",
-   "label": "Nearest neighbour, on machines nobody has seen",
+   "label": "Nearest neighbor, on machines nobody has seen",
    "value": 0.577375,
    "split": "1,000 new machines"
   },
@@ -107,7 +107,7 @@
   },
   {
    "key": "fooled",
-   "label": "Datasets where the random split preferred nearest neighbour",
+   "label": "Datasets where the random split preferred nearest neighbor",
    "value": 50,
    "split": "held out"
   },
@@ -131,16 +131,16 @@
   },
   {
    "key": "saved_gain",
-   "label": "Gain of the line over nearest neighbour for the saved pair of models",
+   "label": "Gain of the line over nearest neighbor for the saved pair of models",
    "value": 0.09787500000000005,
    "split": "1,000 new machines",
    "detail": true
   }
  ],
- "result": "The random split preferred nearest neighbour in 50 of 50 datasets. On new machines it was the better model in 0.",
+ "result": "The random split preferred nearest neighbor in 50 of 50 datasets. On new machines it was the better model in 0.",
  "baseline": "A straight line fitted by least squares.",
  "failure": {
-  "what": "Nearest neighbour looked excellent.",
+  "what": "Nearest neighbor looked excellent.",
   "observed": "It scored 0.905 on held-out rows and 0.577 on new machines.",
   "lesson": "A model that memorizes wins on a test that contains what it memorized."
  },

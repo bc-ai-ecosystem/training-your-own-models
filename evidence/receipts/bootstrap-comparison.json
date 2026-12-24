@@ -2,7 +2,7 @@
  "id": "bootstrap-comparison",
  "title": "A comparison of two models by independent machine",
  "page": "evaluation",
- "question": "Is the straight line better than nearest neighbour by at least five points on this one test set?",
+ "question": "Is the straight line better than nearest neighbor by at least five points on this one test set?",
  "date": "2026-12-24",
  "command": "python examples/evidence/bootstrap_compare.py compare runs/leaky-split/predictions.csv --baseline nearest --candidate line --group machine --margin 0.05 --out runs/bootstrap",
  "hardware": {
@@ -100,7 +100,7 @@
   }
  ],
  "result": "The line leads by 0.250 on 128 rows, but they come from 16 machines, and the outcome of the rule is: inconclusive.",
- "baseline": "Nearest neighbour, on the same cases.",
+ "baseline": "Nearest neighbor, on the same cases.",
  "failure": {
   "what": "Resampling rows instead of machines gave a much narrower interval.",
   "observed": "It ran from 0.133 to 0.367 and would have led to adopting the candidate.",

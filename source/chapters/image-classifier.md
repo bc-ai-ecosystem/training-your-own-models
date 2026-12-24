@@ -1,13 +1,13 @@
 <a id="project-classify-your-own-small-image-collection"></a>
 # Project: classify your own small image collection
 
-You have photographs of a metal part and three folders to sort them into: acceptable, scratched, bent. To you the difference is obvious. To the computer each photograph is tens of thousands of numbers, and a scratch that moves by one centimetre changes a completely different set of them.
+You have photographs of a metal part and three folders to sort them into: acceptable, scratched, bent. To you the difference is obvious. To the computer each photograph is tens of thousands of numbers, and a scratch that moves by one centimeter changes a completely different set of them.
 
 So the first question comes before any training: what must a network already believe about pictures, so that a few hundred of them can teach it something?
 
 > **Principle.** An architecture is an assumption about the data, made before the first example is seen. A convolution assumes that a small pattern means the same thing wherever it appears.
 >
-> **Use it when** that is true of your data. The network then learns at one position what it needs at all of them. **It misleads when** the pattern is larger than the window the network looks through, or when neighbours in your data are not really neighbours.
+> **Use it when** that is true of your data. The network then learns at one position what it needs at all of them. **It misleads when** the pattern is larger than the window the network looks through, or when neighbors in your data are not really neighbors.
 
 <a id="one-filter-many-positions"></a>
 ## One filter, many positions
@@ -19,9 +19,9 @@ Take a row of seven pixels and a filter of two weights, [−1, 1]. Slide the fil
 | 0 0 9 9 0 0 0 | 0, 9, 0, −9, 0, 0 |
 | 0 0 0 0 9 9 0 | 0, 0, 0, 9, 0, −9 |
 
-The filter says 9 where the row steps up and −9 where it steps down. Move the bright patch, and the same answers move with it. Two weights have found the edge in both places. That is a **convolution**. In a colour image the filter covers a small square, here 3 × 3 pixels in all three colours, and a layer has many filters side by side.
+The filter says 9 where the row steps up and −9 where it steps down. Move the bright patch, and the same answers move with it. Two weights have found the edge in both places. That is a **convolution**. In a color image the filter covers a small square, here 3 × 3 pixels in all three colors, and a layer has many filters side by side.
 
-Now keep only the largest answer of each row: 9 and 9. The position is gone, and "there is a step up somewhere" is left. Taking the average works too. Summarising a region like this is called **pooling**.
+Now keep only the largest answer of each row: 9 and 9. The position is gone, and "there is a step up somewhere" is left. Taking the average works too. Summarizing a region like this is called **pooling**.
 
 The alternative is a **dense** layer, where every output has its own weight for every pixel. It would need one set of weights for an edge at position 2 and another for an edge at position 4, and it learns each set only from examples that have an edge there.
 
@@ -42,7 +42,7 @@ A dense network gets about as many parameters as the convolutional one, and a se
 
 **Everywhere.** Given those examples, the dense networks still trail. They have to learn each position separately, and 1,500 pictures do not cover them all.
 
-**Scrambled.** Now neighbouring pixels are no longer neighbours. The information is all still there, moved about by a fixed rule. The dense networks do about as well as before, because they never knew which pixels were neighbours. The convolutional network drops from {{m:cnn-vs-dense:cnn_everywhere}} to {{m:cnn-vs-dense:cnn_scrambled}}, behind both of them. Its belief is now false. It still beats guessing, since a square of a given width covers more pixels than a triangle, and counting survives the shuffle.
+**Scrambled.** Now neighboring pixels are no longer neighbors. The information is all still there, moved about by a fixed rule. The dense networks do about as well as before, because they never knew which pixels were neighbors. The convolutional network drops from {{m:cnn-vs-dense:cnn_everywhere}} to {{m:cnn-vs-dense:cnn_scrambled}}, behind both of them. Its belief is now false. It still beats guessing, since a square of a given width covers more pixels than a triangle, and counting survives the shuffle.
 
 **Side** went against us. A network that averages over positions should not be able to tell left from right. We expected a coin toss, and it scored {{m:cnn-vs-dense:cnn_side}}. The leak is the border. Filters that hang over the edge of the picture see zeros there, so the edge itself is a pattern, and a shape close to the left edge looks different from one close to the right. Wrap the picture into a ring, so that no filter ever meets an edge, and the same network scores {{m:cnn-vs-dense:cnn_ring_side}}. The assumption written on the box and the assumption in the code were not the same. It took a test to find out.
 
@@ -55,7 +55,7 @@ Now the project. You will want to use your own photographs, and at the end you w
 python examples/tiny-ml/make_classification_data.py --kind parts --out data/parts --train 200 --val 60 --test 100
 ```
 
-Open a few. A metal bar with two holes lies on a desk, turned any way. In a third of the pictures it is **bent**, in a third it carries a **scratch**. The desk has scratches of its own, and they do not count. The labelling rule is in the script: up to 0.12 radians of bend is within tolerance, 0.5 and more is bent, and nothing is drawn in between. On real parts, that sentence is the first thing to write, and the cases in between are the ones people argue about.
+Open a few. A metal bar with two holes lies on a desk, turned any way. In a third of the pictures it is **bent**, in a third it carries a **scratch**. The desk has scratches of its own, and they do not count. The labeling rule is in the script: up to 0.12 radians of bend is within tolerance, 0.5 and more is bent, and nothing is drawn in between. On real parts, that sentence is the first thing to write, and the cases in between are the ones people argue about.
 
 The folders are the labels:
 
@@ -75,9 +75,9 @@ Stacking makes small filters see far. After the first stage an output has looked
 The scores go straight into cross-entropy, which does its own softmax. {{Ch:training-loop}} shows what happens if you apply it twice.
 
 <a id="batch-normalisation"></a>
-### Batch normalisation, and its two modes
+### Batch normalization, and its two modes
 
-Between filter and activation sits a layer we have not met: **batch normalisation**. For each filter it takes the answers of the whole batch, subtracts their mean and divides by their spread. The next stage then always receives numbers of a familiar size, which usually makes training faster and steadier.
+Between filter and activation sits a layer we have not met: **batch normalization**. For each filter it takes the answers of the whole batch, subtracts their mean and divides by their spread. The next stage then always receives numbers of a familiar size, which usually makes training faster and steadier.
 
 There is a catch. In training, an image's result depends on the other images in its batch. When you use the model there may be only one image, so the layer also keeps running averages of the means and spreads, and uses those instead. `model.train()` and `model.eval()` switch between the two. Forget `model.eval()` and the same photograph gets a different answer depending on its company. If the averages lag behind, validation looks terrible while training looks fine. You will see that in the first epochs of the next command.
 
@@ -127,7 +127,7 @@ Scratches are nearly solved, even with the decoy scratches on the desk. Bent and
 
 *Test pictures from the first seed. Above, the first right answer in each class. Below, the most confident wrong one. Look at the numbers in brackets: being sure and being right are separate things.*
 
-**Short window** has three stages instead of five, so it sees 18 × 18 pixels at a time. The first edition of this book recommended those three stages, and said openly that nobody had run them. Now we have, with batch normalisation and four times the epochs to help: {{m:image-classifier:short_window_accuracy}}, where guessing gets 0.333. Eighteen pixels are often too few to tell a scratch on the part from one on the desk. More epochs do not widen the window, and the loss curve alone would not have told you why. Before you add layers for their own sake, ask how large the thing is that you want to see, and how far your network can look.
+**Short window** has three stages instead of five, so it sees 18 × 18 pixels at a time. The first edition of this book recommended those three stages, and said openly that nobody had run them. Now we have, with batch normalization and four times the epochs to help: {{m:image-classifier:short_window_accuracy}}, where guessing gets 0.333. Eighteen pixels are often too few to tell a scratch on the part from one on the desk. More epochs do not widen the window, and the loss curve alone would not have told you why. Before you add layers for their own sake, ask how large the thing is that you want to see, and how far your network can look.
 
 <a id="transfer-learning-before-a-bigger-scratch-network"></a>
 ## Borrow the eyes
@@ -145,12 +145,12 @@ The download is 10 MB. The result is the **imagenet** row above: {{m:image-class
 Two details decide whether this works:
 
 - **Prepare the pictures its way.** The backbone expects 224 × 224 pixels, scaled with particular means and spreads. They come with the weights, and the script puts the scaling inside the model so that nobody can forget it
-- **Freeze all of it.** The batch normalisation layers have running averages that move whenever the model is in training mode, even when every weight is frozen. The script puts the backbone back into evaluation mode before each batch
+- **Freeze all of it.** The batch normalization layers have running averages that move whenever the model is in training mode, even when every weight is frozen. The script puts the backbone back into evaluation mode before each batch
 
 <a id="is-it-always-better"></a>
 ### Is it always better?
 
-No. Here is the same contest on real photographs: bean leaves, healthy or with one of two diseases, about 180 MB. [V01](#source-v01) This time the number of labelled pictures varies. A third method, **fine-tune**, lets the borrowed layers move as well, at a tenth of the speed of the new one.
+No. Here is the same contest on real photographs: bean leaves, healthy or with one of two diseases, about 180 MB. [V01](#source-v01) This time the number of labeled pictures varies. A third method, **fine-tune**, lets the borrowed layers move as well, at a tenth of the speed of the new one.
 
 ```bash
 python examples/tiny-ml/fetch_beans.py --out data/beans
@@ -160,9 +160,9 @@ python examples/tiny-ml/compare_transfer.py --data data/beans --out runs/transfe
 
 {{receipt:transfer-beans}}
 
-With five labelled leaves per class, borrowing is clearly ahead. With 20 per class, the frozen network does as well ({{m:transfer-beans:head_20}}) as the small one with 80 ({{m:transfer-beans:scratch_80}}). That is what transfer learning buys: labels you do not have to make. With 320 per class the two are level, {{m:transfer-beans:scratch_320}} and {{m:transfer-beans:head_320}}, and a network a fifteenth of the size does the job. Fine-tuning has the best average there, and its four runs are spread so widely that one of them only matches the others.
+With five labeled leaves per class, borrowing is clearly ahead. With 20 per class, the frozen network does as well ({{m:transfer-beans:head_20}}) as the small one with 80 ({{m:transfer-beans:scratch_80}}). That is what transfer learning buys: labels you do not have to make. With 320 per class the two are level, {{m:transfer-beans:scratch_320}} and {{m:transfer-beans:head_320}}, and a network a fifteenth of the size does the job. Fine-tuning has the best average there, and its four runs are spread so widely that one of them only matches the others.
 
-Why does the small network cope with leaves and not with bends? Our guess is that a disease shows as spots and colours, which are small and local. We did not test it. But it is a good habit to ask, before you choose, whether the thing you look for is a detail or a shape.
+Why does the small network cope with leaves and not with bends? Our guess is that a disease shows as spots and colors, which are small and local. We did not test it. But it is a good habit to ask, before you choose, whether the thing you look for is a detail or a shape.
 
 And back at the metal parts, does the small network learn to see a bend if it gets more pictures?
 
@@ -176,7 +176,7 @@ python examples/tiny-ml/compare_transfer.py --data data/parts-many --out runs/tr
 
 Not here. It gets to {{m:transfer-parts:scratch_400}} with 400 pictures per class and to {{m:transfer-parts:scratch_3200}} with 3,200. The frozen network needs only 50 to reach {{m:transfer-parts:head_50}}. Be careful with the first half of that. Every run makes the same 2,000 updates, so with 3,200 pictures per class each one is seen about three times. Perhaps the small network would get there with much longer training. We did not try. What we can say is that sixty-four times the labels bought less than ten megabytes of borrowed weights.
 
-The licence of torchvision's code does not cover the weights or the pictures they were trained on. If you sell something, read those terms separately. [M11](#source-m11)
+The license of torchvision's code does not cover the weights or the pictures they were trained on. If you sell something, read those terms separately. [M11](#source-m11)
 
 <a id="small-image-datasets-fail-in-recognizable-ways"></a>
 ## The network that learned the desk
@@ -192,7 +192,7 @@ python examples/tiny-ml/repeat.py --out runs/desk --seeds 0 1 2 3 4 --final-data
 
 {{receipt:desk-trap}}
 
-Perfect validation, near-perfect test, and on desks of other colours it guesses. The colour of the desk was the easiest thing that told the classes apart, so that is what it learned. It never needed to look at the part. Notice that this network has a *better* score on its own test set than the honest one had. The test pictures came from the same three days.
+Perfect validation, near-perfect test, and on desks of other colors it guesses. The color of the desk was the easiest thing that told the classes apart, so that is what it learned. It never needed to look at the part. Notice that this network has a *better* score on its own test set than the honest one had. The test pictures came from the same three days.
 
 More pictures from the same days would not help, and neither would turning them about. Photographs of every class on every desk would. And keep one session out of training completely, so that you have something to be surprised by.
 
@@ -201,7 +201,7 @@ More pictures from the same days would not help, and neither would turning them 
 
 Put them in the same three folders, with your own class names, and every command above works on them. Before you do:
 
-- **Write the labelling rule.** How long is a scratch before it counts? What do you do with a part that is bent *and* scratched? If both can be true, you need two yes-or-no outputs and not three classes, as {{ch:task-design}} explains
+- **Write the labeling rule.** How long is a scratch before it counts? What do you do with a part that is bent *and* scratched? If both can be true, you need two yes-or-no outputs and not three classes, as {{ch:task-design}} explains
 - **Split by part, before copying.** Ten photographs of one bracket go to the same side. {{Ch:data}} shows how far the score lies otherwise
 - **Mix the desks.** Every class, in every session, on every background, with every camera
 - **Check what the resize destroys.** The small network squeezes a photograph to 96 × 96, and MobileNet cuts out the middle 224. Save one resized picture and look at it. If you cannot see the scratch, neither can the network

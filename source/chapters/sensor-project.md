@@ -24,7 +24,7 @@ The machines are fictional and we wrote the rule that breaks them. That lets us 
 
 On real data the target needs more words: "a fault within seven days, not counting planned maintenance, using only readings taken before noon today". And you must decide what to do with a machine whose seven days are not over yet. Calling it healthy would be inventing a label.
 
-The five rows from one machine share its wear, so they resemble each other. If some land in training and some in validation, the model can score well by recognising the machine. All five go to the same side. {{Ch:task-design}} and {{ch:data}} explain the reasoning; here it is one function, `split_machines`.
+The five rows from one machine share its wear, so they resemble each other. If some land in training and some in validation, the model can score well by recognizing the machine. All five go to the same side. {{Ch:task-design}} and {{ch:data}} explain the reasoning; here it is one function, `split_machines`.
 
 A tiny example of the last row of the table, by hand. Three machines get calibrated fault probabilities of 0.10, 0.35 and 0.60. A visit costs 1. A missed fault costs 4. Visiting pays when probability × 4 is more than 1, so from 0.25 up. Visit the second and third. Nothing about the model decided that. The costs did.
 
@@ -184,7 +184,7 @@ The constant now predicts the average, and logistic regression is replaced by **
 
 Ridge won, by {{m:sensor-regression:val_ridge}} hours to {{m:sensor-regression:val_boosting}} on the validation machines. You know by now what to think of that gap. The same script, data and seed under an older version of scikit-learn chose boosting instead, because the trees come out slightly differently there. When a software update can change the winner, there was no winner. The rule behind the hours is close to a straight line plus a random 20 hours or so, and there is little for the trees to find.
 
-If you predict several numbers at once, watch their units. A squared error in millimetres and one in dollars do not add up to anything sensible, and the larger one takes over. Scale each target by its training spread first, and convert back before you report.
+If you predict several numbers at once, watch their units. A squared error in millimeters and one in dollars do not add up to anything sensible, and the larger one takes over. Scale each target by its training spread first, and convert back before you report.
 
 One number cannot say "probably 40 hours, but possibly 5". If that matters, train a model to predict a low and a high value, and check how often the truth falls between them.
 

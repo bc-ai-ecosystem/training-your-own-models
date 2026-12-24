@@ -51,7 +51,7 @@ The logged loss of the leaky model is {{m:masking-checks:leaky_logged}}. The hon
 
 Then the script asks both to predict each byte when the text really ends there, as it does in use. The honest model scores {{m:masking-checks:causal_honest}}, about what it did before. The leaky one falls to {{m:masking-checks:leaky_honest}}. A blind guess among 256 bytes scores 5.55.
 
-The leaky model learned to copy from its right-hand neighbour. It never had to learn the language.
+The leaky model learned to copy from its right-hand neighbor. It never had to learn the language.
 
 You do not need to train anything to catch this. Change some late tokens, and look at the scores for the early ones. They must not move at all. With the causal mask they moved by {{m:masking-checks:causal_past}}; without it, by {{m:masking-checks:leaky_past}}. Put that check in your tests. It works for any model and takes a second.
 
@@ -109,7 +109,7 @@ A model trained the first way writes a good answer and then keeps talking, becau
 
 Padding wastes work. If answers are 30 tokens and the window is 512, most of the batch is empty. **Packing** puts several short examples into one window.
 
-Now a token in the second document can look back into the first. You must decide whether that is acceptable. For the plain text stream of the last project it was: the model learns to continue a stream. For independent examples it is not, because it trains on neighbours that will not be there in use. They might even give away the answer.
+Now a token in the second document can look back into the first. You must decide whether that is acceptable. For the plain text stream of the last project it was: the model learns to continue a stream. For independent examples it is not, because it trains on neighbors that will not be there in use. They might even give away the answer.
 
 Separate documents need two changes:
 
@@ -178,4 +178,4 @@ It takes ten minutes, and it is the cheapest debugging in this book.
 <a id="sequence-training-checkpoint"></a>
 ## Checkpoint
 
-For any position in your batch you can say who may read it, whether it is graded, and what the loss is divided by. You have one test that catches a leaked future, and one that catches a leaking neighbour.
+For any position in your batch you can say who may read it, whether it is graded, and what the loss is divided by. You have one test that catches a leaked future, and one that catches a leaking neighbor.

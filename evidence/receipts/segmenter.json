@@ -832,7 +832,7 @@
   4
  ],
  "limits": [
-  "Drawn blobs with an easy colour, 256 training and 64 test pictures, five seeds.",
+  "Drawn blobs with an easy color, 256 training and 64 test pictures, five seeds.",
   "Checked on a CPU for one seed: the standard training took about 4 minutes with 4 threads.",
   "The graphics card and the processor were shared with other programs, so times are not benchmarks."
  ],

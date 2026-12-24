@@ -150,7 +150,7 @@ The full record also holds a check you can rarely do on real data. With only 4,0
 
 What happens if you put the exact best guess into the sampler, in place of the network? It generates training points. The median distance from a generated point to its nearest training point falls to {{m:diffusion-2d:copy_exact}}. For the network it is {{m:diffusion-2d:copy_net}}, the same as for fresh real points, {{m:diffusion-2d:copy_real}}.
 
-So the perfect solution to the training problem is a machine that repeats its training set. The network makes new points because it cannot represent that solution in every detail. It smooths between neighbouring originals, and that smoothing is the useful part. Give a large network few examples and enough time, and it comes closer to the copy machine: networks trained on few images do repeat them [N02](#source-n02), and training images have been pulled out of large public image generators [N01](#source-n01). That is why every generative project needs a check for copies. {{Ch:sound-generator}} does one.
+So the perfect solution to the training problem is a machine that repeats its training set. The network makes new points because it cannot represent that solution in every detail. It smooths between neighboring originals, and that smoothing is the useful part. Give a large network few examples and enough time, and it comes closer to the copy machine: networks trained on few images do repeat them [N02](#source-n02), and training images have been pulled out of large public image generators [N01](#source-n01). That is why every generative project needs a check for copies. {{Ch:sound-generator}} does one.
 
 <a id="ask-for-something-conditioning-and-guidance"></a>
 ## Ask for something: conditioning and guidance
@@ -169,7 +169,7 @@ At `g = 1` this is just the conditioned prediction. Above 1 it goes further in t
 
 Compare the panels. The samples get tidier, and they cover less and less of the crescent: the spread falls from {{m:diffusion-2d:guided_spread_1}} at `g = 1` to {{m:diffusion-2d:guided_spread_8}} at `g = 8`. Yet {{m:diffusion-2d:guided_right_1}} were already on the correct crescent without any guidance. Guidance bought nothing here and cost variety. On harder tasks it does buy a closer match to the condition, at the same price [D04](#source-d04).
 
-The direction of the loss is worth a thought too. The samples gather at the outer end, away from the other crescent. Guidance favours what sets the class apart. It does not favour what is typical of it.
+The direction of the loss is worth a thought too. The samples gather at the outer end, away from the other crescent. Guidance favors what sets the class apart. It does not favor what is typical of it.
 
 The label also makes the task easier. Without one, {{m:diffusion-2d:off_no_label}} of the points end up off the moons: inside the bends and in the gap between the two. A smooth network cannot jump cleanly from one crescent to the other. It also saw the "no label" case in only one example out of ten.
 

@@ -43,7 +43,7 @@ One number is a **scalar**. A row of numbers is a **vector**. A table is a **mat
 |---|---|---|
 | 32 orders, 4 features each | `[32, 4]` | batch, features |
 | 32 single answers | `[32, 1]` | batch, outputs |
-| 8 colour images, 224 by 224 pixels | `[8, 3, 224, 224]` | batch, channels, height, width |
+| 8 color images, 224 by 224 pixels | `[8, 3, 224, 224]` | batch, channels, height, width |
 | 4 texts of 256 token IDs | `[4, 256]` | batch, position |
 | The same texts, 128 numbers per token | `[4, 256, 128]` | batch, position, features |
 
@@ -92,7 +92,7 @@ and the intercept is 4 - 1.5 × 2 = 1. That is the best possible line. No learni
 python examples/foundations/closed_form.py
 ```
 
-Gradient descent creeps towards the same two numbers: 1.60 and 0.78 after ten steps, 1.51 and 0.98 after a hundred, 1.5 and 1 after a thousand.
+Gradient descent creeps toward the same two numbers: 1.60 and 0.78 after ten steps, 1.51 and 0.98 after a hundred, 1.5 and 1 after a thousand.
 
 When a formula exists and the data fit in memory, use it. Descent earns its place when there is no formula, which is the case as soon as a nonlinear step sits between two layers of adjustable numbers.
 
@@ -229,7 +229,7 @@ Before you add layers, ask whether you can describe the input better.
 Depth has a cost you can now work out. The slope that reaches the first layer is a product with one factor per layer. Twenty factors of 0.5 make about one millionth. Twenty factors of 2 make about a million. Two standard parts keep that under control:
 
 - A **residual connection** adds a block's input to its output: `y = x + block(x)`. The local slope is then 1 plus the block's own, so the blame has a direct path home even when the block contributes little
-- A **normalisation layer** rescales the values inside the network to a steady size, so that no layer is handed numbers a thousand times larger than it was built for
+- A **normalization layer** rescales the values inside the network to a steady size, so that no layer is handed numbers a thousand times larger than it was built for
 
 Our two-layer networks need neither. You will meet both in {{ch:sequence-models}}, where a stack of transformer blocks would be hard to train without them. The paper that introduced residual connections shows plain networks getting worse as layers were added, even on their own training data. [G02](#source-g02)
 

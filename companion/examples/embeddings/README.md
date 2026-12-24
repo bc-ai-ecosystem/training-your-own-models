@@ -33,7 +33,7 @@ Expected: the tiny encoder puts the right document first for nearly every valida
 | `tiny_encoder.py` | Data, model, loss, training and the sweep of the first project |
 | `make_retrieval_data.py` | Writes `corpus.jsonl`, `queries.jsonl`, `train_pairs.jsonl` |
 | `retrieval_common.py` | Checks on the data, metrics, keyword search, rank fusion |
-| `encoder.py` | Loads the pretrained model: query format, last-token pooling, normalisation |
+| `encoder.py` | Loads the pretrained model: query format, last-token pooling, normalization |
 | `train_embeddings.py` | Adapts it: `map`, `lora` or `full` |
 | `evaluate_saved.py` | Compares all systems per kind of question |
 | `lexical_baseline.py`, `search.py` | Keyword search alone; one question at a time |

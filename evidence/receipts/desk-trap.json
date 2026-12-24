@@ -21,7 +21,7 @@
   },
   {
    "key": "accuracy_on_parts",
-   "label": "Accuracy, desks of any colour",
+   "label": "Accuracy, desks of any color",
    "value": 0.352,
    "split": "test"
   },
@@ -339,7 +339,7 @@
  ],
  "baseline": "Guessing gives 0.333.",
  "failure": {
-  "what": "Each class had its own desk colour in training, validation and test.",
+  "what": "Each class had its own desk color in training, validation and test.",
   "observed": "The score on its own test set gave no warning at all.",
   "lesson": "A test set that shares the shortcut cannot see it. Test on pictures from a session that was not used for training."
  }

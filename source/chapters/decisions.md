@@ -3,7 +3,7 @@
 
 A customer writes: "My parcel was delivered to the wrong building. Can you help me find it?" Your program has to pick a team. You could ask a chat model and read its reply, but a reply is text. It can name a team you do not have, wrap the answer in an apology, or say "I am 90% sure" because that is the sort of thing people say. What you want is one number for each allowed answer, and some evidence about what the numbers are worth.
 
-> **Principle.** The backbone and the output behaviour are separate choices. A network trained to continue text already computes a rich description of what it has read; what you make it say with that description is up to you.
+> **Principle.** The backbone and the output behavior are separate choices. A network trained to continue text already computes a rich description of what it has read; what you make it say with that description is up to you.
 >
 > **Use it when** the possible answers are known at the moment you ask. **It misleads when** you take a neat distribution over the allowed answers as proof that one of them is right, or that the list is complete.
 
@@ -26,7 +26,7 @@ Start at the first level, and move up only when a measurement tells you to.
 
 Put the options in the prompt as A, B and C. Do not generate anything. Read the model's scores for the tokens `A`, `B` and `C` at the next position, ignore the rest of the vocabulary, and apply softmax to those three.
 
-Nothing is trained, so this is the baseline to beat. Watch two things. A letter may have a different token when a space comes before it, so check which token your prompt really leads to. And three scores always normalise to a confident-looking answer, even when the model gave almost all of its probability to some other token. Look at the total before you throw the rest away.
+Nothing is trained, so this is the baseline to beat. Watch two things. A letter may have a different token when a space comes before it, so check which token your prompt really leads to. And three scores always normalize to a confident-looking answer, even when the model gave almost all of its probability to some other token. Look at the total before you throw the rest away.
 
 You can also score the whole text of each option and compare. Longer options then collect more small penalties, so you need a rule for length, and the rule becomes part of the model.
 
@@ -207,7 +207,7 @@ Three numbers describe this, and each sees something different:
 
 **Temperature scaling** divides every logit by one positive number T before softmax. T above 1 makes the probabilities more modest; T below 1 makes them bolder. The order of the options does not change, so accuracy stays exactly the same. [J17](#source-j17)
 
-Fit T on the calibration split. The training split will not do: the model has nearly memorised it, and looks well calibrated there. Neither will the test split, since you would then be reporting a number you had tuned.
+Fit T on the calibration split. The training split will not do: the model has nearly memorized it, and looks well calibrated there. Neither will the test split, since you would then be reporting a number you had tuned.
 
 ```bash
 for s in calibration test; do
@@ -246,7 +246,7 @@ Training all 596,574,720 weights takes four numbers of four bytes for each: the 
 At three billion weights the same sum gives 48 GB, so a model of that size needs an adapter on this card. {{Ch:memory-and-compute}} works through the rest.
 
 <a id="what-this-category-does-2"></a>
-## A model estimates; ordinary code authorises
+## A model estimates; ordinary code authorizes
 
 A decision has five parts: the evidence, the question, the allowed answers, the estimated probabilities, and a **policy** that says what happens next. The model owns one of them. Everything else is code you can read, test and change this afternoon.
 
@@ -268,7 +268,7 @@ The same goes for facts that code can work out. The refund question has an exact
 
 If a decision model runs as a service, hosted or your own, wrap it in a client that checks requests, sets a time limit, limits retries, and records the exact model version with every answer. Give tests a fake model that says it is fake. Tests that pass with the fake show that your program works. They say nothing about the model.
 
-Two services with the same JSON fields are not interchangeable. `confidence` may be a calibrated probability in one and a raw softmax in the other. Score both on your own labelled records before you swap them.
+Two services with the same JSON fields are not interchangeable. `confidence` may be a calibrated probability in one and a raw softmax in the other. Score both on your own labeled records before you swap them.
 
 <a id="predict-a-genuinely-new-decision-on-cpu-and-gpu"></a>
 ## Use it on a new message
@@ -288,7 +288,7 @@ python decision_pointer.py predict --run runs/full-0 --data fresh.jsonl --out fr
 The output is a row of logits. Divide by the temperature, apply softmax, compare with the threshold, and hand the result to your policy. There is no call to `generate()`.
 
 <a id="cpu-and-gpu-are-two-deployments-of-the-learned-function"></a>
-The CPU run uses 32-bit numbers and the GPU run 16-bit ones, so the logits differ slightly. A decision near the threshold can fall on the other side. Treat a new device, a new number format or a quantised copy as a new deployment: run the calibration split through it and compare before you trust the old threshold. {{Ch:shipping}} covers the rest.
+The CPU run uses 32-bit numbers and the GPU run 16-bit ones, so the logits differ slightly. A decision near the threshold can fall on the other side. Treat a new device, a new number format or a quantized copy as a new deployment: run the calibration split through it and compare before you trust the old threshold. {{Ch:shipping}} covers the rest.
 
 <a id="saving-the-model"></a>
 ### What to save
@@ -340,7 +340,7 @@ Switch the cache off while training. A saved prefix that is cut loose from the g
 <a id="the-clm-route-encode-the-sides-separately"></a>
 ## The other route: encode the two sides separately
 
-The pointer reads the options together with the message, so every new message means reading all the options again. If you choose among the same hundred actions all day, you can do what {{ch:retrieval}} does: one vector for the message, one for each action, and a dot product. The action vectors are computed once and stored, until the encoder, the wording or the normalisation changes.
+The pointer reads the options together with the message, so every new message means reading all the options again. If you choose among the same hundred actions all day, you can do what {{ch:retrieval}} does: one vector for the message, one for each action, and a dot product. The action vectors are computed once and stored, until the encoder, the wording or the normalization changes.
 
 The price is detail. Two vectors cannot compare the "14 days" in one text with the "10 days" in the other as closely as a network that reads both. The choice depends on how many options you have, how often they repeat, and how fine the distinctions are. Measure both on your own task.
 

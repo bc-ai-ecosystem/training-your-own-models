@@ -14,7 +14,7 @@ Read this as of 24 December 2026. All three change quickly. The linked pages are
 <a id="tools-pumas-library"></a>
 ## Pumas Library
 
-[Pumas Library](https://github.com/MrScripty/Pumas-Library) is a desktop app and a local server for models. It searches Hugging Face, resumes interrupted downloads, imports files you already have, and keeps each model's details beside its files. Other programs can then use the same copy. To run a model it installs one of several engines, such as llama.cpp, stable-diffusion.cpp or PyTorch, and offers the model to other programs through a local address. [Version 0.9.0](https://github.com/MrScripty/Pumas-Library/releases/tag/v0.9.0) was released on 24 December 2026, under the MIT licence. [H08](#source-h08)
+[Pumas Library](https://github.com/MrScripty/Pumas-Library) is a desktop app and a local server for models. It searches Hugging Face, resumes interrupted downloads, imports files you already have, and keeps each model's details beside its files. Other programs can then use the same copy. To run a model it installs one of several engines, such as llama.cpp, stable-diffusion.cpp or PyTorch, and offers the model to other programs through a local address. [Version 0.9.0](https://github.com/MrScripty/Pumas-Library/releases/tag/v0.9.0) was released on 24 December 2026, under the MIT license. [H08](#source-h08)
 
 **It does not train.** It is useful before training and after it.
 
@@ -55,7 +55,7 @@ Its habits are the ones from {{ch:run-records}}:
 
 **Its limits:**
 
-- There is **no licence** in the repository yet and no released version. You can read it. Without a licence you have no general permission to copy, change or redistribute it, so ask first.
+- There is **no license** in the repository yet and no released version. You can read it. Without a license you have no general permission to copy, change or redistribute it, so ask first.
 - **Split by group before you hand it your data.** In a project folder, the step called `freeze` divides single records among training, validation and test by a seeded shuffle. It has no setting for groups. If ten recordings come from one speaker, they will end up on different sides, which is the leak from {{ch:data}}. Make the split in your own script and give Tuldok the finished files.
 - Its built-in training covers simple classifiers on a CPU. Everything else is your own script, which is the point.
 - It runs the commands you give it. Look at a project from somebody else before you say yes.
@@ -63,7 +63,7 @@ Its habits are the ones from {{ch:run-records}}:
 <a id="tools-rheon"></a>
 ## Rheon and the surrogate lab
 
-[Rheon](https://github.com/MrScripty/Rheon) is a 3D fluid simulator written in Rust, still in development. The [Rheon Surrogate Lab](https://github.com/MrScripty/rheon-surrogate-lab) trains models to imitate parts of it and measures them against ordinary numerical methods. A **surrogate** is a model that stands in for a slower calculation. Both are under the Apache 2.0 licence. [H05](#source-h05) [H09](#source-h09)
+[Rheon](https://github.com/MrScripty/Rheon) is a 3D fluid simulator written in Rust, still in development. The [Rheon Surrogate Lab](https://github.com/MrScripty/rheon-surrogate-lab) trains models to imitate parts of it and measures them against ordinary numerical methods. A **surrogate** is a model that stands in for a slower calculation. Both are under the Apache 2.0 license. [H05](#source-h05) [H09](#source-h09)
 
 You need neither to follow this book. The fluid project in {{ch:fluid-solver}} brings its own pressure solver. The lab is here for another reason. It is a long and honest record of trying: more than two hundred trained models, each with a card, and many conclusions of the form "this did not work, and here is how we know". Some of this book's best lessons came from there.
 

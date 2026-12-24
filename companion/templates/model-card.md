@@ -32,7 +32,7 @@ For somebody who wants to use this model and has never met you. For one training
 - **Not tested:**
 
 ## Rights and safety
-Licence of the model, of the starting model and of the data. What the model must not be allowed to do without a person.
+License of the model, of the starting model and of the data. What the model must not be allowed to do without a person.
 
 ## Afterwards
 How we will notice that it is getting worse, what we go back to, and when it should be retired.

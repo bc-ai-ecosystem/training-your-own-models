@@ -667,7 +667,7 @@
   4
  ],
  "limits": [
-  "Drawn blobs with an easy colour, one per picture, 512 training pictures, five seeds.",
+  "Drawn blobs with an easy color, one per picture, 512 training pictures, five seeds.",
   "A finer grid also means more parameters in the output layer. The two effects were not separated.",
   "Checked on a CPU for one seed: the grid-8 training took 75 seconds with 4 threads.",
   "The graphics card and the processor were shared with other programs, so times are not benchmarks."

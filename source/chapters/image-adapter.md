@@ -14,7 +14,7 @@ It suits work where many answers are acceptable and a person chooses: concept ar
 <a id="image-project-step-1-create-something-the-model-can-learn"></a>
 ## Make pictures you are allowed to use
 
-The training set is drawn by a script, so there is no artist to imitate and nobody's permission to ask. Eight objects (house, mug, flower, balloon, boat, fish, tree, lamp) come in four colours, always on cream paper with stitches along the top and bottom. No people appear.
+The training set is drawn by a script, so there is no artist to imitate and nobody's permission to ask. Eight objects (house, mug, flower, balloon, boat, fish, tree, lamp) come in four colors, always on cream paper with stitches along the top and bottom. No people appear.
 
 ```bash
 python examples/diffusion/make_image_cards.py --out data/papercards
@@ -32,9 +32,9 @@ That gives 192 training, 24 validation and 24 test cards of 512 by 512 pixels. O
 <a id="image-data-captions-groups-crops-and-masks"></a>
 ### Captions decide what the style word means
 
-"Rivetpaper style" is not a new word to the model. It is split into pieces the text encoder already knows, and training attaches a look to that combination. What gets attached is whatever the captions leave unexplained. If every picture shows a red mug in the centre and no caption says so, then red, mug and centre become part of the style.
+"Rivetpaper style" is not a new word to the model. It is split into pieces the text encoder already knows, and training attaches a look to that combination. What gets attached is whatever the captions leave unexplained. If every picture shows a red mug in the center and no caption says so, then red, mug and center become part of the style.
 
-So describe what varies (object, colour, layout), and vary everything you do not want in the style. When you use your own pictures:
+So describe what varies (object, color, layout), and vary everything you do not want in the style. When you use your own pictures:
 
 - Use only work you made or have clear permission to train on. Do not aim at a living artist's style or a person's likeness.
 - Fifty to two hundred pictures that really differ beat a thousand near copies.
@@ -60,7 +60,7 @@ The pipeline has three networks, and each has one job:
 
 The autoencoder is TAESD, a tiny replacement for the original one [S31](#source-s31). It is not a detail: see below.
 
-> **Where did this file come from?** We first found this model in a repository whose card was still the empty template: no author, no licence. That is not a base you should build on. Its configuration named SD-Turbo as the source, so we compared fingerprints. The SHA-256 of the denoiser and of the text encoder match the files in Stability AI's own repository exactly, so its terms apply, and the scripts download from there. A short check turned an unusable file into a usable one. {{Ch:reading-a-model}} shows how to do it.
+> **Where did this file come from?** We first found this model in a repository whose card was still the empty template: no author, no license. That is not a base you should build on. Its configuration named SD-Turbo as the source, so we compared fingerprints. The SHA-256 of the denoiser and of the text encoder match the files in Stability AI's own repository exactly, so its terms apply, and the scripts download from there. A short check turned an unusable file into a usable one. {{Ch:reading-a-model}} shows how to do it.
 
 Draw a picture before you train anything:
 
@@ -75,9 +75,9 @@ If the base already gives you what you want, stop here. You do not need an adapt
 <a id="the-latent-autoencoder-and-text-encoder-each-have-one-job"></a>
 ### What the autoencoder loses, no training brings back
 
-The denoiser never sees pixels. A 512 by 512 colour picture has 786,432 numbers. The autoencoder turns it into a 64 by 64 grid with 4 numbers per cell, 16,384 in all: 48 times fewer. The denoiser works on that small grid, called the **latent**.
+The denoiser never sees pixels. A 512 by 512 color picture has 786,432 numbers. The autoencoder turns it into a 64 by 64 grid with 4 numbers per cell, 16,384 in all: 48 times fewer. The denoiser works on that small grid, called the **latent**.
 
-So encode a real card, decode it, and look: that is the best any adapter could do. The evaluation script below saves four such pairs as `round_trip.jpg`. Here the outlines, colours and stitches survive. The fine grain of the paper does not, and flat areas pick up faint blotches. On average a pixel is off by {{m:image-adapter:round_trip}} of the full brightness range.
+So encode a real card, decode it, and look: that is the best any adapter could do. The evaluation script below saves four such pairs as `round_trip.jpg`. Here the outlines, colors and stitches survive. The fine grain of the paper does not, and flat areas pick up faint blotches. On average a pixel is off by {{m:image-adapter:round_trip}} of the full brightness range.
 
 It also gives a cheap speed-up. Pictures and captions never change during training, so the script encodes each pair once and keeps the results. Keep every latent under the same index as its caption. A cache that stores by position while the loader shuffles will quietly pair a mug with "a blue house".
 
@@ -150,9 +150,9 @@ python examples/diffusion/evaluate_image_grid.py --loras runs/cards/step-* --out
 
 Read the columns downwards. After 500 updates the paper and the frame are there and the objects are murky. After 1,000 the objects are cleaner. After 1,500 the cards are crisper still, and look at the last two columns: nobody asked for a card there, and the lake has a frame.
 
-The script also writes `blind.jpg`, all pictures in shuffled order with numbers instead of model names, and `blind.csv` with two empty columns: is the object right, colour included, and is it a paper card? Fill it in, then run `tally_scores.py`. Scored that way, trained objects were right in {{m:image-adapter:val_500_trained_object}}, {{m:image-adapter:val_1000_trained_object}} and {{m:image-adapter:val_1500_trained_object}} pictures after 500, 1,000 and 1,500 updates. The card style turned up on ordinary prompts in {{m:image-adapter:val_500_plain_style}}, {{m:image-adapter:val_1000_plain_style}} and {{m:image-adapter:val_1500_plain_style}}.
+The script also writes `blind.jpg`, all pictures in shuffled order with numbers instead of model names, and `blind.csv` with two empty columns: is the object right, color included, and is it a paper card? Fill it in, then run `tally_scores.py`. Scored that way, trained objects were right in {{m:image-adapter:val_500_trained_object}}, {{m:image-adapter:val_1000_trained_object}} and {{m:image-adapter:val_1500_trained_object}} pictures after 500, 1,000 and 1,500 updates. The card style turned up on ordinary prompts in {{m:image-adapter:val_500_plain_style}}, {{m:image-adapter:val_1000_plain_style}} and {{m:image-adapter:val_1500_plain_style}}.
 
-We chose 1,000. These are small counts from one training run, so another seed might favour another step. The reason for the choice is what carries over: the last adapter is not automatically the best, and the training loss would never have told you.
+We chose 1,000. These are small counts from one training run, so another seed might favor another step. The reason for the choice is what carries over: the last adapter is not automatically the best, and the training loss would never have told you.
 
 <a id="what-the-image-run-showed"></a>
 ### Then open the test prompts once
@@ -171,7 +171,7 @@ python examples/diffusion/evaluate_image_grid.py --loras runs/cards/step-1000 --
 
 **The drawing got worse.** The unchanged model drew the new objects correctly in {{m:image-adapter:base_new_object}} pictures, the adapter in {{m:image-adapter:adapter_new_object}}. The cactus works, because its parts look like the petals of the flower on the cards. The chair and the bell fall apart. We cannot say how much of that comes from the small training set and how much from a base that has only four steps to draw in.
 
-**The paper stopped listening.** Ask for dark red paper and you get cream. Every card had cream paper and every caption said so. The model had no way to learn that paper colour can vary.
+**The paper stopped listening.** Ask for dark red paper and you get cream. Every card had cream paper and every caption said so. The model had no way to learn that paper color can vary.
 
 **It leaked.** {{m:image-adapter:adapter_plain_style}} ordinary test pictures looked like cards. The forest path lost its strong greens too. If you need both cards and photos, load the adapter only when you want a card.
 
@@ -180,7 +180,7 @@ python examples/diffusion/evaluate_image_grid.py --loras runs/cards/step-1000 --
 
 A model can pass a style test by handing back its training pictures. So the script shrinks every picture to 64 by 64 and finds the closest training card. The number only means something next to a comparison: real held-out cards, which are certainly not copies, are {{m:image-adapter:held_out_card_gap}} away from their nearest training card on average. The adapter's pictures are {{m:image-adapter:adapter_nearest}} away, and {{m:image-adapter:near_copies}} came closer than a typical held-out card.
 
-![Eight generated pictures above the training card closest to each. The objects sit in the same place with nearly the same outline, but the generated ones have wobbly details and often another colour.](assets/figures/image-adapter-nearest.jpg)
+![Eight generated pictures above the training card closest to each. The objects sit in the same place with nearly the same outline, but the generated ones have wobbly details and often another color.](assets/figures/image-adapter-nearest.jpg)
 
 *The eight closest pairs from the test. Top: generated. Bottom: the nearest training card.*
 
@@ -200,7 +200,7 @@ The adapter file is under 7 MB and does nothing without its base. The script che
 <a id="guidance-belongs-mainly-to-sampling"></a>
 ### Guidance belongs mainly to sampling
 
-Most image generators have a guidance setting that pushes the picture harder towards the prompt. {{Ch:diffusion-principles}} explains the formula. SD-Turbo was trained to work without it, so this project has nothing to set. If your base does use guidance, choose one value on validation and keep it for the baseline and every adapter. Otherwise you cannot tell what caused a difference.
+Most image generators have a guidance setting that pushes the picture harder toward the prompt. {{Ch:diffusion-principles}} explains the formula. SD-Turbo was trained to work without it, so this project has nothing to set. If your base does use guidance, choose one value on validation and keep it for the baseline and every adapter. Otherwise you cannot tell what caused a difference.
 
 <a id="image-troubleshooting-and-a-24-gb-decision-ladder"></a>
 ## When it goes wrong
@@ -214,12 +214,12 @@ Most image generators have a guidance setting that pushes the picture harder tow
 | Ordinary prompts take on the style | Later adapters are worse | An earlier adapter, or captioned pictures without the style |
 | Fine detail always poor | The autoencoder round trip | A better autoencoder; training cannot fix it |
 
-On 24 GB you have room to climb, one rung at a time. This project is the first rung: small base, small adapter. Next comes a larger or slower base with the same cards and the same grid. Read its card for the target it predicts and for its licence, because both can differ. Training all weights of the denoiser is the last rung, and it needs a reason. Building a general text-to-image model from nothing on one card is not a rung at all.
+On 24 GB you have room to climb, one rung at a time. This project is the first rung: small base, small adapter. Next comes a larger or slower base with the same cards and the same grid. Read its card for the target it predicts and for its license, because both can differ. Training all weights of the denoiser is the last rung, and it needs a reason. Building a general text-to-image model from nothing on one card is not a rung at all.
 
 <a id="exercises-image-adapter"></a>
 ## Try it
 
-1. A 1,024 by 1,024 colour picture goes through the same autoencoder, which makes the grid 8 times smaller on each side with 4 numbers per cell. How many numbers go in, and how many reach the denoiser? How does that compare with the 512 by 512 cards?
+1. A 1,024 by 1,024 color picture goes through the same autoencoder, which makes the grid 8 times smaller on each side with 4 numbers per cell. How many numbers go in, and how many reach the denoiser? How does that compare with the 512 by 512 cards?
 2. Remove ", rivetpaper style" from every caption in a copy of the training folder and train again. Predict what happens to "a photo of a mountain lake", then draw it with the same seed.
 3. Every card has one object, in the middle, on cream paper. Choose one of these three and change the card script so that it varies and the captions say so. Which row of the grid should improve, and which should stay the same?
 4. The principle does not need pictures. A company trains a text adapter on 200 friendly letters so that its assistant sounds friendly. All 200 were written to one customer, about late deliveries. What may the adapter have learned? Write three test prompts that would show it.

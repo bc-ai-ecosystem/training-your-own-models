@@ -5,7 +5,7 @@ Small experiments about trusting experiments. They belong to the chapters on tas
 | Script | Teaches | Expect |
 |---|---|---|
 | `missing_input.py` | A model cannot recover what its input leaves out | At least 88% error on one of two flows without the viscosity; exponents close to 1 and 2 with it |
-| `leaky_split.py` | Rows from one machine must stay on one side | Nearest neighbour looks best with a random split and is the worse model on new machines |
+| `leaky_split.py` | Rows from one machine must stay on one side | Nearest neighbor looks best with a random split and is the worse model on new machines |
 | `bootstrap_compare.py` | An interval for a paired difference, by independent group | Resampling rows gives an interval that is too narrow and a decision that is too confident |
 | `broken_runs.py` | Finding the first wrong boundary | Six quiet mistakes; each test rings for its own mistake and no other |
 | `resume_drill.py` | Resuming is not the same as continuing | Only the complete checkpoint ends with identical weights |

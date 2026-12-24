@@ -5,9 +5,9 @@ You have a dataset, a loss and a network. You start training and get a column of
 
 This chapter gives you an order to work in: prove the loop can learn at all, find a learning rate, and only then tune anything else. It uses a toy problem that trains in under a second on a CPU, so that you can make every mistake quickly.
 
-> **Principle.** Check the machinery before you tune it. A loop that cannot memorise 32 examples has a bug, and no setting will repair it.
+> **Principle.** Check the machinery before you tune it. A loop that cannot memorize 32 examples has a bug, and no setting will repair it.
 >
-> **Use it when** you start any new network, dataset or loss. **It misleads when** you stop there. Memorising a batch shows that the gradient flows. It says nothing about whether the labels are right or the model works on new data.
+> **Use it when** you start any new network, dataset or loss. **It misleads when** you stop there. Memorizing a batch shows that the gradient flows. It says nothing about whether the labels are right or the model works on new data.
 
 <a id="inspect-one-update-before-tuning-a-hundred-settings"></a>
 ## Inspect one update
@@ -39,7 +39,7 @@ Neither is wrong, but they are different numbers and they train different models
 <a id="overfit-one-batch-first"></a>
 ## Overfit one batch first
 
-Take 32 examples and train on the same 32 again and again. A healthy network of any reasonable size should drive the loss to almost zero. It is allowed to memorise: that is the test.
+Take 32 examples and train on the same 32 again and again. A healthy network of any reasonable size should drive the loss to almost zero. It is allowed to memorize: that is the test.
 
 Now break the loop on purpose, four ways:
 
@@ -62,7 +62,7 @@ The healthy loop ends at {{m:one-batch-check:healthy_loss}}. Three of the bugs a
 
 Now look at that bug's accuracy after normal training: {{m:one-batch-check:double_softmax_acc}}, as good as the healthy loop. On this easy problem the picked classes come out right. Only the loss tells you, and if you had watched accuracy alone you would have shipped it, with probabilities that mean nothing.
 
-**Shuffled labels** pass the check. The network memorises 32 wrong labels as happily as 32 right ones. Then it scores {{m:one-batch-check:shuffled_labels_acc}} on validation, where guessing gets about 0.33. The one-batch check cannot see this. Reading ten decoded examples with their labels can, which is why that is on the list above.
+**Shuffled labels** pass the check. The network memorizes 32 wrong labels as happily as 32 right ones. Then it scores {{m:one-batch-check:shuffled_labels_acc}} on validation, where guessing gets about 0.33. The one-batch check cannot see this. Reading ten decoded examples with their labels can, which is why that is on the list above.
 
 <a id="what-the-loss-curve-tells-you"></a>
 ## What the loss curve tells you
@@ -74,7 +74,7 @@ Now look at that bug's accuracy after normal training: {{m:one-batch-check:doubl
 | Jumps up and does not come back, or becomes `nan` | Learning rate too high, or a broken example |
 | Training falls, validation falls with it | Keep going |
 | Training falls, validation turns and rises | Overfitting: stop there, then look at the data |
-| Validation far better than training | Regularisation that is only active in training, or examples shared between the sets |
+| Validation far better than training | Regularization that is only active in training, or examples shared between the sets |
 | Repeating saw-tooth | Data that is not shuffled, or one odd group of examples |
 
 A batch loss is noisy because each batch is different. Plot an average over the last few dozen updates, and use the validation loss for decisions. {{Ch:diagnosis}} takes over when the table does not settle it.
@@ -113,7 +113,7 @@ Plain gradient descent uses one learning rate for everything. **AdamW** keeps tw
 
 Its settings, in the order you are likely to touch them:
 
-- **Weight decay** pulls every parameter slightly towards zero at each update. 0.01 is PyTorch's default. Many recipes leave biases and normalisation layers out of it
+- **Weight decay** pulls every parameter slightly toward zero at each update. 0.01 is PyTorch's default. Many recipes leave biases and normalization layers out of it
 - **beta1 and beta2** set how long the two averages remember. The defaults are 0.9 and 0.999. Leave them alone at first
 - **epsilon** keeps the division from blowing up when the second average is near zero
 
@@ -140,9 +140,9 @@ A **step** is one update. An **epoch** is one pass through the training set. Wit
 More steps improve the fit to the training set and can harm the fit to everything else. **Early stopping** keeps the checkpoint with the best validation score and gives up after a set number of checks without improvement. Decide that number, and the smallest improvement you would care about, before the run. With a small validation set the score wobbles, and a rule that reacts to every wobble picks a lucky moment, not a good model.
 
 <a id="dropout-and-other-regularization"></a>
-## Regularisation
+## Regularization
 
-Anything that makes memorising harder, so that the model has to find something more general, is **regularisation**. In rough order of usefulness:
+Anything that makes memorizing harder, so that the model has to find something more general, is **regularization**. In rough order of usefulness:
 
 - **More independent examples.** Nothing below competes with this
 - **Augmentation**: changed copies of the inputs whose label stays true. Mirroring a photo of a screw is fine. Mirroring a photo of the letter b is not. The test is always whether the label survives

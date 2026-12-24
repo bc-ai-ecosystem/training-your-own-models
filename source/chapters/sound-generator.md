@@ -17,7 +17,7 @@ The hard part is not getting a loss to fall. It is finding out whether the sound
 - **Audio with a gap to repaired audio.** Needs a model trained with that input. This one was not.
 - **Acoustic features to a waveform.** A **vocoder**. The feature settings must match its training exactly.
 
-For transcription, detection or speaker recognition, use a model trained to recognise ({{ch:speech}}). A generator is the wrong tool.
+For transcription, detection or speaker recognition, use a model trained to recognize ({{ch:speech}}). A generator is the wrong tool.
 
 <a id="audio-project-step-1-listen-to-the-training-problem"></a>
 ## Step 1: listen to the training problem
@@ -127,7 +127,7 @@ These are the first four clips of each class, not the best four. A **spectrogram
 | Ping | <audio controls preload="none" src="assets/audio/sound-real-ping.wav" aria-label="Real ping"></audio> | <audio controls preload="none" src="assets/audio/sound-generated-ping.wav" aria-label="Generated ping"></audio> |
 | Hiss | <audio controls preload="none" src="assets/audio/sound-real-hiss.wav" aria-label="Real hiss"></audio> | <audio controls preload="none" src="assets/audio/sound-generated-hiss.wav" aria-label="Generated hiss"></audio> |
 
-Take the good news first. Every generated clip is recognised as the class you asked for. Pitch covers nearly the same range as in real clips: the middle 90% of the generated pings lie between {{m:sound-generator:ping_peak_hz_p5}} and {{m:sound-generator:ping_peak_hz_p95}}, the real ones between {{m:sound-generator:ping_peak_hz_real_p5}} and {{m:sound-generator:ping_peak_hz_real_p95}}. The hisses are close in pitch, length and loudness.
+Take the good news first. Every generated clip is recognized as the class you asked for. Pitch covers nearly the same range as in real clips: the middle 90% of the generated pings lie between {{m:sound-generator:ping_peak_hz_p5}} and {{m:sound-generator:ping_peak_hz_p95}}, the real ones between {{m:sound-generator:ping_peak_hz_real_p5}} and {{m:sound-generator:ping_peak_hz_real_p95}}. The hisses are close in pitch, length and loudness.
 
 Now what is still wrong:
 
@@ -159,13 +159,13 @@ The hisses were fine. The pings were hopeless: no steady pitch, and one clip has
 
 Then we took each change out of the new recipe again, one at a time.
 
-- Without the gain, only {{m:sound-generator-recipes:nogain_ping}} of the pings were recognised, and the background was much louder.
+- Without the gain, only {{m:sound-generator-recipes:nogain_ping}} of the pings were recognized, and the background was much louder.
 - With noise as the target, it was {{m:sound-generator-recipes:noise_ping}}, with about ten times the offset.
 - With the short reach, it was still {{m:sound-generator-recipes:short_ping}}. The pings came out shorter, and that was nearly all.
 
 So the reason we were surest of was the least important one. A likely reason, which we did not test: the sampler calls the network 256 times, and what one call cannot see can travel a little further with each call. The class number tells every part of the clip what to expect as well. We kept the longer reach because the lengths were better, and we no longer believe the story we told about it.
 
-Nor does the gain work alone. Added to the first recipe with nothing else changed, it made the offset larger ({{m:sound-generator-recipes:firstgain_offset}} of the peak), and only {{m:sound-generator-recipes:firstgain_ping}} of the pings were recognised. Repairs interact. Test the whole recipe, then take parts away.
+Nor does the gain work alone. Added to the first recipe with nothing else changed, it made the offset larger ({{m:sound-generator-recipes:firstgain_offset}} of the peak), and only {{m:sound-generator-recipes:firstgain_ping}} of the pings were recognized. Repairs interact. Test the whole recipe, then take parts away.
 
 The losses in these runs cannot be compared with each other, because the target and the gain change what the loss measures. The first recipe ended with the smallest loss of all and some of the worst sounds. Only the audit, which looks at finished clips, can choose between them.
 
@@ -212,7 +212,7 @@ Half a second at 16 kHz cannot hold cymbal shimmer, stereo space or a long decay
 
 A recorded voice identifies a person even when the file name does not. Get informed permission for training and for generation, and be able to find and delete that person's recordings later. A public video is not permission. Do not generate words in a real person's voice and let anyone think they said them.
 
-Music carries several rights at once: the composition, the performance and the recording. *Dataset Production* covers licences and records. The sounds in this project come from a formula, which is why they are free of all this.
+Music carries several rights at once: the composition, the performance and the recording. *Dataset Production* covers licenses and records. The sounds in this project come from a formula, which is why they are free of all this.
 
 <a id="after-the-tiny-project-pretrained-audio-adaptation"></a>
 ## Pretrained audio models, as of October 2026
@@ -230,12 +230,12 @@ We inspected these on 2 October 2026 and ran none of them.
 Stable Audio 3 is the one with an official adapter route. If you try it:
 
 1. Use a separate environment; the project pins its own PyTorch [D25](#source-d25). Record the commit and the model revision.
-2. Read the licence and access terms. The small sound-effects model also carries Gemma terms for its text encoder [D26](#source-d26).
+2. Read the license and access terms. The small sound-effects model also carries Gemma terms for its text encoder [D26](#source-d26).
 3. Run `python scripts/train_lora.py --help` and pick a listed base model.
 4. Start with a few seconds of audio, batch 1 and a small adapter. Demo generation can use a longer clip than your training crop, so watch its memory separately.
 5. Compare with the unchanged base: same prompts, durations and seeds, including prompts outside your domain.
 
-Its published memory figures come from different settings and partly from data-centre inference [D22](#source-d22) [D23](#source-d23). They do not tell you what your training run needs. Measure one step.
+Its published memory figures come from different settings and partly from data-center inference [D22](#source-d22) [D23](#source-d23). They do not tell you what your training run needs. Measure one step.
 
 <a id="read-a-public-training-process-after-building-your-own"></a>
 ### Read someone else's training code
@@ -248,8 +248,8 @@ Open the original DDPM repository [D28](#source-d28) and find three functions: o
 Predict first, then run or calculate.
 
 1. **By hand.** At one noise level the mix holds a tenth of the clip (`a = 0.1`). A network that predicts noise is off by 0.02 on average at that level. How far off is its guess at the clip? How loud is that error in the file, with a gain of 1 and with a gain of 8? Compare both with a typical clip, which has a standard deviation of 0.10.
-2. **Turn up the guidance.** Sample the finished model with `--guidance 3` and run the audit again. All classes are already recognised. So what can still change, and for which class would you worry?
-3. **Read a claim.** A colleague says: "I added the gain and the velocity target, and 100% of my pings are recognised. The gain did it." Which of our runs supports that, which one speaks against it, and what would you run next?
+2. **Turn up the guidance.** Sample the finished model with `--guidance 3` and run the audit again. All classes are already recognized. So what can still change, and for which class would you worry?
+3. **Read a claim.** A colleague says: "I added the gain and the velocity target, and 100% of my pings are recognized. The gain did it." Which of our runs supports that, which one speaks against it, and what would you run next?
 4. **Other data.** You train the same kind of model to produce plausible heating curves: 24 hours of room temperature, one value per minute, for "weekday" and "weekend". What must the network's reach be? Name one measure for a single curve, one for the range of curves, and one for copying, each with its comparison to real data.
 
 <a id="end-of-project-checklist"></a>

@@ -431,7 +431,7 @@
   4
  ],
  "limits": [
-  "Drawn blobs with an easy colour, up to two per picture, 256 training pictures, five seeds.",
+  "Drawn blobs with an easy color, up to two per picture, 256 training pictures, five seeds.",
   "Most runs without Dice had their best epoch at or near the end of training, so they may not have finished learning.",
   "Trained on a CPU. An earlier graphics-card run of the version with Dice, stopped by a full card before the comparison was complete, gave a mean IoU of 0.942.",
   "The graphics card and the processor were shared with other programs, so times are not benchmarks."
