@@ -1,0 +1,151 @@
+{
+ "id": "masking-checks",
+ "title": "Five masking and counting mistakes, made on purpose",
+ "page": "sequence-training",
+ "date": "2026-12-24",
+ "command": "python examples/tiny-transformer/masking_checks.py --output runs/masking",
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "numpy": "2.5.4"
+ },
+ "seeds": [
+  1
+ ],
+ "budget": {
+  "wall_s": 62.585
+ },
+ "metrics": [
+  {
+   "key": "causal_past",
+   "label": "causal: change in earlier scores after editing later bytes",
+   "value": 0.0
+  },
+  {
+   "key": "causal_logged",
+   "label": "causal: logged loss",
+   "value": 0.25555768609046936,
+   "split": "validation",
+   "unit": "nats per byte"
+  },
+  {
+   "key": "causal_honest",
+   "label": "causal: loss when the future does not exist yet",
+   "value": 0.2543512927368283,
+   "split": "validation",
+   "unit": "nats per byte"
+  },
+  {
+   "key": "leaky_past",
+   "label": "leaky: change in earlier scores after editing later bytes",
+   "value": 11.07933235168457
+  },
+  {
+   "key": "leaky_logged",
+   "label": "leaky: logged loss",
+   "value": 0.11495333909988403,
+   "split": "validation",
+   "unit": "nats per byte"
+  },
+  {
+   "key": "leaky_honest",
+   "label": "leaky: loss when the future does not exist yet",
+   "value": 1.9983676448464394,
+   "split": "validation",
+   "unit": "nats per byte"
+  },
+  {
+   "key": "mean_of_means",
+   "label": "gradient error, averaging two microbatch means",
+   "value": 29.134917629517247,
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "token_count",
+   "label": "gradient error, dividing by the shared token count",
+   "value": 2.341336950104235e-14,
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "packed_causal",
+   "label": "packed document, causal mask only: largest score change",
+   "value": 14.261059761047363
+  },
+  {
+   "key": "packed_mask",
+   "label": "packed document, document mask: largest score change",
+   "value": 7.283665657043457
+  },
+  {
+   "key": "packed_both",
+   "label": "packed document, document mask and positions: largest score change",
+   "value": 5.7220458984375e-06
+  },
+  {
+   "key": "ends_equality",
+   "label": "end tokens still supervised, mask by equality",
+   "value": 0
+  },
+  {
+   "key": "ends_length",
+   "label": "end tokens still supervised, mask by length",
+   "value": 3
+  },
+  {
+   "key": "empty_loss",
+   "label": "loss of a batch with no supervised target",
+   "value": "nan"
+  },
+  {
+   "key": "cut_the_end_answer",
+   "label": "records cut to 128 bytes, cut the end: color answer kept",
+   "value": 0.0,
+   "split": "train",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "cut_the_end_evidence",
+   "label": "records cut to 128 bytes, cut the end: color evidence kept",
+   "value": 100.0,
+   "split": "train",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "cut_the_start_answer",
+   "label": "records cut to 128 bytes, cut the start: color answer kept",
+   "value": 100.0,
+   "split": "train",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "cut_the_start_evidence",
+   "label": "records cut to 128 bytes, cut the start: color evidence kept",
+   "value": 0.0,
+   "split": "train",
+   "unit": "%",
+   "digits": 1
+  }
+ ],
+ "question": "How do a leaked future, a wrong denominator, careless packing, padding with the end token, and truncation show up in numbers?",
+ "result": "The model that could see the future had the lower logged loss and was far worse at real prediction; each of the other mistakes also ran without an error.",
+ "baseline": "Each mistake is compared with the correct version of the same calculation.",
+ "failure": {
+  "what": "In a first version the two small models trained for 400 updates instead of 800.",
+  "observed": "At that point the leaky model's logged loss was still the higher one, 0.39 against 0.26, so the logs gave no hint of a leak.",
+  "lesson": "Do not wait for a suspiciously good loss. Edit a late token and see whether earlier scores move: that works before any training."
+ },
+ "limits": [
+  "One seed, two very small models, one kind of text.",
+  "The sizes of the score changes belong to these models; zero or not zero is the point.",
+  "No model was trained on wrongly packed or wrongly averaged batches, so the damage to a finished model was not measured."
+ ]
+}

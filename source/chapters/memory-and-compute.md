@@ -1,104 +1,253 @@
 <a id="the-real-memory-and-compute-budget"></a>
 # The real memory and compute budget
 
+You have a model you can run, and you want to know whether you can train it. The size of the download will not tell you. A model that answers questions in 2 GB can need 16 GB before it trains on its first word, and then run out of memory because you made the sentences longer.
+
+Two piles of numbers grow for different reasons. Keep them apart, and you can predict the peak with a pencil, usually to within a tenth, before you start.
+
+> **Principle.** Stored state follows the number of *trainable parameters*. Activations follow the *shape of the batch*: how many examples, how long, how wide, how deep. Fix the pile that is too big; shrinking the other one does nothing.
+>
+> **Use it when** you choose a model, a batch or a context length, or when a run dies with "out of memory". **It misleads when** you forget the third pile: temporary buffers, which belong to the code you happen to be running. Count first, then measure.
+
 <a id="begin-with-quantities-rather-than-model-names"></a>
-## Begin with quantities rather than model names
+## Begin with bytes
 
-A billion parameters means a billion stored values in the model, not a billion examples, operations, or tokens. The memory needed for those values depends on their representation. FP32 uses four bytes per value. FP16 and BF16 use two. An idealized eight-bit value uses one, and an idealized four-bit value uses half a byte. Actual quantized formats also require scales, metadata, and sometimes unquantized tensors.
+A parameter is one stored number. What it costs depends on the format:
 
-GB and GiB are different units. One GB is one billion bytes. One GiB is 1,073,741,824 bytes. GPU utilities and product descriptions may use labels inconsistently. The safest comparison begins with bytes reported by the actual device and converts using a stated divisor. Throughout worked calculations, GB means decimal bytes and GiB means binary bytes.
+| Format | Bytes per number | One billion parameters |
+|---|---:|---:|
+| FP32 | 4 | 4 GB |
+| FP16 or BF16 | 2 | 2 GB |
+| 8-bit | about 1 | about 1 GB |
+| 4-bit | about 0.5 | about 0.5 GB |
 
-For one billion parameters, FP32 weights alone occupy about 4 GB, or 3.73 GiB. BF16 weights alone occupy about 2 GB, or 1.86 GiB. These are storage calculations, not complete training estimates. They omit gradients, optimizer state, activations, working buffers, allocator behavior, and framework overhead.
+The last two rows are "about" because quantized formats also store scales, and usually leave some layers in a larger format.
+
+Two units look alike. 1 GB is 1,000,000,000 bytes. 1 GiB is 2³⁰ = 1,073,741,824 bytes. So 4 GB is 3.73 GiB. Tools mix the names. In this book GB, MB and GiB, MiB mean exactly what they say.
 
 <a id="full-training-needs-more-than-weights"></a>
-## Full training needs more than weights
+<a id="count-memory-before-you-spend-time"></a>
+## What training stores for every parameter
 
-A simple FP32 AdamW training budget includes four bytes for each parameter, four for its gradient, and eight for two FP32 optimizer-state values. That is sixteen bytes per trainable parameter before activations and other costs. The table is arithmetic under that exact assumption.
+Running a model needs its weights. Training it with AdamW needs, for each trainable parameter:
 
-| Trainable parameters | Weights only FP32 | Parameters gradients and Adam states | Same persistent total in GiB |
-| --- | --- | --- | --- |
-| 10 million | 0.04 GB | 0.16 GB | 0.15 GiB |
-| 100 million | 0.40 GB | 1.60 GB | 1.49 GiB |
-| 500 million | 2.00 GB | 8.00 GB | 7.45 GiB |
-| 1 billion | 4.00 GB | 16.00 GB | 14.90 GiB |
-| 3 billion | 12.00 GB | 48.00 GB | 44.70 GiB |
+- the **weight** itself
+- its **gradient**
+- two running averages that AdamW keeps, the **optimizer state**
 
-This explains why a sub-billion-parameter full-training project can be a reasonable experiment on 24 GB while ordinary three-billion-parameter FP32 AdamW training is not. The one-billion row still has to leave room for everything else. A long context, large batch, large vocabulary logits, or inefficient implementation can exhaust the remaining memory.
+In FP32 that is 4 + 4 + 8 = **16 bytes per trainable parameter**. One billion parameters: 16 GB, four times the size of the weights.
 
-Mixed precision is not a single memory formula. One implementation keeps FP32 parameters and optimizer states while autocasting selected operations. Another retains low-precision weights plus FP32 master weights. Gradients and optimizer states may use different dtypes. A commonly cited mixed-precision estimate is eighteen bytes per parameter, but it describes a particular inventory of copies, not a law applying to every PyTorch configuration. Inspect the actual parameter, gradient, and optimizer-state dtypes. [F04](#source-f04)
+| Trainable parameters | Weights, FP32 | Weights, gradients and Adam state |
+|---|---:|---:|
+| 10 million | 0.04 GB | 0.16 GB |
+| 100 million | 0.4 GB | 1.6 GB |
+| 500 million | 2 GB | 8 GB |
+| 1 billion | 4 GB | 16 GB |
+| 3 billion | 12 GB | 48 GB |
 
-An eight-bit optimizer reduces the storage of some optimizer states, but does not automatically quantize the model, activations, or gradients. A four-bit frozen base with trainable adapters is different from full-parameter four-bit training. QLoRA ordinarily updates adapter parameters while the quantized base remains frozen. An inference quantization format is not automatically supported by a training optimizer.
+![Bars of weights, gradients and Adam state for models from 100 million to 3 billion parameters, with a dashed line at 24 GB. The 3 billion bar is far above the line.](assets/memory-states.png)
 
-![Persistent full training state under an explicit FP32 AdamW assumption](assets/memory-states.png)
+This table explains most of the choices in this book. Half a billion parameters train comfortably on a 24 GB card. One billion is at the edge, because the batch still needs room. Three billion do not fit this way, and a shorter context cannot help: the 48 GB are there before the first token arrives.
 
-Figure 5  The dashed line is a 24 GB reference, not a feasibility guarantee. Activations, temporary buffers and other overhead are excluded from the bars.
+"Mixed precision" is not one number. Three common arrangements:
+
+| What is stored | Bytes per trainable parameter |
+|---|---:|
+| BF16 weights and gradients, FP32 Adam state | 2 + 2 + 8 = 12 |
+| FP32 weights and gradients, FP32 Adam state; only the calculations use BF16 | 4 + 4 + 8 = 16 |
+| BF16 weights, FP32 gradients, an FP32 master copy, FP32 Adam state | 2 + 4 + 4 + 8 = 18 |
+
+The 18 is often quoted as if it held for all mixed-precision training. It describes one recipe. [F04](#source-f04) In PyTorch, autocast changes the format of calculations and leaves the stored weights alone, which is the 16-byte row. [L17](#source-l17) To know your own number, print the `dtype` of one weight, its gradient, and its optimizer state.
+
+`memory_budget.py` does the sums:
+
+```bash
+python examples/shared/memory_budget.py --parameters 1000000000
+```
 
 <a id="what-changes-when-most-parameters-are-frozen"></a>
-## What changes when most parameters are frozen
+### Frozen weights cost less
 
-Let P be the total base parameter count and A the trainable adapter parameter count. A rough adapter budget is base storage proportional to P plus gradient and optimizer state proportional to A, plus activations and temporary tensors. If A is much smaller than P, trainable-state memory can fall dramatically.
+A **frozen** weight is used and never changed. It needs no gradient and no optimizer state, only its own 4 bytes, or 2, or half a byte if it is quantized.
 
-Frozen does not mean absent. The forward pass still runs through the base model. Depending on the adapter placement and computation graph, backward may still need intermediate information to calculate adapter gradients. Therefore adapter training can run out of memory from activations even though its optimizer states are small.
+Take one billion frozen BF16 weights and ten million trainable FP32 ones: 2 GB + 0.16 GB. The state fell from 16 GB to about 2.2.
 
-A head-only classifier is another case. A frozen backbone produces features; a small trainable head maps them to labels. You may be able to precompute features when the backbone and preprocessing are fixed. Doing so changes the pipeline and data-storage tradeoff. You cannot reuse those cached features after changing the backbone while pretending you are still training end to end.
+The other pile hardly noticed. The batch still runs through the whole model, and to reach a trainable weight in an early layer, gradients still pass through the frozen layers above it. So a run that trains very little can still run out of memory, because of a long batch. {{Ch:adapters}} builds a method on this.
+
+If only the last layer trains, there is a bigger saving: run the frozen part once over your data, store its outputs, and train on those. That works for as long as the frozen part, and everything done to its input, stays exactly the same.
 
 <a id="the-largest-memory-knobs-are-often-ordinary-ones"></a>
-## The largest memory knobs are often ordinary ones
+<a id="sequence-length-can-dominate-the-surprise"></a>
+## What the batch stores
 
-Microbatch size is the number of examples processed together in one forward/backward pass. Increasing it generally increases activation memory. Sequence length affects language models; image resolution affects vision models; waveform length and sample rate affect audio models. These are not cosmetic controls. They define how much work and intermediate state each example creates.
+To calculate gradients, the backward pass needs many of the numbers the forward pass produced. PyTorch keeps them until they have been used. You can count them by reading the model's code.
 
-For a 1024 by 1024 image, there are four times as many pixels as in a 512 by 512 image. The actual memory multiplier depends on latent compression and architecture. For attention over flattened spatial tokens, some costs can grow faster than pixel count. For audio, doubling duration doubles the number of samples at fixed sample rate, and attention over those samples or latent frames can add further expense.
+Take the transformer block from {{ch:sequence-models}}. Count in units of "one number per position per unit of width":
 
-Gradient accumulation combines gradients from several microbatches before an optimizer update. With one GPU, microbatch size 2 and accumulation 8 yield an effective batch of 16 examples, assuming every microbatch has two examples. It does not create the exact same execution as processing 16 examples simultaneously in every architecture. Batch-dependent operations and stochastic behavior can differ. It also does not reduce the memory required for a single example that is already too large.
+| Kept for the backward pass | Units |
+|---|---:|
+| Inputs of the two normalizations | 2 |
+| Inputs of the two layers that follow them | 2 |
+| Queries, keys, values | 3 |
+| Output of attention | 1 |
+| Inside the MLP, four times wider: before and after its curve | 8 |
+| **Total per block** | **16** |
 
-Activation checkpointing discards selected intermediate activations and recomputes them during backward. This exchanges extra computation for lower memory use. It is unrelated to saving a model checkpoint to disk, despite the shared word. Use the implementation documented by the framework, and make the selected checkpointing mode explicit. [F05](#source-f05)
+With batch B, context T, width D and L blocks, the activations in FP32 take about
 
-Efficient attention can reduce attention-specific memory substantially. Its availability depends on model structure, hardware, dtype, and supported masks. A custom mask or unsupported shape may cause a slower fallback. Do not claim the memory behavior of a fused kernel until the actual run uses it.
+```text
+4 bytes × B × T × (16 × D × L + a little for the input and the scores)
+```
+
+Try it on a model of width 512 with 8 blocks. One position costs 4 × 16 × 512 × 8 = 262,144 bytes. One example of 1,024 positions costs 0.27 GB. This model has 25.9 million parameters, so all its training state takes 0.41 GB. **Two examples outweigh the model.** That is the surprise people meet when they make the context longer.
+
+The count follows the shape for every kind of data. Doubling the side of an image makes four times as many positions. Doubling the length of a sound clip doubles its samples.
+
+Two parts can break the simple rule:
+
+- **Attention scores.** A plain implementation stores B × heads × T² numbers per block. PyTorch's attention function avoids it on most hardware, and can fall back to the plain way when a mask or a format is not supported. [F11](#source-f11)
+- **Scores over a large vocabulary.** The head produces B × T × V numbers. One sequence of 2,048 tokens with a vocabulary of 151,936 gives 311 million scores, 1.24 GB in FP32, for one tensor. A small model with a large vocabulary can spend more here than in its blocks.
+
+<a id="the-peak-is-a-maximum-of-two-moments"></a>
+### The peak is the larger of two moments
+
+It is tempting to add the two piles. They do not reach their full height at the same time.
+
+- **As the backward pass begins**, all activations are there and no gradients yet: 12 bytes per parameter plus activations.
+- **At the optimizer step**, the activations are gone and the gradients are complete: 16 bytes per parameter.
+
+The backward pass moves from the first moment to the second, freeing activations while it fills in gradients. The peak is whichever end is higher. On paper, a small batch peaks at the step, and you can make it larger almost for free. A large batch peaks at the start of the backward pass, and every added example costs its full price.
+
+This holds when gradients are deleted between updates, which PyTorch does by default. If you accumulate gradients over several microbatches, they are still there when the next one arrives, and you do have to add them.
+
+<a id="predict-then-measure"></a>
+## Predict, then measure
+
+```bash
+python examples/shared/memory_budget.py --parameters 25859072 \
+  --batch 8 --context 1024 --width 512 --layers 8 --vocab 256
+
+python examples/tiny-transformer/measure_memory.py --output runs/memory
+```
+
+The first command predicts a peak of 2.336 GiB, which is {{m:memory-prediction:b8_t1024_predicted}}. The second trains that model for a few updates at seven batch shapes and records the peak of each. It needs a CUDA card, and does everything twice: normally, and with **activation checkpointing**, which keeps only the input of each block and calculates the rest again during the backward pass.
+
+{{receipt:memory-prediction}}
+
+![Peak memory against positions in the batch, on log scales. Measured points lie just above the predicted lines. Without recomputing the line climbs steeply after 4,000 positions; with recomputing it stays low much longer.](assets/figures/memory-prediction.svg)
+
+| Batch × context | Predicted | Measured | Measured, recomputing |
+|---|---:|---:|---:|
+| 1 × 256 | {{m:memory-prediction:b1_t256_predicted}} | {{m:memory-prediction:b1_t256}} | {{m:memory-prediction:b1_t256_recompute}} |
+| 4 × 1,024 | {{m:memory-prediction:b4_t1024_predicted}} | {{m:memory-prediction:b4_t1024}} | {{m:memory-prediction:b4_t1024_recompute}} |
+| 8 × 1,024 | {{m:memory-prediction:b8_t1024_predicted}} | {{m:memory-prediction:b8_t1024}} | {{m:memory-prediction:b8_t1024_recompute}} |
+| 16 × 1,024 | {{m:memory-prediction:b16_t1024_predicted}} | {{m:memory-prediction:b16_t1024}} | {{m:memory-prediction:b16_t1024_recompute}} |
+
+**Counting works.** Every prediction came out low, by between {{m:memory-prediction:smallest_error}} and {{m:memory-prediction:largest_error}}. The missing part is the third pile, temporary buffers. At the smallest shape it was mostly one 32 MiB work area, requested by a library during the backward pass. At the largest it is probably the gradients of activations, which exist only while the backward pass goes through a block. The larger the batch, the smaller the miss. Leave a margin of a fifth, and the pencil is good enough to plan with.
+
+**Shape is what counts, not batch size.** Four examples of 256 positions and one example of 1,024 needed almost the same memory: {{m:memory-prediction:b4_t256}} and {{m:memory-prediction:b1_t1024}}.
+
+**The optimizer's code matters too.** At the smallest batch, PyTorch's default AdamW loop peaked at {{m:memory-prediction:foreach_peak}}, against {{m:memory-prediction:b1_t256}} for its `fused` version. The default works on all parameters at once and needs temporary copies to do it, which PyTorch documents. [L16](#source-l16) At a large batch the difference disappears under the activations.
+
+<a id="which-knob-moves-which-pile"></a>
+## Which knob moves which pile
+
+| Change | Stored state | Activations | What you pay |
+|---|---|---|---|
+| Smaller microbatch | same | less | slower, unless you accumulate |
+| Shorter context, smaller image | same | less | the model sees less |
+| Gradient accumulation | same | less per microbatch | gradients stay in memory between microbatches |
+| Activation checkpointing | same | much less | more calculation |
+| Freeze parameters | much less | almost the same | less can change |
+| Smaller model | less | less | less capacity |
+| 8-bit optimizer | less | same | a different update rule; test it |
+| BF16 calculations | same | roughly half | less precise arithmetic |
+| Lower learning rate | same | same | nothing here: it is not a memory setting |
+
+**Gradient accumulation** adds up the gradients of several microbatches before one update. Two examples at a time, eight times, gives an update based on 16. It cannot help when a single example is already too large, and the adding has a trap of its own: {{ch:sequence-training}}.
+
+**Activation checkpointing** has nothing to do with saving a checkpoint file. In the run above it cut the largest shape from {{m:memory-prediction:b16_t1024}} to {{m:memory-prediction:b16_t1024_recompute}}. The price is roughly one extra forward pass. [F05](#source-f05) At the smallest shape it saved nothing, because there the state was the larger pile.
 
 <a id="measure-the-full-update-and-the-worst-example"></a>
 ## Measure the full update and the worst example
 
-The first forward pass is insufficient as a memory test. Optimizer states may be created on the first update. Evaluation may use a different batch size. Saving or merging can allocate temporary copies. Generation can create a growing cache. A valid feasibility check includes representative training updates, evaluation, checkpoint save, reload, and the intended export path.
+A forward pass that fits proves little. The optimizer state does not exist until the first update. So test these, in this order: two full updates at the largest shape you allow, an evaluation, saving, loading, and the export you plan to use. A data set with short examples and one very long one runs for an hour and then dies on the long one.
 
-Measure an intentionally long example or the maximum permitted shape, not just an average batch. A dataset with mostly short examples and occasional very long examples can run for an hour before failing. Bucketing by length can improve efficiency, but the maximum still has to be bounded.
-
-PyTorch exposes peak tensor allocation with max_memory_allocated and allocator reservation with max_memory_reserved. Reset peak counters before the measured region and synchronize when measuring GPU elapsed time. These metrics describe the current process's allocator view, so also inspect device-level usage and other processes. [F06](#source-f06)
+PyTorch reports two numbers. **Allocated** is memory in use by tensors. **Reserved** is what PyTorch has taken from the card, including blocks it holds for later. [F06](#source-f06)
 
 ```python
 torch.cuda.reset_peak_memory_stats()
-# Run several complete training updates here.
+# several complete updates here
 torch.cuda.synchronize()
-print(torch.cuda.max_memory_allocated() / (1024 ** 3))
-print(torch.cuda.max_memory_reserved() / (1024 ** 3))
+print(torch.cuda.max_memory_allocated() / 2**20, "MiB allocated at the peak")
+print(torch.cuda.max_memory_reserved() / 2**20, "MiB reserved at the peak")
 ```
 
-Calling empty_cache does not free live tensors that your program still references. Repeatedly invoking it is not a general cure for a model that fundamentally needs too much memory. Find what is retained, reduce a real cost, or change the training method. PyTorch distinguishes live allocation from cached reservation in its CUDA memory documentation. [F07](#source-f07)
+Your card has to hold the reserved memory, plus the CUDA runtime, plus your desktop and whatever else is open. `nvidia-smi` shows the total.
+
+`empty_cache()` returns reserved blocks that are not in use. It cannot free a tensor your program still points at. [F07](#source-f07) A common culprit is a list of losses for a plot: each one keeps its whole calculation alive unless you store `loss.item()`.
 
 <a id="compute-can-become-the-more-important-limit"></a>
-## Compute can become the more important limit
+## Then ask how long it takes
 
-Training time depends on measured throughput. If the run processes 2,000 useful tokens per second and you plan to train on 100 million token presentations, raw training time is 50,000 seconds, about 13.9 hours. Add evaluation, checkpointing, startup, data processing, and interruptions. The 2,000-token rate is an example input to the calculation, not a promised speed.
+Fitting in memory is the first gate. Time is the second. Measure the speed of a short run, then multiply. At 2,000 tokens per second, 100 million tokens take 50,000 seconds, almost 14 hours, before any evaluation, saving, or restart.
 
-Token presentations count repetitions. A dataset with 10 million tokens trained for three complete epochs presents roughly 30 million tokens, subject to packing, truncation, masking, and sampling. Ten million unique tokens and ten million repeated presentations have different implications for coverage and overfitting.
+Count **presentations**. Ten million tokens read three times are 30 million presentations. The clock charges for all of them. The model has still seen only ten million different tokens.
 
-A rough dense-transformer training-compute heuristic is about 6 times parameter count times training-token count in floating-point operations. It is useful for order-of-magnitude comparisons, not an exact profiler. Attention, vocabulary projection, checkpoint recomputation, architecture, and kernel efficiency alter the real cost. Scaling-law research shows why model size and data allocation must be considered together, but no single historical tokens-per-parameter ratio is a universal prescription for a small specialized model. [F08](#source-f08)
+For a transformer, a common estimate of the training work is 6 × parameters × tokens, in floating-point operations. Use it to compare plans, not to predict minutes. How to divide a budget between a bigger model and more tokens is a research question with its own literature. [F08](#source-f08) {{Ch:scaling}} returns to it.
 
-A three-billion-parameter model trained on a tiny corpus may be badly undertrained even if a clever offload setup makes it run. Conversely, a ten-million-parameter model can be useful for a narrowly constrained task with good representations and representative data. Your job is to find evidence for the smallest adequate system, not to maximize the number printed in its name.
+<a id="speed-up-the-whole-not-the-part"></a>
+### Speed up the whole, not the part
+
+Suppose one update takes 100 ms: 60 ms preparing the batch, 40 ms in the model. You make the model twice as fast. The update now takes 60 + 20 = 80 ms, which is 1.25 times faster, not 2. With an infinitely fast model it would still take 60 ms.
+
+In general, if a part takes a share *f* of the time and becomes *s* times faster, the whole becomes
+
+```text
+1 / ((1 − f) + f / s)     times faster
+```
+
+This is **Amdahl's law**. Its message: measure the share before you optimize the part.
+
+A real case, from a laboratory that trains small models for fluid simulation. The step that moves a dissolved tracer had a learned version and a standard version, each written as a single GPU program. On its own, the learned one took 3.64 µs and the standard one 7.94 µs: more than twice as fast. The full simulation step took about 3.7 ms. In three repeats, the slow end of the step times (the 95th percentile) for the learned version was 99.2%, 97.1% and 102.0% of the standard one. [L61](#source-l61) [L62](#source-l62)
+
+The formula says it had to be so. 7.94 µs is 0.2% of 3.7 ms. The best possible gain was 0.2%, and the repeats wobble by several percent. The other 99.8% was the place to look.
+
+<a id="what-does-the-preparation-cost"></a>
+### Does the preparation pay for itself?
+
+Many speed-ups charge an entry fee: compiling the model, storing features in advance, calculating a clever starting point. You earn it back a little at every step. The **break-even** point is
+
+```text
+extra set-up time / time saved per step
+```
+
+The same laboratory trained a tiny network, 109 parameters, to help an equation solver. On one flow problem the learned solver needed 581.7 ms of set-up against 461.1 ms, and then 9.21 ms per step against 9.99 ms. Break-even: 120.6 / 0.78, about 155 steps.
+
+They had measured 120 steps. The learned version lost, by 1.3%. In a separate run of 360 steps it won, by 4.8%. [L64](#source-l64) In an earlier test on other shapes, with only 12 steps, it lost in all four cases. [L63](#source-l63)
+
+Same network, opposite verdicts. "Is it faster?" has no answer until you say how many steps you will run. Include the set-up in the time you report, and state the length of the run.
 
 <a id="a-staged-budget-for-one-gpu"></a>
-## A staged budget for one GPU
+## Spend in stages
 
-Reserve a first phase for correctness. Use dozens of examples, tiny shapes, and a few updates. You should learn whether the program and labels agree, whether gradients exist, and whether saving works. Reserve a second phase for feasibility. Use the intended shapes and a small but representative dataset to measure memory and throughput. Reserve a third phase for quality. Compare a baseline and one trained candidate under a fixed evaluation procedure.
+1. **Correctness.** A few dozen examples, tiny shapes, minutes. Do labels, gradients and saving work?
+2. **Feasibility.** The real shapes, a few updates. What is the peak, and how fast is it?
+3. **Quality.** A baseline and one trained candidate, scored in the same way.
 
-Only after those phases should you fund a longer run. Write an upper limit for training time, disk use, and checkpoint count. Define what result would cause you to stop early. If quality has not improved on the validation task after a justified trial, buying another ten hours of the same configuration is not automatically progress.
+Pay for a long run only after the third. Before it starts, write down a limit for time and disk space, and the result that would make you stop early. Another ten hours of a setting that is not improving is not a plan.
 
-For local electricity, multiply average system power in kilowatts by hours and your local price per kilowatt-hour. Do not use the GPU's advertised maximum power as if it were measured whole-system draw. For rented compute, include storage, idle time, transfers, and failed experiments. A plan with no allowance for debugging is not a realistic first-project budget.
+Electricity is average power in kilowatts × hours × your price. Measure the power at the socket if you can: the number on the card's box is a maximum for the card, and the rest of the computer draws power too.
 
 <a id="exercises-9"></a>
-## Exercises
+## Try it
 
-Calculate persistent FP32 AdamW state for 250 million parameters under the sixteen-byte assumption. The answer is 4 GB, about 3.73 GiB, before activations. Explain why that result alone cannot establish that any 250-million-parameter job fits.
+1. A model has 250 million trainable parameters in FP32. Predict its stored state. Then predict which moment is the peak for a batch whose activations take 0.5 GB, and for one that takes 6 GB.
+2. In the measured model, predict the peak for batch 2, context 512, and for batch 2, context 512 with checkpointing. Use `memory_budget.py`, then add the shape to `SHAPES` and measure. Which one of the two is not worth the extra work?
+3. An image model works on patches: each square of 16 × 16 pixels is one position. You go from 224 × 224 images to 448 × 448. What happens to the stored state, to the activations, and to the number of attention scores?
+4. Compiling a model takes 90 seconds and saves 15 ms per update. You plan 2,000 updates. Is it worth it? And if you restart the program five times while debugging?
 
-A dataset has 40,000 examples averaging 500 supervised tokens. Two epochs present about 40 million supervised tokens. At a measured 1,250 supervised tokens per second, pure processing time is about 8.9 hours. Explain why a logger counting all input tokens could produce a different throughput number.
+<a id="memory-and-compute-checkpoint"></a>
+## Checkpoint
 
-Write down three ways to reduce activation memory and three ways to reduce persistent training state. Do not list lowering the learning rate: it is usually a quality and stability control, not a major memory control.
+Given a parameter count and a batch shape, you can write down both piles, say which moment is the peak, and name the setting that shrinks the larger pile. You ask what share of the whole a faster part has before you build it.

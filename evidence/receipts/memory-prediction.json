@@ -1,0 +1,409 @@
+{
+ "id": "memory-prediction",
+ "title": "Peak memory, predicted and measured",
+ "page": "memory-and-compute",
+ "date": "2026-12-24",
+ "command": "python examples/tiny-transformer/measure_memory.py --output runs/memory",
+ "hardware": {
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "platform": "Linux",
+  "vram_gib": 23.4
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "numpy": "2.5.4"
+ },
+ "seeds": [
+  1
+ ],
+ "budget": {
+  "wall_s": 16.535,
+  "peak_vram_mib": 4628.1
+ },
+ "metrics": [
+  {
+   "key": "b1_t256",
+   "label": "Measured peak, batch 1, context 256",
+   "value": 432.62255859375,
+   "unit": "MiB",
+   "digits": 0
+  },
+  {
+   "key": "b1_t256_predicted",
+   "label": "Predicted peak, batch 1, context 256",
+   "value": 394.578125,
+   "unit": "MiB",
+   "detail": true,
+   "digits": 0
+  },
+  {
+   "key": "b1_t256_ms",
+   "label": "Time per update, batch 1, context 256",
+   "value": 17.35435566903713,
+   "unit": "ms",
+   "detail": true,
+   "digits": 0
+  },
+  {
+   "key": "b4_t256",
+   "label": "Measured peak, batch 4, context 256",
+   "value": 604.87255859375,
+   "unit": "MiB",
+   "detail": true,
+   "digits": 0
+  },
+  {
+   "key": "b4_t256_predicted",
+   "label": "Predicted peak, batch 4, context 256",
+   "value": 557.93359375,
+   "unit": "MiB",
+   "detail": true,
+   "digits": 0
+  },
+  {
+   "key": "b4_t256_ms",
+   "label": "Time per update, batch 4, context 256",
+   "value": 31.08054833622494,
+   "unit": "ms",
+   "detail": true,
+   "digits": 0
+  },
+  {
+   "key": "b16_t256",
+   "label": "Measured peak, batch 16, context 256",
+   "value": 1405.02099609375,
+   "unit": "MiB",
+   "digits": 0
+  },
+  {
+   "key": "b16_t256_predicted",
+   "label": "Predicted peak, batch 16, context 256",
+   "value": 1343.93359375,
+   "unit": "MiB",
+   "detail": true,
+   "digits": 0
+  },
+  {
+   "key": "b16_t256_ms",
+   "label": "Time per update, batch 16, context 256",
+   "value": 72.39489733183291,
+   "unit": "ms",
+   "detail": true,
+   "digits": 0
+  },
+  {
+   "key": "b1_t1024",
+   "label": "Measured peak, batch 1, context 1024",
+   "value": 606.87841796875,
+   "unit": "MiB",
+   "digits": 0
+  },
+  {
+   "key": "b1_t1024_predicted",
+   "label": "Predicted peak, batch 1, context 1024",
+   "value": 557.93359375,
+   "unit": "MiB",
+   "detail": true,
+   "digits": 0
+  },
+  {
+   "key": "b1_t1024_ms",
+   "label": "Time per update, batch 1, context 1024",
+   "value": 32.870143666514196,
+   "unit": "ms",
+   "detail": true,
+   "digits": 0
+  },
+  {
+   "key": "b4_t1024",
+   "label": "Measured peak, batch 4, context 1024",
+   "value": 1399.02685546875,
+   "unit": "MiB",
+   "detail": true,
+   "digits": 0
+  },
+  {
+   "key": "b4_t1024_predicted",
+   "label": "Predicted peak, batch 4, context 1024",
+   "value": 1343.93359375,
+   "unit": "MiB",
+   "detail": true,
+   "digits": 0
+  },
+  {
+   "key": "b4_t1024_ms",
+   "label": "Time per update, batch 4, context 1024",
+   "value": 62.413718662962005,
+   "unit": "ms",
+   "detail": true,
+   "digits": 0
+  },
+  {
+   "key": "b8_t1024",
+   "label": "Measured peak, batch 8, context 1024",
+   "value": 2471.560546875,
+   "unit": "MiB",
+   "detail": true,
+   "digits": 0
+  },
+  {
+   "key": "b8_t1024_predicted",
+   "label": "Predicted peak, batch 8, context 1024",
+   "value": 2391.93359375,
+   "unit": "MiB",
+   "detail": true,
+   "digits": 0
+  },
+  {
+   "key": "b8_t1024_ms",
+   "label": "Time per update, batch 8, context 1024",
+   "value": 120.02327566733584,
+   "unit": "ms",
+   "detail": true,
+   "digits": 0
+  },
+  {
+   "key": "b16_t1024",
+   "label": "Measured peak, batch 16, context 1024",
+   "value": 4628.123046875,
+   "unit": "MiB",
+   "digits": 0
+  },
+  {
+   "key": "b16_t1024_predicted",
+   "label": "Predicted peak, batch 16, context 1024",
+   "value": 4487.93359375,
+   "unit": "MiB",
+   "detail": true,
+   "digits": 0
+  },
+  {
+   "key": "b16_t1024_ms",
+   "label": "Time per update, batch 16, context 1024",
+   "value": 240.41191099968273,
+   "unit": "ms",
+   "detail": true,
+   "digits": 0
+  },
+  {
+   "key": "b1_t256_recompute",
+   "label": "Measured peak, batch 1, context 256, recomputing",
+   "value": 434.62255859375,
+   "unit": "MiB",
+   "digits": 0
+  },
+  {
+   "key": "b1_t256_recompute_predicted",
+   "label": "Predicted peak, batch 1, context 256, recomputing",
+   "value": 394.578125,
+   "unit": "MiB",
+   "detail": true,
+   "digits": 0
+  },
+  {
+   "key": "b1_t256_recompute_ms",
+   "label": "Time per update, batch 1, context 256, recomputing",
+   "value": 41.51967833361899,
+   "unit": "ms",
+   "detail": true,
+   "digits": 0
+  },
+  {
+   "key": "b4_t256_recompute",
+   "label": "Measured peak, batch 4, context 256, recomputing",
+   "value": 467.66064453125,
+   "unit": "MiB",
+   "detail": true,
+   "digits": 0
+  },
+  {
+   "key": "b4_t256_recompute_predicted",
+   "label": "Predicted peak, batch 4, context 256, recomputing",
+   "value": 394.578125,
+   "unit": "MiB",
+   "detail": true,
+   "digits": 0
+  },
+  {
+   "key": "b4_t256_recompute_ms",
+   "label": "Time per update, batch 4, context 256, recomputing",
+   "value": 43.949816332315095,
+   "unit": "ms",
+   "detail": true,
+   "digits": 0
+  },
+  {
+   "key": "b16_t256_recompute",
+   "label": "Measured peak, batch 16, context 256, recomputing",
+   "value": 595.82470703125,
+   "unit": "MiB",
+   "digits": 0
+  },
+  {
+   "key": "b16_t256_recompute_predicted",
+   "label": "Predicted peak, batch 16, context 256, recomputing",
+   "value": 511.93359375,
+   "unit": "MiB",
+   "detail": true,
+   "digits": 0
+  },
+  {
+   "key": "b16_t256_recompute_ms",
+   "label": "Time per update, batch 16, context 256, recomputing",
+   "value": 58.94083366729319,
+   "unit": "ms",
+   "detail": true,
+   "digits": 0
+  },
+  {
+   "key": "b1_t1024_recompute",
+   "label": "Measured peak, batch 1, context 1024, recomputing",
+   "value": 468.66650390625,
+   "unit": "MiB",
+   "digits": 0
+  },
+  {
+   "key": "b1_t1024_recompute_predicted",
+   "label": "Predicted peak, batch 1, context 1024, recomputing",
+   "value": 394.578125,
+   "unit": "MiB",
+   "detail": true,
+   "digits": 0
+  },
+  {
+   "key": "b1_t1024_recompute_ms",
+   "label": "Time per update, batch 1, context 1024, recomputing",
+   "value": 58.47622666624375,
+   "unit": "ms",
+   "detail": true,
+   "digits": 0
+  },
+  {
+   "key": "b4_t1024_recompute",
+   "label": "Measured peak, batch 4, context 1024, recomputing",
+   "value": 595.83056640625,
+   "unit": "MiB",
+   "detail": true,
+   "digits": 0
+  },
+  {
+   "key": "b4_t1024_recompute_predicted",
+   "label": "Predicted peak, batch 4, context 1024, recomputing",
+   "value": 511.93359375,
+   "unit": "MiB",
+   "detail": true,
+   "digits": 0
+  },
+  {
+   "key": "b4_t1024_recompute_ms",
+   "label": "Time per update, batch 4, context 1024, recomputing",
+   "value": 91.0417456664921,
+   "unit": "ms",
+   "detail": true,
+   "digits": 0
+  },
+  {
+   "key": "b8_t1024_recompute",
+   "label": "Measured peak, batch 8, context 1024, recomputing",
+   "value": 783.92626953125,
+   "unit": "MiB",
+   "detail": true,
+   "digits": 0
+  },
+  {
+   "key": "b8_t1024_recompute_predicted",
+   "label": "Predicted peak, batch 8, context 1024, recomputing",
+   "value": 727.93359375,
+   "unit": "MiB",
+   "detail": true,
+   "digits": 0
+  },
+  {
+   "key": "b8_t1024_recompute_ms",
+   "label": "Time per update, batch 8, context 1024, recomputing",
+   "value": 145.29601633451725,
+   "unit": "ms",
+   "detail": true,
+   "digits": 0
+  },
+  {
+   "key": "b16_t1024_recompute",
+   "label": "Measured peak, batch 16, context 1024, recomputing",
+   "value": 1236.36376953125,
+   "unit": "MiB",
+   "digits": 0
+  },
+  {
+   "key": "b16_t1024_recompute_predicted",
+   "label": "Predicted peak, batch 16, context 1024, recomputing",
+   "value": 1159.93359375,
+   "unit": "MiB",
+   "detail": true,
+   "digits": 0
+  },
+  {
+   "key": "b16_t1024_recompute_ms",
+   "label": "Time per update, batch 16, context 1024, recomputing",
+   "value": 314.50300933405134,
+   "unit": "ms",
+   "detail": true,
+   "digits": 0
+  },
+  {
+   "key": "smallest_error",
+   "label": "Prediction too low by, best shape",
+   "value": 3.0290779157148506,
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "largest_error",
+   "label": "Prediction too low by, worst shape",
+   "value": 15.808336693306824,
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "parameters",
+   "label": "Parameters in the model",
+   "value": 25859072
+  },
+  {
+   "key": "first_use",
+   "label": "Buffers kept after the first use of the GPU",
+   "value": 0.0,
+   "unit": "MiB",
+   "detail": true,
+   "digits": 0
+  },
+  {
+   "key": "persistent",
+   "label": "Weights, gradients and Adam states",
+   "value": 394.578125,
+   "unit": "MiB",
+   "digits": 0
+  },
+  {
+   "key": "foreach_peak",
+   "label": "Measured peak, batch 1, context 256, default AdamW loop",
+   "value": 497.2255859375,
+   "unit": "MiB",
+   "digits": 0
+  }
+ ],
+ "question": "Can the peak memory of a training update be predicted by counting parameters and activations?",
+ "result": "Counting came close at every shape and was always a little low; recomputing activations cut the largest peak to about a quarter.",
+ "baseline": "The prediction from memory_budget.py, made without running the model.",
+ "failure": {
+  "what": "The first version of the script had no warm-up and measured the smallest shape first.",
+  "observed": "On an earlier PyTorch version it read 467 MiB. The same forward and backward pass later in that run peaked at 403 MiB, so 64 MiB came from being first and not from the shape.",
+  "lesson": "Throw away the first measurement, and repeat a shape before you explain its number."
+ },
+ "limits": [
+  "One architecture, FP32 throughout, no dropout, vocabulary of 256.",
+  "A separate allocation trace of the smallest shape found one 32 MiB buffer, made by a library during the backward pass, in the part the prediction missed. The larger shapes were not traced.",
+  "Allocated tensor memory only: the CUDA runtime and memory reserved but unused come on top.",
+  "Other programs were using the GPU and the CPU, so the time is not a benchmark."
+ ]
+}

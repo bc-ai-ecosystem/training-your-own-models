@@ -1,27 +1,29 @@
 <a id="train-a-miniature-language-model-from-random-weights"></a>
 # Project: train a miniature language model from random weights
 
+You are going to train a transformer that starts with random numbers and ends up writing, and answering questions about, a small world of lamps, clocks and rooms.
+
+The training will go well either way. The loss will fall from 5.6 to about 0.2, the text will look right, and in one of the versions the model will be guessing half of its answers. The loss will not tell you which version. This chapter is about finding out.
+
+> **Principle.** A model can only use what is inside its input. Measure the distance from the evidence to the answer, and make the input longer than that, before you train.
+>
+> **Use it when** an answer depends on something earlier: a fact in a document, a reading an hour ago, an object at the edge of a crop. **It misleads when** you take it as a promise. Evidence inside the window *can* be used. Whether it *is* used, you find out by scoring answers.
+
 <a id="what-this-category-does"></a>
-## What this category does
+## What a small generative model is good for
 
-A generative language model predicts a continuation of a token sequence. Useful application patterns include drafting a constrained message, completing a structured record, generating a response conditioned on evidence, and proposing a tool call that another program validates. A language model is useful when the output is a sequence with flexible wording or structure. If the output is one of a few fixed labels, a classifier may be simpler.
+A generative language model continues a sequence. That suits jobs whose output varies in length and wording: drafting a message, filling in a structured record, proposing a call to a tool that another program checks. If the output is one label from a short list, train a classifier. It is smaller and easier to score.
 
-This project teaches the mechanics by training a very small byte-level transformer on original synthetic records. It will not become a general assistant. The expected learning target is a narrow text format and recurring relationships within that format. Its limited scope makes failures easier to inspect.
-
-You have already trained a three-parameter classifier. The genuinely new elements are ordered byte sequences, shifted next-byte targets, and causal attention. Automatic differentiation, mini-batches, and tensor checkpoints build on the neural image projects you have already used. The input-to-target idea remains the same.
+The model here has about 850,000 parameters and will know nothing except its little world. That is its advantage. When it fails, you can find the reason.
 
 <a id="first-generate-the-raw-material"></a>
-## First generate the raw material
-
-From the companion root, run:
+## Generate the raw material
 
 ```bash
 python examples/tiny-transformer/make_data.py --output data/tiny-text
 ```
 
-The generator creates records about colored household objects in rooms. A record is followed by questions and answers about that record. The generated text is original and deterministic. The training split contains 800 entity IDs, validation contains 100 different IDs, and test contains another 100. No entity is assigned to two splits.
-
-Open train.txt before proceeding. A typical block looks like this, with values determined by the generator:
+Open `train.txt`. Every record looks like this, with values drawn at random:
 
 ```text
 Record item0042: the blue lamp is in the office. Its switch is on.
@@ -29,146 +31,182 @@ Question: Where is item0042? Answer: the office.
 Question: What color is item0042? Answer: blue.
 ```
 
-The exact record above illustrates the format rather than claiming a particular generated item has those values. Inspect your actual file. The manifest records split sizes, seeds, and SHA-256 hashes. In the prepared CPU generator check, the training file contained 132,852 bytes. This is intentionally tiny. It is enough to exercise the pipeline, not enough to pretrain a broadly capable model.
+There are 800 records for training, 200 for validation, 200 for testing. An item number never appears in two splits, so on validation the model cannot have memorized "item0042 is in the office". It has to read the record.
+
+There are five colors, four objects, four rooms. That is tiny: 133,000 bytes of training text. It is enough to teach one relationship and to check it.
 
 <a id="why-this-architecture-needs-this-kind-of-data"></a>
-## Why this architecture needs this kind of data
+<a id="count-the-distance-first"></a>
+## Count the distance first
 
-The model accepts integer byte IDs and predicts the next byte. Every adjacent pair in the text provides a supervised target. It does not directly receive a label saying 'understand room location'. Instead, the loss rewards continuations that match the records and answers. If you want reliable question answering, you must separately test whether it uses the relevant earlier record rather than repeating frequent answers.
+The model reads bytes and predicts the next byte. It sees a fixed number of bytes back, its **context**. Here is that record with the distances marked, from the first letter of the evidence to the place where the model must write the answer.
 
-The input context is 128 bytes by default. A target depending on information farther away cannot be solved through that context window. If a record and question become separated by a long paragraph, the model may lack the necessary evidence. This connects architecture to data design: examples must expose the dependencies you want the model to learn within the representation it can use.
+![The three lines of one record drawn as a strip of bytes. From the color word to the color answer it is 137 bytes; from the room to the room answer 67. A window of 128 bytes ending at the color answer starts after the color word. A window of 192 bytes covers it.](assets/figures/context-window.svg)
 
-The training program samples fixed-length windows from each split's continuous byte stream. A window can cross a record boundary within that split. That is acceptable for this small continuation exercise because the stream format includes separators and no split boundary is crossed. For tasks where documents must be independent, use explicit boundary tokens and appropriate masking rather than blindly joining unrelated records.
+Over all combinations of colors, objects and rooms:
+
+| Question | Distance from evidence to answer |
+|---|---:|
+| Where is it? | 65 to 69 bytes |
+| What color is it? | 131 to 142 bytes |
+
+A context of 128 sounds generous. When this model has to name a color, its window begins after the color word. In the shortest records, the word's last letter is 129 bytes back. **It misses by one byte.**
+
+The first edition of this book used 128, warned in general that a context can be too short, and did not notice that its own model could not answer half of its questions. Nobody saw it, because the loss looked fine.
+
+<a id="why-the-loss-looks-fine"></a>
+### Why the loss looks fine
+
+Work out what a color is worth. A model that knows there are five colors and guesses pays ln 5 = 1.61 nats for the first letter, more or less. A model that reads the color pays nearly 0. That happens once in a record of about 166 bytes. So the average loss differs by
+
+```text
+1.61 / 166 ≈ 0.01 nats per byte
+```
+
+One model answers every color question and the other none, and their losses differ in the second decimal place. The rest of the loss is spelling, and digits that nobody could predict.
+
+So the project scores what you want: **whole answers, exactly right, about items it has never seen.**
 
 <a id="install-only-the-small-project-environment"></a>
-## Install only the small project environment
-
-The reference API pin is torch 2.8.0 with Python 3.11. This older fixed release is intentional for the educational implementation; it is not a claim about the newest PyTorch version. Use the official PyTorch installation selector or previous-version instructions to select the correct CPU or CUDA wheel for your platform. The release and versioned attention API are documented by PyTorch. [F10](#source-f10) [F11](#source-f11)
-
-Create a separate virtual environment, install the matching official wheel, and verify the version and device. The project requires no Transformers package, no tokenizer download, and no remote model code. Do not copy a CUDA-specific wheel command to a machine with incompatible hardware or driver.
-
-For a Linux or Windows Python 3.11 environment, the official 2.8.0 CPU wheel can be installed with the first command below. The second is the CUDA 12.6 build for a compatible NVIDIA driver and GPU; choose one, not both. A newer GPU may require a different supported CUDA build. The official previous-version page lists the alternatives. [F15](#source-f15)
-
-```bash
-# CPU environment
-python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
-
-# Separate compatible NVIDIA CUDA environment
-python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cu126
-```
-
-Run the local model checks first:
-
-```bash
-python examples/tiny-transformer/check_model.py
-```
-
-That script tests output shapes, future-token isolation, finite gradients, a real parameter update, and save/load equivalence. It is provided for execution in an environment with PyTorch. During preparation of this edition, the source was syntax-checked but PyTorch execution was unavailable; the validation appendix states that boundary explicitly.
-
 <a id="run-a-smoke-test-on-the-cpu"></a>
-## Run a smoke test on the CPU
+## Test the machinery on the CPU
+
+The project needs PyTorch, installed as in {{title:workspace}}, and downloads nothing. First the tests, then a run that is far too small to be useful:
 
 ```bash
+python -m unittest discover -s examples/tiny-transformer
+
 python examples/tiny-transformer/train.py \
   --data data/tiny-text --output runs/byte-smoke \
-  --device cpu --steps 20 --warmup 2 \
-  --width 32 --layers 2 --heads 4 \
-  --context 32 --batch-size 2 --eval-every 10
+  --steps 20 --warmup 2 --eval-every 10 \
+  --width 32 --layers 2 --context 32 --batch-size 2
 ```
 
-This reduces the model and sequence sizes so a basic CPU test is practical. The first run is a correctness check. Look for a finite loss, a printed parameter count, validation output, and checkpoint.pt. Do not judge the model's usefulness after twenty updates.
+The tests check, among other things, that later bytes cannot influence earlier scores, and that a run stopped halfway and resumed ends with exactly the same weights as one that was never stopped. From the small run, expect a finite loss and a `checkpoint.pt`. Do not expect sense.
 
-The script never silently substitutes CPU for a requested unavailable GPU. A device error should be fixed directly. Likewise, BF16 requires an explicitly compatible CUDA device. These checks prevent a long run from proceeding under an unintended environment.
+<a id="understand-the-model-one-piece-at-a-time"></a>
+## The model
+
+`model.py` is the machine of {{ch:sequence-models}} in under 100 lines. Match them up as you read:
+
+- 256 byte values, each with a row of 128 numbers. The same table scores the output.
+- One learned row for each position in the window. This is why the context is part of the model's shape, and why you cannot make it longer after training.
+- Four blocks: causal attention with 4 heads, then an MLP four times as wide.
+- Normalization, and 256 scores at every position.
+
+It is a teaching model. Current large models differ in the tokenizer, positions, normalization and attention layout.
+
+Training takes random windows from the text. A window may start in the middle of a record. For one continuous stream that is fine; {{ch:sequence-training}} deals with documents that must be kept apart.
 
 <a id="move-the-same-pipeline-to-the-gpu"></a>
-## Move the same pipeline to the GPU
+## Run the experiment
 
-After the CPU checks pass, a small GPU experiment can use the default architecture:
+One thing changes: the context. Five lengths, three seeds each, the same number of updates, and the same number of bytes in every update.
+
+```bash
+python examples/tiny-transformer/context_experiment.py \
+  --output runs/context --device cuda
+```
+
+This trains 15 models. On a CPU, start with `--contexts 128 192 --seeds 1` and let it run while you do something else.
+
+**Predict first.** From the distances above: at which of the lengths 48, 96, 128, 160 and 192 will the model learn rooms? At which will it learn colors? What does a pure guess score?
+
+{{receipt:byte-model-context}}
+
+![Exact answers against context length. Room answers are near one quarter at 48 bytes and at 100% from 96 bytes. Color answers stay near one fifth up to 128 bytes and jump at 160 and 192.](assets/figures/context-accuracy.svg)
+
+**The pencil was right.** Rooms need 65 to 69 bytes: guessed at 48, learned at 96. Colors need up to 142 bytes: guessed at 128, learned at 160. With a context of 128 the model got {{m:byte-model-context:room_128}} of the rooms and {{m:byte-model-context:color_128}} of the colors. Same model, same training, same text.
+
+**The loss never said so.** It improved more from 96 to 128 bytes than from 128 to 160: from {{m:byte-model-context:loss_96}} to {{m:byte-model-context:loss_128}} and then {{m:byte-model-context:loss_160}}. The first step taught the model nothing about colors. The second took it from guessing to knowing. A longer window makes many bytes easier, probably the repeated item numbers most of all, and the colors disappear in that average.
+
+**In reach is not the same as learned.** The box in the receipt tells of our first settings, which left all three models with context 160 guessing. In a window of 160 bytes, a color answer has its evidence in view only when it falls in the last 20 positions or so. Most windows teach nothing about colors. At 192 it is the last 50. Give the evidence some room, and look at the answers before you stop.
+
+<a id="evaluate-the-behavior-you-actually-want"></a>
+## Train one model and score it properly
 
 ```bash
 python examples/tiny-transformer/train.py \
-  --data data/tiny-text --output runs/byte-gpu \
-  --device cuda --steps 1000 --warmup 50 \
-  --context 128 --width 128 --layers 4 --heads 4 \
-  --batch-size 8 --accumulation 2 --eval-every 100
+  --data data/tiny-text --output runs/byte --device cuda
+
+python examples/tiny-transformer/score_answers.py runs/byte/checkpoint.pt
 ```
 
-Add --bf16 only after checking device support. The script keeps model parameters and AdamW states in FP32 and uses BF16 autocast for selected operations when requested. This is a clear numeric policy, not a claim that every tensor occupies two bytes. The default architecture has about 0.84 million distinct parameters by direct shape accounting, well below one billion.
+The defaults are the winning setting: context 192. The second command scores the validation split. Next to the model it prints baselines, because a number needs something to stand beside:
 
-The batch is eight windows of 128 bytes. Accumulating two microbatches presents 2,048 target bytes per optimizer update. One thousand updates therefore present about 2.048 million training bytes, sampled with replacement from the small training stream. That is repeated exposure, not two million unique bytes.
+- **Counting.** For every byte, or pair, or run of five bytes in the training text, count what comes next, and predict from the counts. No network at all.
+- **The commonest answer.** Say the same color every time.
 
-The code logs throughput including evaluation time, so it is an end-to-end run measure rather than a pure kernel benchmark. It also logs peak allocated and reserved GPU memory. Measure your own results; no particular RTX throughput or wall-clock duration is asserted here.
+When you have finished making choices, and only then, score the test split once:
 
-<a id="understand-the-model-one-piece-at-a-time"></a>
-## Understand the model one piece at a time
+```bash
+python examples/tiny-transformer/score_answers.py runs/byte/checkpoint.pt \
+  --final-test --output runs/byte-test
+```
 
-The vocabulary contains 256 byte values. A learned embedding maps each ID to a vector of width 128. A learned positional table adds information about the position inside the current window. Four transformer blocks repeatedly combine earlier information through causal attention and transform it through a feed-forward network. A final normalization and vocabulary projection produce 256 logits for each position.
+{{receipt:byte-model}}
 
-The input and output vocabulary weights are tied, meaning the same parameter matrix is reused. The model uses learned positions and ordinary multi-head attention for clarity. It is not an implementation of Qwen, Gemma, Granite, or a modern production architecture. Those families differ in tokenization, normalization, position handling, feed-forward choices, attention layout, and other details.
+The model answered {{m:byte-model:room_accuracy}} of the room questions and {{m:byte-model:color_accuracy}} of the color questions about items it had never seen. The counting baselines show how much of the loss is mere spelling: four bytes of memory already bring it down to {{m:byte-model:count4_loss}}.
 
-PyTorch's scaled-dot-product attention receives is_causal=True. During evaluation, dropout_p is explicitly zero. This matters because the functional attention operation applies the dropout probability it is passed rather than automatically reading the surrounding module's evaluation state. [F11](#source-f11)
+<a id="did-it-learn-the-rule-you-meant"></a>
+### Did it learn the rule you meant?
 
-The next chapter explains the same components more deeply. First connect each component to the tensors printed by your own small run. Architecture becomes easier to understand when it names something you have already used.
+Look at the last two rows. They come from a test the training text never contained: two records in a row, then a question about the *first* one.
+
+In {{m:byte-model:older_nearer}} of the cases the model gave the room of the second. In training, the right record was always the nearest one. "Copy the nearest room" and "find the item, then copy its room" gave the same answers, and nothing told the model which one you meant.
+
+This is a **shortcut**. It is not a bug in the training. The data allowed two rules, and the scores you had looked at could not tell them apart. To find a shortcut, write a few cases where it gives the wrong answer.
+
+And keep the whole thing in proportion. Ten lines of ordinary code would answer these questions perfectly. The transformer is here so that you could watch it learn, not because the job needs one.
 
 <a id="every-training-control-in-this-project"></a>
-## Every training control in this project
+## The controls
 
---context sets the number of input bytes per window and the size of the learned position table. --width sets representation size. --layers sets the number of transformer blocks. --heads divides the hidden width into attention heads; width must be divisible by heads. --dropout randomly suppresses selected intermediate contributions during training and is disabled during evaluation.
+`python examples/tiny-transformer/train.py --help` lists them all. The ones that shape this model:
 
---batch-size is windows per microbatch. --accumulation is microbatches per update. --steps is optimizer updates, not microbatches. --learning-rate is the peak update rate, default 0.0003. --weight-decay is AdamW's decoupled shrinkage strength, default 0.1. The educational implementation applies it uniformly; production recipes often use parameter groups that exempt biases and normalization parameters.
+| Option | What it sets |
+|---|---|
+| `--context` | Bytes the model can see. Also the size of its position table. |
+| `--width`, `--layers`, `--heads` | Numbers per position, blocks, attention heads. Width must be divisible by heads. |
+| `--batch-size`, `--accumulation` | Windows per microbatch, microbatches per update. |
+| `--steps`, `--warmup`, `--learning-rate` | Updates, updates spent speeding up, top speed. After the warm-up the rate falls along a curve to a tenth. |
+| `--dropout`, `--weight-decay` | Two ways to discourage memorizing. |
+| `--bf16` | Calculate in BF16. The stored weights stay FP32. Worth trying on larger models. |
 
---warmup ramps the learning rate over early updates. Afterward a cosine schedule decreases it to one tenth of the peak. --eval-every controls evaluation and checkpoint intervals. --seed controls initialization and sampling seeds. --device selects CPU or CUDA. --bf16 enables compatible CUDA autocast. --data and --output select input and artifact directories. --resume loads an existing trusted checkpoint and requires the checked training configuration and dataset hashes to match.
+{{Ch:training-loop}} explains what the optimizer settings do. These values work for this model. They are not a recipe for fine-tuning a pretrained one.
 
-The optimizer also sets betas to 0.9 and 0.95, epsilon to 1e-8, and clips the global gradient norm at 1.0. These are explicit starting choices for this experiment. The training-control chapter explains their meanings. They are not a recommendation to use the same values for every fine-tuning job.
-
-<a id="evaluate-the-behavior-you-actually-want"></a>
-## Evaluate the behavior you actually want
-
-The logged validation objective is natural-log loss per byte, accompanied by bits per byte. Lower is better for the byte-prediction objective. Do not compare byte-model perplexity directly with the perplexity of a model using a different subword tokenizer. The prediction units differ.
-
-Evaluate a final selected checkpoint on the test file only after choosing the procedure:
-
-```bash
-python examples/tiny-transformer/use_model.py \
-  runs/byte-gpu/checkpoint.pt \
-  --device cpu --evaluate-file data/tiny-text/test.txt
-```
-
-Then create fresh records with object IDs and values not present in training. Put the necessary fact and question within the context window. Score whether the answer matches the provided fact. Compare against always choosing the most common room and against a deterministic parser for this artificial format. A transformer is educational here; a parser would be the practical solution if this exact rigid format were the entire real task.
+Each evaluation adds one line to `metrics.jsonl`: `step`, `time`, both losses, the learning rate and a few more, all plain numbers. Any plotting tool can read it.
 
 <a id="inference-on-the-cpu-and-gpu"></a>
-## Inference on the CPU and GPU
-
-The same trusted checkpoint can be loaded on either device:
+## Let it write
 
 ```bash
-python examples/tiny-transformer/use_model.py \
-  runs/byte-gpu/checkpoint.pt --device cpu \
-  --prompt "Record item9999: the red lamp is in the hall."
-
-python examples/tiny-transformer/use_model.py \
-  runs/byte-gpu/checkpoint.pt --device cuda \
+python examples/tiny-transformer/use_model.py runs/byte/checkpoint.pt \
   --prompt "Record item9999: the red lamp is in the hall."
 ```
 
-The inference program reconstructs the exact saved architecture, loads the state dictionary, calls eval, converts the UTF-8 prompt into byte IDs, moves tensors to the selected device, samples one next byte at a time, and decodes bytes back to text. Invalid UTF-8 sequences are replaced on decoding, which is a visible limitation of an immature byte model rather than a hidden text-cleaning success.
+The same file works with `--device cuda`. Add `--temperature 0.8` for variety. The two devices round differently in the last digits, so with a temperature the same seed can give different text on each.
 
-CPU and GPU use the same learned artifact but can differ slightly in floating-point results. Sampling can amplify small probability differences, so identical seeds do not guarantee identical text across devices. The tiny architecture may not benefit much from a GPU because launch overhead is significant. Larger models and batches generally change that balance. Measure latency for your intended request size.
-
-This educational generator does not implement a key-value cache, so it recomputes the retained context at each generated byte. It also crops to the learned context length. Those are deliberate simplicity choices and become performance limits when scaling. Do not benchmark it as if it were an optimized production serving engine.
+This program calculates the whole window again for every byte. That is simple and slow. Real servers use a KV cache.
 
 <a id="checkpoint-recovery-and-limits"></a>
-## Checkpoint recovery and limits
+## Stop and resume
 
-checkpoint.pt contains weights, optimizer state, configuration, update number, and random-number-generator state. Saving uses a temporary file followed by a rename to reduce the chance that an interrupted write replaces the last complete checkpoint. Resume only trusted local checkpoints; serialized model files from unknown sources deserve security scrutiny even when safer loading modes are available.
+`checkpoint.pt` holds more than weights: the optimizer state, the update number, and the state of the random number generators. All of them are needed to continue as if nothing had happened. To resume, repeat the original command and add `--resume runs/byte/checkpoint.pt`. The script refuses if the data or a setting that matters has changed.
 
-The script checks key configuration fields and data hashes before resuming. It does not claim exact reproducibility across different PyTorch releases, operating systems, GPU architectures, or kernels. Its purpose is to make the important state explicit and reject obvious accidental changes.
+"More updates" is not a resume. The learning rate follows a curve over the planned number of updates, so a longer plan is a new run. Exact continuation also needs the same PyTorch version and hardware. {{Ch:run-records}} has more on this, and on loading only files you trust.
 
 <a id="exercises-5"></a>
-## Exercises
+## Try it
 
-Use check_model.py to see how changing future input bytes should leave earlier logits unchanged. Explain why this is stronger evidence about causality than a low loss.
+1. In `make_data.py`, swap the two questions, so that the color is asked first. Work out both distances. Then predict which answers a context of 128 gets right, and train it to check.
+2. Two training runs show each model the same number of bytes. The first uses twice the width. The second uses the normal width and half the batch size, and so makes twice as many updates. Predict which one learns colors sooner, and compare exact answers, time and memory.
+3. You predict tomorrow's river level from the last 48 hourly readings. Rain in the mountains takes three days to arrive. What will your loss look like, what will the model get wrong, and what would you change: the model, the training time, or the input?
+4. Change `make_data.py` so that in half of the cases two records come first and the question is about the older one. Work out the distance and choose a context. Then predict what `score_answers.py` will report for its two-record questions.
 
-Train two small configurations with the same token-presentation budget. Double width in one and double updates in the other, keeping other choices controlled. Compare validation loss, fresh-record accuracy, elapsed time, and memory. Report the tradeoff rather than choosing a winner by parameter count.
+After that, try a small collection of text you wrote or may use. Split it by document. Before you train, write down one question that a reader of the text could answer, and the distance from its evidence to its answer.
 
-Replace the synthetic corpus with a small collection of text you own or are licensed to use. Preserve document-level splits. State what behavior the corpus can plausibly teach and what it cannot. A collection of maintenance manuals may teach terminology; it does not automatically teach a conversational format or reliable tool use.
+<a id="mini-language-model-checkpoint"></a>
+## Checkpoint
+
+You have trained a language model from nothing. You can say how far back its evidence lies and whether its window reaches it, and you can name the number that proves it answers rather than guesses.

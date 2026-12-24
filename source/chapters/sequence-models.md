@@ -1,96 +1,216 @@
 <a id="how-a-language-model-becomes-a-prediction-machine"></a>
 # How a sequence model becomes a prediction machine
 
+Your earlier models took inputs of a fixed shape: four sensor readings, one image. Text has no fixed shape. The word that settles the meaning of a sentence may sit one place back or a hundred. If you give every position its own weights, "lamp" learned at position 3 is unknown at position 4.
+
+You want a model that accepts a sequence of any length up to a limit, uses the same learned rules at every position, and still knows what came before what. This chapter builds one, part by part, with numbers small enough to check on paper. {{Ch:mini-language-model}} trains it.
+
+> **Principle.** A sequence model repeats two moves. Each position gathers information from the positions it is allowed to see, then works on what it gathered. The same weights do this at every position.
+>
+> **Use it when** the meaning of one item depends on other items: words, notes, sensor readings over time. **It misleads when** the answer lies outside what a position can see. No amount of training reaches evidence that is not in the input.
+
+A few letters save space from here on. **B** is the number of sequences in a batch, **T** the number of positions in each, **D** the **width** (how many numbers describe one position) and **V** the size of the vocabulary. The model's working state is an array of shape `[B, T, D]`. With B = 2, T = 128 and D = 1024 it holds 262,144 numbers. These temporary numbers are **activations**. The parameters are the learned ones.
+
 <a id="from-text-to-token-identifiers"></a>
-## From text to token identifiers
+<a id="1-tokenization-text-becomes-integer-ids"></a>
+## Text becomes integer IDs
 
-A language model does not receive a paragraph in the same way a person sees it. Its tokenizer converts text into a sequence of integer IDs. Depending on the tokenizer, an ID might represent a word, part of a word, punctuation, whitespace, a byte, or a special control marker. The vocabulary is the set of available IDs.
+A model calculates with numbers, so text is first cut into pieces and each piece is replaced by a whole number. The pieces are **tokens**, the numbers are **token IDs**, and the program that converts between them is the **tokenizer**. A token can be a word, part of a word, punctuation, some whitespace, a single byte, or a special marker. The full set of tokens is the **vocabulary**.
 
-Token count is not word count. The same sentence may have different token counts under different tokenizers. Languages, code, unusual names, and specialized notation can tokenize very differently. When budgeting a dataset or context window, use the actual model's tokenizer. A rough words-to-tokens estimate is useful only before you can measure.
+If `parcel` has ID 12 and `lost` has ID 19, a short sentence might become `[5, 12, 8, 19]`. The IDs are labels. Token 19 is not "more" than token 12.
 
-A tokenizer is part of the model interface. If you train weights with one token-to-ID mapping and later use another, the model may interpret each ID incorrectly. Adding tokens changes the embedding and output layers unless the framework provides a compatible mechanism. Preserve the tokenizer, its special-token definitions, and the chat template with every model artifact.
+Three consequences matter in practice:
 
-The tiny transformer you just trained uses byte IDs from 0 through 255. This makes the representation easy to inspect and avoids training a separate tokenizer. It is less efficient for many natural-language tasks than a good subword tokenizer. That tradeoff is appropriate for an educational model, not automatically for a larger pretraining run.
+- **Token count is not word count.** Code, rare names and many languages use more tokens per word. Count with the tokenizer you will train with.
+- **The tokenizer is part of the model.** Swap it, and every ID points at the wrong meaning. Save it with the weights.
+- **The vocabulary has a price**, which you will see in a moment.
 
-<a id="next-token-prediction-creates-many-examples"></a>
-## Next token prediction creates many examples
-
-Imagine the token sequence representing 'the cat sat'. During causal language modeling, one position predicts the next token using earlier positions. An input sequence of IDs [12, 34, 56] can be paired with targets [34, 56, 78], where 78 is the token immediately after the final input token. This shifted arrangement lets one forward pass calculate several next-token losses.
-
-A model cannot be allowed to inspect the target token through a future input position while predicting it. A causal attention mask prevents each position from attending to later positions. If the mask is wrong, training loss can look excellent because the answer leaks into the input computation. Generation will then fail because future tokens are unavailable at real prediction time.
-
-A next-token objective teaches a statistical continuation rule. A pretrained model may acquire broad patterns useful for many tasks because predicting text requires modeling many relationships in that text. Nevertheless, a low average next-token loss does not directly establish factual correctness, tool-use reliability, or instruction-following quality. Those need task-specific evaluations.
-
-![Six position causal attention mask](assets/causal-mask.png)
-
-Figure 4  Each position may read the present and earlier inputs. The target is the next token, so future positions must be blocked.
+The next project uses the simplest tokenizer there is: the bytes of the text, IDs 0 to 255. You can read its input by eye. The price is length. A tokenizer that knows common word pieces packs the same text into far fewer positions.
 
 <a id="the-embedding-table-turns-ids-into-vectors"></a>
-## The embedding table turns IDs into vectors
+<a id="2-embeddings-an-integer-becomes-a-vector"></a>
+## An embedding table turns IDs into vectors
 
-An embedding layer is a trainable lookup table. If the vocabulary contains 32,000 tokens and each token is represented by a vector of 512 numbers, the table contains 16,384,000 parameters. Looking up token 34 returns row 34. At initialization the vectors may be random; training changes them so the later computation can use them.
+An **embedding table** has one row per token and D columns, all of them parameters. Token 34 fetches row 34. The rows start random. Training moves them until they are useful to the calculations that follow.
 
-An embedding vector is not a sentence definition written in numbers. Individual dimensions do not generally have simple names. Meaning comes from how the vectors participate in learned transformations. Similarity can be useful, but a raw token embedding and a sentence embedding trained for retrieval are different objects with different intended uses.
+Single columns rarely have a meaning you could name. What a token "means" is spread over the row, and over what the later layers do with it.
 
-The parameter count of an embedding table can be large relative to a small model. A model with modest transformer blocks and an enormous vocabulary may spend much of its capacity and memory on embeddings. Weight tying can reuse the input embedding matrix for the final vocabulary projection, reducing distinct parameters. It imposes a structural choice; it does not merely compress a file.
+A vocabulary of 32,000 tokens at width 512 needs 16,384,000 parameters before the model has done any thinking. In a small model, the table can be most of the weights. Many models therefore use the same table twice, once to read IDs in and once to score IDs at the output. That is **weight tying**. Qwen3-0.6B does it: V = 151,936 and D = 1024 give one shared table of 155,582,464 values. [J06](#source-j06)
 
 <a id="order-must-be-represented-somehow"></a>
-## Order must be represented somehow
+<a id="3-positions-order-must-enter-the-computation"></a>
+## Order has to be put in
 
-Without an order mechanism, a set of token vectors does not tell the model whether a sentence says 'the dog chased the cat' or 'the cat chased the dog'. Architectures add positional information in different ways. A simple educational model can use learned position embeddings: one vector for position zero, another for position one, and so on.
+"The dog chased the cat" and "the cat chased the dog" fetch the same rows. Something has to say which came first.
 
-Many modern language models use rotary position embeddings or other schemes. You do not need to implement every scheme to begin fine-tuning, but you must respect the chosen model's supported context and positional configuration. Changing a maximum-length field does not magically give a model reliable understanding at a much longer context. Positional behavior, training distribution, attention cost, and evaluation all matter.
+The simple way is a second learned table with one row per position, added to the token rows. The next project does this. It has a hard limit: a table with 128 rows has nothing to say about position 129.
+
+Many current models use **rotary position embeddings** (RoPE) instead. They turn pairs of numbers inside the attention calculation by an angle that grows with the position. Turning `[1, 0]` by 0 leaves `[1, 0]`; turning it by a quarter circle gives `[0, 1]`. When two turned vectors are compared, the difference between their angles counts, so the comparison depends on how far apart the two positions are. [J07](#source-j07)
+
+Either way, raising a "maximum length" setting in a configuration file does not teach a model to use the extra length. It has to be trained on sequences that long.
 
 <a id="attention-lets-a-position-combine-information"></a>
-## Attention lets a position combine information
+<a id="4-attention-a-token-reads-other-tokens"></a>
+## Attention lets a position read other positions
 
-In self-attention, each position produces a query vector, a key vector, and a value vector through learned transformations. Query-key comparisons yield scores describing which available positions may be useful. Softmax normalizes the scores into weights, and a weighted combination of value vectors produces an updated representation.
+Take the word "it" in a sentence about a parcel. To work on "it", the model needs something from "parcel". **Attention** is how it gets there. Every position produces three vectors, each by multiplying its state by a learned matrix:
 
-A concrete analogy is a question and a set of indexed notes, but the computation is numeric and learned. The network is not explicitly asking a human-readable question at every head. Attention weights are also not a complete explanation of why a final answer was produced.
+- a **query**: what this position is looking for
+- a **key**: what this position offers to others that are looking
+- a **value**: what it hands over when it is chosen
 
-Multiple attention heads let a block compute several such combinations. The outputs are combined and projected back into the model's hidden dimension. A feed-forward network then transforms each position's representation. Residual connections and normalization connect these components into a trainable block. Stacking blocks repeats the process at increasing representational depth. The original Transformer paper introduced the attention-centered architecture; current families modify many details. [F03](#source-f03)
+Those descriptions are a way to think, and nobody programs them in. The matrices are ordinary parameters, and training decides what they look for.
 
-Ordinary attention can materialize a score array whose size grows with sequence length squared. Doubling sequence length can therefore be much more expensive than doubling a small input file. Efficient attention implementations change memory behavior by avoiding unnecessary materialization, but they do not make long-context computation free.
+One attention step has four parts. Compare the reader's query with every key, using a dot product. Divide by the square root of the key width. Turn the scores into weights that add up to 1, with softmax. Add up the values, each multiplied by its weight.
+
+<a id="an-attention-step-by-hand"></a>
+### One step by hand
+
+Three positions, width 2. Suppose the matrices have produced these vectors:
+
+| Position | Query | Key | Value |
+|---|---|---|---|
+| 1 | [1, 0] | [1, 0] | [2, 0] |
+| 2 | [0, 1] | [0, 1] | [0, 4] |
+| 3 | [1, 1] | [1, 1] | [6, 6] |
+
+Calculate the new state of position 2. It may read positions 1 and 2, not 3; the next section says why.
+
+| Step | Source 1 | Source 2 |
+|---|---:|---:|
+| Query · key | 0×1 + 1×0 = 0 | 0×0 + 1×1 = 1 |
+| Divide by √2 | 0 | 0.7071 |
+| exp(score) | 1 | 2.0281 |
+| Divide by their sum, 3.0281 | 0.3302 | 0.6698 |
+
+The output is 0.3302 × [2, 0] + 0.6698 × [0, 4] = **[0.6605, 2.6790]**. Position 2 kept two thirds of its own value and took one third from position 1.
+
+Check it, and see the other two rows:
+
+```bash
+python examples/tiny-transformer/attention_by_hand.py
+```
+
+The script does the same steps in numpy, one line each, then compares the result with PyTorch's own attention function. The two agree to about 15 digits.
+
+**Why divide by the square root?** A dot product adds D products, so its typical size grows with √D. The last line of the script shows it: for random vectors of width 256, the dot products spread by about 16, which is √256. Softmax of numbers that far apart gives nearly all the weight to one source and nearly no gradient to the rest. Dividing by √256 brings the spread back to about 1. The original Transformer paper gives the same reason. [F03](#source-f03)
+
+**Attention weights are mixing weights.** They are not the probability that an answer is right, and they do not fully explain why the model said something.
+
+<a id="many-heads"></a>
+### Many heads
+
+One set of weights can answer one kind of question. So a layer splits its width into several **heads**, each with its own queries, keys and values, runs them side by side, and joins the results through one more matrix. In the next project, width 128 is split into 4 heads of 32.
+
+Some models give several query heads one shared set of keys and values, which saves memory when generating. [J09](#source-j09) Do not guess head sizes from the width. Qwen3-0.6B has width 1024 and 16 query heads, yet each head is 128 wide, not 64: the queries expand to 2,048 numbers. [J10](#source-j10)
+
+Every position compares itself with every earlier one, so the number of scores grows with T². Good implementations avoid storing them all. They still have to compute them.
+
+<a id="5-masks-who-is-allowed-to-read-whom"></a>
+## The mask decides who may read whom
+
+A language model is trained to predict the next token. If a position could look ahead, it would copy the answer. The **causal mask** forbids that: position t reads positions up to and including t.
+
+![A grid of six readers by six sources. Each row may read the present position and those before it; every later cell is blocked.](assets/causal-mask.png)
+
+With four positions, rows as readers and columns as sources:
+
+```text
+1 0 0 0
+1 1 0 0
+1 1 1 0
+1 1 1 1
+```
+
+A blocked score is set to minus infinity before softmax, so its weight is exactly 0. Functions differ in what they expect from you. Some want numbers to add, some want True for "allowed", some True for "blocked". Read the documentation of the one you call. [F11](#source-f11)
+
+A wrong mask rarely crashes. It gives you a beautiful training loss and a model that cannot write. {{Ch:sequence-training}} makes that mistake on purpose and measures it.
+
+Not every sequence model needs a causal mask. If the whole input exists before the model starts, as when you label a finished recording, positions may read in both directions. If you take a pretrained causal model and remove its mask, you have changed the function it learned, and it must be trained again.
+
+<a id="6-mlp-transform-features-at-each-position"></a>
+<a id="7-normalization-and-residual-connections"></a>
+<a id="a-block-gathers-then-works"></a>
+## A block gathers, then works
+
+Attention only mixes. The work on the mixture is done by a small network of the kind you met in {{ch:parameters-and-networks}}, usually called the **MLP** or feed-forward network. It widens each position's vector, applies a curve that is not a straight line, and narrows it again. It handles every position separately, with the same weights. Some models multiply two widened copies together so that one acts as a gate for the other. [J11](#source-j11)
+
+Two supports make it possible to stack many blocks:
+
+- **Normalization** rescales each position's vector so its size stays in a steady range. One kind, RMSNorm, divides by the root of the mean square: [3, 4] has √((9 + 16)/2) = 3.54, so it becomes [0.85, 1.13]. [J12](#source-j12)
+- A **residual connection** adds a layer's output to its input. The layer learns a correction, and the original passes through untouched. Gradients get a short way back too.
+
+A whole block is two lines:
+
+```text
+x = x + attention(normalize(x))
+x = x + mlp(normalize(x))
+```
+
+A transformer is that block, repeated. The positions of one layer can be computed together. The layers have to wait for each other.
 
 <a id="the-output-head-decides-what-is-predicted"></a>
+<a id="8-the-output-head-decide-what-the-vector-means"></a>
+<a id="revisit-the-backbone-before-changing-its-output"></a>
 ## The output head decides what is predicted
 
-A causal language model normally ends with a vocabulary projection: each position's hidden vector becomes a score for every token in the vocabulary. The final position's scores can be converted into a distribution for the next token. Sampling or choosing a token extends the sequence, and the process repeats.
+Everything so far, from IDs to the last block, is the **backbone**. It ends with one vector per position. The **head** gives those vectors a job.
 
-This output head is one reason a language backbone can be adapted to a different task. A classifier may read a pooled representation and predict one of a few labels. A token classifier may predict a label at every position. An option-pointer model may score a set of provided choices rather than generate arbitrary vocabulary tokens. These are architectural changes to what is predicted, not merely different wording in a prompt.
+For a language model, the head multiplies each vector by a D × V matrix and gets V scores, or **logits**: one for every token that could come next. Softmax makes them probabilities.
 
-The task-specific chapters explain how to match the head, target, and loss. A backbone that was pretrained on language can provide useful representations even when the new output is not prose. Full-parameter training updates the backbone too; head-only training leaves it fixed. These are different experiments and should be described honestly.
+Another head makes another machine from the same backbone. One vector to three scores is a classifier. A few scores at every position is a tagger. {{Ch:decisions}} builds a head that chooses between options you list at run time. What the model reads and what it predicts are two separate choices.
+
+<a id="next-token-prediction-creates-many-examples"></a>
+## One sequence gives many examples
+
+Where do the right answers come from? From the text itself, moved by one place. If the text is `[12, 34, 56, 78]`:
+
+| Position | May read | Must predict |
+|---|---|---|
+| 1 | 12 | 34 |
+| 2 | 12, 34 | 56 |
+| 3 | 12, 34, 56 | 78 |
+
+One pass gives three predictions and three losses, and nobody labelled anything. The causal mask is what makes this honest: position 1 is in the same calculation as the token it must predict, and cannot see it.
+
+The loss at a position is the negative logarithm of the probability given to the right token, the same cross-entropy you used for classes. Its unit here is **nats** per token. A model that spreads its guess evenly over 256 bytes scores ln 256 = 5.55. A perfect one scores 0, and text that contains real surprises never lets it get there.
+
+This objective rewards likely continuations. It does not reward truth, or doing what you ask. Whether the model does your job has to be measured separately, as the next chapter does.
 
 <a id="training-and-generation-use-different-controls"></a>
-## Training and generation use different controls
+## Generating is a loop
 
-During training, a causal language model can process many known target positions in parallel. During ordinary generation, later tokens depend on earlier generated tokens, so output is produced sequentially. Temperature and top-p are generation controls, not replacements for learning rate and batch size.
+In training, all the right tokens are known, so all positions are predicted at once. In use, only the beginning exists. The program predicts one token, appends it, and runs the model again. That loop is **autoregressive generation**.
 
-Temperature rescales logits before sampling. Lower positive temperature concentrates probability more strongly on favored tokens; higher temperature spreads it. Greedy decoding selects a highest-scoring token instead of sampling. Top-k keeps a fixed number of candidates; top-p keeps a probability-mass set. These choices change observed output without changing weights.
+The loop has controls of its own. None of them changes a weight.
 
-A key-value cache stores useful attention state from earlier generated tokens so it need not be recomputed at every new token. It consumes inference memory, especially with long context and multiple concurrent requests. Training often disables this cache because it is not needed in the same way and can conflict with memory-saving strategies. Never infer training-memory requirements from a generation-only memory reading.
+- **Greedy decoding** takes the top score every time.
+- **Temperature** divides the logits before softmax. Below 1, the favourites gain. Above 1, the long shots do.
+- **Top-k** and **top-p** throw away the unlikely tail before drawing: keep k tokens, or keep the fewest tokens whose probabilities add up to p.
+
+Rerunning the model on the whole text for each token repeats work, because the keys and values of old positions do not change. A **KV cache** stores them. It is fast, and it takes memory that grows with length. Training does not use it, so memory seen while generating tells you nothing about memory for training.
 
 <a id="base-models-and-instruction-models"></a>
 ## Base models and instruction models
 
-A base language model is primarily trained for continuation. An instruction model has usually undergone additional training intended to make it respond usefully to conversational or task instructions. The terms do not guarantee a particular quality level or safety behavior. Read the model card and evaluate the checkpoint you actually plan to use.
+A model trained only to continue text is a **base model**. Ask it a question, and it may answer with more questions, because that is how lists of questions go on. An **instruction model** has had further training on examples of requests and replies.
 
-Chat formatting is an interface contract. Role markers, message boundaries, end-of-turn tokens, and generation prefixes tell the model how a conversation is arranged. Writing a custom format that looks reasonable to a human can conflict with the pretrained model's expected format. Use the official tokenizer's chat template unless your experiment intentionally retrains the interface.
-
-When a training example includes a user message and an assistant response, you may want the loss only on the response. The prompt still influences the model through attention, but its tokens are not necessarily targets you want to reinforce. This requires a correct loss mask, distinct from an attention mask. The fine-tuning chapters show why this distinction is essential.
+Instruction models expect a format: markers for who is speaking and where a turn ends. That format is part of the model, like the tokenizer. A home-made layout that looks clear to you may be noise to it. {{Ch:adapters}} shows how to use the official one.
 
 <a id="a-useful-architecture-reading-checklist"></a>
-## A useful architecture reading checklist
+## Read a model with this list
 
-When inspecting a model, identify the tokenizer and vocabulary size, total parameter count, hidden size, number of blocks, attention type, number of attention and key-value heads, positional scheme, context claims, output head, numeric dtype, license, and exact revision. Do not memorize all of these values. Learn what changing each could affect.
-
-For a mixture-of-experts model, distinguish total resident parameters from the subset activated for a token. For a hybrid recurrent-attention model, do not assume every block obeys an ordinary attention mask. For a multimodal model, distinguish text-only backbone size from the vision or audio components and projection layers. Marketing names are not memory accounting.
+You can now read most of a model's configuration file. Look for the vocabulary size, the width, the number of blocks, the number and size of the heads, the kind of positions, the longest context it was trained for, and the head. For each, ask what would change if it doubled. {{Ch:reading-a-model}} does this with a real model, and {{ch:memory-and-compute}} turns the answers into bytes.
 
 <a id="exercises-6"></a>
-## Exercises
+## Try it
 
-Write a five-token input and its shifted next-token targets. Mark which target positions are legal for each input position to inspect. Explain how a future-token leak would make the training score misleading.
+1. In the worked example, change the query of position 3 to [0, 0]. Predict its attention weights and output before you edit `attention_by_hand.py` and run it. What does a query of zeros ask for?
+2. A window holds the five tokens `the red lamp is on`, and the token after it is a full stop. Write down every prediction the model makes and what each may read. If position 2 could read position 3, what would happen to the loss, and what would happen when you generate?
+3. Count the embedding parameters for 256 tokens at width 128, and for 50,000 tokens at the same width. Which model would you rather train on a hundred pages of text, and why?
+4. You have hourly temperatures and want to predict the next hour. There is no vocabulary. What replaces the embedding table, the head and the loss? Which parts stay as they are? Now you want to fill a gap in the middle of an old recording instead. What changes?
 
-Calculate the parameter count of a 256-token vocabulary with 128-dimensional embeddings. Then compare it with a 50,000-token vocabulary at the same dimension. The results are 32,768 and 6,400,000 parameters, before any transformer block.
+<a id="sequence-models-checkpoint"></a>
+## Checkpoint
 
-Explain the difference between changing sampling temperature, training an adapter, and replacing the output head. Only the latter two change the trained model artifact; each changes a different part of the system.
+You can follow one token from ID to vector, through a block, to a next-token score. You can calculate one attention output by hand, and say what the causal mask prevents.

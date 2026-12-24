@@ -1,0 +1,113 @@
+{
+ "id": "byte-model",
+ "title": "Exact answers about unseen items",
+ "page": "mini-language-model",
+ "date": "2026-12-24",
+ "command": "python examples/tiny-transformer/score_answers.py runs/byte/checkpoint.pt --final-test --output runs/byte-test",
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "numpy": "2.5.4"
+ },
+ "seeds": [
+  1
+ ],
+ "budget": {
+  "wall_s": 98.55
+ },
+ "metrics": [
+  {
+   "key": "loss",
+   "label": "Loss, this model",
+   "value": 0.1518924984326668,
+   "split": "test",
+   "unit": "nats per byte"
+  },
+  {
+   "key": "count0_loss",
+   "label": "Loss, counting: byte frequencies",
+   "value": 3.191636775822266,
+   "split": "test",
+   "unit": "nats per byte"
+  },
+  {
+   "key": "count1_loss",
+   "label": "Loss, counting: previous byte",
+   "value": 1.4791649784038012,
+   "split": "test",
+   "unit": "nats per byte"
+  },
+  {
+   "key": "count4_loss",
+   "label": "Loss, counting: previous four bytes",
+   "value": 0.5701590408392054,
+   "split": "test",
+   "unit": "nats per byte"
+  },
+  {
+   "key": "room_accuracy",
+   "label": "Exact room answers, this model",
+   "value": 100.0,
+   "split": "test",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "room_common",
+   "label": "Exact room answers, always the commonest",
+   "value": 24.747474747474747,
+   "split": "test",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "color_accuracy",
+   "label": "Exact color answers, this model",
+   "value": 99.4949494949495,
+   "split": "test",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "color_common",
+   "label": "Exact color answers, always the commonest",
+   "value": 21.21212121212121,
+   "split": "test",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "older_right",
+   "label": "Two records, asked about the first: right",
+   "value": 30.76923076923077,
+   "split": "new format",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "older_nearer",
+   "label": "Two records, asked about the first: gave the second one's room",
+   "value": 69.23076923076923,
+   "split": "new format",
+   "unit": "%",
+   "digits": 1
+  }
+ ],
+ "question": "Does the trained model answer correctly about items it never saw, and does it look for the item it was asked about?",
+ "result": "The model answered nearly every question about unseen items exactly, far ahead of the baselines, and still ignored the item number when two records came in a row.",
+ "baseline": "Counts of which byte follows the previous bytes, and always giving the commonest answer.",
+ "failure": {
+  "what": "In the training text, every question is about the record just before it.",
+  "observed": "Asked about the older of two records, the model gave the newer one's room in about two thirds of the cases.",
+  "lesson": "A perfect score on the usual questions does not show which rule was learned. Test a case where the shortcut and the rule disagree."
+ },
+ "limits": [
+  "One seed, one synthetic text. A few lines of ordinary code would answer these questions perfectly.",
+  "The two-record questions are a format the model never trained on.",
+  "Test split, scored once. The time is for scoring on a CPU; training took under a minute on the GPU."
+ ]
+}

@@ -1,0 +1,355 @@
+{
+ "id": "byte-model-context",
+ "title": "The same model at five context lengths",
+ "page": "mini-language-model",
+ "date": "2026-12-24",
+ "command": "python examples/tiny-transformer/context_experiment.py --output runs/context --device cuda",
+ "hardware": {
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "platform": "Linux",
+  "vram_gib": 23.4
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "numpy": "2.5.4"
+ },
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "budget": {
+  "wall_s": 869.675,
+  "peak_vram_mib": 503.6,
+  "peak_reserved_mib": 1230.0
+ },
+ "metrics": [
+  {
+   "key": "room_48",
+   "label": "Exact room answers, context 48",
+   "value": 26.767676767676768,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "room_48_lowest",
+   "label": "Lowest seed",
+   "value": 22.727272727272727,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "room_48_highest",
+   "label": "Highest seed",
+   "value": 31.31313131313131,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "color_48",
+   "label": "Exact color answers, context 48",
+   "value": 19.023569023569024,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "color_48_lowest",
+   "label": "Lowest seed",
+   "value": 17.67676767676768,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "color_48_highest",
+   "label": "Highest seed",
+   "value": 20.2020202020202,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "loss_48",
+   "label": "Loss, context 48",
+   "value": 0.27917918046114365,
+   "split": "validation",
+   "unit": "nats per byte"
+  },
+  {
+   "key": "room_96",
+   "label": "Exact room answers, context 96",
+   "value": 100.0,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "room_96_lowest",
+   "label": "Lowest seed",
+   "value": 100.0,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "room_96_highest",
+   "label": "Highest seed",
+   "value": 100.0,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "color_96",
+   "label": "Exact color answers, context 96",
+   "value": 19.191919191919194,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "color_96_lowest",
+   "label": "Lowest seed",
+   "value": 18.181818181818183,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "color_96_highest",
+   "label": "Highest seed",
+   "value": 20.707070707070706,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "loss_96",
+   "label": "Loss, context 96",
+   "value": 0.2091075754367271,
+   "split": "validation",
+   "unit": "nats per byte"
+  },
+  {
+   "key": "room_128",
+   "label": "Exact room answers, context 128",
+   "value": 100.0,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "room_128_lowest",
+   "label": "Lowest seed",
+   "value": 100.0,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "room_128_highest",
+   "label": "Highest seed",
+   "value": 100.0,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "color_128",
+   "label": "Exact color answers, context 128",
+   "value": 17.67676767676768,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "color_128_lowest",
+   "label": "Lowest seed",
+   "value": 16.666666666666668,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "color_128_highest",
+   "label": "Highest seed",
+   "value": 18.181818181818183,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "loss_128",
+   "label": "Loss, context 128",
+   "value": 0.18312907079809507,
+   "split": "validation",
+   "unit": "nats per byte"
+  },
+  {
+   "key": "room_160",
+   "label": "Exact room answers, context 160",
+   "value": 100.0,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "room_160_lowest",
+   "label": "Lowest seed",
+   "value": 100.0,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "room_160_highest",
+   "label": "Highest seed",
+   "value": 100.0,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "color_160",
+   "label": "Exact color answers, context 160",
+   "value": 99.66329966329967,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "color_160_lowest",
+   "label": "Lowest seed",
+   "value": 99.4949494949495,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "color_160_highest",
+   "label": "Highest seed",
+   "value": 100.0,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "loss_160",
+   "label": "Loss, context 160",
+   "value": 0.16356914062846348,
+   "split": "validation",
+   "unit": "nats per byte"
+  },
+  {
+   "key": "room_192",
+   "label": "Exact room answers, context 192",
+   "value": 100.0,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "room_192_lowest",
+   "label": "Lowest seed",
+   "value": 100.0,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "room_192_highest",
+   "label": "Highest seed",
+   "value": 100.0,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "color_192",
+   "label": "Exact color answers, context 192",
+   "value": 100.0,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "color_192_lowest",
+   "label": "Lowest seed",
+   "value": 100.0,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "color_192_highest",
+   "label": "Highest seed",
+   "value": 100.0,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "loss_192",
+   "label": "Loss, context 192",
+   "value": 0.14882543532943446,
+   "split": "validation",
+   "unit": "nats per byte"
+  },
+  {
+   "key": "room_common",
+   "label": "Exact room answers, always the commonest",
+   "value": 22.727272727272727,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "color_common",
+   "label": "Exact color answers, always the commonest",
+   "value": 18.68686868686869,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1
+  }
+ ],
+ "question": "Does a model learn to answer a question when the evidence lies outside its context?",
+ "result": "Color answers stayed at guessing level for every context that could not reach the evidence, 128 bytes included, and were learned at 160 and 192; the loss gave no sign of the difference.",
+ "baseline": "Always giving the commonest answer of the training text.",
+ "failure": {
+  "what": "The first settings used dropout 0.1 and half the learning rate.",
+  "observed": "After the same 3,000 updates, context 160 still guessed colors in all three seeds (19% to 21%), and context 192 gave 63%, 81% and 100%.",
+  "lesson": "Evidence inside the window can be used; it is not used automatically. Score the answers before you decide that a run is finished."
+ },
+ "limits": [
+  "Three seeds per length, one synthetic text; validation split.",
+  "Every run had 3,000 updates of 3,840 bytes. A longer context also means fewer, longer windows per update and a slightly larger position table.",
+  "The learning rate and dropout were chosen on this same validation split, using contexts 160 and 192.",
+  "Other programs were using the GPU and the CPU, so the time is not a benchmark."
+ ],
+ "curve": "byte-model-context"
+}
