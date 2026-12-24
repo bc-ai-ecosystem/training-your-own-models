@@ -214,8 +214,8 @@ def index_html(pages: list[book.Page], receipts: dict, desc: str) -> str:
             f'<h2>One idea, then the project that needs it.</h2></div><p>New to neural networks? Begin with <a href="chapters/start.html">the '
             f'reading guide</a>, then work through the parts in order.</p></div><div class="part-grid">{parts}</div><div class="reference-row">'
             f'<a href="chapters/glossary.html">Glossary A–Z →</a><a href="chapters/works-cited.html">Works cited →</a><a href="search.html">'
-            f'Search the full book →</a></div></section><section class="evidence wrap"><div><p class="eyebrow">Read the evidence</p><h2>Every '
-            f'project here was run.</h2></div><div><p>Each run has a receipt: the command, the hardware, time, peak memory, the learning curve, '
+            f'Search the full book →</a></div></section><section class="evidence wrap"><div><p class="eyebrow">Read the evidence</p><h2>Measured '
+            f'runs, with receipts.</h2></div><div><p>A run has a receipt: the command, the hardware, time, peak memory, the learning curve, '
             f'and one thing that went wrong. What was not run is listed too.</p><p><a href="runs.html">Browse the runs →</a></p></div></section></main>')
     return shell(TITLE, body, "index.html", desc)
 

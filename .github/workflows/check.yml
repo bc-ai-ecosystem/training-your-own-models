@@ -1,0 +1,29 @@
+name: Check the book
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r tools/requirements.txt
+      - name: Source, links and anchors
+        run: python tools/book.py
+      - name: Tools and labs
+        run: |
+          python -m unittest discover tests
+          node --test tests/labs.test.js
+      - name: Build and check the site
+        run: |
+          python tools/build.py
+          python tools/check.py
+      - name: The committed site matches its source
+        run: git diff --exit-code --stat -- docs

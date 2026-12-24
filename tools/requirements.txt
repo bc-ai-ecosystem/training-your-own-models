@@ -1,0 +1,5 @@
+# Builds the site and the PDF. Readers of the book do not need these: see companion/requirements.txt.
+beautifulsoup4==4.13.5     # tools/build.py, tools/check.py: HTML
+pypandoc-binary==1.17      # tools/build.py: Markdown to HTML, with pandoc included
+playwright==1.66.1         # tools/pdf.py: prints the book with Chromium
+pypdf==7.4.2               # tools/pdf.py: page numbers and cover
