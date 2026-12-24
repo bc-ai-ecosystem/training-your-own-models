@@ -79,6 +79,8 @@ def main() -> None:
     check_private(errors)
     manifest = json.loads((book.ROOT / "source/edition-1-downloads.json").read_text())
     for name, digest in manifest.items():
+        if not (DOCS / "downloads/edition-1" / name).stat().st_size:
+            errors.append(f"edition 1 archive is empty: {name}")
         if hashlib.sha256((DOCS / "downloads/edition-1" / name).read_bytes()).hexdigest() != digest:
             errors.append(f"edition 1 archive changed: {name}")
     with zipfile.ZipFile(DOCS / "downloads/training-models-companion.zip") as archive:

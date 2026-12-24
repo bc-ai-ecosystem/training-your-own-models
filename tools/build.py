@@ -242,8 +242,8 @@ ARCHIVE = [
     ("edition-1/training-your-own-models.pdf", "First edition, PDF", "2 October 2026. 40 chapters, 247 pages."),
     ("edition-1/training-your-own-models.md", "First edition, Markdown", "The first edition as published."),
     ("edition-1/training-models-companion.zip", "First edition companion", "The original 57 scripts, unchanged."),
-    ("edition-1/ai-3d-physics-solver.pdf", "First edition fluid chapter, PDF", "The chapter added on 12 October 2026."),
-    ("edition-1/ai-3d-physics-solver.md", "First edition fluid chapter, Markdown", "The same chapter as text."),
+    ("edition-1/ai-3d-physics-solver.pdf", "October fluid chapter, PDF", "The first draft of the fluid chapter, 12 October 2026."),
+    ("edition-1/ai-3d-physics-solver.md", "October fluid chapter, Markdown", "The same chapter as text."),
     ("rheon-physics-companion.zip", "October fluid experiment", "Code, trained weights and receipts. Needs Rust and Rheon. The fluid chapter reads it."),
 ]
 
