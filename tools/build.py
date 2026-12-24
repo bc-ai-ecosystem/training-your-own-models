@@ -19,7 +19,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 import book
-from labs import LABS, labs_page
+from labs import LABS, labs_page, mount
 from runs import run_page, runs_index
 
 ROOT = book.ROOT
@@ -155,8 +155,8 @@ def chapter_html(pages: list[book.Page], index: int, soup: BeautifulSoup, desc: 
     label = {"chapter": f"{esc(page.part)} · Chapter {page.label} / {chapters}", "front": "Before you begin",
              "appendix": f"Appendix {page.label}", "reference": "Reference"}[page.kind]
     labs = [lab for lab in LABS if lab["chapter"] == page.slug]
-    aside = "".join(f'<aside class="callout"><span class="eyebrow">Browser lab</span><h2>{esc(lab["title"])}</h2>'
-                    f'<p>{esc(lab["summary"])}</p><a href="../labs.html#{lab["id"]}">Open the lab →</a></aside>' for lab in labs)
+    aside = "".join(f'<section class="lab lab-inline" id="lab-{lab["id"]}"><p class="eyebrow">Browser lab</p><h2>{esc(lab["title"])}</h2>'
+                    f'<p>{esc(lab["summary"])}</p>{mount(lab)}</section>' for lab in labs)
     aside += "".join(f'<aside class="callout"><span class="eyebrow">Run receipt</span><h2>{esc(r["title"])}</h2>'
                      f'<p>{esc(r["result"])}</p><a href="../runs/{r["id"]}.html">See the curve and the full record →</a></aside>' for r in runs)
     if page.slug == "glossary":
@@ -175,7 +175,7 @@ def chapter_html(pages: list[book.Page], index: int, soup: BeautifulSoup, desc: 
             f'<div class="chapter-meta"><span class="eyebrow">{label}</span><span>{minutes} min read</span></div>'
             f'<article class="manuscript">{soup}</article>{aside}{pager}</main><aside class="on-page"><h2>On this page</h2>'
             + "".join(f'<a href="#{a}">{esc(t)}</a>' for a, t in toc) + "</aside></div>")
-    return shell(page.heading, body, f"chapters/{page.slug}.html", desc, "../")
+    return shell(page.heading, body, f"chapters/{page.slug}.html", desc, "../", ("lab-math.js", "labs.js") if labs else ())
 
 
 def redirect_html(target: str, title: str, moved: dict[str, str]) -> str:
@@ -292,7 +292,7 @@ def build() -> dict:
     (DOCS / "runs.html").write_text(shell("Measured runs", runs_index(receipts, pages), "runs.html", desc))
     for receipt in receipts.values():
         (DOCS / f"runs/{receipt['id']}.html").write_text(
-            shell(receipt["title"], run_page(receipt, pages), f"runs/{receipt['id']}.html", desc, "../"))
+            shell(receipt["title"], run_page(receipt, pages), f"runs/{receipt['id']}.html", desc, "../", ("runs.js",)))
     (DOCS / "downloads/training-your-own-models.md").write_text(book.manuscript(pages))
     zip_companion()
     (DOCS / "downloads.html").write_text(downloads_html(desc))
