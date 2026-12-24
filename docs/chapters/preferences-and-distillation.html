@@ -1,117 +1,485 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>22  Learn from preferences and from other models · Training Your Own Models</title><link rel="canonical" href="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/preferences-and-distillation.html"><meta name="description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:type" content="website"><meta property="og:site_name" content="Training Your Own Models"><meta property="og:title" content="22  Learn from preferences and from other models · Training Your Own Models"><meta property="og:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:url" content="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/preferences-and-distillation.html"><meta property="og:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Training Your Own Models. On One 24 GB GPU. Vibe Authored by Dr.Puma."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="22  Learn from preferences and from other models · Training Your Own Models"><meta name="twitter:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta name="twitter:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">→</span><span>Training Your<br>Own Models</span></a><nav aria-label="Main navigation"><a href="../chapters/start.html">Read</a><a href="../labs.html">Labs</a><a href="../runs.html">Runs</a><a href="../search.html">Search</a><a href="../downloads.html">Downloads</a></nav></header><div class="reader"><aside class="sidebar"><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Project: predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html" aria-current="page"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></aside><main class="prose" id="main"><details class="mobile-toc"><summary>Browse the book</summary><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Project: predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html" aria-current="page"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></details><div class="chapter-meta"><span class="eyebrow">Adapting pretrained models · Chapter 22 / 33</span><span>4 min read</span></div><article class="manuscript"><a id="add-preferences-and-distillation-only-after-supervised-learning-works"></a>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>22  Learn from preferences and from other models · Training Your Own Models</title><link rel="canonical" href="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/preferences-and-distillation.html"><meta name="description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:type" content="website"><meta property="og:site_name" content="Training Your Own Models"><meta property="og:title" content="22  Learn from preferences and from other models · Training Your Own Models"><meta property="og:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:url" content="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/preferences-and-distillation.html"><meta property="og:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Training Your Own Models. On One 24 GB GPU. Vibe Authored by Dr.Puma."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="22  Learn from preferences and from other models · Training Your Own Models"><meta name="twitter:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta name="twitter:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">→</span><span>Training Your<br>Own Models</span></a><nav aria-label="Main navigation"><a href="../chapters/start.html">Read</a><a href="../labs.html">Labs</a><a href="../runs.html">Runs</a><a href="../search.html">Search</a><a href="../downloads.html">Downloads</a></nav></header><div class="reader"><aside class="sidebar"><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html" aria-current="page"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></aside><main class="prose" id="main"><details class="mobile-toc"><summary>Browse the book</summary><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html" aria-current="page"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></details><div class="chapter-meta"><span class="eyebrow">Adapting pretrained models · Chapter 22 / 33</span><span>14 min read</span></div><article class="manuscript"><a id="add-preferences-and-distillation-only-after-supervised-learning-works"></a>
 <h1>22 Learn from
 preferences and from other models</h1>
-<p>For this chapter's commands, open a fresh terminal at the companion
-root, run <code>cd examples/llm</code>, then
-<code>source .venv-llm/bin/activate</code>. If you skipped the first
-small-language-model project, complete its explicit environment setup
-first. Do not run these relative paths from an earlier project
-directory.</p>
-<p>SFT gives the model examples of acceptable behavior. Sometimes you
-have two plausible answers and know which one is better. Sometimes a
-stronger model can produce useful training examples for a smaller one.
-These lead to preference optimization and distillation. They are
-extensions to a working supervised experiment, not substitutes for clear
-data and evaluation.</p>
+<p>Supervised training needs a right answer for every example. Sometimes
+you have something weaker: two answers, and a clear feeling that one is
+better. Sometimes you have something richer: a larger model that can
+tell your small one how sure to be about every option. Both can teach.
+Both also carry a second teacher you did not invite: the shortcut that
+separates the pairs, or the mistakes of the larger model.</p>
+<blockquote class="box box-principle">
+<p><strong>Principle.</strong> Learning from a preference or from
+another model copies <em>its</em> judgment, errors included. Always
+train a control with the same budget, or you cannot tell what the clever
+method added.</p>
+<p><strong>Use it when</strong> supervised training already works and
+you can check the result against something outside the teacher.
+<strong>It misleads when</strong> the score only asks whether the
+student agrees with the teacher.</p>
+</blockquote>
 <a id="preference-data-says-which-answer-is-better"></a>
 <h2>Preference data
 says which answer is better</h2>
-<p>A pairwise record contains the same prompt, a chosen response and a
-rejected response. Both responses should be judged under the same
-rubric. Here is an original example:</p>
+<p>A preference record holds one prompt and two answers:</p>
 <pre class="json"><code>{
   "prompt": [{"role": "user", "content": "Stock lookup timed out. Tell the user."}],
-  "chosen": [{"role": "assistant", "content": "The stock lookup timed out, so I don’t have a current count."}],
+  "chosen": [{"role": "assistant", "content": "The stock lookup timed out, so I don't have a current count."}],
   "rejected": [{"role": "assistant", "content": "There are probably eight units available."}]
 }</code></pre>
-<p>Do not create every rejected answer by appending obvious nonsense.
-Then the model can learn the easy surface distinction rather than the
-preference you care about. Include close comparisons: one answer quietly
-invents a deadline; another preserves uncertainty but is slightly
-longer.</p>
-<p><strong>Direct Preference Optimization</strong>, or DPO, compares the
-trainable policy to a fixed reference. Let <code>x</code> be the prompt,
-<code>y+</code> the preferred completion and <code>y-</code> the
-rejected one. Define</p>
-<p><code>z = beta × [(log p_theta(y+|x) - log p_ref(y+|x))</code></p>
-<p><code>            - (log p_theta(y-|x) - log p_ref(y-|x))]</code>.</p>
-<p>The loss is <code>-log sigmoid(z)</code>. Increasing <code>z</code>
-means the chosen answer gained relative to the rejected answer, measured
-against the reference. The original derivation connects this objective
-to a KL-regularized preference problem. <code>beta</code> is not a
-universal “more improvement” slider: it controls that reference-relative
-trade-off and scales the training signal. <a href="works-cited.html#source-l29">L29</a></p>
-<p>TRL’s reviewed DPO interface accepts explicit prompt/chosen/rejected
-data. It also offers reference-log-probability precomputation. A frozen
-reference need not always occupy a second full trainable model’s memory,
-but its identity must be correct. For an SFT adapter followed by DPO,
-the reference should represent the intended SFT policy. Simply disabling
-an adapter can expose the original base instead, which is a different
-reference. <a href="works-cited.html#source-l30">L30</a></p>
-<p>A reasonable first extension is short completions, the same
-sub-billion model, adapter updates and a small learning-rate experiment
-such as <code>5e-6</code> or <code>1e-5</code>, with
-<code>beta=0.1</code> as an initial comparison point. These are
-unmeasured starter values. Profile again: chosen and rejected sequences
-plus reference evaluation have a different memory and compute budget
-from SFT. Prefer off-line data before attempting an on-policy
-reinforcement-learning system that repeatedly generates, scores and
-updates.</p>
-<p>Evaluate preference win rate and the earlier hard task metrics. A
-model can win a stylistic comparison while becoming less calibrated or
-less accurate. Track response length, unsupported claims and
-refusal/clarification behavior so preference learning cannot silently
-optimize the wrong shortcut.</p>
+<p>Make the pairs close. If every rejected answer is nonsense, or every
+chosen answer is longer, the model learns to avoid nonsense or to write
+more. The most useful rejected answers are the ones your model really
+gives.</p>
+<a id="one-preference-worked-by-hand"></a>
+<h3>One preference, worked by
+hand</h3>
+<p><strong>Direct Preference Optimization</strong>, DPO, starts with a
+copy of the model that never changes, the <strong>reference</strong>.
+For a whole answer, add up the log-probabilities of its tokens. Say the
+reference gives:</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Answer</th>
+<th style="text-align: right;">Reference</th>
+<th style="text-align: right;">After some training</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chosen: "timed out, no current count"</td>
+<td style="text-align: right;">−12</td>
+<td style="text-align: right;">−10</td>
+</tr>
+<tr>
+<td>Rejected: "probably eight units"</td>
+<td style="text-align: right;">−9</td>
+<td style="text-align: right;">−14</td>
+</tr>
+</tbody>
+</table></div>
+<p>The reference likes the wrong answer better: e^(−9) is about twenty
+times e^(−12). DPO asks only how far each answer has <em>moved</em>:</p>
+<p><code>z = beta × [(chosen now − chosen before) − (rejected now − rejected before)]</code></p>
+<p><code>loss = −log(sigmoid(z))</code></p>
+<p>At the start nothing has moved, <code>z = 0</code>, and the loss is
+log 2 = 0.693. After training, the chosen answer gained 2 and the
+rejected one lost 5. With <code>beta = 0.1</code>,
+<code>z = 0.1 × (2 + 5) = 0.7</code> and the loss is 0.403. The gradient
+is scaled by <code>1 − sigmoid(z)</code>. That factor was 0.5 and is now
+0.33: pairs that are already well separated pull less. <a href="works-cited.html#source-l29">L29</a></p>
+<p>Try one more. The chosen answer falls to −13, the rejected one to
+−15. Then <code>z = 0.1 × (−1 + 6) = 0.5</code> and the loss is 0.474.
+The loss improved while the chosen answer became <em>less</em> likely.
+DPO rewards the gap, and probability that leaves both answers goes
+somewhere you did not look. So measure the task as well as the loss.</p>
+<p><code>beta</code> controls how strongly the model is held to the
+reference. A small beta needs a large gap before the loss is satisfied.
+It is not a dial for "more improvement".</p>
+<p>Two names from the papers. <strong>KL divergence</strong> measures
+how far one set of probabilities is from another. If the teacher says
+(0.7, 0.2, 0.1) and the student (0.5, 0.25, 0.25), then</p>
+<p><code>KL = 0.7·ln(0.7/0.5) + 0.2·ln(0.2/0.25) + 0.1·ln(0.1/0.25) = 0.236 − 0.045 − 0.092 = 0.099</code></p>
+<p>It is zero when both agree and it is not symmetric: the other way
+round, the same two rows give 0.117. DPO is derived from "satisfy the
+preferences, and pay for the KL distance from the reference".
+<strong>Policy</strong> is the word for a model seen as something that
+acts.</p>
+<a id="run-a-preference-experiment-with-a-control"></a>
+<h3>Run a preference
+experiment, with a control</h3>
+<p><a href="adapters.html#teach-a-small-language-model-one-useful-behavior">Chapter
+17</a> left us a model with a known bad habit: trained on notes that
+always contain a plan, it makes one up when there is none. Can
+preferences repair it?</p>
+<p>The script lets that model answer 400 new training messages. Where it
+is wrong, it keeps a pair: the correct note as chosen, the model's own
+note as rejected. Then it trains three times from the same starting
+weights, each time for the same number of updates:</p>
+<ul>
+<li><strong>DPO</strong> on chosen against rejected</li>
+<li><strong>SFT on chosen</strong>: ordinary supervised training on the
+correct notes of those same pairs</li>
+<li><strong>SFT on everything</strong>: ordinary supervised training on
+all 400 correct notes, with no selection</li>
+</ul>
+<p>The second is the control for the method, and the third is the
+control for the selection. Without them, you would credit the preference
+method with whatever the extra examples did.</p>
+<pre class="bash"><code>cd examples/llm
+python make_data.py
+python dpo_small.py --out runs/dpo --final-test</code></pre>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">Says so when there is no plan</th>
+<th style="text-align: right;">Plan right when there is one</th>
+<th style="text-align: right;">Everything right</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start, with the bad habit</td>
+<td style="text-align: right;">18.6%</td>
+<td style="text-align: right;">97.7%</td>
+<td style="text-align: right;">60.2%</td>
+</tr>
+<tr>
+<td>DPO, gentle (<code>5e-6</code>)</td>
+<td style="text-align: right;">66.2%</td>
+<td style="text-align: right;">95.5%</td>
+<td style="text-align: right;">74.2%</td>
+</tr>
+<tr>
+<td>DPO, stronger (<code>1e-5</code>)</td>
+<td style="text-align: right;">98.0%</td>
+<td style="text-align: right;">55.3%</td>
+<td style="text-align: right;">58.8%</td>
+</tr>
+<tr>
+<td>SFT on chosen</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">49.0%</td>
+<td style="text-align: right;">57.5%</td>
+</tr>
+<tr>
+<td>SFT on everything</td>
+<td style="text-align: right;">97.5%</td>
+<td style="text-align: right;">92.4%</td>
+<td style="text-align: right;">80.5%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Look at the first column alone. The stronger DPO run and SFT on
+chosen repaired the habit completely, or nearly so. If that were your
+only test, you would stop here and celebrate.</p>
+<p>The second column shows what they did instead. They now say "not
+agreed" to people who wrote down a perfectly good plan. The reason is in
+the pairs: 98% of them came from messages without a plan, against 34% of
+the messages they were drawn from. By keeping only failures, the script
+built a second <a href="adapters.html#separate-voice-from-subject-matter">lopsided
+data set</a>, leaning the other way.</p>
+<p>Plain supervised training on <em>all</em> the new notes, successes
+included, did best. The gentle DPO run did better than the other two
+that saw only failures. It repaired more than half of the habit and left
+the good behavior nearly alone.</p>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: Repairing one bad habit with preference
+pairs.</strong> Ordinary training on all new examples ended at 80.5%
+fully correct notes, the better DPO run at 74.2%, and training on the
+corrected failures alone at 57.5%. The start was 60.2%.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fully correct notes; before the repair</td>
+<td>60.2%</td>
+<td>test jobs</td>
+</tr>
+<tr>
+<td>Fully correct notes; DPO at 5e-6</td>
+<td>74.2%</td>
+<td>test jobs</td>
+</tr>
+<tr>
+<td>Fully correct notes; DPO at 1e-5</td>
+<td>58.8%</td>
+<td>test jobs</td>
+</tr>
+<tr>
+<td>Fully correct notes; SFT on chosen</td>
+<td>57.5%</td>
+<td>test jobs</td>
+</tr>
+<tr>
+<td>Fully correct notes; SFT on everything</td>
+<td>80.5%</td>
+<td>test jobs</td>
+</tr>
+<tr>
+<td>Pairs whose message has no plan</td>
+<td>98%</td>
+<td>pairs</td>
+</tr>
+<tr>
+<td>New messages without a plan</td>
+<td>34%</td>
+<td>400 new messages</td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 2026-12-24 · NVIDIA GeForce RTX 5090 Laptop GPU · 17.5 min · peak
+11,741 MiB of GPU memory allocated. Command:
+<code>python examples/llm/dpo_small.py --final-test --out runs/dpo-test2</code></p>
+<p><strong>What went wrong.</strong> Pairs collected only from failures
+are a lopsided data set. Nearly all of them say that no plan was agreed.
+Models trained hard on them began to say so when there was a plan. Score
+the habit you repair and its opposite. A repair measured only on the
+broken cases looks perfect.</p>
+<p><strong>Limits.</strong> Three seeds. Learning rates were chosen on
+validation jobs with one seed, and a small early search with another
+starting model found DPO at 5e-5 and above producing broken notes. SFT
+on everything uses 400 new notes, the other methods only the failures
+among them. That difference is the point of the comparison, and it is
+also an advantage. The right answer is known here. DPO is usually used
+where people can compare answers but cannot write the best one, and this
+experiment does not test that.</p>
+</blockquote>
+<p>DPO's own numbers gave a warning. In the gentle run, the chosen
+answers gained and the rejected ones lost a little: 6.6 and -2.4 in
+log-probability. In the stronger run the chosen ones gained about as
+much, while the rejected ones moved by -22.0. The loss counts only the
+gap, and pushing the rejected answer down is the easy way to widen it.
+In our early search, still higher rates left notes such as
+<code>done, not agreed.</code> Log both sides, never just the loss.</p>
+<p>So was DPO the wrong tool? For this problem, yes. We could write the
+right answer to every message, and then supervised training on a
+balanced set is simpler and was better. DPO is for the cases where you
+can say which of two answers is better and cannot write the best one.
+Whichever you use, put pairs in the set that protect what already works:
+for example a good plan as chosen, and "not agreed" as rejected.</p>
+<p>The reference must be the model you start from. If your supervised
+step produced an adapter and you switch the adapter off to get the
+"reference", you are comparing with the original base, which is another
+model. The script merges the first adapter into the weights before it
+adds the new one. The TRL library offers a maintained DPO trainer for
+larger jobs. <a href="works-cited.html#source-l30">L30</a></p>
 <a id="distillation-transfers-behavior-rather-than-compressing-a-file"></a>
 <h2>Distillation
 transfers behavior rather than compressing a file</h2>
-<p><strong>Knowledge distillation</strong> trains a student using
-information from a teacher. It is not weight quantization. Quantization
-changes representation precision; distillation changes what a usually
-smaller model learns. The original distillation framework uses teacher
-probability distributions, while sequence-level distillation can train
-on teacher-produced outputs. <a href="works-cited.html#source-l31">L31</a> <a href="works-cited.html#source-l32">L32</a></p>
-<p>For this hardware budget, start with off-line sequence
-distillation:</p>
+<p><strong>Knowledge distillation</strong> trains a student on the
+outputs of a teacher. It changes what a smaller model learns.
+<strong>Quantization</strong> is something else: it stores the same
+model with fewer bits.</p>
+<p>What can a teacher add to a label? Show it a badly written digit. A
+label says "4". A teacher says "4, with a fair chance of 9, and
+certainly not 0". That extra sentence, on every example, is what the
+student gets. <a href="works-cited.html#source-l31">L31</a></p>
+<p>A confident teacher hides it, though. Suppose its raw scores for
+three classes are 4, 2 and 0. As probabilities that is (0.867, 0.117,
+0.016), close to a plain label. Divide the scores by a
+<strong>temperature</strong> of 4 first and you get (0.506, 0.307,
+0.186): the same order, with the differences visible. The student's
+scores are divided by the same number during training. The usual loss
+multiplies by the temperature squared, so that its gradient does not
+shrink as the temperature rises:</p>
+<p><code>loss = T² × KL(teacher at T ‖ student at T)</code></p>
+<a id="a-student-of-610-parameters"></a>
+<h3>A student of 610 parameters</h3>
+<p>The project uses scikit-learn's small handwritten digits: 8 × 8
+pixels, ten classes, no download, no GPU. We own 40 labeled images and
+700 unlabeled ones. A teacher with 19,210 parameters has been trained on
+460 other labeled images. The student has 610 parameters. Five students
+get the same size, the same starting weights and the same number of
+updates. Only their targets differ.</p>
+<pre class="bash"><code>python distill_digits.py --out runs/distill
+python distill_digits.py --out runs/distill-test --seeds 20 --temperature 2 --final-test</code></pre>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: A 610-parameter student and its
+teachers.</strong> A teacher's answers on 700 unlabeled images lifted
+the student from 68.0% to 91.1%. Full probabilities added 1.2 points on
+average and won 13 of 20 seeds.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Teacher</td>
+<td>95.6%</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Bad teacher, trained on 40 labels</td>
+<td>78.0%</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Student: 40 labels only</td>
+<td>68.0%</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Student: plus the teacher's answers on 700 images</td>
+<td>91.1%</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Student: plus the teacher's odds on 700 images, T = 2</td>
+<td>92.4%</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Student: plus a bad teacher's odds</td>
+<td>75.6%</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Student: plus 700 true labels</td>
+<td>91.8%</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Seeds where odds beat answers, of 20</td>
+<td>13</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Seeds where odds lost to answers</td>
+<td>5</td>
+<td>test</td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 2026-12-24 · x86_64 · 4.5 min. Command:
+<code>python examples/llm/distill_digits.py --out runs/distill-test --seeds 20 --temperature 2 --final-test</code></p>
+<p><strong>What went wrong.</strong> One student start in the validation
+runs got stuck. With 8 hidden units, seed 2 stayed below 77% with
+answers, with odds at T = 1 and with true labels, while most seeds
+passed 90%. One seed would have told a story about the method that was
+really about the starting weights.</p>
+<p><strong>Limits.</strong> Small 8 × 8 digits. The data set does not
+say who wrote which digit, so the same writer can appear in training and
+test. The temperature was chosen on validation images with 10 of these
+20 seeds; temperatures 2, 4 and 8 were almost equal there. All seeds
+share one set of 400 test images.</p>
+</blockquote>
+<p>Read it from the top. The largest step, from 68.0% to 91.1%, came
+from the teacher's plain answers on images we could not label ourselves.
+The full probabilities added a little more: they helped in 13 of 20
+seeds and hurt in 5. Part of that average comes from a few unlucky
+starts that the softer targets rescued. The median student moved only
+from 93.0% to 93.4%. The usual description of distillation puts the odds
+first. Here, extra labeled inputs did most of the work.</p>
+<p>The student with 700 <em>true</em> labels got 91.8%, no better than
+the ones taught by a good teacher. At this size the student itself is
+the limit.</p>
+<p>Now the bad teacher. It had seen only our 40 labels and is right
+78.0% of the time. Its student ended at 75.6%. That beats training on
+the 40 labels alone, and it is where a student of this teacher stops.
+Nothing in its loss says that anything is wrong. Fluent errors are
+copied as efficiently as good answers.</p>
+<a id="distill-a-language-model-through-its-answers"></a>
+<h3>Distill a language
+model through its answers</h3>
+<p>Matching probabilities needs the same output list on both sides. If
+teacher and student use different tokenizers, position 812 means two
+different things and the KL between them is a number without a meaning.
+<strong>Sequence distillation</strong> avoids this: let the teacher
+write whole answers and train the student on them as text. <a href="works-cited.html#source-l32">L32</a></p>
 <ol type="1">
-<li>Select representative task prompts without using the final test
-set</li>
-<li>Generate candidate teacher responses using a method whose terms
-allow your intended use</li>
-<li>Validate facts, tool schemas and task success; reject bad
-examples</li>
-<li>Save accepted prompt/response pairs with teacher/version/provenance
-metadata</li>
-<li>Train the student with the same SFT pipeline used above</li>
-<li>Evaluate on untouched real cases and compare against human-authored
-SFT</li>
+<li>Choose prompts that look like real use. Leave the test set out.</li>
+<li>Generate answers with a teacher whose terms allow this.</li>
+<li>Check them with everything you have: facts, schemas, the program
+behind the data. Throw bad ones away.</li>
+<li>Store the teacher's name, version and prompt with each accepted
+row.</li>
+<li>Train with the supervised script from <a href="adapters.html#teach-a-small-language-model-one-useful-behavior">chapter
+17</a>.</li>
+<li>Score on real cases, next to a student trained on the same number of
+human-written answers.</li>
 </ol>
-<p>This lets you run teacher generation and student training at
-different times. It avoids assuming both models fit in VRAM
-simultaneously. Teacher outputs are not automatically correct labels;
-fluent synthetic errors can be reproduced very efficiently by a
-student.</p>
-<p>For logit distillation with matching token vocabularies, one common
-loss is</p>
-<p><code>L_KD = tau² × KL(p_teacher^tau || p_student^tau)</code>.</p>
-<p>Here <code>tau</code> is a temperature that softens the distributions
-and the squared factor compensates for temperature-related gradient
-scaling in the usual formulation. You often mix this with a supervised
-hard-label loss. If teacher and student use different tokenizers, their
-next-token distributions do not line up entry by entry. A naive KL
-across vocabulary positions is invalid. Sequence-level targets avoid
-that particular alignment problem.</p>
-<p>The current TRL distillation documentation describes off-policy and
-on-policy behavior with a <code>DistillationTrainer</code>. The latter
-generates student trajectories and queries the teacher on those
-trajectories; it is a more demanding system than training on a saved
-JSONL file. Read the versioned API and memory path before adopting it.
-<a href="works-cited.html#source-l33">L33</a></p>
-<p>A narrow student may outperform its own baseline on the target
-workload without reproducing the teacher’s broad reasoning ability.
-Distill the specific behavior you can test. For factual tools, distill
-the decision to consult evidence and the ability to use an observation,
-not a cache of the teacher’s guessed answers.</p>
-</article><nav class="pager" aria-label="Adjacent chapters"><a href="decisions.html"><small>← Previous</small>21  Project: turn a language model into a decision model</a><a href="speech.html"><small>Next →</small>23  Project: teach a small model to hear your domain</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#preference-data-says-which-answer-is-better">Preference data
+<p>Teacher and student never have to share the GPU. For a tool
+assistant, distill the habit of looking things up. The teacher's guesses
+about your stock are worth nothing.</p>
+<a id="your-own-mistakes-are-data-only-if-they-stay-yours"></a>
+<h2>Your own mistakes
+are data, but they expire</h2>
+<p>The teacher's answers to the <em>teacher's</em> inputs do not show
+the student what to do after its own mistake. You met this gap in <a href="tool-use.html#teach-a-tool-decision-and-a-complete-tool-interaction">chapter
+20</a>. The remedy sounds simple: let the student act, collect the
+situations it gets into, and train on the right answer to those.</p>
+<p>The word for this is <strong>on-policy</strong>: the training inputs
+come from the model as it is now. <strong>Off-policy</strong> inputs
+come from somewhere else, such as a recording, another model, or this
+model as it was last week. The third one is easy to mistake for the
+first. After a hundred updates, the model may no longer make the
+mistakes you collected.</p>
+<p>A physics project shows what that can cost. The Rheon surrogate lab
+trained a network to advance a water and air simulation in steps of a
+tenth of a second, feeding on its own output. It then tried to teach the
+network to recover from its own errors. The model was frozen, its
+predicted states were collected once, and training continued from those
+states toward the simulator's true ones. Three models met the same 24
+unseen runs: <a href="works-cited.html#source-p01">P01</a></p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">Mean time until the error limit</th>
+<th style="text-align: right;">Mean error after 7 s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Frozen starting model</td>
+<td style="text-align: right;">0.825 s</td>
+<td style="text-align: right;">1.165</td>
+</tr>
+<tr>
+<td>1,680 more updates on clean inputs</td>
+<td style="text-align: right;">0.908 s</td>
+<td style="text-align: right;">1.048</td>
+</tr>
+<tr>
+<td>1,680 updates on its own collected mistakes</td>
+<td style="text-align: right;">0.100 s</td>
+<td style="text-align: right;">2.859</td>
+</tr>
+</tbody>
+</table></div>
+<p>The corrected model failed at the first saved moment in all 24 runs.
+(No model was good: each crossed the limit in every run before the seven
+seconds were over.)</p>
+<p>Look at the middle row. It started from the same weights and had the
+same number of updates, in the same order, with the same rate. That is
+an <strong>equal-budget control</strong>. Without it, two wrong stories
+are open. If the corrected model had improved, you might have praised
+the correction when more training alone would have done as much. Since
+it got worse, you might have blamed the extra training. The control
+closes both: extra training helped a little, so the damage came with the
+inputs.</p>
+<p>And read the limit. The mistakes were collected
+<strong>once</strong>. What repeated collection would do, a few updates,
+new rollouts, a few updates, was not tested there. This result does not
+say that on-policy correction fails. It says that one frozen batch of
+old mistakes was not on-policy correction. The project's own suggestion
+was to mix clean and predicted inputs. <a href="dynamics-and-rollouts.html#dynamics-and-rollouts">Chapter 27</a> continues that story, and
+TRL has a trainer for on-policy distillation of language models. <a href="works-cited.html#source-l33">L33</a></p>
+<p>The DPO pairs above were also collected once, from a model that then
+changed. Sixty updates later they are old.</p>
+<a id="exercises-preferences-and-distillation"></a>
+<h2>Try it</h2>
+<ol type="1">
+<li>By hand: the reference gives −20 to the chosen and −20 to the
+rejected answer. After training they stand at −18 and −25. Compute
+<code>z</code> and the loss for <code>beta = 0.1</code> and for
+<code>beta = 1</code>. Which beta still pushes?</li>
+<li>Swap <code>chosen</code> and <code>rejected</code> for a random
+quarter of the pairs in <code>dpo_small.py</code>. Predict the
+invented-plan rate first.</li>
+<li>Give the student 64 hidden units with <code>--hidden 64</code>.
+Predict which gap closes: the one to the teacher, or the one between the
+odds and the plain answers?</li>
+<li>A clinic wants to train a small triage model on the recommendations
+of a large one, and to report agreement with the large one as accuracy.
+Name the missing control and the missing test.</li>
+</ol>
+<p><strong>Checkpoint.</strong> You can compute a DPO loss from four
+numbers, say what soft targets add to a label, and design the control
+that makes "the new method helped" mean something.</p>
+</article><aside class="callout"><span class="eyebrow">Run receipt</span><h2>A 610-parameter student and its teachers</h2><p>A teacher&#x27;s answers on 700 unlabeled images lifted the student from 68.0% to 91.1%. Full probabilities added 1.2 points on average and won 13 of 20 seeds.</p><a href="../runs/distillation-small.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>The same lesson for a student eight times wider</h2><p>The student taught with a good teacher&#x27;s odds reached 96.1%, next to 96.2% for the teacher. The bad teacher&#x27;s student stayed at 79.0%.</p><a href="../runs/distillation-wider-student.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>Repairing one bad habit with preference pairs</h2><p>Ordinary training on all new examples ended at 80.5% fully correct notes, the better DPO run at 74.2%, and training on the corrected failures alone at 57.5%. The start was 60.2%.</p><a href="../runs/dpo-small.html">See the curve and the full record →</a></aside><nav class="pager" aria-label="Adjacent chapters"><a href="decisions.html"><small>← Previous</small>21  Project: turn a language model into a decision model</a><a href="speech.html"><small>Next →</small>23  Project: teach a small model to hear your domain</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#preference-data-says-which-answer-is-better">Preference data
 says which answer is better</a><a href="#distillation-transfers-behavior-rather-than-compressing-a-file">Distillation
-transfers behavior rather than compressing a file</a></aside></div><footer class="footer"><div><strong>Training Your Own Models</strong><br>Vibe Authored by Dr.Puma · Second edition</div><div><a href="../chapters/glossary.html">Glossary</a><a href="../chapters/works-cited.html">References</a><a href="https://github.com/bc-ai-ecosystem/training-your-own-models">GitHub →</a></div></footer><script src="../assets/site.js" defer></script></body></html>
+transfers behavior rather than compressing a file</a><a href="#your-own-mistakes-are-data-only-if-they-stay-yours">Your own mistakes
+are data, but they expire</a><a href="#exercises-preferences-and-distillation">Try it</a></aside></div><footer class="footer"><div><strong>Training Your Own Models</strong><br>Vibe Authored by Dr.Puma · Second edition</div><div><a href="../chapters/glossary.html">Glossary</a><a href="../chapters/works-cited.html">References</a><a href="https://github.com/bc-ai-ecosystem/training-your-own-models">GitHub →</a></div></footer><script src="../assets/site.js" defer></script></body></html>

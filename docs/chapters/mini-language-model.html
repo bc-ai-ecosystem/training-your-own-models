@@ -1,278 +1,503 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>13  Project: train a miniature language model from random weights · Training Your Own Models</title><link rel="canonical" href="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/mini-language-model.html"><meta name="description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:type" content="website"><meta property="og:site_name" content="Training Your Own Models"><meta property="og:title" content="13  Project: train a miniature language model from random weights · Training Your Own Models"><meta property="og:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:url" content="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/mini-language-model.html"><meta property="og:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Training Your Own Models. On One 24 GB GPU. Vibe Authored by Dr.Puma."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="13  Project: train a miniature language model from random weights · Training Your Own Models"><meta name="twitter:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta name="twitter:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">→</span><span>Training Your<br>Own Models</span></a><nav aria-label="Main navigation"><a href="../chapters/start.html">Read</a><a href="../labs.html">Labs</a><a href="../runs.html">Runs</a><a href="../search.html">Search</a><a href="../downloads.html">Downloads</a></nav></header><div class="reader"><aside class="sidebar"><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Project: predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html" aria-current="page"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></aside><main class="prose" id="main"><details class="mobile-toc"><summary>Browse the book</summary><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Project: predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html" aria-current="page"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></details><div class="chapter-meta"><span class="eyebrow">Language from scratch · Chapter 13 / 33</span><span>10 min read</span></div><article class="manuscript"><a id="train-a-miniature-language-model-from-random-weights"></a>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>13  Project: train a miniature language model from random weights · Training Your Own Models</title><link rel="canonical" href="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/mini-language-model.html"><meta name="description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:type" content="website"><meta property="og:site_name" content="Training Your Own Models"><meta property="og:title" content="13  Project: train a miniature language model from random weights · Training Your Own Models"><meta property="og:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:url" content="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/mini-language-model.html"><meta property="og:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Training Your Own Models. On One 24 GB GPU. Vibe Authored by Dr.Puma."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="13  Project: train a miniature language model from random weights · Training Your Own Models"><meta name="twitter:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta name="twitter:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">→</span><span>Training Your<br>Own Models</span></a><nav aria-label="Main navigation"><a href="../chapters/start.html">Read</a><a href="../labs.html">Labs</a><a href="../runs.html">Runs</a><a href="../search.html">Search</a><a href="../downloads.html">Downloads</a></nav></header><div class="reader"><aside class="sidebar"><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html" aria-current="page"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></aside><main class="prose" id="main"><details class="mobile-toc"><summary>Browse the book</summary><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html" aria-current="page"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></details><div class="chapter-meta"><span class="eyebrow">Language from scratch · Chapter 13 / 33</span><span>14 min read</span></div><article class="manuscript"><a id="train-a-miniature-language-model-from-random-weights"></a>
 <h1>13
 Project: train a miniature language model from random weights</h1>
+<p>You are going to train a transformer that starts with random numbers
+and ends up writing, and answering questions about, a small world of
+lamps, clocks and rooms.</p>
+<p>The training will go well either way. The loss will fall from 5.6 to
+about 0.2, the text will look right, and in one of the versions the
+model will be guessing half of its answers. The loss will not tell you
+which version. This chapter is about finding out.</p>
+<blockquote class="box box-principle">
+<p><strong>Principle.</strong> A model can only use what is inside its
+input. Measure the distance from the evidence to the answer, and make
+the input longer than that, before you train.</p>
+<p><strong>Use it when</strong> an answer depends on something earlier:
+a fact in a document, a reading an hour ago, an object at the edge of a
+crop. <strong>It misleads when</strong> you take it as a promise.
+Evidence inside the window <em>can</em> be used. Whether it <em>is</em>
+used, you find out by scoring answers.</p>
+</blockquote>
 <a id="what-this-category-does"></a>
-<h2>What this category does</h2>
-<p>A generative language model predicts a continuation of a token
-sequence. Useful application patterns include drafting a constrained
-message, completing a structured record, generating a response
-conditioned on evidence, and proposing a tool call that another program
-validates. A language model is useful when the output is a sequence with
-flexible wording or structure. If the output is one of a few fixed
-labels, a classifier may be simpler.</p>
-<p>This project teaches the mechanics by training a very small
-byte-level transformer on original synthetic records. It will not become
-a general assistant. The expected learning target is a narrow text
-format and recurring relationships within that format. Its limited scope
-makes failures easier to inspect.</p>
-<p>You have already trained a three-parameter classifier. The genuinely
-new elements are ordered byte sequences, shifted next-byte targets, and
-causal attention. Automatic differentiation, mini-batches, and tensor
-checkpoints build on the neural image projects you have already used.
-The input-to-target idea remains the same.</p>
+<h2>What a small
+generative model is good for</h2>
+<p>A generative language model continues a sequence. That suits jobs
+whose output varies in length and wording: drafting a message, filling
+in a structured record, proposing a call to a tool that another program
+checks. If the output is one label from a short list, train a
+classifier. It is smaller and easier to score.</p>
+<p>The model here has about 850,000 parameters and will know nothing
+except its little world. That is its advantage. When it fails, you can
+find the reason.</p>
 <a id="first-generate-the-raw-material"></a>
-<h2>First generate the raw
-material</h2>
-<p>From the companion root, run:</p>
+<h2>Generate the raw material</h2>
 <pre class="bash"><code>python examples/tiny-transformer/make_data.py --output data/tiny-text</code></pre>
-<p>The generator creates records about colored household objects in
-rooms. A record is followed by questions and answers about that record.
-The generated text is original and deterministic. The training split
-contains 800 entity IDs, validation contains 100 different IDs, and test
-contains another 100. No entity is assigned to two splits.</p>
-<p>Open train.txt before proceeding. A typical block looks like this,
-with values determined by the generator:</p>
+<p>Open <code>train.txt</code>. Every record looks like this, with
+values drawn at random:</p>
 <pre class="text"><code>Record item0042: the blue lamp is in the office. Its switch is on.
 Question: Where is item0042? Answer: the office.
 Question: What color is item0042? Answer: blue.</code></pre>
-<p>The exact record above illustrates the format rather than claiming a
-particular generated item has those values. Inspect your actual file.
-The manifest records split sizes, seeds, and SHA-256 hashes. In the
-prepared CPU generator check, the training file contained 132,852 bytes.
-This is intentionally tiny. It is enough to exercise the pipeline, not
-enough to pretrain a broadly capable model.</p>
+<p>There are 800 records for training, 200 for validation, 200 for
+testing. An item number never appears in two splits, so on validation
+the model cannot have memorized "item0042 is in the office". It has to
+read the record.</p>
+<p>There are five colors, four objects, four rooms. That is tiny:
+133,000 bytes of training text. It is enough to teach one relationship
+and to check it.</p>
 <a id="why-this-architecture-needs-this-kind-of-data"></a>
-<h2>Why this
-architecture needs this kind of data</h2>
-<p>The model accepts integer byte IDs and predicts the next byte. Every
-adjacent pair in the text provides a supervised target. It does not
-directly receive a label saying 'understand room location'. Instead, the
-loss rewards continuations that match the records and answers. If you
-want reliable question answering, you must separately test whether it
-uses the relevant earlier record rather than repeating frequent
-answers.</p>
-<p>The input context is 128 bytes by default. A target depending on
-information farther away cannot be solved through that context window.
-If a record and question become separated by a long paragraph, the model
-may lack the necessary evidence. This connects architecture to data
-design: examples must expose the dependencies you want the model to
-learn within the representation it can use.</p>
-<p>The training program samples fixed-length windows from each split's
-continuous byte stream. A window can cross a record boundary within that
-split. That is acceptable for this small continuation exercise because
-the stream format includes separators and no split boundary is crossed.
-For tasks where documents must be independent, use explicit boundary
-tokens and appropriate masking rather than blindly joining unrelated
-records.</p>
+<a id="count-the-distance-first"></a>
+<h2>Count the distance first</h2>
+<p>The model reads bytes and predicts the next byte. It sees a fixed
+number of bytes back, its <strong>context</strong>. Here is that record
+with the distances marked, from the first letter of the evidence to the
+place where the model must write the answer.</p>
+<p><img alt="The three lines of one record drawn as a strip of bytes. From the color word to the color answer it is 137 bytes; from the room to the room answer 67. A window of 128 bytes ending at the color answer starts after the color word. A window of 192 bytes covers it." loading="lazy" src="../assets/figures/context-window.svg"/></p>
+<p>Over all combinations of colors, objects and rooms:</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th style="text-align: right;">Distance from evidence to answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Where is it?</td>
+<td style="text-align: right;">65 to 69 bytes</td>
+</tr>
+<tr>
+<td>What color is it?</td>
+<td style="text-align: right;">131 to 142 bytes</td>
+</tr>
+</tbody>
+</table></div>
+<p>A context of 128 sounds generous. When this model has to name a
+color, its window begins after the color word. In the shortest records,
+the word's last letter is 129 bytes back. <strong>It misses by one
+byte.</strong></p>
+<p>The first edition of this book used 128, warned in general that a
+context can be too short, and did not notice that its own model could
+not answer half of its questions. Nobody saw it, because the loss looked
+fine.</p>
+<a id="why-the-loss-looks-fine"></a>
+<h3>Why the loss looks fine</h3>
+<p>Work out what a color is worth. A model that knows there are five
+colors and guesses pays ln 5 = 1.61 nats for the first letter, more or
+less. A model that reads the color pays nearly 0. That happens once in a
+record of about 166 bytes. So the average loss differs by</p>
+<pre class="text"><code>1.61 / 166 ≈ 0.01 nats per byte</code></pre>
+<p>One model answers every color question and the other none, and their
+losses differ in the second decimal place. The rest of the loss is
+spelling, and digits that nobody could predict.</p>
+<p>So the project scores what you want: <strong>whole answers, exactly
+right, about items it has never seen.</strong></p>
 <a id="install-only-the-small-project-environment"></a>
-<h2>Install only the
-small project environment</h2>
-<p>The reference API pin is torch 2.8.0 with Python 3.11. This older
-fixed release is intentional for the educational implementation; it is
-not a claim about the newest PyTorch version. Use the official PyTorch
-installation selector or previous-version instructions to select the
-correct CPU or CUDA wheel for your platform. The release and versioned
-attention API are documented by PyTorch. <a href="works-cited.html#source-f10">F10</a>
-<a href="works-cited.html#source-f11">F11</a></p>
-<p>Create a separate virtual environment, install the matching official
-wheel, and verify the version and device. The project requires no
-Transformers package, no tokenizer download, and no remote model code.
-Do not copy a CUDA-specific wheel command to a machine with incompatible
-hardware or driver.</p>
-<p>For a Linux or Windows Python 3.11 environment, the official 2.8.0
-CPU wheel can be installed with the first command below. The second is
-the CUDA 12.6 build for a compatible NVIDIA driver and GPU; choose one,
-not both. A newer GPU may require a different supported CUDA build. The
-official previous-version page lists the alternatives. <a href="works-cited.html#source-f15">F15</a></p>
-<pre class="bash"><code># CPU environment
-python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
-
-# Separate compatible NVIDIA CUDA environment
-python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cu126</code></pre>
-<p>Run the local model checks first:</p>
-<pre class="bash"><code>python examples/tiny-transformer/check_model.py</code></pre>
-<p>That script tests output shapes, future-token isolation, finite
-gradients, a real parameter update, and save/load equivalence. It is
-provided for execution in an environment with PyTorch. During
-preparation of this edition, the source was syntax-checked but PyTorch
-execution was unavailable; the validation appendix states that boundary
-explicitly.</p>
 <a id="run-a-smoke-test-on-the-cpu"></a>
-<h2>Run a smoke test on the CPU</h2>
-<pre class="bash"><code>python examples/tiny-transformer/train.py \
-  --data data/tiny-text --output runs/byte-smoke \
-  --device cpu --steps 20 --warmup 2 \
-  --width 32 --layers 2 --heads 4 \
-  --context 32 --batch-size 2 --eval-every 10</code></pre>
-<p>This reduces the model and sequence sizes so a basic CPU test is
-practical. The first run is a correctness check. Look for a finite loss,
-a printed parameter count, validation output, and checkpoint.pt. Do not
-judge the model's usefulness after twenty updates.</p>
-<p>The script never silently substitutes CPU for a requested unavailable
-GPU. A device error should be fixed directly. Likewise, BF16 requires an
-explicitly compatible CUDA device. These checks prevent a long run from
-proceeding under an unintended environment.</p>
-<a id="move-the-same-pipeline-to-the-gpu"></a>
-<h2>Move the same pipeline to the
-GPU</h2>
-<p>After the CPU checks pass, a small GPU experiment can use the default
-architecture:</p>
-<pre class="bash"><code>python examples/tiny-transformer/train.py \
-  --data data/tiny-text --output runs/byte-gpu \
-  --device cuda --steps 1000 --warmup 50 \
-  --context 128 --width 128 --layers 4 --heads 4 \
-  --batch-size 8 --accumulation 2 --eval-every 100</code></pre>
-<p>Add --bf16 only after checking device support. The script keeps model
-parameters and AdamW states in FP32 and uses BF16 autocast for selected
-operations when requested. This is a clear numeric policy, not a claim
-that every tensor occupies two bytes. The default architecture has about
-0.84 million distinct parameters by direct shape accounting, well below
-one billion.</p>
-<p>The batch is eight windows of 128 bytes. Accumulating two
-microbatches presents 2,048 target bytes per optimizer update. One
-thousand updates therefore present about 2.048 million training bytes,
-sampled with replacement from the small training stream. That is
-repeated exposure, not two million unique bytes.</p>
-<p>The code logs throughput including evaluation time, so it is an
-end-to-end run measure rather than a pure kernel benchmark. It also logs
-peak allocated and reserved GPU memory. Measure your own results; no
-particular RTX throughput or wall-clock duration is asserted here.</p>
-<a id="understand-the-model-one-piece-at-a-time"></a>
-<h2>Understand the model
-one piece at a time</h2>
-<p>The vocabulary contains 256 byte values. A learned embedding maps
-each ID to a vector of width 128. A learned positional table adds
-information about the position inside the current window. Four
-transformer blocks repeatedly combine earlier information through causal
-attention and transform it through a feed-forward network. A final
-normalization and vocabulary projection produce 256 logits for each
-position.</p>
-<p>The input and output vocabulary weights are tied, meaning the same
-parameter matrix is reused. The model uses learned positions and
-ordinary multi-head attention for clarity. It is not an implementation
-of Qwen, Gemma, Granite, or a modern production architecture. Those
-families differ in tokenization, normalization, position handling,
-feed-forward choices, attention layout, and other details.</p>
-<p>PyTorch's scaled-dot-product attention receives is_causal=True.
-During evaluation, dropout_p is explicitly zero. This matters because
-the functional attention operation applies the dropout probability it is
-passed rather than automatically reading the surrounding module's
-evaluation state. <a href="works-cited.html#source-f11">F11</a></p>
-<p>The next chapter explains the same components more deeply. First
-connect each component to the tensors printed by your own small run.
-Architecture becomes easier to understand when it names something you
-have already used.</p>
-<a id="every-training-control-in-this-project"></a>
-<h2>Every training control
-in this project</h2>
-<p>--context sets the number of input bytes per window and the size of
-the learned position table. --width sets representation size. --layers
-sets the number of transformer blocks. --heads divides the hidden width
-into attention heads; width must be divisible by heads. --dropout
-randomly suppresses selected intermediate contributions during training
-and is disabled during evaluation.</p>
-<p>--batch-size is windows per microbatch. --accumulation is
-microbatches per update. --steps is optimizer updates, not microbatches.
---learning-rate is the peak update rate, default 0.0003. --weight-decay
-is AdamW's decoupled shrinkage strength, default 0.1. The educational
-implementation applies it uniformly; production recipes often use
-parameter groups that exempt biases and normalization parameters.</p>
-<p>--warmup ramps the learning rate over early updates. Afterward a
-cosine schedule decreases it to one tenth of the peak. --eval-every
-controls evaluation and checkpoint intervals. --seed controls
-initialization and sampling seeds. --device selects CPU or CUDA. --bf16
-enables compatible CUDA autocast. --data and --output select input and
-artifact directories. --resume loads an existing trusted checkpoint and
-requires the checked training configuration and dataset hashes to
-match.</p>
-<p>The optimizer also sets betas to 0.9 and 0.95, epsilon to 1e-8, and
-clips the global gradient norm at 1.0. These are explicit starting
-choices for this experiment. The training-control chapter explains their
-meanings. They are not a recommendation to use the same values for every
-fine-tuning job.</p>
-<a id="evaluate-the-behavior-you-actually-want"></a>
-<h2>Evaluate the behavior
-you actually want</h2>
-<p>The logged validation objective is natural-log loss per byte,
-accompanied by bits per byte. Lower is better for the byte-prediction
-objective. Do not compare byte-model perplexity directly with the
-perplexity of a model using a different subword tokenizer. The
-prediction units differ.</p>
-<p>Evaluate a final selected checkpoint on the test file only after
-choosing the procedure:</p>
-<pre class="bash"><code>python examples/tiny-transformer/use_model.py \
-  runs/byte-gpu/checkpoint.pt \
-  --device cpu --evaluate-file data/tiny-text/test.txt</code></pre>
-<p>Then create fresh records with object IDs and values not present in
-training. Put the necessary fact and question within the context window.
-Score whether the answer matches the provided fact. Compare against
-always choosing the most common room and against a deterministic parser
-for this artificial format. A transformer is educational here; a parser
-would be the practical solution if this exact rigid format were the
-entire real task.</p>
-<a id="inference-on-the-cpu-and-gpu"></a>
-<h2>Inference on the CPU and GPU</h2>
-<p>The same trusted checkpoint can be loaded on either device:</p>
-<pre class="bash"><code>python examples/tiny-transformer/use_model.py \
-  runs/byte-gpu/checkpoint.pt --device cpu \
-  --prompt "Record item9999: the red lamp is in the hall."
+<h2>Test the machinery on the
+CPU</h2>
+<p>The project needs PyTorch, installed as in <a href="workspace.html#your-computer-and-the-training-workspace">Set up a workspace you
+can trust</a>, and downloads nothing. First the tests, then a run that
+is far too small to be useful:</p>
+<pre class="bash"><code>python -m unittest discover -s examples/tiny-transformer
 
-python examples/tiny-transformer/use_model.py \
-  runs/byte-gpu/checkpoint.pt --device cuda \
+python examples/tiny-transformer/train.py \
+  --data data/tiny-text --output runs/byte-smoke \
+  --steps 20 --warmup 2 --eval-every 10 \
+  --width 32 --layers 2 --context 32 --batch-size 2</code></pre>
+<p>The tests check, among other things, that later bytes cannot
+influence earlier scores, and that a run stopped halfway and resumed
+ends with exactly the same weights as one that was never stopped. From
+the small run, expect a finite loss and a <code>checkpoint.pt</code>. Do
+not expect sense.</p>
+<a id="understand-the-model-one-piece-at-a-time"></a>
+<h2>The model</h2>
+<p><code>model.py</code> is the machine of <a href="sequence-models.html#how-a-language-model-becomes-a-prediction-machine">chapter 12</a>
+in under 100 lines. Match them up as you read:</p>
+<ul>
+<li>256 byte values, each with a row of 128 numbers. The same table
+scores the output.</li>
+<li>One learned row for each position in the window. This is why the
+context is part of the model's shape, and why you cannot make it longer
+after training.</li>
+<li>Four blocks: causal attention with 4 heads, then an MLP four times
+as wide.</li>
+<li>Normalization, and 256 scores at every position.</li>
+</ul>
+<p>It is a teaching model. Current large models differ in the tokenizer,
+positions, normalization and attention layout.</p>
+<p>Training takes random windows from the text. A window may start in
+the middle of a record. For one continuous stream that is fine; <a href="sequence-training.html#sequence-training">chapter 14</a> deals with documents that must
+be kept apart.</p>
+<a id="move-the-same-pipeline-to-the-gpu"></a>
+<h2>Run the experiment</h2>
+<p>One thing changes: the context. Five lengths, three seeds each, the
+same number of updates, and the same number of bytes in every
+update.</p>
+<pre class="bash"><code>python examples/tiny-transformer/context_experiment.py \
+  --output runs/context --device cuda</code></pre>
+<p>This trains 15 models. On a CPU, start with
+<code>--contexts 128 192 --seeds 1</code> and let it run while you do
+something else.</p>
+<p><strong>Predict first.</strong> From the distances above: at which of
+the lengths 48, 96, 128, 160 and 192 will the model learn rooms? At
+which will it learn colors? What does a pure guess score?</p>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: The same model at five context lengths.</strong>
+Color answers stayed at guessing level for every context that could not
+reach the evidence, 128 bytes included, and were learned at 160 and 192;
+the loss gave no sign of the difference.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exact room answers, context 48</td>
+<td>26.8%</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Exact color answers, context 48</td>
+<td>19.0%</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Loss, context 48</td>
+<td>0.279 nats per byte</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Exact room answers, context 96</td>
+<td>100.0%</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Exact color answers, context 96</td>
+<td>19.2%</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Loss, context 96</td>
+<td>0.209 nats per byte</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Exact room answers, context 128</td>
+<td>100.0%</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Exact color answers, context 128</td>
+<td>17.7%</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Loss, context 128</td>
+<td>0.183 nats per byte</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Exact room answers, context 160</td>
+<td>100.0%</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Exact color answers, context 160</td>
+<td>99.7%</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Loss, context 160</td>
+<td>0.164 nats per byte</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Exact room answers, context 192</td>
+<td>100.0%</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Exact color answers, context 192</td>
+<td>100.0%</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Loss, context 192</td>
+<td>0.149 nats per byte</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Exact room answers, always the commonest</td>
+<td>22.7%</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Exact color answers, always the commonest</td>
+<td>18.7%</td>
+<td>validation</td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 2026-12-24 · NVIDIA GeForce RTX 5090 Laptop GPU · 14.5 min · peak
+504 MiB of GPU memory allocated. Command:
+<code>python examples/tiny-transformer/context_experiment.py --output runs/context --device cuda</code></p>
+<p><strong>What went wrong.</strong> The first settings used dropout 0.1
+and half the learning rate. After the same 3,000 updates, context 160
+still guessed colors in all three seeds (19% to 21%), and context 192
+gave 63%, 81% and 100%. Evidence inside the window can be used; it is
+not used automatically. Score the answers before you decide that a run
+is finished.</p>
+<p><strong>Limits.</strong> Three seeds per length, one synthetic text;
+validation split. Every run had 3,000 updates of 3,840 bytes. A longer
+context also means fewer, longer windows per update and a slightly
+larger position table. The learning rate and dropout were chosen on this
+same validation split, using contexts 160 and 192. Other programs were
+using the GPU and the CPU, so the time is not a benchmark.</p>
+</blockquote>
+<p><img alt="Exact answers against context length. Room answers are near one quarter at 48 bytes and at 100% from 96 bytes. Color answers stay near one fifth up to 128 bytes and jump at 160 and 192." loading="lazy" src="../assets/figures/context-accuracy.svg"/></p>
+<p><strong>The pencil was right.</strong> Rooms need 65 to 69 bytes:
+guessed at 48, learned at 96. Colors need up to 142 bytes: guessed at
+128, learned at 160. With a context of 128 the model got 100.0% of the
+rooms and 17.7% of the colors. Same model, same training, same text.</p>
+<p><strong>The loss never said so.</strong> It improved more from 96 to
+128 bytes than from 128 to 160: from 0.209 nats per byte to 0.183 nats
+per byte and then 0.164 nats per byte. The first step taught the model
+nothing about colors. The second took it from guessing to knowing. A
+longer window makes many bytes easier, probably the repeated item
+numbers most of all, and the colors disappear in that average.</p>
+<p><strong>In reach is not the same as learned.</strong> The box in the
+receipt tells of our first settings, which left all three models with
+context 160 guessing. In a window of 160 bytes, a color answer has its
+evidence in view only when it falls in the last 20 positions or so. Most
+windows teach nothing about colors. At 192 it is the last 50. Give the
+evidence some room, and look at the answers before you stop.</p>
+<a id="evaluate-the-behavior-you-actually-want"></a>
+<h2>Train one model and score
+it properly</h2>
+<pre class="bash"><code>python examples/tiny-transformer/train.py \
+  --data data/tiny-text --output runs/byte --device cuda
+
+python examples/tiny-transformer/score_answers.py runs/byte/checkpoint.pt</code></pre>
+<p>The defaults are the winning setting: context 192. The second command
+scores the validation split. Next to the model it prints baselines,
+because a number needs something to stand beside:</p>
+<ul>
+<li><strong>Counting.</strong> For every byte, or pair, or run of five
+bytes in the training text, count what comes next, and predict from the
+counts. No network at all.</li>
+<li><strong>The commonest answer.</strong> Say the same color every
+time.</li>
+</ul>
+<p>When you have finished making choices, and only then, score the test
+split once:</p>
+<pre class="bash"><code>python examples/tiny-transformer/score_answers.py runs/byte/checkpoint.pt \
+  --final-test --output runs/byte-test</code></pre>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: Exact answers about unseen items.</strong> The
+model answered nearly every question about unseen items exactly, far
+ahead of the baselines, and still ignored the item number when two
+records came in a row.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Loss, this model</td>
+<td>0.152 nats per byte</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Loss, counting: byte frequencies</td>
+<td>3.192 nats per byte</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Loss, counting: previous byte</td>
+<td>1.479 nats per byte</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Loss, counting: previous four bytes</td>
+<td>0.570 nats per byte</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Exact room answers, this model</td>
+<td>100.0%</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Exact room answers, always the commonest</td>
+<td>24.7%</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Exact color answers, this model</td>
+<td>99.5%</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Exact color answers, always the commonest</td>
+<td>21.2%</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Two records, asked about the first: right</td>
+<td>30.8%</td>
+<td>new format</td>
+</tr>
+<tr>
+<td>Two records, asked about the first: gave the second one's room</td>
+<td>69.2%</td>
+<td>new format</td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 2026-12-24 · x86_64 · 1.6 min. Command:
+<code>python examples/tiny-transformer/score_answers.py runs/byte/checkpoint.pt --final-test --output runs/byte-test</code></p>
+<p><strong>What went wrong.</strong> In the training text, every
+question is about the record just before it. Asked about the older of
+two records, the model gave the newer one's room in about two thirds of
+the cases. A perfect score on the usual questions does not show which
+rule was learned. Test a case where the shortcut and the rule
+disagree.</p>
+<p><strong>Limits.</strong> One seed, one synthetic text. A few lines of
+ordinary code would answer these questions perfectly. The two-record
+questions are a format the model never trained on. Test split, scored
+once. The time is for scoring on a CPU; training took under a minute on
+the GPU.</p>
+</blockquote>
+<p>The model answered 100.0% of the room questions and 99.5% of the
+color questions about items it had never seen. The counting baselines
+show how much of the loss is mere spelling: four bytes of memory already
+bring it down to 0.570 nats per byte.</p>
+<a id="did-it-learn-the-rule-you-meant"></a>
+<h3>Did it learn the rule you
+meant?</h3>
+<p>Look at the last two rows. They come from a test the training text
+never contained: two records in a row, then a question about the
+<em>first</em> one.</p>
+<p>In 69.2% of the cases the model gave the room of the second. In
+training, the right record was always the nearest one. "Copy the nearest
+room" and "find the item, then copy its room" gave the same answers, and
+nothing told the model which one you meant.</p>
+<p>This is a <strong>shortcut</strong>. It is not a bug in the training.
+The data allowed two rules, and the scores you had looked at could not
+tell them apart. To find a shortcut, write a few cases where it gives
+the wrong answer.</p>
+<p>And keep the whole thing in proportion. Ten lines of ordinary code
+would answer these questions perfectly. The transformer is here so that
+you could watch it learn, not because the job needs one.</p>
+<a id="every-training-control-in-this-project"></a>
+<h2>The controls</h2>
+<p><code>python examples/tiny-transformer/train.py --help</code> lists
+them all. The ones that shape this model:</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it sets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--context</code></td>
+<td>Bytes the model can see. Also the size of its position table.</td>
+</tr>
+<tr>
+<td><code>--width</code>, <code>--layers</code>,
+<code>--heads</code></td>
+<td>Numbers per position, blocks, attention heads. Width must be
+divisible by heads.</td>
+</tr>
+<tr>
+<td><code>--batch-size</code>, <code>--accumulation</code></td>
+<td>Windows per microbatch, microbatches per update.</td>
+</tr>
+<tr>
+<td><code>--steps</code>, <code>--warmup</code>,
+<code>--learning-rate</code></td>
+<td>Updates, updates spent speeding up, top speed. After the warm-up the
+rate falls along a curve to a tenth.</td>
+</tr>
+<tr>
+<td><code>--dropout</code>, <code>--weight-decay</code></td>
+<td>Two ways to discourage memorizing.</td>
+</tr>
+<tr>
+<td><code>--bf16</code></td>
+<td>Calculate in BF16. The stored weights stay FP32. Worth trying on
+larger models.</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="training-loop.html#read-and-control-the-training-loop">Chapter 7</a> explains
+what the optimizer settings do. These values work for this model. They
+are not a recipe for fine-tuning a pretrained one.</p>
+<p>Each evaluation adds one line to <code>metrics.jsonl</code>:
+<code>step</code>, <code>time</code>, both losses, the learning rate and
+a few more, all plain numbers. Any plotting tool can read it.</p>
+<a id="inference-on-the-cpu-and-gpu"></a>
+<h2>Let it write</h2>
+<pre class="bash"><code>python examples/tiny-transformer/use_model.py runs/byte/checkpoint.pt \
   --prompt "Record item9999: the red lamp is in the hall."</code></pre>
-<p>The inference program reconstructs the exact saved architecture,
-loads the state dictionary, calls eval, converts the UTF-8 prompt into
-byte IDs, moves tensors to the selected device, samples one next byte at
-a time, and decodes bytes back to text. Invalid UTF-8 sequences are
-replaced on decoding, which is a visible limitation of an immature byte
-model rather than a hidden text-cleaning success.</p>
-<p>CPU and GPU use the same learned artifact but can differ slightly in
-floating-point results. Sampling can amplify small probability
-differences, so identical seeds do not guarantee identical text across
-devices. The tiny architecture may not benefit much from a GPU because
-launch overhead is significant. Larger models and batches generally
-change that balance. Measure latency for your intended request size.</p>
-<p>This educational generator does not implement a key-value cache, so
-it recomputes the retained context at each generated byte. It also crops
-to the learned context length. Those are deliberate simplicity choices
-and become performance limits when scaling. Do not benchmark it as if it
-were an optimized production serving engine.</p>
+<p>The same file works with <code>--device cuda</code>. Add
+<code>--temperature 0.8</code> for variety. The two devices round
+differently in the last digits, so with a temperature the same seed can
+give different text on each.</p>
+<p>This program calculates the whole window again for every byte. That
+is simple and slow. Real servers use a KV cache.</p>
 <a id="checkpoint-recovery-and-limits"></a>
-<h2>Checkpoint recovery and
-limits</h2>
-<p>checkpoint.pt contains weights, optimizer state, configuration,
-update number, and random-number-generator state. Saving uses a
-temporary file followed by a rename to reduce the chance that an
-interrupted write replaces the last complete checkpoint. Resume only
-trusted local checkpoints; serialized model files from unknown sources
-deserve security scrutiny even when safer loading modes are
-available.</p>
-<p>The script checks key configuration fields and data hashes before
-resuming. It does not claim exact reproducibility across different
-PyTorch releases, operating systems, GPU architectures, or kernels. Its
-purpose is to make the important state explicit and reject obvious
-accidental changes.</p>
+<h2>Stop and resume</h2>
+<p><code>checkpoint.pt</code> holds more than weights: the optimizer
+state, the update number, and the state of the random number generators.
+All of them are needed to continue as if nothing had happened. To
+resume, repeat the original command and add
+<code>--resume runs/byte/checkpoint.pt</code>. The script refuses if the
+data or a setting that matters has changed.</p>
+<p>"More updates" is not a resume. The learning rate follows a curve
+over the planned number of updates, so a longer plan is a new run. Exact
+continuation also needs the same PyTorch version and hardware. <a href="run-records.html#make-a-run-reproducible-and-recoverable">Chapter 9</a> has more
+on this, and on loading only files you trust.</p>
 <a id="exercises-5"></a>
-<h2>Exercises</h2>
-<p>Use check_model.py to see how changing future input bytes should
-leave earlier logits unchanged. Explain why this is stronger evidence
-about causality than a low loss.</p>
-<p>Train two small configurations with the same token-presentation
-budget. Double width in one and double updates in the other, keeping
-other choices controlled. Compare validation loss, fresh-record
-accuracy, elapsed time, and memory. Report the tradeoff rather than
-choosing a winner by parameter count.</p>
-<p>Replace the synthetic corpus with a small collection of text you own
-or are licensed to use. Preserve document-level splits. State what
-behavior the corpus can plausibly teach and what it cannot. A collection
-of maintenance manuals may teach terminology; it does not automatically
-teach a conversational format or reliable tool use.</p>
-</article><nav class="pager" aria-label="Adjacent chapters"><a href="sequence-models.html"><small>← Previous</small>12  How a sequence model becomes a prediction machine</a><a href="sequence-training.html"><small>Next →</small>14  Control what a sequence model learns from</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#what-this-category-does">What this category does</a><a href="#first-generate-the-raw-material">First generate the raw
-material</a><a href="#why-this-architecture-needs-this-kind-of-data">Why this
-architecture needs this kind of data</a><a href="#install-only-the-small-project-environment">Install only the
-small project environment</a><a href="#run-a-smoke-test-on-the-cpu">Run a smoke test on the CPU</a><a href="#move-the-same-pipeline-to-the-gpu">Move the same pipeline to the
-GPU</a><a href="#understand-the-model-one-piece-at-a-time">Understand the model
-one piece at a time</a><a href="#every-training-control-in-this-project">Every training control
-in this project</a><a href="#evaluate-the-behavior-you-actually-want">Evaluate the behavior
-you actually want</a><a href="#inference-on-the-cpu-and-gpu">Inference on the CPU and GPU</a><a href="#checkpoint-recovery-and-limits">Checkpoint recovery and
-limits</a><a href="#exercises-5">Exercises</a></aside></div><footer class="footer"><div><strong>Training Your Own Models</strong><br>Vibe Authored by Dr.Puma · Second edition</div><div><a href="../chapters/glossary.html">Glossary</a><a href="../chapters/works-cited.html">References</a><a href="https://github.com/bc-ai-ecosystem/training-your-own-models">GitHub →</a></div></footer><script src="../assets/site.js" defer></script></body></html>
+<h2>Try it</h2>
+<ol type="1">
+<li>In <code>make_data.py</code>, swap the two questions, so that the
+color is asked first. Work out both distances. Then predict which
+answers a context of 128 gets right, and train it to check.</li>
+<li>Two training runs show each model the same number of bytes. The
+first uses twice the width. The second uses the normal width and half
+the batch size, and so makes twice as many updates. Predict which one
+learns colors sooner, and compare exact answers, time and memory.</li>
+<li>You predict tomorrow's river level from the last 48 hourly readings.
+Rain in the mountains takes three days to arrive. What will your loss
+look like, what will the model get wrong, and what would you change: the
+model, the training time, or the input?</li>
+<li>Change <code>make_data.py</code> so that in half of the cases two
+records come first and the question is about the older one. Work out the
+distance and choose a context. Then predict what
+<code>score_answers.py</code> will report for its two-record
+questions.</li>
+</ol>
+<p>After that, try a small collection of text you wrote or may use.
+Split it by document. Before you train, write down one question that a
+reader of the text could answer, and the distance from its evidence to
+its answer.</p>
+<a id="mini-language-model-checkpoint"></a>
+<h2>Checkpoint</h2>
+<p>You have trained a language model from nothing. You can say how far
+back its evidence lies and whether its window reaches it, and you can
+name the number that proves it answers rather than guesses.</p>
+</article><section class="lab lab-inline" id="lab-context"><p class="eyebrow">Browser lab</p><h2>Is the evidence in the window?</h2><p>Slide the context length and find the point where a question becomes answerable.</p><div class="lab-mount" data-lab="context"><noscript>This lab needs JavaScript. The chapter explains the same idea in text.</noscript></div></section><aside class="callout"><span class="eyebrow">Run receipt</span><h2>The same model at five context lengths</h2><p>Color answers stayed at guessing level for every context that could not reach the evidence, 128 bytes included, and were learned at 160 and 192; the loss gave no sign of the difference.</p><a href="../runs/byte-model-context.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>Exact answers about unseen items</h2><p>The model answered nearly every question about unseen items exactly, far ahead of the baselines, and still ignored the item number when two records came in a row.</p><a href="../runs/byte-model.html">See the curve and the full record →</a></aside><nav class="pager" aria-label="Adjacent chapters"><a href="sequence-models.html"><small>← Previous</small>12  How a sequence model becomes a prediction machine</a><a href="sequence-training.html"><small>Next →</small>14  Control what a sequence model learns from</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#what-this-category-does">What a small
+generative model is good for</a><a href="#first-generate-the-raw-material">Generate the raw material</a><a href="#count-the-distance-first">Count the distance first</a><a href="#run-a-smoke-test-on-the-cpu">Test the machinery on the
+CPU</a><a href="#understand-the-model-one-piece-at-a-time">The model</a><a href="#move-the-same-pipeline-to-the-gpu">Run the experiment</a><a href="#evaluate-the-behavior-you-actually-want">Train one model and score
+it properly</a><a href="#every-training-control-in-this-project">The controls</a><a href="#inference-on-the-cpu-and-gpu">Let it write</a><a href="#checkpoint-recovery-and-limits">Stop and resume</a><a href="#exercises-5">Try it</a><a href="#mini-language-model-checkpoint">Checkpoint</a></aside></div><footer class="footer"><div><strong>Training Your Own Models</strong><br>Vibe Authored by Dr.Puma · Second edition</div><div><a href="../chapters/glossary.html">Glossary</a><a href="../chapters/works-cited.html">References</a><a href="https://github.com/bc-ai-ecosystem/training-your-own-models">GitHub →</a></div></footer><script src="../assets/site.js" defer></script><script src="../assets/lab-math.js" defer></script><script src="../assets/labs.js" defer></script></body></html>

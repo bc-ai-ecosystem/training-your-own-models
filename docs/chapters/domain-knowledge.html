@@ -1,159 +1,293 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>18  Teach domain conventions without turning weights into a database · Training Your Own Models</title><link rel="canonical" href="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/domain-knowledge.html"><meta name="description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:type" content="website"><meta property="og:site_name" content="Training Your Own Models"><meta property="og:title" content="18  Teach domain conventions without turning weights into a database · Training Your Own Models"><meta property="og:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:url" content="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/domain-knowledge.html"><meta property="og:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Training Your Own Models. On One 24 GB GPU. Vibe Authored by Dr.Puma."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="18  Teach domain conventions without turning weights into a database · Training Your Own Models"><meta name="twitter:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta name="twitter:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">→</span><span>Training Your<br>Own Models</span></a><nav aria-label="Main navigation"><a href="../chapters/start.html">Read</a><a href="../labs.html">Labs</a><a href="../runs.html">Runs</a><a href="../search.html">Search</a><a href="../downloads.html">Downloads</a></nav></header><div class="reader"><aside class="sidebar"><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Project: predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html" aria-current="page"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></aside><main class="prose" id="main"><details class="mobile-toc"><summary>Browse the book</summary><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Project: predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html" aria-current="page"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></details><div class="chapter-meta"><span class="eyebrow">Adapting pretrained models · Chapter 18 / 33</span><span>5 min read</span></div><article class="manuscript"><a id="teach-domain-conventions-without-turning-weights-into-a-database"></a>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>18  Teach domain conventions without turning weights into a database · Training Your Own Models</title><link rel="canonical" href="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/domain-knowledge.html"><meta name="description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:type" content="website"><meta property="og:site_name" content="Training Your Own Models"><meta property="og:title" content="18  Teach domain conventions without turning weights into a database · Training Your Own Models"><meta property="og:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:url" content="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/domain-knowledge.html"><meta property="og:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Training Your Own Models. On One 24 GB GPU. Vibe Authored by Dr.Puma."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="18  Teach domain conventions without turning weights into a database · Training Your Own Models"><meta name="twitter:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta name="twitter:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">→</span><span>Training Your<br>Own Models</span></a><nav aria-label="Main navigation"><a href="../chapters/start.html">Read</a><a href="../labs.html">Labs</a><a href="../runs.html">Runs</a><a href="../search.html">Search</a><a href="../downloads.html">Downloads</a></nav></header><div class="reader"><aside class="sidebar"><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html" aria-current="page"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></aside><main class="prose" id="main"><details class="mobile-toc"><summary>Browse the book</summary><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html" aria-current="page"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></details><div class="chapter-meta"><span class="eyebrow">Adapting pretrained models · Chapter 18 / 33</span><span>8 min read</span></div><article class="manuscript"><a id="teach-domain-conventions-without-turning-weights-into-a-database"></a>
 <h1>18
 Teach domain conventions without turning weights into a database</h1>
-<p>For this chapter's commands, open a fresh terminal at the companion
-root, run <code>cd examples/llm</code>, then
-<code>source .venv-llm/bin/activate</code>. If you skipped the first
-small-language-model project, complete its explicit environment setup
-first. Do not run these relative paths from an earlier project
-directory.</p>
-<p>The next project separates two goals often compressed into “teach it
-our business.” One goal is to recognize terminology and perform a
-workflow. The other is to answer exact questions about changing facts.
-They may need different solutions.</p>
-<p>Use a fictional parts catalog so the experiment carries no
-confidential data. Part IDs look like <code>P-101</code>. A bin is a
-storage location. A stock count changes over time. You want the model to
-understand those conventions and to consult a lookup tool for the
-current count.</p>
+<p>"Teach the model our business" hides two requests. One is to
+understand how your world works: what the words mean, how the codes are
+built, which step follows which. The other is to answer questions about
+today: how many are left, where it is stored, which version of the
+policy applies. Training can help with the first. For the second, it
+produces a model that is right until Tuesday and does not know which
+Tuesday.</p>
+<blockquote class="box box-principle">
+<p><strong>Principle.</strong> Volatile facts belong outside the
+weights. Put in the weights what stays true, and give the model what
+changes at the moment it answers.</p>
+<p><strong>Use it when</strong> you hear "fine-tune it on our
+documents". <strong>It misleads when</strong> a fact never changes and
+is needed in every answer; then the weights are a reasonable place for
+it.</p>
+</blockquote>
 <a id="start-with-the-questions-the-model-must-answer"></a>
 <h2>Start with the
 questions the model must answer</h2>
-<p>Build a held-out question set before choosing a training method.
-Include:</p>
-<ul>
-<li>Terminology: “What does a bin identify?”</li>
-<li>Document-grounded reasoning: “Using this paragraph, which field is
-missing?”</li>
-<li>Current facts: “How many P-101 units are available now?”</li>
-<li>Missing evidence: “What does P-101 cost?” when no price source
-exists</li>
-<li>Conflicting versions: two manuals with different effective
-dates</li>
-<li>Scope: a question about an unrelated catalog</li>
-</ul>
-<p>A model may improve terminology while still hallucinating current
-counts. A single average score would hide that distinction. Track
-grounded correctness, unsupported assertions and abstention quality
-separately.</p>
-<p><strong>Retrieval-augmented generation</strong>, or RAG, retrieves
-relevant documents and supplies them as context at inference time. It
-can expose provenance and refresh information without changing model
-weights. The original RAG work combines learned generation with a
-non-parametric retrieval memory. Your implementation still needs
-retrieval evaluation, access controls and checks that the answer
-actually follows the retrieved text. <a href="works-cited.html#source-l21">L21</a></p>
-<p>For exact inventory, prices, policy versions and permission-sensitive
-records, begin with retrieval or a database/tool lookup. For a
-consistent output format or specialist workflow, begin with SFT. For
-unfamiliar domain language throughout a substantial corpus, investigate
-continued pretraining. Combining these is often sensible: adapt how the
-model uses evidence while keeping evidence outside its weights.</p>
+<p>Write the test questions before you choose a method, and sort them by
+kind:</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Example</th>
+<th>Where the answer should come from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Terms and conventions</td>
+<td>"What does the letter in a bin code mean?"</td>
+<td>Weights, or one fixed page of instructions</td>
+</tr>
+<tr>
+<td>A changing fact</td>
+<td>"Which bin holds P-508 now?"</td>
+<td>A lookup, at the moment of asking</td>
+</tr>
+<tr>
+<td>Reasoning over a document</td>
+<td>"Which field is missing on this form?"</td>
+<td>The document in the prompt, a skill in the weights</td>
+</tr>
+<tr>
+<td>No evidence</td>
+<td>"What does P-508 cost?" with no price source</td>
+<td>Saying so</td>
+</tr>
+<tr>
+<td>Two versions</td>
+<td>Two manuals with different dates</td>
+<td>Both documents, dates included</td>
+</tr>
+<tr>
+<td>Outside the domain</td>
+<td>"What is the capital of Peru?"</td>
+<td>Whatever the model could do before</td>
+</tr>
+</tbody>
+</table></div>
+<p>Score them separately. A single average would let a gain on terms
+hide invented stock counts.</p>
+<p><strong>Retrieval-augmented generation</strong>, RAG, finds relevant
+documents and places them in the prompt when the question arrives. <a href="works-cited.html#source-l21">L21</a> You can update a document without training,
+and you can show which one was used. It brings its own work: <a href="retrieval.html#project-make-related-text-easy-to-retrieve">chapter 19</a> builds
+and tests the search, and access rules must apply before a passage
+reaches the prompt.</p>
 <a id="continued-pretraining-changes-the-text-distribution"></a>
 <h2>Continued
 pretraining changes the text distribution</h2>
-<p><strong>Continued pretraining</strong>, sometimes called
-domain-adaptive pretraining, starts from pretrained weights and
-continues the original language-modeling objective on new text. It does
-not require a question-answer pair for every paragraph. Research on
-domain/task-adaptive pretraining found benefits in the settings it
-studied; that does not guarantee improvement for every current decoder
-model or every corpus. <a href="works-cited.html#source-l22">L22</a></p>
-<p>The provided <code>cpt_train.jsonl</code> uses records like:</p>
-<pre class="json"><code>{
-  "source_id": "manual-train-01",
-  "text": "Fictional Northstar catalog. Part IDs begin with P-. Stock counts are live data and must be looked up."
-}</code></pre>
-<p>The code’s <code>--task cpt</code> option applies next-token loss to
-the text and an ending marker. It keeps documents separate to avoid
-hiding document-boundary questions inside a packing implementation. Use
-the proper base checkpoint for a real experiment, with its own verified
-revision, rather than casually treating an instruction checkpoint as
-interchangeable.</p>
-<p>For a concrete smoke test with the base checkpoint, resolve its
-immutable revision first and record it:</p>
-<pre class="bash"><code>BASE_REV="$(python -c 'from huggingface_hub import HfApi; print(HfApi().model_info("Qwen/Qwen3-0.6B-Base").sha)')"
-python train_small_lm.py \
-  --model Qwen/Qwen3-0.6B-Base --revision "$BASE_REV" \
-  --task cpt --mode full --steps 3 --lr 5e-6 \
-  --train data/cpt_train.jsonl --eval data/cpt_valid.jsonl \
-  --out runs/domain-full-smoke</code></pre>
-<p>The architecture is still a causal decoder, but all document tokens
-are targets rather than only assistant answers. The saved full
-checkpoint is loaded directly for continuation. Give it a fresh prefix,
-without a chat template:</p>
-<pre class="bash"><code>python generate_eval.py --run runs/domain-full-smoke \
-  --device cuda --raw --max-new-tokens 64 \
-  --prompt "Fictional Northstar manual. A bin identifies" \
-  --output fresh-domain-gpu.jsonl
-python generate_eval.py --run runs/domain-full-smoke \
-  --device cpu --raw --max-new-tokens 64 \
-  --prompt "Fictional Northstar manual. A bin identifies" \
-  --output fresh-domain-cpu.jsonl</code></pre>
-<p>For an untouched base continuation, omit <code>--run</code> and
-supply
-<code>--base-model Qwen/Qwen3-0.6B-Base --base-revision "$BASE_REV"</code>.
-CUDA uses BF16 inference and CPU FP32. The model, tokenizer, raw prefix
-and decode limit should otherwise match. A base continuation is not a
-reliable assistant response; converting it into an assistant requires
-appropriate instruction examples and a validated template.</p>
-<p>A staged domain project might be:</p>
+<p><strong>Continued pretraining</strong> takes pretrained weights and
+carries on with the original objective, predict the next token, on your
+own text. Every token is a target. Nobody has to write questions and
+answers. Studies of domain-adaptive pretraining found gains in the
+settings they tried; that is not a promise about your corpus. <a href="works-cited.html#source-l22">L22</a></p>
+<p>Start from a <strong>base model</strong>, one that has not yet been
+turned into an assistant. Plain prose is what it was trained on. Train
+an instruction model on raw prose and it can drift back toward
+continuing text instead of answering.</p>
+<p>A record is a document:</p>
+<pre class="json"><code>{"source_id": "page-0-0", "text": "Harbour Street warehouse guide. Every bin whose code starts with C is in the paint store. P-960 lives in bin E-09. ..."}</code></pre>
+<p>Documents stay whole and separate, and the split is by document, or
+better by author or year. Two neighboring paragraphs in different splits
+are a leak.</p>
+<a id="facts-in-the-weights-then-the-facts-change"></a>
+<h2>Facts in the
+weights, then the facts change</h2>
+<p>A fictional warehouse has 60 parts. Each part sits in a bin, and the
+bin's letter says which room it is in. The letter rule is a
+<strong>convention</strong>: it is printed on the walls. The bin of a
+part is a <strong>fact</strong>: people move things.</p>
+<p>The experiment trains <code>Qwen/Qwen3-0.6B-Base</code> on 400 short
+pages about the old warehouse. Then about half of the parts move. Each
+question is a sentence to finish, in wording the pages never use:</p>
+<ul>
+<li>the rule:
+<code>If a bin code begins with D, look for that bin in</code></li>
+<li>the fact:
+<code>The bin that currently stores part P-508 is bin</code></li>
+<li>the fact, with the current record in front:
+<code>Record for part P-508: bin D-22. The bin that currently stores part P-508 is bin</code></li>
+</ul>
+<p>One copy of the model is left alone. Three others are trained with a
+gentle, a medium and a strong learning rate, for the same number of
+updates. Predict before you read on: what does each copy know, and what
+will it say about a part that has moved when the new record is right in
+front of it?</p>
+<pre class="bash"><code>cd examples/llm
+python facts_in_weights.py --out runs/facts --seeds 1</code></pre>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">Knows the letter rule</th>
+<th style="text-align: right;">Recites the bin, before the move</th>
+<th style="text-align: right;">Reads the new record correctly, moved
+parts</th>
+<th style="text-align: right;">Perplexity on ordinary sentences</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Untouched</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr>
+<td>Gentle, <code>5e-6</code></td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">5%</td>
+<td style="text-align: right;">92%</td>
+<td style="text-align: right;">27</td>
+</tr>
+<tr>
+<td>Medium, <code>1e-5</code></td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">60%</td>
+<td style="text-align: right;">40%</td>
+<td style="text-align: right;">51</td>
+</tr>
+<tr>
+<td>Strong, <code>2e-5</code></td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">98%</td>
+<td style="text-align: right;">12%</td>
+<td style="text-align: right;">141</td>
+</tr>
+</tbody>
+</table></div>
+<p>Go down the columns.</p>
+<p><strong>The rule came first.</strong> Gentle training was enough. The
+rule is on almost every page, so it is repeated far more often than any
+single bin. That is typical of conventions, and it is why continued
+pretraining can teach them.</p>
+<p><strong>The facts came last, and at a price.</strong> To recite
+nearly all the bins, the model had to be trained so hard that ordinary
+English suffered. <strong>Perplexity</strong> is <code>e</code> to the
+power of the loss, and roughly the number of equally likely tokens the
+model hesitates between. Lower is better. On sentences about soup, rain
+and railways it went from 18 to 141.</p>
+<p><strong>Then the parts moved.</strong> From memory, the strong model
+gives the old bin for 100% of the moved parts. You probably expected
+that. The third column is the one to remember. Put the new record in the
+prompt, and the untouched model simply reads it. The strong model still
+names the <em>old</em> bin 40% of the time, and often a bin that belongs
+to neither version. Training the facts in did more than let them go
+stale. It spoiled the cure.</p>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: Learning a rule, learning facts, and the
+price.</strong> Gentle training taught the letter rule and almost no
+bins. Training hard enough to memorize the bins made the model ignore
+the record: it read the new bin correctly for 12% of the moved parts,
+against 100% for the untouched model.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bin right with the new record in the prompt; untouched model</td>
+<td>100%</td>
+<td>25 parts that changed room</td>
+</tr>
+<tr>
+<td>Bin right with the new record in the prompt; trained at 5e-6</td>
+<td>92%</td>
+<td>25 parts that changed room</td>
+</tr>
+<tr>
+<td>Bin right with the new record in the prompt; trained at 1e-5</td>
+<td>40%</td>
+<td>25 parts that changed room</td>
+</tr>
+<tr>
+<td>Bin right with the new record in the prompt; trained at 2e-5</td>
+<td>12%</td>
+<td>25 parts that changed room</td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 2026-12-24 · NVIDIA GeForce RTX 5090 Laptop GPU · 11.1 min · peak
+14,053 MiB of GPU memory allocated. Command:
+<code>python examples/llm/facts_in_weights.py --seeds 1 --out runs/facts-pilot2</code></p>
+<p><strong>What went wrong.</strong> Asking for the room of a part did
+not work with any model. The trained models answered with a bin code,
+even with the record in the prompt and the rule learned. Being able to
+state a rule and being able to state a fact does not mean the model
+combines them in one step.</p>
+<p><strong>Limits.</strong> One seed and one fictional warehouse. The
+differences are large, their exact sizes are not settled. Each letter
+rule appears about ten times as often in the pages as any one bin, so
+frequency is part of why it was learned first. Perplexity comes from ten
+ordinary sentences: enough to see damage, not to measure ability.
+Trained on warehouse pages only. Mixing in ordinary text would probably
+reduce the damage; it was not tried.</p>
+</blockquote>
+<p>This is a small model, trained on one kind of page, with one seed.
+Mixing in ordinary text would probably soften the damage. The order of
+events is what to take with you: conventions first, facts late, and
+reading a record is an ability you can lose.</p>
+<a id="a-staged-domain-project"></a>
+<h2>A staged domain project</h2>
 <ol type="1">
-<li>Clean and deduplicate licensed domain documents, preserving document
-and version metadata</li>
-<li>Hold out entire documents or organizations, not random adjacent
-chunks</li>
-<li>Measure domain and general-language baselines with the same
-tokenizer</li>
-<li>Run a short continued-pretraining experiment on the base model</li>
-<li>Add task-oriented SFT examples showing how to use the domain
-knowledge</li>
-<li>Compare against the original instruction model with retrieval</li>
+<li>Collect licensed documents. Remove duplicates. Keep version and date
+with each one.</li>
+<li>Hold out whole documents.</li>
+<li>Measure the untouched model, bare and with retrieval, on every kind
+of question. Often you can stop here.</li>
+<li>If terms and conventions are the gap, try a short
+continued-pretraining run on the base model. Count tokens before you
+choose a number of passes.</li>
+<li>Add supervised examples that show how to <em>use</em> a record, with
+<a href="adapters.html#teach-a-small-language-model-one-useful-behavior">chapter
+17</a>.</li>
+<li>Compare fairly: base + supervised examples against continued
+pretraining + the same supervised examples. Without that pair you cannot
+tell which phase helped.</li>
 </ol>
-<p>A useful experiment isolates effects. Compare base plus SFT against
-continued-pretraining plus the same SFT. Otherwise an improvement may
-come from the instruction data rather than the raw-text phase.</p>
-<p>Watch <strong>catastrophic forgetting</strong>: gains on your narrow
-distribution can accompany regressions in general instruction following
-or other previously useful behaviors. Keep a small, fixed retention test
-set. A replay mixture of general examples is an experiment you can try,
-not a guarantee. Tune the mixture and learning rate using both target
-and retention metrics.</p>
-<p>For a continued-pretraining run, an initial full-update rate such as
-<code>5e-6</code> on a sub-billion checkpoint is a cautious experiment,
-not a universal recommendation. A raw-text corpus with many tokens needs
-a token budget, held-out perplexity, checkpoints and a stop rule. Do not
-select an epoch count before estimating how many tokens an epoch
-contains.</p>
+<p>At every stage, re-measure something you did not train.
+<strong>Catastrophic forgetting</strong> is the usual name for losing an
+old ability while gaining a new one. Mixing ordinary text back into the
+training data is a common remedy to test, and its proportion is one more
+setting to choose on validation.</p>
 <a id="knowledge-editing-has-a-different-promise"></a>
 <h2>Knowledge editing has
 a different promise</h2>
-<p>Ordinary fine-tuning can change factual behavior, but it is not a
-database update operation. The model does not expose a reliable row
-called “P-101 stock.” A repeated answer can become easier to generate
-while related questions remain wrong, old behavior persists under
-paraphrase, or unrelated answers drift.</p>
-<p>Methods such as ROME and MEMIT study targeted changes to factual
-associations in particular model architectures and evaluation settings.
-Their existence demonstrates that factual behavior can sometimes be
-edited more selectively than with broad fine-tuning. It does not mean
-every fact has one isolated storage location or that edits are
-guaranteed to compose safely. <a href="works-cited.html#source-l23">L23</a> <a href="works-cited.html#source-l24">L24</a></p>
-<p>Evaluate a proposed edit along four axes: does the requested answer
-change, does it generalize across relevant paraphrases, do unrelated
-facts remain stable, and do consequences of the edited fact stay
-consistent? Then test repeated edits and reversals. A success on one
-memorized prompt is weak evidence.</p>
-<p>For this catalog, live stock belongs in an external store. Train the
-behavior “look it up and report the result.” Do not train tomorrow’s
-stock count into weights today. This choice also gives you a clearer
-audit trail and a straightforward way to correct errors.</p>
-<p><strong>Exercise.</strong> Put a changed stock count in the retrieved
-context while leaving training examples unchanged. Test whether the
-model follows the new evidence or repeats the old answer. Add a
-conflicting, older record with an explicit date and observe whether your
-evaluation catches version confusion.</p>
-</article><nav class="pager" aria-label="Adjacent chapters"><a href="adapters.html"><small>← Previous</small>17  Teach a small language model one useful behavior</a><a href="retrieval.html"><small>Next →</small>19  Project: make related text easy to retrieve</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#start-with-the-questions-the-model-must-answer">Start with the
+<p>Could you change just the one fact inside the weights? Methods such
+as ROME and MEMIT do targeted edits in the models they studied. <a href="works-cited.html#source-l23">L23</a> <a href="works-cited.html#source-l24">L24</a> They show that
+some associations can be changed more precisely than by retraining. They
+do not turn a network into a table with rows. Test any edit in four
+ways: does the answer change, does it change under a different wording,
+do other facts stay, and do the consequences follow? If P-508 moves to
+the attic, "which parts are in the attic?" has a new answer too.</p>
+<p>For stock, prices, policies and permissions, use the store that
+already holds them. You also get a record of who changed what.</p>
+<a id="exercises-domain-knowledge"></a>
+<h2>Try it</h2>
+<ol type="1">
+<li>Put the <em>old</em> record in the prompt of the trained model after
+the move. Then put both records in, each with a date. Predict which one
+it follows. Change <code>RECORD</code> in <code>facts.py</code> and
+look.</li>
+<li>Train the model that already learned the old warehouse on
+<code>documents(new, ...)</code> as well. Predict whether the old bins
+disappear, and check the ordinary-text loss.</li>
+<li>List ten facts from your own work. Mark each one "true in five
+years" or "may change this month". Which of them would you accept a
+wrong answer about?</li>
+<li>The rule is not about language. A model predicts delivery times from
+address features and was trained when one bridge was closed. Which
+knowledge is a convention here, which is a fact, and how would you feed
+the fact in?</li>
+</ol>
+<p><strong>Checkpoint.</strong> For any sentence you would like the
+model to "know", you can say whether it belongs in the weights, in the
+prompt or in a database, and what goes wrong if you choose
+otherwise.</p>
+</article><aside class="callout"><span class="eyebrow">Run receipt</span><h2>Learning a rule, learning facts, and the price</h2><p>Gentle training taught the letter rule and almost no bins. Training hard enough to memorize the bins made the model ignore the record: it read the new bin correctly for 12% of the moved parts, against 100% for the untouched model.</p><a href="../runs/facts-in-weights.html">See the curve and the full record →</a></aside><nav class="pager" aria-label="Adjacent chapters"><a href="adapters.html"><small>← Previous</small>17  Teach a small language model one useful behavior</a><a href="retrieval.html"><small>Next →</small>19  Project: make related text easy to retrieve</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#start-with-the-questions-the-model-must-answer">Start with the
 questions the model must answer</a><a href="#continued-pretraining-changes-the-text-distribution">Continued
-pretraining changes the text distribution</a><a href="#knowledge-editing-has-a-different-promise">Knowledge editing has
-a different promise</a></aside></div><footer class="footer"><div><strong>Training Your Own Models</strong><br>Vibe Authored by Dr.Puma · Second edition</div><div><a href="../chapters/glossary.html">Glossary</a><a href="../chapters/works-cited.html">References</a><a href="https://github.com/bc-ai-ecosystem/training-your-own-models">GitHub →</a></div></footer><script src="../assets/site.js" defer></script></body></html>
+pretraining changes the text distribution</a><a href="#facts-in-the-weights-then-the-facts-change">Facts in the
+weights, then the facts change</a><a href="#a-staged-domain-project">A staged domain project</a><a href="#knowledge-editing-has-a-different-promise">Knowledge editing has
+a different promise</a><a href="#exercises-domain-knowledge">Try it</a></aside></div><footer class="footer"><div><strong>Training Your Own Models</strong><br>Vibe Authored by Dr.Puma · Second edition</div><div><a href="../chapters/glossary.html">Glossary</a><a href="../chapters/works-cited.html">References</a><a href="https://github.com/bc-ai-ecosystem/training-your-own-models">GitHub →</a></div></footer><script src="../assets/site.js" defer></script></body></html>

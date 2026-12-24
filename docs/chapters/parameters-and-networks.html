@@ -1,224 +1,545 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>2  Parameters, tensors, networks and learning · Training Your Own Models</title><link rel="canonical" href="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/parameters-and-networks.html"><meta name="description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:type" content="website"><meta property="og:site_name" content="Training Your Own Models"><meta property="og:title" content="2  Parameters, tensors, networks and learning · Training Your Own Models"><meta property="og:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:url" content="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/parameters-and-networks.html"><meta property="og:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Training Your Own Models. On One 24 GB GPU. Vibe Authored by Dr.Puma."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="2  Parameters, tensors, networks and learning · Training Your Own Models"><meta name="twitter:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta name="twitter:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">→</span><span>Training Your<br>Own Models</span></a><nav aria-label="Main navigation"><a href="../chapters/start.html">Read</a><a href="../labs.html">Labs</a><a href="../runs.html">Runs</a><a href="../search.html">Search</a><a href="../downloads.html">Downloads</a></nav></header><div class="reader"><aside class="sidebar"><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html" aria-current="page"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Project: predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></aside><main class="prose" id="main"><details class="mobile-toc"><summary>Browse the book</summary><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html" aria-current="page"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Project: predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></details><div class="chapter-meta"><span class="eyebrow">How learning works · Chapter 2 / 33</span><span>9 min read</span></div><article class="manuscript"><a id="numbers-tensors-parameters-and-learning"></a>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>2  Parameters, tensors, networks and learning · Training Your Own Models</title><link rel="canonical" href="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/parameters-and-networks.html"><meta name="description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:type" content="website"><meta property="og:site_name" content="Training Your Own Models"><meta property="og:title" content="2  Parameters, tensors, networks and learning · Training Your Own Models"><meta property="og:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:url" content="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/parameters-and-networks.html"><meta property="og:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Training Your Own Models. On One 24 GB GPU. Vibe Authored by Dr.Puma."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="2  Parameters, tensors, networks and learning · Training Your Own Models"><meta name="twitter:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta name="twitter:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">→</span><span>Training Your<br>Own Models</span></a><nav aria-label="Main navigation"><a href="../chapters/start.html">Read</a><a href="../labs.html">Labs</a><a href="../runs.html">Runs</a><a href="../search.html">Search</a><a href="../downloads.html">Downloads</a></nav></header><div class="reader"><aside class="sidebar"><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html" aria-current="page"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></aside><main class="prose" id="main"><details class="mobile-toc"><summary>Browse the book</summary><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html" aria-current="page"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></details><div class="chapter-meta"><span class="eyebrow">How learning works · Chapter 2 / 33</span><span>16 min read</span></div><article class="manuscript"><a id="numbers-tensors-parameters-and-learning"></a>
 <h1>2 Parameters,
 tensors, networks and learning</h1>
+<p>The first model learned a straight line and then could not learn a
+chessboard. You want to know what to change, and "make it bigger" is not
+an answer: a bigger version of the same straight line is still a
+straight line.</p>
+<p>This chapter takes the learning loop apart. You will compute a
+gradient by hand, check it without calculus, and build the smallest
+network that solves the problem the first model failed.</p>
+<blockquote class="box box-principle">
+<p><strong>Principle.</strong> A network is a chain of simple steps with
+adjustable numbers in them. The chain rule passes the blame for the
+error backwards through the chain, so every number learns which way to
+move.</p>
+<p><strong>Use it when</strong> you want to know why a model is or is
+not learning. Follow the blame and see where it stops. <strong>It
+misleads when</strong> you read a gradient as advice about the world. It
+only says how to lower this loss on these examples.</p>
+</blockquote>
 <a id="a-model-is-a-computation-with-adjustable-values"></a>
 <h2>A model is a
 computation with adjustable values</h2>
-<p>Suppose you want to estimate the time needed to pack an order from
-the number of items. A simple model might be predicted minutes = weight
-times item count plus bias. The weight tells the model how much time
-another item adds. The bias accounts for setup work that happens even
-for a small order. These are parameters: values learned from
-examples.</p>
-<p>If weight is 0.7 and bias is 2, an order with ten items receives a
-prediction of nine minutes. The input is ten; the output is nine. The
-architecture is the form of the computation, multiplication followed by
-addition. Training changes 0.7 and 2. It does not automatically change
-the formula into a different architecture.</p>
-<p>A hyperparameter is a choice that controls the experiment rather than
-a value directly fitted by the ordinary training update. The learning
-rate, number of layers, batch size, and maximum sequence length are
-hyperparameters. A trained parameter can influence many outputs; a
-hyperparameter can influence the way all trained parameters develop.</p>
-<p>The distinction is practical. If you change the architecture, an old
-checkpoint may no longer have the right shapes. If you change the
-learning rate, the checkpoint can often still be loaded, but the future
-optimization trajectory changes. If you change preprocessing, even
-identical weights may receive different inputs and produce different
-behavior.</p>
+<p>You want to estimate how long an order takes to pack from the number
+of items. A simple model:</p>
+<pre class="text"><code>minutes = weight * items + bias</code></pre>
+<p>The weight is the time each extra item adds. The bias is the setup
+work that even a tiny order needs. With weight 0.7 and bias 2, ten items
+are predicted to take 9 minutes.</p>
+<p>Weight and bias are <strong>parameters</strong>: training changes
+them. The form of the computation, multiply then add, is the
+<strong>architecture</strong>: training does not change it. Choices you
+make about the experiment, such as the learning rate or the number of
+layers, are <strong>hyperparameters</strong>.</p>
+<p>The distinction is practical. Change the architecture and an old set
+of saved parameters may no longer fit. Change how the inputs are
+prepared and the same parameters still load, and give different answers
+without an error.</p>
 <a id="features-are-the-information-you-make-available"></a>
 <h2>Features are
 the information you make available</h2>
-<p>The item count is a feature, a numeric representation of something
-about the input. Other possible features are fragile-item count, total
-weight, or whether gift wrapping is required. A model cannot reliably
-infer a factor that neither the input nor correlated information
-reveals. If packing time depends heavily on employee experience and that
-information is absent, some uncertainty is unavoidable.</p>
-<p>A feature is not automatically legitimate merely because it improves
-a score. Suppose your dataset includes actual dispatch time when you are
-trying to predict dispatch delay before packing begins. That field would
-not exist at prediction time. Training on it creates a misleading
-shortcut. A useful feature must be available at the time and place where
-the system will operate.</p>
-<p>Text and images begin as familiar human objects, but a training
-program needs numeric arrays. A text tokenizer converts bytes or pieces
-of text into integer identifiers. An image decoder converts an image
-file into pixel values. An audio decoder produces sampled amplitudes. A
-categorical feature can become an integer index or a set of indicator
-values. Representation is the bridge between the real input and the
-model's computation.</p>
+<p>The item count is a <strong>feature</strong>: a number that describes
+something about the input. If packing time depends mostly on who is
+packing, and that is not in the input, no amount of training will find
+it.</p>
+<p>A feature also has to exist at the moment you predict. The time the
+parcel left the building would predict packing delay very well. It is
+also not known until the packing is finished. <a href="task-design.html#task-design">Chapter 3</a> turns this into a habit.</p>
+<p>Text, images and sound have to become numbers too. Text becomes a
+list of integer IDs, one per piece of text. An image becomes a grid of
+pixel values. Sound becomes a long row of amplitudes.</p>
+<a id="move-from-feature-columns-to-neural-representations"></a>
+<a id="scalars-vectors-matrices-and-tensors"></a>
+<h2>Tensors and shapes</h2>
+<p>One number is a <strong>scalar</strong>. A row of numbers is a
+<strong>vector</strong>. A table is a <strong>matrix</strong>. A
+<strong>tensor</strong> is the general word for all of them and for
+grids with more dimensions. Its <strong>shape</strong> says how many
+entries it has along each dimension.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Shape</th>
+<th>Read as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>32 orders, 4 features each</td>
+<td><code>[32, 4]</code></td>
+<td>batch, features</td>
+</tr>
+<tr>
+<td>32 single answers</td>
+<td><code>[32, 1]</code></td>
+<td>batch, outputs</td>
+</tr>
+<tr>
+<td>8 color images, 224 by 224 pixels</td>
+<td><code>[8, 3, 224, 224]</code></td>
+<td>batch, channels, height, width</td>
+</tr>
+<tr>
+<td>4 texts of 256 token IDs</td>
+<td><code>[4, 256]</code></td>
+<td>batch, position</td>
+</tr>
+<tr>
+<td>The same texts, 128 numbers per token</td>
+<td><code>[4, 256, 128]</code></td>
+<td>batch, position, features</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first dimension is nearly always the <strong>batch</strong>: the
+examples handled together.</p>
+<p>A tensor also has a <strong>dtype</strong>, the kind of number it
+holds, and a <strong>device</strong>, the memory it lives in. IDs and
+class numbers are integers. Weights and features are floating-point
+numbers. Moving a model to the GPU does not move the data you feed
+it.</p>
+<p>Shape errors that crash are the kind ones. The dangerous case is a
+tensor with the right shape and the wrong meaning, such as an image
+whose height and width were swapped. When you meet a new model, print
+the shapes at each stage and say aloud what each dimension means.</p>
 <a id="a-loss-turns-a-desired-output-into-a-training-signal"></a>
 <h2>A loss
 turns a desired output into a training signal</h2>
-<p>For a numeric prediction, squared error is a simple loss: subtract
-the correct answer from the prediction and square the difference. A
-prediction of nine when the target is eleven has squared error four. The
-sign is removed, and larger errors receive disproportionately more
-penalty. Averaging over examples produces mean squared error, or
-MSE.</p>
-<p>For classification, the model commonly produces one score per class.
-These raw scores are called logits. Softmax converts logits into
-positive values that sum to one. Those values can be interpreted as the
-model's distribution over classes, although they are not automatically
-well calibrated probabilities. Cross-entropy loss rewards the model for
-assigning probability to the correct class.</p>
-<p>If the target class receives probability 0.8, the negative natural
-logarithm is about 0.223. If it receives probability 0.1, the loss is
-about 2.303. The second prediction is penalized more. When you see a
-language-model training loss, you are often seeing an average version of
-this calculation over many next-token predictions.</p>
-<p>A target must match the task. If your actual goal is to extract an
-invoice date exactly, a fluent paragraph about invoices is not a
-substitute. If your goal is to rank relevant passages, predicting the
-exact wording of an answer may be an indirect and inefficient objective.
-You choose the output representation and loss together.</p>
+<p>For a number, the simplest loss is <strong>squared error</strong>:
+subtract the right answer from the prediction and square it. Predict 9
+when the answer is 11 and the loss is 4. Averaged over the examples it
+is called <strong>mean squared error</strong>. Squaring makes one large
+mistake cost more than several small ones.</p>
+<p>For a choice between classes, the model produces one raw score per
+class. These scores are called <strong>logits</strong>.
+<strong>Softmax</strong> turns them into positive numbers that add up to
+1. <strong>Cross-entropy</strong> is then the negative natural logarithm
+of the number given to the correct class. Give it 0.8 and the loss is
+0.223. Give it 0.1 and the loss is 2.303. The binary cross-entropy in <a href="first-model.html#train-your-first-model-before-learning-the-whole-field">chapter
+1</a> is the two-class version.</p>
+<p>The loss is where you tell the model what you want. It will take you
+literally.</p>
 <a id="the-gradient-tells-you-how-a-small-change-affects-loss"></a>
 <h2>The
-gradient tells you how a small change affects loss</h2>
-<p>Return to predicted minutes = weight times item count plus bias.
-Suppose the model predicts too little for a ten-item order. Changing the
-weight upward would increase the prediction and, for a sufficiently
-small change, reduce that example's squared error. The gradient records
-the local rate at which the loss changes as a parameter changes.</p>
-<p>Gradient descent updates a parameter by subtracting learning rate
-times gradient. The learning rate controls the step size. It is not a
-percentage accuracy target and not the amount of data the model learns
-per step. A large step can jump past a useful region and make loss
-unstable. A very small step can make progress unnecessarily slow.</p>
-<p>Backpropagation computes gradients through a chain of operations.
-Automatic differentiation libraries record the operations needed to
-calculate those derivatives. You do not need to hand-differentiate an
-entire transformer. You do need to know that the loss must be connected
-to the parameters you intend to train, and that the gradient must remain
-intact until the update. Detaching a tensor or entering an
-inference-only context at the wrong place can break learning. PyTorch's
-autograd reference describes this computation-graph mechanism. <a href="works-cited.html#source-f01">F01</a></p>
-<p>A gradient is a local signal from the selected objective and
-examples. It is not a judgment about truth, usefulness, or ethics. If
-your targets are contradictory, the optimizer will seek a compromise. If
-they reward an undesirable shortcut, the optimizer may learn that
-shortcut efficiently.</p>
-<p><img alt="The learning loop with inputs predictions targets and a parameter update" loading="lazy" src="../assets/learning-loop.png"/></p>
-<p>Figure 2 Training compares predictions with targets and updates
-parameters. Inference uses the fitted model without the loss and update
-path.</p>
-<a id="what-one-training-step-actually-means"></a>
-<h2>What one training step
-actually means</h2>
-<p>A basic training step has five stages. First, obtain a batch of
-examples and transform them into tensors. Second, run the model forward
-to produce predictions. Third, compare those predictions to targets with
-the loss. Fourth, run backward to calculate gradients. Fifth, let the
-optimizer update trainable parameters, then clear gradients before
-starting a new independent update.</p>
-<p>The forward pass creates intermediate values called activations.
-Backward may need those activations. This is why training uses memory
-beyond the weights. The optimizer may also maintain history, such as
-running estimates of gradient direction and magnitude. Inference
-ordinarily does not need these training-specific states.</p>
-<p>An optimizer is the update rule. Stochastic gradient descent is a
-simple example. Adam and AdamW adapt updates using running statistics.
-AdamW applies a decoupled weight-decay term rather than mixing that term
-into its momentum estimates. The optimizer's defaults are library
-decisions, not universal best settings. <a href="works-cited.html#source-f02">F02</a></p>
-<a id="learning-does-not-mean-storing-a-clean-database"></a>
-<h2>Learning does
-not mean storing a clean database</h2>
-<p>Parameters encode statistical regularities distributed across many
-values. They are not ordinary document records with reliable insert,
-update, and delete operations. Some examples can be memorized,
-particularly when repeated or distinctive. Yet a model may also distort
-facts, combine them, or fail to retrieve them on demand. Training on a
-document does not guarantee accurate recall of every statement.</p>
-<p>This matters when choosing between training and retrieval. Training
-can teach a response pattern or a recurring domain skill. Retrieval can
-provide a particular current passage at answer time. They can work
-together. Treating weights as a replacement for an auditable knowledge
-store often creates unnecessary maintenance and evaluation problems.</p>
-<a id="exercises-2"></a>
-<h2>Exercises</h2>
-<p>For the packing-time example, calculate the prediction for five items
-when weight is 0.7 and bias is 2. The answer is 5.5 minutes. Now change
-only the bias to 3; every order's prediction increases by one minute.
-Change only the weight to 0.8; a five-item order increases by half a
-minute and a ten-item order by one minute.</p>
-<p>A batch contains 16 sequences of 128 token IDs. Write its shape. Then
-imagine each token is represented by 64 numbers and write the new shape.
-Explain why the token IDs should be integers while the representations
-may be floating point.</p>
-<p>Describe one task where an essential piece of information is missing
-from the proposed input. Explain why a bigger model does not reliably
-solve that information problem.</p>
-<a id="move-from-feature-columns-to-neural-representations"></a>
-<h2>Move from
-feature columns to neural representations</h2>
-<p>The sensor project used a short feature vector. Images and token
-sequences need larger structured representations. Before running the
-next image project, learn the two pieces that change: tensor shapes and
-learned layers.</p>
-<a id="scalars-vectors-matrices-and-tensors"></a>
-<h2>Scalars vectors matrices
-and tensors</h2>
-<p>A scalar is one number. A vector is an ordered list of numbers. A
-matrix is a rectangular table of numbers. Tensor is the broader term
-used for arrays with any number of dimensions. In a training program, a
-tensor also has a numeric type and a device.</p>
-<p>Shape tells you how its values are arranged. A batch of 32 records,
-each with 10 features, has shape [32, 10]. A batch of 8 RGB images
-resized to 224 by 224 pixels commonly has shape [8, 3, 224, 224] in
-PyTorch: batch, channel, height, width. A batch of 4 token sequences,
-each of length 256, has shape [4, 256]. After a language model converts
-token IDs to 128-dimensional vectors, the representation has shape [4,
-256, 128].</p>
-<p>The order of dimensions matters. A tensor can have the right number
-of values and the wrong meaning. Passing images arranged as [batch,
-height, width, channel] into code expecting [batch, channel, height,
-width] may fail loudly or produce nonsensical behavior. Record shapes
-near the boundary of each stage: load, preprocess, batch, forward, loss,
-and decode.</p>
-<p>A tensor's dtype is its numeric format. Token IDs are integers.
-Weights and activations are usually floating-point values. A Boolean
-mask indicates which positions are valid or allowed. A device indicates
-where the tensor lives, such as CPU or cuda:0. A model and its inputs
-generally need compatible devices. Moving a model to a GPU does not
-automatically move every separately created input tensor there.</p>
+gradient tells you how a small change affects the loss</h2>
+<p>Turn one parameter up by a tiny amount and the loss changes by a tiny
+amount. The ratio of the two is the <strong>slope</strong> of the loss
+for that parameter. The slopes for all the parameters together are the
+<strong>gradient</strong>.</p>
+<p>If the slope is 24, turning the parameter up makes things worse,
+quickly. So turn it down. <strong>Gradient descent</strong> does this
+for every parameter at once:</p>
+<pre class="text"><code>new value = old value - learning rate * slope</code></pre>
+<p>The slope is only true where you are standing. Take too long a step
+and you land somewhere it never described. You will see that happen in a
+moment.</p>
+<a id="some-models-can-be-solved-instead-of-trained"></a>
+<h3>Some models can be
+solved instead of trained</h3>
+<p>Gradient descent is one way to find good parameters. It is not what
+learning means.</p>
+<p>Three orders with 1, 2 and 3 items took 3, 3 and 6 minutes to pack.
+For a straight line and squared error there is a formula, called
+<strong>least squares</strong>. The averages are 2 items and 4 minutes.
+The slope is</p>
+<pre class="text"><code>((-1)(-1) + (0)(-1) + (1)(2)) / ((-1)² + 0² + 1²) = 3 / 2 = 1.5</code></pre>
+<p>and the intercept is 4 - 1.5 × 2 = 1. That is the best possible line.
+No learning rate, no steps, no wondering whether it has finished. Now
+compare:</p>
+<pre class="bash"><code>python examples/foundations/closed_form.py</code></pre>
+<p>Gradient descent creeps toward the same two numbers: 1.60 and 0.78
+after ten steps, 1.51 and 0.98 after a hundred, 1.5 and 1 after a
+thousand.</p>
+<p>When a formula exists and the data fit in memory, use it. Descent
+earns its place when there is no formula, which is the case as soon as a
+nonlinear step sits between two layers of adjustable numbers.</p>
 <a id="a-neural-layer-is-a-learned-transformation"></a>
-<h2>A neural layer is a
-learned transformation</h2>
-<p>A linear layer maps an input vector x to an output vector y using a
-matrix W and an optional bias b. Written compactly, y = Wx + b. If the
-input has 10 features and the output has 20 features, the layer has 200
-weights plus 20 biases. It learns combinations of the input
-features.</p>
-<p>Stacking linear layers without anything nonlinear between them is
-still equivalent to one linear transformation. A nonlinear activation,
-such as ReLU or GELU, allows a network to express more complicated
-relationships. ReLU keeps positive values and replaces negative values
-with zero. GELU makes a smoother change. You need not memorize their
-formulas to understand the role: they prevent a deep network from
-collapsing into a single linear map.</p>
-<p>Depth is the number of successive transformations. Width is the size
-of intermediate representations. More depth or width often increases
-capacity, the variety of functions the network can express. Capacity is
-not a guarantee of useful learning. A larger network can memorize bad
-labels, amplify dataset shortcuts, or remain poorly trained because the
-available data and compute are insufficient.</p>
-<p>A residual connection adds an earlier representation to the output of
-a transformation. It lets a block learn a modification rather than
-requiring it to reconstruct everything from scratch. Normalization
-layers rescale intermediate representations using a particular rule.
-Their details differ, but their practical role includes keeping
-numerical behavior manageable. When adapting a known architecture,
-preserve these details unless architecture research is your explicit
-project.</p>
-</article><aside class="callout"><span class="eyebrow">Browser lab</span><h2>Watch a parameter learn</h2><p>Take gradient steps. Change the learning rate. See the loss respond.</p><a href="../labs.html#gradient">Open the lab →</a></aside><nav class="pager" aria-label="Adjacent chapters"><a href="first-model.html"><small>← Previous</small>1  Train your first model before learning the whole field</a><a href="task-design.html"><small>Next →</small>3  Turn a wish into a prediction task</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#a-model-is-a-computation-with-adjustable-values">A model is a
+<h2>A layer, and why it needs a
+bend</h2>
+<p>A <strong>linear layer</strong> takes a vector in and gives a vector
+out. Each output is its own weighted sum of all the inputs plus its own
+bias. With 10 inputs and 20 outputs, that is 10 × 20 weights and 20
+biases: 220 parameters. In shapes, <code>[32, 10]</code> goes in and
+<code>[32, 20]</code> comes out.</p>
+<p>Now stack two layers. First <code>h = 2x + 1</code>, then
+<code>y = 3h - 4</code>. Substitute and you get <code>y = 6x - 1</code>.
+Two layers have become one. This happens with any number of linear
+layers of any size: the stack is always equal to a single linear layer.
+It can only draw a straight boundary, whatever it cost you.</p>
+<p>The cure is to put a bend between them. The most common one is
+<strong>ReLU</strong>: keep positive numbers, replace negative numbers
+with 0. Such a step is called a <strong>nonlinearity</strong> or
+<strong>activation function</strong>. It has no parameters.</p>
+<p>With a bend, four numbers in the middle are enough for the
+chessboard, and you can choose the weights yourself:</p>
+<pre class="text"><code>h1 = relu(x1 - x2)     h2 = relu(x2 - x1)
+h3 = relu(x1 + x2)     h4 = relu(-x1 - x2)
+score = h1 + h2 - h3 - h4</code></pre>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">x1</th>
+<th style="text-align: right;">x2</th>
+<th style="text-align: right;">h1</th>
+<th style="text-align: right;">h2</th>
+<th style="text-align: right;">h3</th>
+<th style="text-align: right;">h4</th>
+<th style="text-align: right;">Score</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">-0.4</td>
+<td style="text-align: right;">1.2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.8</td>
+<td>1, signs differ</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">0.4</td>
+<td style="text-align: right;">0.4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1.2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">-0.8</td>
+<td>0, signs match</td>
+</tr>
+<tr>
+<td style="text-align: right;">-0.5</td>
+<td style="text-align: right;">-0.1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.6</td>
+<td style="text-align: right;">-0.2</td>
+<td>0, signs match</td>
+</tr>
+</tbody>
+</table></div>
+<p>Try any other pair. The score is positive exactly when the signs
+differ. The numbers in the middle are called <strong>hidden
+units</strong>, because they are neither the input nor the answer.</p>
+<p>So a small network <em>can</em> express the rule. Whether training
+<em>finds</em> those weights is another question, and it needs a
+gradient that reaches back through the bend.</p>
+<a id="one-backward-pass-by-hand"></a>
+<h2>One backward pass, by hand</h2>
+<p>Take the smallest network with a bend, one number wide:</p>
+<pre class="text"><code>a = w1 * x      h = relu(a)      y = w2 * h      loss = (y - target)²</code></pre>
+<p>Set <code>w1 = 0.5</code>, <code>w2 = 3</code>, <code>x = 2</code>,
+and <code>target = 1</code>.</p>
+<p><strong>Forward.</strong> <code>a = 1</code>, <code>h = 1</code>,
+<code>y = 3</code>, <code>loss = 4</code>. The prediction is too
+high.</p>
+<p><strong>Backward.</strong> Start at the loss and walk back. At each
+step ask one question: if this number went up a little, how much would
+the next one move?</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Local slope</th>
+<th style="text-align: right;">Slope of the loss so far</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Loss, if <code>y</code> moves</td>
+<td>2 × (3 - 1) = 4</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td><code>y</code>, if <code>w2</code> moves</td>
+<td><code>h</code> = 1</td>
+<td style="text-align: right;">4 × 1 = <strong>4</strong> for
+<code>w2</code></td>
+</tr>
+<tr>
+<td><code>y</code>, if <code>h</code> moves</td>
+<td><code>w2</code> = 3</td>
+<td style="text-align: right;">4 × 3 = 12</td>
+</tr>
+<tr>
+<td><code>h</code>, if <code>a</code> moves</td>
+<td>1, because <code>a</code> is positive</td>
+<td style="text-align: right;">12 × 1 = 12</td>
+</tr>
+<tr>
+<td><code>a</code>, if <code>w1</code> moves</td>
+<td><code>x</code> = 2</td>
+<td style="text-align: right;">12 × 2 = <strong>24</strong> for
+<code>w1</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Multiplying the local slopes along the path is the <strong>chain
+rule</strong>. Doing it from the loss backwards, and reusing the running
+product, is <strong>backpropagation</strong>. There is nothing else in
+it. A network with a billion parameters does this same walk with bigger
+tables.</p>
+<p><strong>Check it without calculus.</strong> Move <code>w1</code> a
+hair each way and look at the loss. At 0.501 it is 4.024036. At 0.499 it
+is 3.976036. The difference divided by 0.002 is 24. This is a
+<strong>finite-difference check</strong>. It is far too slow to train
+with, and it is the best way to find out whether a gradient you wrote
+yourself is right.</p>
+<p><strong>Update.</strong> With a learning rate of 0.01,
+<code>w1</code> becomes 0.5 - 0.24 = 0.26 and <code>w2</code> becomes 3
+- 0.04 = 2.96. The new prediction is 1.54 and the loss falls from 4 to
+0.29.</p>
+<p>Let the computer agree with you:</p>
+<pre class="bash"><code>python examples/foundations/backward_by_hand.py</code></pre>
+<p>If PyTorch is installed the script also asks
+<strong>autograd</strong>, the part of PyTorch that records each
+operation on the way forward and does this walk for you. <a href="works-cited.html#source-f01">F01</a></p>
+<p>Now run it with ten times the learning rate:</p>
+<pre class="bash"><code>python examples/foundations/backward_by_hand.py --learning-rate 0.1</code></pre>
+<p><code>w1</code> jumps from 0.5 to -1.9. Now <code>a</code> is
+negative, <code>h</code> is 0, the prediction is 0, and the loss is 1.
+That is lower than 4, so it looks like progress. But work out the next
+backward pass: the slope through ReLU is 0 when <code>a</code> is
+negative, so everything multiplied after it is 0, and <code>w2</code>
+has slope 0 because <code>h</code> is 0. For this example the network
+will never move again. This is called a <strong>dead unit</strong>, and
+one long step was enough to make it.</p>
+<a id="what-one-training-step-actually-means"></a>
+<h2>What one training step means</h2>
+<p>Every training loop in this book is these five lines with more around
+them:</p>
+<pre class="python"><code>prediction = model(x)          # forward: keeps the middle values for later
+loss = loss_fn(prediction, y)  # one number
+optimizer.zero_grad()          # forget the previous slopes
+loss.backward()                # the walk back: one slope per parameter
+optimizer.step()               # move every parameter a little</code></pre>
+<p><img alt="Inputs flow to predictions, are compared with targets, and an update flows back to the parameters" loading="lazy" src="../assets/learning-loop.png"/></p>
+<p>Training goes round the loop. Using the finished model, called
+<strong>inference</strong>, is the forward pass alone.</p>
+<p>The middle values, such as <code>a</code> and <code>h</code>, are
+called <strong>activations</strong>. The walk back needs them, so they
+are stored until it is done. That is one reason training takes several
+times the memory of inference. <a href="memory-and-compute.html#the-real-memory-and-compute-budget">Chapter 15</a> counts it. <a href="training-loop.html#read-and-control-the-training-loop">Chapter 7</a> is about
+controlling the loop.</p>
+<a id="a-small-network-solves-xor"></a>
+<h2>A small network solves XOR</h2>
+<p>Same 200 training examples as before, same loss, same plain gradient
+descent. The only changes are the network and PyTorch doing the backward
+pass.</p>
+<pre class="bash"><code>python examples/foundations/xor_network.py --out runs/xor</code></pre>
+<p>The script trains nine models from 20 random starts each. Before you
+look, guess three things: whether eight hidden units without a bend beat
+the straight line, how many hidden units are enough, and what happens if
+every weight starts at the same value.</p>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: Nine models on the XOR labels.</strong> The
+straight line stays at 0.360. With x1*x2 as a third input it reaches
+0.990 from every start. Networks need a bend and a random start, and
+more units succeed more often: 8, 16 and 19 of 20 starts with 4, 8 and
+16 units.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Straight line, 3 parameters: median accuracy</td>
+<td>0.360</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Straight line given x1*x2 as a third input: median accuracy</td>
+<td>0.990</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Straight line given x1*x2 as a third input: starts reaching 95%</td>
+<td>20 of 20</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>8 hidden units, no nonlinearity: median accuracy</td>
+<td>0.360</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>8 hidden units, every weight starts at 0: median accuracy</td>
+<td>0.470</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>8 hidden units, every weight starts at 0.5: median accuracy</td>
+<td>0.640</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>2 hidden units, random start: median accuracy</td>
+<td>0.650</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>2 hidden units, random start: starts reaching 95%</td>
+<td>0 of 20</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>4 hidden units, random start: median accuracy</td>
+<td>0.810</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>4 hidden units, random start: starts reaching 95%</td>
+<td>8 of 20</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>8 hidden units, random start: median accuracy</td>
+<td>0.970</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>8 hidden units, random start: starts reaching 95%</td>
+<td>16 of 20</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>16 hidden units, random start: median accuracy</td>
+<td>0.970</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>16 hidden units, random start: starts reaching 95%</td>
+<td>19 of 20</td>
+<td>validation</td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 2026-12-24 · x86_64 · 4.0 min. Command:
+<code>python examples/foundations/xor_network.py --out runs/xor</code></p>
+<p><strong>What went wrong.</strong> Four hidden units can solve this
+exactly with weights chosen by hand. Training found such weights from
+only 8 of 20 starts, and from none with two units. That a network can
+express an answer does not mean training will find it.</p>
+<p><strong>Limits.</strong> Synthetic data made by a rule we wrote. It
+says nothing about performance on a real problem. 20 random starts, one
+training sample, one learning rate for every model. Another learning
+rate or optimizer would change how many starts succeed.</p>
+</blockquote>
+<p><img alt="Three square panels. The straight line cuts across the chessboard, while the line with the product and the network both mark the two correct quarters" loading="lazy" src="../assets/figures/xor-boundaries.svg"/></p>
+<p>The first random start of three of the nine models, drawn over the
+validation examples.</p>
+<p>Start at the top of the receipt. Eight hidden units without a bend
+score exactly what the straight line scores, 0.360. They are the same
+model wearing a larger coat.</p>
+<p>Next, the two networks whose weights all start equal. Starting at 0,
+no blame gets through: every hidden unit outputs 0 and every output
+weight is 0, so every slope except the last bias is 0. The network
+learns to give one answer to everybody. Starting at 0.5, there are
+slopes, but they are the same for all eight units. They move together
+for ever and behave like one unit. Random starting values are there to
+break this tie, and that is why every library uses them. Learning cannot
+tell the units apart unless you do.</p>
+<p>The random starts bring a surprise. You saw above that four units
+<em>can</em> solve this exactly. Training found a solution from only 8
+of 20 starts. With eight units it was 16 of 20, with sixteen 19 of 20.
+The extra units are not needed to express the answer. They are extra
+tickets in a draw: more units start in useful places, and fewer runs
+depend on a unit that died or points the wrong way.</p>
+<p>Two things follow. A network larger than strictly necessary is often
+easier to train. And a single run that failed, or worked, tells you
+about one start.</p>
+<a id="a-good-representation-can-make-a-hard-problem-easy"></a>
+<h2>A good
+representation can make a hard problem easy</h2>
+<p>Look at the second line of the receipt again. Same straight-line
+model as in <a href="first-model.html#train-your-first-model-before-learning-the-whole-field">chapter
+1</a>, one extra input: <code>x1 * x2</code>. That product is negative
+exactly when the signs differ, so a single weight on it is enough. Four
+parameters do at least as well as the best networks, from every start.
+The loss for this model is a single bowl, so there is no lucky or
+unlucky start to worry about.</p>
+<p>There are two ways to get a good representation. You can build it,
+when you know something about the problem, as we did with the product.
+Or a network can learn it: the hidden units are new features, and the
+last layer is a straight line drawn through them. Much of the rest of
+this book uses a third way, which is to borrow the representation from a
+model somebody else trained. <a href="image-classifier.html#project-classify-your-own-small-image-collection">Chapter 10</a>
+and <a href="retrieval.html#project-make-related-text-easy-to-retrieve">chapter 19</a>
+both do that.</p>
+<p>Before you add layers, ask whether you can describe the input
+better.</p>
+<a id="when-networks-get-deep"></a>
+<h2>When networks get deep</h2>
+<p><strong>Width</strong> is the number of units in a layer.
+<strong>Depth</strong> is the number of layers in a row. More of either
+lets a network express more, including the noise and the mistakes in
+your labels.</p>
+<p>Depth has a cost you can now work out. The slope that reaches the
+first layer is a product with one factor per layer. Twenty factors of
+0.5 make about one millionth. Twenty factors of 2 make about a million.
+Two standard parts keep that under control:</p>
+<ul>
+<li>A <strong>residual connection</strong> adds a block's input to its
+output: <code>y = x + block(x)</code>. The local slope is then 1 plus
+the block's own, so the blame has a direct path home even when the block
+contributes little</li>
+<li>A <strong>normalization layer</strong> rescales the values inside
+the network to a steady size, so that no layer is handed numbers a
+thousand times larger than it was built for</li>
+</ul>
+<p>Our two-layer networks need neither. You will meet both in <a href="sequence-models.html#how-a-language-model-becomes-a-prediction-machine">chapter
+12</a>, where a stack of transformer blocks would be hard to train
+without them. The paper that introduced residual connections shows plain
+networks getting worse as layers were added, even on their own training
+data. <a href="works-cited.html#source-g02">G02</a></p>
+<a id="learning-does-not-mean-storing-a-clean-database"></a>
+<h2>What the parameters do not
+hold</h2>
+<p>A trained network does not store its examples as records you can look
+up, correct or delete. What it learned is spread over all of its
+parameters. It may reproduce a sentence it saw many times and get
+another one wrong that it saw once. If your application needs a
+particular current fact, fetch the fact. <a href="domain-knowledge.html#teach-domain-conventions-without-turning-weights-into-a-database">Chapter
+18</a> and <a href="retrieval.html#project-make-related-text-easy-to-retrieve">chapter
+19</a> are about that choice.</p>
+<a id="exercises-2"></a>
+<h2>Try it</h2>
+<ol type="1">
+<li>Work the backward pass by hand for <code>x = -2</code>, all else
+unchanged. Predict both slopes before running
+<code>backward_by_hand.py --x -2</code>. What would this network need
+from the other examples in the batch in order to learn?</li>
+<li>Add a bias to the first step, <code>a = w1 * x + b1</code>, with
+<code>b1 = 0</code>. What is the slope of the loss for <code>b1</code>?
+You can read it off the table without new arithmetic.</li>
+<li>A batch holds 16 texts of 128 token IDs. Write its shape. Each ID is
+then replaced by a vector of 64 numbers. Write the new shape, and say
+which of the two tensors holds integers.</li>
+<li>A different kind of data: a phone records its height above the
+ground 50 times a second. You want to detect falls. Give one input
+feature, computed from the raw heights, that would make the job nearly
+linear, and say what a network fed only single raw heights could never
+learn.</li>
+</ol>
+<a id="parameters-and-networks-checkpoint"></a>
+<h2>Checkpoint</h2>
+<p>You can work a backward pass through two steps and check it by
+nudging a weight. You can say why a stack of linear layers is one linear
+layer, and name two ways to make a chessboard easy.</p>
+</article><section class="lab lab-inline" id="lab-gradient"><p class="eyebrow">Browser lab</p><h2>Watch a parameter learn</h2><p>One number, one loss. Take gradient steps and see a good, a bouncing and a diverging learning rate.</p><div class="lab-mount" data-lab="gradient"><noscript>This lab needs JavaScript. The chapter explains the same idea in text.</noscript></div></section><section class="lab lab-inline" id="lab-xor"><p class="eyebrow">Browser lab</p><h2>Bend the line</h2><p>Train a straight line and a small network on the same four quarters. One of them cannot do it.</p><div class="lab-mount" data-lab="xor"><noscript>This lab needs JavaScript. The chapter explains the same idea in text.</noscript></div></section><aside class="callout"><span class="eyebrow">Run receipt</span><h2>Nine models on the XOR labels</h2><p>The straight line stays at 0.360. With x1*x2 as a third input it reaches 0.990 from every start. Networks need a bend and a random start, and more units succeed more often: 8, 16 and 19 of 20 starts with 4, 8 and 16 units.</p><a href="../runs/xor-network.html">See the curve and the full record →</a></aside><nav class="pager" aria-label="Adjacent chapters"><a href="first-model.html"><small>← Previous</small>1  Train your first model before learning the whole field</a><a href="task-design.html"><small>Next →</small>3  Turn a wish into a prediction task</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#a-model-is-a-computation-with-adjustable-values">A model is a
 computation with adjustable values</a><a href="#features-are-the-information-you-make-available">Features are
-the information you make available</a><a href="#a-loss-turns-a-desired-output-into-a-training-signal">A loss
+the information you make available</a><a href="#scalars-vectors-matrices-and-tensors">Tensors and shapes</a><a href="#a-loss-turns-a-desired-output-into-a-training-signal">A loss
 turns a desired output into a training signal</a><a href="#the-gradient-tells-you-how-a-small-change-affects-loss">The
-gradient tells you how a small change affects loss</a><a href="#what-one-training-step-actually-means">What one training step
-actually means</a><a href="#learning-does-not-mean-storing-a-clean-database">Learning does
-not mean storing a clean database</a><a href="#exercises-2">Exercises</a><a href="#move-from-feature-columns-to-neural-representations">Move from
-feature columns to neural representations</a><a href="#scalars-vectors-matrices-and-tensors">Scalars vectors matrices
-and tensors</a><a href="#a-neural-layer-is-a-learned-transformation">A neural layer is a
-learned transformation</a></aside></div><footer class="footer"><div><strong>Training Your Own Models</strong><br>Vibe Authored by Dr.Puma · Second edition</div><div><a href="../chapters/glossary.html">Glossary</a><a href="../chapters/works-cited.html">References</a><a href="https://github.com/bc-ai-ecosystem/training-your-own-models">GitHub →</a></div></footer><script src="../assets/site.js" defer></script></body></html>
+gradient tells you how a small change affects the loss</a><a href="#a-neural-layer-is-a-learned-transformation">A layer, and why it needs a
+bend</a><a href="#one-backward-pass-by-hand">One backward pass, by hand</a><a href="#what-one-training-step-actually-means">What one training step means</a><a href="#a-small-network-solves-xor">A small network solves XOR</a><a href="#a-good-representation-can-make-a-hard-problem-easy">A good
+representation can make a hard problem easy</a><a href="#when-networks-get-deep">When networks get deep</a><a href="#learning-does-not-mean-storing-a-clean-database">What the parameters do not
+hold</a><a href="#exercises-2">Try it</a><a href="#parameters-and-networks-checkpoint">Checkpoint</a></aside></div><footer class="footer"><div><strong>Training Your Own Models</strong><br>Vibe Authored by Dr.Puma · Second edition</div><div><a href="../chapters/glossary.html">Glossary</a><a href="../chapters/works-cited.html">References</a><a href="https://github.com/bc-ai-ecosystem/training-your-own-models">GitHub →</a></div></footer><script src="../assets/site.js" defer></script><script src="../assets/lab-math.js" defer></script><script src="../assets/labs.js" defer></script></body></html>

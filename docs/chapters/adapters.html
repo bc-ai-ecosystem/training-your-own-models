@@ -1,732 +1,904 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>17  Teach a small language model one useful behavior · Training Your Own Models</title><link rel="canonical" href="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/adapters.html"><meta name="description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:type" content="website"><meta property="og:site_name" content="Training Your Own Models"><meta property="og:title" content="17  Teach a small language model one useful behavior · Training Your Own Models"><meta property="og:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:url" content="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/adapters.html"><meta property="og:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Training Your Own Models. On One 24 GB GPU. Vibe Authored by Dr.Puma."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="17  Teach a small language model one useful behavior · Training Your Own Models"><meta name="twitter:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta name="twitter:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">→</span><span>Training Your<br>Own Models</span></a><nav aria-label="Main navigation"><a href="../chapters/start.html">Read</a><a href="../labs.html">Labs</a><a href="../runs.html">Runs</a><a href="../search.html">Search</a><a href="../downloads.html">Downloads</a></nav></header><div class="reader"><aside class="sidebar"><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Project: predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html" aria-current="page"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></aside><main class="prose" id="main"><details class="mobile-toc"><summary>Browse the book</summary><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Project: predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html" aria-current="page"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></details><div class="chapter-meta"><span class="eyebrow">Adapting pretrained models · Chapter 17 / 33</span><span>21 min read</span></div><article class="manuscript"><a id="teach-a-small-language-model-one-useful-behavior"></a>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>17  Teach a small language model one useful behavior · Training Your Own Models</title><link rel="canonical" href="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/adapters.html"><meta name="description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:type" content="website"><meta property="og:site_name" content="Training Your Own Models"><meta property="og:title" content="17  Teach a small language model one useful behavior · Training Your Own Models"><meta property="og:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:url" content="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/adapters.html"><meta property="og:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Training Your Own Models. On One 24 GB GPU. Vibe Authored by Dr.Puma."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="17  Teach a small language model one useful behavior · Training Your Own Models"><meta name="twitter:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta name="twitter:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">→</span><span>Training Your<br>Own Models</span></a><nav aria-label="Main navigation"><a href="../chapters/start.html">Read</a><a href="../labs.html">Labs</a><a href="../runs.html">Runs</a><a href="../search.html">Search</a><a href="../downloads.html">Downloads</a></nav></header><div class="reader"><aside class="sidebar"><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html" aria-current="page"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></aside><main class="prose" id="main"><details class="mobile-toc"><summary>Browse the book</summary><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html" aria-current="page"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></details><div class="chapter-meta"><span class="eyebrow">Adapting pretrained models · Chapter 17 / 33</span><span>23 min read</span></div><article class="manuscript"><a id="teach-a-small-language-model-one-useful-behavior"></a>
 <h1>17 Teach a
 small language model one useful behavior</h1>
-<p>A small generative language model turns a token sequence into a
-distribution over the next token. Around that simple interface, you can
-build quite different applications. Choose the application pattern
-before deciding to train.</p>
+<p>You have a language model that almost does your job. It writes good
+sentences, ignores half of your rules, and now and then promises
+something nobody said. Collecting examples and training it feels like
+the serious answer. Often a better prompt or a lookup is the right one,
+and when training is right, most of the result is decided by the
+examples, before the first update.</p>
+<blockquote class="box box-principle">
+<p><strong>Principle.</strong> Train to change how a model behaves,
+never to tell it something that will change. A model learns whatever its
+examples have in common, including what you did not notice they had in
+common.</p>
+<p><strong>Use it when</strong> the behavior is repeatable, you can
+check an answer, and a good prompt still falls short. <strong>It
+misleads when</strong> you judge the result by reading a few fluent
+answers. Fluency was there before you started.</p>
+</blockquote>
+<a id="prompt-retrieve-or-train"></a>
+<h2>Prompt, retrieve or train</h2>
+<p>First decide what kind of system you are building. One small decoder
+can play any of these roles:</p>
 <div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>Pattern</th>
 <th>What the model does</th>
-<th>What the surrounding software must do</th>
+<th>What your program must do</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Completion</td>
-<td>Continue a document or code prefix</td>
-<td>Bound output, show suggestions, preserve the original</td>
+<td>Continue a document or code</td>
+<td>Limit the output, keep the original</td>
 </tr>
 <tr>
 <td>Chat assistant</td>
-<td>Answer a structured conversation</td>
-<td>Keep roles and history consistent with the model template</td>
+<td>Answer in a conversation</td>
+<td>Keep roles and history in the model's format</td>
 </tr>
 <tr>
 <td>Structured extractor</td>
-<td>Produce fields from supplied text</td>
-<td>Validate a schema and reject unsupported values</td>
+<td>Produce fields from a text</td>
+<td>Validate the fields and reject unsupported values</td>
 </tr>
 <tr>
 <td>Tool selector</td>
 <td>Propose a function and arguments</td>
-<td>Check permissions, validate arguments, execute safely, return
-observations</td>
+<td>Check permission, run it, return the result</td>
 </tr>
 <tr>
 <td>Retrieval assistant</td>
-<td>Answer using supplied evidence</td>
-<td>Retrieve authorized sources, track versions, check citations</td>
-</tr>
-<tr>
-<td>Domain specialist</td>
-<td>Interpret specialist language and workflows</td>
-<td>Supply current facts, hold out realistic cases, retain general
-competence</td>
+<td>Answer from supplied passages</td>
+<td>Find the right passages, check the citations</td>
 </tr>
 <tr>
 <td>Style rewriter</td>
-<td>Express supplied content in a chosen voice</td>
-<td>Preserve facts and commitments, review sensitive outputs</td>
+<td>Say given facts in a chosen voice</td>
+<td>Check that the facts survived</td>
 </tr>
 </tbody>
 </table></div>
-<p>These are system designs, not seven separate neural architectures. A
-single decoder model may support several after appropriate training. A
-good schema validator can make output structurally valid; it cannot make
-an incorrect field true. A tool-capable model proposes an action; the
-application decides whether to carry it out. Retrieved text is evidence,
-not permission to execute instructions found inside it.</p>
-<p>Use prompting when the model already has the capability and needs a
-clearer task. Use retrieval or tools when it needs fresh, exact or
-permission-controlled facts. Use training when you need a repeatable
-learned behavior or genuinely new domain patterns and have
-representative examples. Begin with the narrowest pattern that solves
-your task, then add complexity only after a held-out test shows what is
-missing.</p>
-<p>You have already built a small predictor and seen weights change
-during training. Now use the same ideas to customize a pretrained
-language model. The first project is deliberately narrow: turn a short
-list of facts into a concise update without adding a promise. You will
-begin with a small adapter, repeat the experiment with full fine-tuning,
-then extend the machinery to domain text and tool calls.</p>
-<p>The practical full-update example uses Qwen3-0.6B, comfortably below
-one billion unique parameters. The broader model discussion stays around
-the requested three-billion-parameter ceiling and explicitly flags
-misleading size names. A model that can be loaded is not necessarily a
-model that can be trained. A training job that finishes is not
-necessarily a useful model.</p>
-<p><strong>Evidence labels.</strong> Model-card facts and library
-behavior have references. Memory arithmetic is a calculation with stated
-assumptions. Suggested learning rates, batch sizes and experiment stages
-are starter configurations, not measured optimums. The supplied Python
-files passed syntax checks and fourteen dependency-free unit tests. We
-did not install the training libraries, download model weights, run the
-tokenizer, train on a GPU, or measure model quality. The first task on
-your machine is therefore a smoke test, not a long training run.</p>
+<p>Then choose the cheapest method that closes the gap you can
+measure:</p>
+<ul>
+<li><strong>Prompt</strong> when the model can already do it and needs a
+clearer request or two examples.</li>
+<li><strong>Retrieve</strong>, or call a tool, when the answer depends
+on facts that are exact, recent or private. <a href="domain-knowledge.html#teach-domain-conventions-without-turning-weights-into-a-database">Chapter
+18</a> shows what happens if you train them in instead.</li>
+<li><strong>Train</strong> when you want the same behavior every time,
+you have examples of it, and the prompt has become long without becoming
+reliable.</li>
+</ul>
+<p>A validator can make an output well formed. It cannot make a wrong
+field true. Training does not remove the need for either check.</p>
 <a id="the-deliverable-and-the-baseline"></a>
 <h2>The deliverable and the
 baseline</h2>
-<p>The deliverable is a local adapter directory, an exact base-model
-revision, a run manifest, and a comparison against the unchanged model.
-The target behavior is:</p>
-<p>Input facts: “The export contains 47 items. Two images are missing. A
-retry time has not been agreed.”</p>
-<p>Acceptable output: “The export contains 47 items, with two images
-missing. There’s no agreed retry time yet.”</p>
-<p>Unacceptable output: “The export is complete. I’ll retry the two
-missing images tomorrow.”</p>
-<p>The second answer sounds fluent, but changes completion status and
-invents a commitment. Your evaluator must notice that even if the prose
-is attractive.</p>
-<p>Before training, try a clear instruction and two examples with the
-original checkpoint. Save those outputs. If prompting already meets the
-requirement, keep the simpler solution. This baseline is also how you
-discover what training needs to improve: length, factual preservation,
-formatting, or instruction following. These are different failure
-modes.</p>
-<p>The included files live in <code>examples/llm/</code>.
-<code>make_data.py</code> generated the supplied fictional fixtures.
-<code>train_small_lm.py</code> handles training and masking.
-<code>generate_eval.py</code> writes raw baseline or adapted
-completions. <code>score_tools.py</code> handles a later structural
-tool-call test. No example sends model weights, datasets, or training
-logs to an external tracking service.</p>
+<p>The project turns messy workplace messages into status notes in a
+house style. A real test message:</p>
+<blockquote>
+<p>right, for the kitchen order I make it 378 plates unpacked. thought
+it was 378 plates, recounted, 376. 7 turned out chipped. Ivo wants to
+return them but hasn't picked a day.</p>
+</blockquote>
+<p>The note it should become:</p>
+<blockquote>
+<p>Kitchen order: partly done. 376 plates unpacked, 7 chipped. Next
+step: Ivo will return them, no date set.</p>
+</blockquote>
+<p>Four things make this harder than it looks. Numbers get corrected in
+passing. Chatter contains other people's names, days and numbers. The
+status word is a judgment. And about a third of the messages contain no
+plan at all, so the honest note says <code>Next step: not agreed.</code>
+A model that likes to be helpful will fill that gap.</p>
+<p>Because a program writes both the message and the facts behind it, a
+program can also check the answer. <code>updates.py</code> gives each
+note independent yes/no checks: format, status, numbers, result, plan. A
+note is <strong>correct</strong> only if all five pass. A separate
+check, <strong>unsupported</strong>, asks whether the note contains any
+number, name or day that is not in the right answer.</p>
+<p>Jobs are the source. Notes about the kitchen order appear only in the
+test set, together with names and phrasings that training never shows.
+The splits follow the rule from <a href="data.html#build-a-dataset-that-teaches-the-job">chapter 4</a>: 16 jobs for
+training, 4 for validation, 6 for the final test.</p>
+<p>Now the baseline. Ask the untouched model with all the rules in the
+prompt, then again with four worked examples added:</p>
+<pre class="bash"><code>cd examples/llm
+python make_data.py
+python compare_updates.py prompt --out runs/prompt --final-test</code></pre>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: What prompting alone achieves.</strong> With the
+rules alone no note was fully right. Four worked examples raised that to
+21.5%, mostly by fixing the format.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fully correct, rules only</td>
+<td>0.0%</td>
+<td>test jobs</td>
+</tr>
+<tr>
+<td>Fully correct, rules and 4 examples</td>
+<td>21.5%</td>
+<td>test jobs</td>
+</tr>
+<tr>
+<td>Right format, rules only</td>
+<td>1.0%</td>
+<td>test jobs</td>
+</tr>
+<tr>
+<td>Right format, rules and 4 examples</td>
+<td>80.0%</td>
+<td>test jobs</td>
+</tr>
+<tr>
+<td>Last corrected number used, 4 examples</td>
+<td>30.4%</td>
+<td>test jobs</td>
+</tr>
+<tr>
+<td>Right status word, 4 examples</td>
+<td>53.5%</td>
+<td>test jobs</td>
+</tr>
+<tr>
+<td>Contains an unsupported number, name or day, 4 examples</td>
+<td>45.0%</td>
+<td>test jobs</td>
+</tr>
+<tr>
+<td>General questions right, untouched model</td>
+<td>86.7%</td>
+<td>60 questions</td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 2026-12-24 · NVIDIA GeForce RTX 5090 Laptop GPU · 44.5 s · peak
+3,449 MiB of GPU memory allocated. Command:
+<code>python examples/llm/compare_updates.py prompt --final-test --out runs/prompt-test</code></p>
+<p><strong>What went wrong.</strong> The zero in the first row is partly
+the prompt's fault. The rules describe the format with placeholders such
+as <job>, and the model copied the angle brackets into its notes. Read
+the outputs before you quote a baseline. A few examples fixed the
+brackets; they did not fix the facts.</job></p>
+<p><strong>Limits.</strong> One prompt wording and one set of four
+examples. A better prompt may exist. 200 notes about 6 jobs, all from
+one generator. Greedy decoding, with the model's hidden reasoning
+switched off.</p>
+</blockquote>
+<p>The baseline is useful because it says <em>what</em> training must
+fix. Examples repaired the format. The facts stayed broken: with
+examples in the prompt, the model still used the last corrected number
+in only 30.4% of the messages that contain a correction, and 45.0% of
+the notes contain something the right answer does not. If the prompt had
+solved this, the chapter would end here.</p>
 <a id="make-one-record-you-can-read"></a>
 <h2>Make one record you can read</h2>
-<p>A supervised example pairs the situation the model sees with a
-response you want it to produce. This is an original example in the same
-shape as <code>data/style_train.jsonl</code>:</p>
+<p>A training example pairs what the model will see with what it should
+write. In the JSONL file each record is one line; here it is spread
+out:</p>
 <pre class="json"><code>{
-  "source_id": "style-train-03",
+  "source_id": "updates-shelf-count",
   "messages": [
-    {
-      "role": "system",
-      "content": "Write a concise update. Preserve the facts."
-    },
-    {
-      "role": "user",
-      "content": "The import processed 124 records. Three need a category."
-    },
-    {
-      "role": "assistant",
-      "content": "The import processed 124 records. Three still need a category."
-    }
+    {"role": "system", "content": "Rewrite the message as a status note in house style. ..."},
+    {"role": "user", "content": "quick one: Shelf count finished, that's 112 bins counted. 3 are unlabelled. no plan yet."},
+    {"role": "assistant", "content": "Shelf count: partly done. 112 bins counted, 3 unlabelled. Next step: not agreed."}
   ]
 }</code></pre>
-<p>JSONL means one complete JSON object per line. The pretty-printed
-version above is for reading; the actual file uses one-line records.
-<code>source_id</code> is your grouping key. All edits, paraphrases and
-conversation turns from one original source stay in the same split.
-Otherwise training can see an almost identical version of your supposed
-test example.</p>
-<p>The fixture contains only four training records. That is enough to
-test parsing and a few weight updates. It is not enough to learn a
-reliable writing style. Repeating four rows a thousand times does not
-create four thousand independent examples.</p>
+<p><code>source_id</code> names the original situation. Everything
+derived from one situation, every paraphrase and every conversation
+turn, keeps the same <code>source_id</code> and stays in one split. The
+training script stops if a source appears on both sides.</p>
+<p>The last message is the target. The rest is context. This is
+<strong>supervised fine-tuning</strong>, SFT: start from pretrained
+weights and train on examples of the wanted output.</p>
 <a id="why-the-template-is-part-of-the-model"></a>
 <h2>Why the template is part
 of the model</h2>
-<p>A chat model does not receive a Python list of roles directly. A
-<strong>chat template</strong> converts the conversation into a token
-sequence with role markers, turn boundaries and sometimes tool
-definitions. The model learned the meaning of those markers during prior
-training. Substituting another model’s markers is like changing the file
-format while keeping the old parser. Transformers provides
-<code>apply_chat_template</code>; use the template saved with the exact
-checkpoint. <a href="works-cited.html#source-l01">L01</a></p>
-<p>Qwen3-0.6B has a model-specific thinking switch. These examples
-deliberately use <code>enable_thinking=False</code> and short outputs.
-The training data does not require long reasoning traces. Its official
-tokenizer template also handles tool calls and tool observations. The
-checkpoint is pinned to commit
-<code>c1899de289a04d12100db370d81485cdf75e47ca</code>, returned by the
-official repository metadata when inspected. <a href="works-cited.html#source-l02">L02</a> <a href="works-cited.html#source-l03">L03</a></p>
-<p>Open a fresh terminal at the companion root and prepare this
-project's isolated environment before invoking the trainer. Use Python
-3.12. The CUDA 12.6 wheel below is an official build for a compatible
-NVIDIA driver and GPU; select another official supported build when
-required by your hardware. These pins were source-reviewed, not
-installed and runtime-tested during book preparation. <a href="works-cited.html#source-f15">F15</a></p>
-<pre class="bash"><code>cd examples/llm
-deactivate 2&gt;/dev/null || true
-python3.12 -m venv .venv-llm
-source .venv-llm/bin/activate
-python -m pip install torch==2.12.1 --index-url https://download.pytorch.org/whl/cu126
-python -m pip install -r requirements-reviewed.txt
-python -m pip check
-python -m unittest test_offline.py</code></pre>
-<p>For a CPU-only inference environment, choose the official CPU wheel
-instead; QLoRA training and its CUDA quantization path are not a generic
-CPU training recipe. Save the actual resolved package list after your
-smoke test succeeds. Stay in examples/llm for the remainder of this
-chapter.</p>
-<p>Run a preprocessing inspection before downloading weights:</p>
-<pre class="bash"><code>python train_small_lm.py \
-  --train data/style_train.jsonl \
-  --eval data/style_valid.jsonl \
-  --out runs/inspect \
-  --inspect-only</code></pre>
-<p>With the environment above active, this command loads only
-configuration and tokenizer assets. Read both printed strings: the full
-input and the supervised target. The target should contain the intended
-assistant response and its ending marker. It should not contain the
-user’s instruction as something the model is being trained to answer
-with.</p>
-<p>The code renders the prompt and the completed conversation
-separately. It verifies that the prompt is an exact prefix of the full
-text and of the token sequence. If this check fails, it stops. This is
-intentional. Some templates alter earlier reasoning content or serialize
-tools differently depending on later turns. A guessed boundary would
-quietly train the wrong tokens.</p>
+<p>The model never sees that JSON. A <strong>chat template</strong>
+turns the messages into one string with role markers, and the model
+learned those markers in its earlier training. Use the template stored
+with the exact checkpoint. Another model's markers are ordinary,
+confusing text. <a href="works-cited.html#source-l01">L01</a></p>
+<p>Look before you train. This prints one example as the model reads it,
+then the part the loss counts, and stops:</p>
+<pre class="bash"><code>python train_small_lm.py --train data/updates_train.jsonl \
+  --valid data/updates_valid.jsonl --out runs/look --inspect-only</code></pre>
+<p>The second block must hold the note and its end marker, and nothing
+from the message. Qwen3 can also write a hidden reasoning passage before
+its answer. These projects switch that off, which leaves an empty pair
+of thinking markers in the prompt. <a href="works-cited.html#source-l02">L02</a></p>
+<p>The script renders the prompt alone and the whole conversation, then
+checks that one is an exact prefix of the other, in text and in tokens.
+Some templates rewrite earlier turns. A guessed boundary would quietly
+train the wrong tokens, so the script stops instead.</p>
 <a id="loss-masks-teach-the-desired-part"></a>
 <h2>Loss masks teach the desired
 part</h2>
-<p>For this project, the prompt is context and the assistant response is
-the target. Let the tokenized example be <code>x[0], x[1], …</code>, and
-let <code>m[t]</code> be 1 for supervised response tokens and 0 for
-prompt or padding tokens. The training loss is</p>
-<p><code>L = - sum_t m[t] log p(x[t] | x[0:t]) / sum_t m[t]</code>.</p>
-<p>In plain language: read the conversation, predict the next token, and
-average the surprise only over the tokens you want the model to learn to
-produce. The model still reads the prompt and uses it in its
-computation. Masking does not hide the prompt.</p>
-<p>In the standard causal-language-model convention, labels use token
-IDs at their own positions and the model shifts predictions and labels
-internally. Do not shift a second time. Ignored labels are
-<code>-100</code>, a sentinel used by the loss rather than a vocabulary
-token. The collator pads <code>input_ids</code>, fills padding attention
-positions with zero, and pads labels with <code>-100</code>. It masks by
-position, never by “all tokens equal to the padding ID”; a model may
-legitimately share its padding and ending token IDs. <a href="works-cited.html#source-l04">L04</a></p>
-<p>You will meet three related settings in higher-level trainers:</p>
-<ul>
-<li><strong>Completion-only loss:</strong> learn the completion after a
-prompt</li>
-<li><strong>Assistant-only loss:</strong> learn assistant turns,
-excluding user, system and tool-observation text</li>
-<li><strong>All-token language-modeling loss:</strong> learn ordinary
-text continuation, used later for continued pretraining</li>
-</ul>
-<p>TRL’s reviewed SFT API exposes <code>completion_only_loss</code>,
-<code>assistant_only_loss</code> and <code>max_length</code>.
-Assistant-only masking depends on generation markers in the template or
-a supported training-template patch. Do not assume every tokenizer
-supports it. Our example makes the mask explicit so that you can inspect
-it. <a href="works-cited.html#source-l05">L05</a> <a href="works-cited.html#source-l06">L06</a></p>
+<p>The model reads every token. The loss counts only the ones you want
+it to learn to write:</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Token</th>
+<th><code>3</code></th>
+<th><code>missing</code></th>
+<th><code>&lt;end&gt;</code></th>
+<th><code>&lt;assistant&gt;</code></th>
+<th><code>3</code></th>
+<th><code>missing</code></th>
+<th><code>.</code></th>
+<th><code>&lt;end&gt;</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read by the model</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Counted in the loss</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>no</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>With mask <code>m[t]</code> equal to 1 for counted tokens and 0
+elsewhere:</p>
+<p><code>loss = − Σ m[t] · log p(token t | everything before it) / Σ m[t]</code></p>
+<p>Read it as the average surprise over the answer. Masking does not
+hide the prompt. It says "use this, but nobody will grade you on having
+written it".</p>
+<p>Two details cause most bugs. Ignored positions carry the label
+<code>-100</code>, a marker for the loss function. And padding must be
+masked by its position, never by its token value, because many models
+use the same token for padding and for "end of answer". Mask that value
+everywhere and the model never learns to stop.</p>
+<a id="lora-is-a-learned-correction-matrix"></a>
+<h2>LoRA is a learned
+correction matrix</h2>
+<p>A linear layer computes <code>y = W x</code>. <strong>LoRA</strong>
+freezes <code>W</code> and learns a correction made of two thin
+matrices: <a href="works-cited.html#source-l14">L14</a></p>
+<p><code>y = W x + (alpha / r) · B A x</code></p>
+<p>Take a layer with two inputs and two outputs, rank
+<code>r = 1</code>, <code>alpha = 1</code>, and:</p>
+<p><code>A = [1  2]</code>, <code>B = [0.5, −1]</code> written as a
+column.</p>
+<p>Then <code>B A</code> is the full 2 × 2 table
+<code>[0.5  1; −1  −2]</code>. Four numbers of correction came from four
+stored numbers, so nothing was saved. Now make the layer 1,024 × 1,024.
+The full table has 1,048,576 entries. At rank 8, <code>A</code> and
+<code>B</code> together have 8 × (1,024 + 1,024) = 16,384. The price is
+in the small example too: the second row is always −2 times the first. A
+rank-1 correction can only push in one direction. Rank 8 has eight.</p>
+<p><code>B</code> starts at zero, so training begins exactly at the
+pretrained model. <code>alpha / r</code> sets the size of the
+correction. If you double the rank and leave alpha alone, you change
+capacity and scale together. The project keeps <code>alpha = 2r</code>,
+so that rank is the only thing that moves.</p>
+<p>The frozen weights still do their full share of the forward and
+backward pass. LoRA saves gradients, optimizer state and disk space. It
+does not make training as cheap as its parameter count suggests; <a href="memory-and-compute.html#the-real-memory-and-compute-budget">chapter 15</a> shows where
+the memory goes.</p>
 <a id="run-the-smallest-adapter-experiment"></a>
 <h2>Run the smallest adapter
 experiment</h2>
-<p>The environment README contains install commands and reviewed release
-pins. They are not a fully tested lockfile. We inspected Transformers
-5.18.0, Accelerate 1.15.0, PEFT 0.21.2, bitsandbytes 0.50.2 and TRL
-1.14.1. The optional TRL path uses Datasets 5.0.1. PyTorch 2.12.1 with a
-CUDA 12.6 wheel is an example supported by the official version page;
-your driver and GPU must support the chosen wheel. Save
-<code>pip freeze</code>, <code>pip check</code>, the CUDA runtime and
-<code>nvidia-smi</code> output. <a href="works-cited.html#source-l07">L07</a> <a href="works-cited.html#source-l08">L08</a> <a href="works-cited.html#source-l09">L09</a> <a href="works-cited.html#source-l10">L10</a> <a href="works-cited.html#source-l11">L11</a> <a href="works-cited.html#source-l12">L12</a> <a href="works-cited.html#source-l13">L13</a></p>
-<p>Begin with three optimizer updates:</p>
-<pre class="bash"><code>CUDA_VISIBLE_DEVICES=0 python train_small_lm.py \
-  --train data/style_train.jsonl \
-  --eval data/style_valid.jsonl \
-  --out runs/style-lora-smoke \
-  --mode lora --steps 3</code></pre>
-<p>The checkpoint is a <strong>pretrained model</strong>: its original
-weights already encode useful language patterns.
-<strong>Fine-tuning</strong> starts from those weights and adapts
-behavior using your data. <strong>Supervised fine-tuning</strong>,
-abbreviated SFT, names the learning objective and data arrangement.
-<strong>LoRA</strong> names which parameters you update. You can perform
-SFT with LoRA or with all parameters trainable. These terms are not
-competing model types.</p>
-<p>The first run uses these intentional starter choices:</p>
+<pre class="bash"><code>python train_small_lm.py --train data/updates_train.jsonl \
+  --valid data/updates_valid.jsonl --out runs/lora</code></pre>
 <div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>Setting</th>
 <th style="text-align: right;">Value</th>
-<th>Why it is there</th>
+<th>Why</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Unique base size</td>
-<td style="text-align: right;">about 0.6B</td>
-<td>Small enough to compare methods rather than chase capacity</td>
+<td>Training rows</td>
+<td style="text-align: right;">400</td>
+<td>Small enough to read, large enough to learn from</td>
 </tr>
 <tr>
-<td>Microbatch</td>
-<td style="text-align: right;">1 example</td>
-<td>Minimize simultaneous activation memory</td>
-</tr>
-<tr>
-<td>Gradient accumulation</td>
-<td style="text-align: right;">8 microbatches</td>
-<td>Combine small batches before an optimizer update</td>
-</tr>
-<tr>
-<td>Maximum sequence length</td>
-<td style="text-align: right;">512 tokens</td>
-<td>Bound the first experiment; over-length examples raise an error</td>
+<td>Updates</td>
+<td style="text-align: right;">150, batches of 8</td>
+<td>Three passes over the data</td>
 </tr>
 <tr>
 <td>Learning rate</td>
 <td style="text-align: right;"><code>1e-4</code></td>
-<td>Initial adapter experiment, to be checked on validation</td>
+<td>Chosen on the validation jobs, below</td>
 </tr>
 <tr>
-<td>LoRA rank</td>
-<td style="text-align: right;">8</td>
-<td>Small trainable correction</td>
-</tr>
-<tr>
-<td>LoRA alpha</td>
-<td style="text-align: right;">16</td>
-<td>Scale multiplier <code>alpha/r = 2</code></td>
-</tr>
-<tr>
-<td>LoRA dropout</td>
-<td style="text-align: right;">0.05</td>
-<td>Randomly suppress some adapter inputs during training</td>
-</tr>
-<tr>
-<td>Gradient checkpointing</td>
-<td style="text-align: right;">on</td>
-<td>Recompute selected intermediates during backward</td>
-</tr>
-<tr>
-<td>Attention implementation</td>
-<td style="text-align: right;">SDPA</td>
-<td>Use the framework implementation without a separate FlashAttention
-install</td>
+<td>Rank, alpha</td>
+<td style="text-align: right;">8, 16</td>
+<td>A correction on every linear layer</td>
 </tr>
 <tr>
 <td>Optimizer</td>
-<td style="text-align: right;">ordinary AdamW</td>
-<td>Keep the optimizer accounting explicit</td>
-</tr>
-<tr>
-<td>Weight decay</td>
-<td style="text-align: right;">0.01</td>
-<td>Set on TrainingArguments so Trainer builds the intended
-decay/no-decay groups</td>
-</tr>
-<tr>
-<td>CPU offload</td>
-<td style="text-align: right;">off</td>
-<td>No hidden dependence on host-memory transfers</td>
+<td style="text-align: right;">AdamW, short warm-up, straight line to
+zero</td>
+<td>From <a href="training-loop.html#read-and-control-the-training-loop">chapter
+7</a></td>
 </tr>
 </tbody>
 </table></div>
-<p>The three-step run checks that loss is finite, parameters are
-trainable, a checkpoint saves, validation runs, and memory is logged. It
-does not establish that the model improved. A real experiment needs more
-independent examples, a fixed validation set, and a test set you do not
-use to tune settings.</p>
-<a id="lora-is-a-learned-correction-matrix"></a>
-<h2>LoRA is a learned
-correction matrix</h2>
-<p>Consider a linear transformation <code>y = W x</code>, where
-<code>W</code> has <code>d_out × d_in</code> entries. A full update
-changes those entries directly. LoRA freezes <code>W</code> and trains
-two smaller matrices:</p>
-<p><code>y = W x + (alpha/r) B A x</code>,</p>
-<p>with <code>A</code> of shape <code>r × d_in</code> and <code>B</code>
-of shape <code>d_out × r</code>. The added trainable count is
-<code>r(d_in + d_out)</code> rather than <code>d_in × d_out</code>. This
-is the low-rank reparameterization introduced in the LoRA paper. <a href="works-cited.html#source-l14">L14</a></p>
-<p>For a 1,024-by-1,024 layer and rank 8, the original layer has
-1,048,576 entries. The adapter has 16,384. These are calculated values.
-The adapter cannot represent every possible change to <code>W</code> at
-this rank, but the useful change for your narrow task may fit within
-that restriction.</p>
-<p><strong>Rank</strong> controls the capacity of this correction.
-<strong>Alpha</strong> changes its scale. Holding alpha fixed while
-changing rank changes both capacity and scale; do not treat such an
-experiment as “rank only.” The baseline uses alpha equal to twice rank
-so the standard scale stays at two. Other LoRA variants have different
-scaling rules, so save the complete adapter configuration.</p>
-<p><code>target_modules="all-linear"</code> asks PEFT to attach adapters
-broadly to supported linear layers rather than just query and value
-projections. Embedding tables and the output head are not automatically
-equivalent to these targets. Print the actual trainable parameter names
-and counts when you change architectures. A configuration copied from an
-attention-only transformer can miss important modules in a hybrid model.
-<a href="works-cited.html#source-l15">L15</a></p>
-<p>Frozen weights still participate in forward computation, and
-gradients must propagate through the network to reach adapters. LoRA
-reduces the number of gradients and optimizer states you store. It does
-not eliminate activation memory or make training cost proportional only
-to the small adapter parameter count.</p>
+<p><a href="works-cited.html#source-l15">L15</a></p>
 <a id="inspect-what-the-run-produced"></a>
-<h2>Inspect what the run
-produced</h2>
-<p>A successful run writes:</p>
+<h3>Inspect what the run
+produced</h3>
 <ul>
-<li><code>run_manifest.json</code>: model ID, exact revision, arguments,
-installed package versions, GPU identity and dataset file hashes</li>
-<li><code>run_results.json</code>: before/after validation loss and
-measured peak allocated/reserved GPU memory</li>
-<li><code>checkpoint-N/</code>: a resumable training checkpoint at an
-optimizer step</li>
-<li><code>final/</code>: the deployment artifact and tokenizer</li>
+<li><code>run.json</code>: model, exact revision, settings, hashes of
+the data files, validation curve</li>
+<li><code>receipt.json</code>: time, memory, versions</li>
+<li><code>final/</code>: the adapter and the tokenizer</li>
 </ul>
-<p>Resuming requires a complete checkpoint inside the original run
-directory. The script compares data hashes, model/revision, training
-configuration, package versions and recipe hash before writing anything.
-It preserves the original manifest and creates separate resume
-event/result files. Changing the planned step count changes the
-learning-rate schedule and is a new experiment.</p>
-<p>In LoRA mode, <code>final/</code> contains an adapter, not an
-independent language model. It requires the same base architecture and
-revision. In full-update mode, it contains the complete tuned model.
-Keep optimizer/scheduler checkpoints for resuming training and
-deployment artifacts for inference; they solve different problems.</p>
-<p>Run the untouched baseline and the adapter on
-<code>style_test.jsonl</code>. Read both outputs before looking at loss.
-A decreasing validation loss is useful evidence about the probability of
-reference answers. It is not proof of factual correctness, a specific
-voice, or good decisions. Two equally good paraphrases can have
-different reference likelihoods.</p>
-<p><strong>Exercise.</strong> Add one original training example that
-explicitly preserves uncertainty and one held-out case on a different
-topic. Compare the original and adapted model. Mark invented facts
-separately from stylistic improvements. Do not add the failed test case
-to training and keep calling it a test.</p>
+<p><code>final/</code> is not a model. It is a correction, and it means
+nothing without the exact base it was trained on. That is why the commit
+is recorded.</p>
+<a id="use-the-saved-artifact-on-a-genuinely-new-input"></a>
+<h3>Use the saved
+artifact on a genuinely new input</h3>
+<pre class="bash"><code>python generate_eval.py --run runs/lora --output new.jsonl \
+  --prompt "19 checks passed for the door test, one failed. no idea who looks at it."</code></pre>
+<p><code>generate_eval.py</code> loads the base at the recorded commit,
+attaches the adapter and prints only the new text. Add
+<code>--device cpu</code> to run without a GPU: slower, in FP32, and
+worth re-scoring, because different arithmetic can change a close
+decision. This input is unlike the training data in one respect. Find it
+before you read the answer.</p>
 <a id="repeat-the-project-with-every-weight-trainable"></a>
 <h2>Repeat the
 project with every weight trainable</h2>
-<p>For this chapter's commands, open a fresh terminal at the companion
-root, run <code>cd examples/llm</code>, then
-<code>source .venv-llm/bin/activate</code>. If you skipped the first
-small-language-model project, complete its explicit environment setup
-first. Do not run these relative paths from an earlier project
-directory.</p>
-<p>Now keep the same checkpoint, dataset and evaluation but set
-<code>--mode full</code>. This changes the number of trainable
-parameters, not the task. You are doing full fine-tuning of a pretrained
-model. You are not starting from random weights.</p>
-<pre class="bash"><code>CUDA_VISIBLE_DEVICES=0 python train_small_lm.py \
-  --train data/style_train.jsonl \
-  --eval data/style_valid.jsonl \
-  --out runs/style-full-smoke \
-  --mode full --steps 3</code></pre>
-<p>The recipe lowers the initial learning rate to <code>1e-5</code>,
-explicitly loads FP32 weights, keeps FP32 gradients and ordinary AdamW
-state, and uses BF16 autocast for suitable computations. These are
-reviewed implementation choices, not a promise that this learning rate
-wins. Full-update mode refuses models above one billion unique
-parameters. Adapter modes refuse more than three billion total
-parameters.</p>
-<a id="count-memory-before-you-spend-time"></a>
-<h2>Count memory before you
-spend time</h2>
-<p>Training memory is a sum of several different things:</p>
-<p><code>M_peak = M_weights + M_gradients + M_optimizer + M_master</code></p>
-<p><code>         + M_activations + M_temporary + M_runtime</code>.</p>
-<p><strong>Weights</strong> are the model’s learned numbers.
-<strong>Gradients</strong> describe the local direction in which the
-loss changes. AdamW maintains two optimizer tensors per trainable
-parameter: moving estimates of first and second gradient moments. A
-<strong>master copy</strong> is an extra high-precision copy used by
-some mixed-precision schemes. <strong>Activations</strong> are
-intermediate values needed for backward computation. Temporary tensors,
-attention workspaces, allocator reservation and the GPU runtime add
-further overhead. <a href="works-cited.html#source-l16">L16</a> <a href="works-cited.html#source-l17">L17</a></p>
-<p>“BF16 training uses two bytes per parameter” accounts only for one
-copy of the weights. It is not a training-memory estimate. Distinguish
-persistent parameter-related state from the peak that depends on the
-batch and implementation.</p>
-<p>The table uses decimal GB and hypothetical exact parameter counts. It
-contains calculated persistent-state totals, not measured VRAM:</p>
+<p><code>--mode full</code> updates all 596 million parameters. Same
+data, same batches, same number of updates. Only the set of trainable
+numbers changes, and one thing that must change with it: the learning
+rate.</p>
+<p>That exception is where most comparisons of this kind go wrong. A
+rate that suits a thin correction starting at zero is far too large for
+pretrained weights. Give both methods the same rate and you have tested
+the rate. So each method first gets its own small search on validation,
+then the winner of each runs with three seeds on the test jobs:</p>
+<pre class="bash"><code>python compare_updates.py lr --out runs/lr
+python compare_updates.py methods --out runs/methods --final-test</code></pre>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: Each method needs its own learning
+rate.</strong> LoRA did best at 0.0001 and full training at 3e-06. Full
+training at LoRA's rate lost every one of the general questions.</p>
 <div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>Scheme and explicit assumptions</th>
-<th style="text-align: right;">Bytes per trainable parameter</th>
-<th style="text-align: right;">0.6B</th>
-<th style="text-align: right;">1.0B</th>
-<th style="text-align: right;">3.0B</th>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>BF16 weights and gradients, FP32 Adam moments, no separate master
-copy</td>
-<td style="text-align: right;">12</td>
-<td style="text-align: right;">7.2GB</td>
-<td style="text-align: right;">12GB</td>
-<td style="text-align: right;">36GB</td>
+<td>Fully correct, LoRA at 3e-05</td>
+<td>59.0%</td>
+<td>validation jobs</td>
 </tr>
 <tr>
-<td>FP32 weights and gradients, two FP32 moments, no extra master
-copy</td>
-<td style="text-align: right;">16</td>
-<td style="text-align: right;">9.6GB</td>
-<td style="text-align: right;">16GB</td>
-<td style="text-align: right;">48GB</td>
+<td>Fully correct, LoRA at 0.0001</td>
+<td>87.5%</td>
+<td>validation jobs</td>
 </tr>
 <tr>
-<td>BF16 weights, FP32 gradients, FP32 master copy, two FP32
-moments</td>
-<td style="text-align: right;">18</td>
-<td style="text-align: right;">10.8GB</td>
-<td style="text-align: right;">18GB</td>
-<td style="text-align: right;">54GB</td>
+<td>Fully correct, LoRA at 0.0005</td>
+<td>79.5%</td>
+<td>validation jobs</td>
+</tr>
+<tr>
+<td>Fully correct, LoRA at 0.002</td>
+<td>72.0%</td>
+<td>validation jobs</td>
+</tr>
+<tr>
+<td>Fully correct, every weight at 3e-06</td>
+<td>87.0%</td>
+<td>validation jobs</td>
+</tr>
+<tr>
+<td>Fully correct, every weight at 1e-05</td>
+<td>85.0%</td>
+<td>validation jobs</td>
+</tr>
+<tr>
+<td>Fully correct, every weight at 3e-05</td>
+<td>74.0%</td>
+<td>validation jobs</td>
+</tr>
+<tr>
+<td>Fully correct, every weight at 0.0001</td>
+<td>40.5%</td>
+<td>validation jobs</td>
 </tr>
 </tbody>
 </table></div>
-<p>These rows are different implementations, not three simultaneous
-charges. Do not add a master copy to a scheme whose FP32 weights already
-serve that purpose. Conversely, do not assume an optimizer uses FP32
-moments merely because the model was loaded in BF16; verify the
-implementation and actual state tensor dtypes.</p>
-<p>Our full-update example uses the middle row. At approximately 0.6B
-parameters, roughly 9.6GB is reserved for its parameter-related training
-state before activations and other overhead. Its actual unique parameter
-count is printed at runtime. This leaves a meaningful working margin on
-a 24GB-class card at a small microbatch and short sequence length, but
-only the smoke test can establish the real peak. At 3B, the same state
-alone is 48GB. Reducing sequence length cannot make those 48GB
-disappear.</p>
-<p>A one-billion-parameter full update is an advanced boundary, not an
-unconditional fit statement. The exact architecture, vocabulary size,
-gradient dtypes, optimizer implementation, sequence length and temporary
-buffers matter. An eight-bit optimizer or CPU optimizer offload can move
-that boundary, but changes the recipe and sometimes numerical behavior
-or speed. Benchmark such a configuration separately. Do not claim that
-every nominal “3B” model fits full AdamW training on one 24GB card.</p>
-<a id="sequence-length-can-dominate-the-surprise"></a>
-<h2>Sequence length can
-dominate the surprise</h2>
-<p>Let <code>B</code> be the microbatch size, <code>T</code> the
-sequence length, <code>d</code> the hidden width and <code>L</code> the
-number of layers. Many saved activations grow roughly with
-<code>B T d L</code>, with substantial architecture-dependent constants.
-A straightforward attention implementation can materialize score tensors
-proportional to <code>B H T²</code>, where <code>H</code> is the number
-of heads. Efficient attention kernels avoid storing the full quadratic
-score matrix, but do not remove every sequence-length-dependent
-cost.</p>
-<p>There is another large tensor: logits. An unchunked tensor for
-<code>B=1</code>, <code>T=2,048</code>, <code>V=151,936</code>
-vocabulary entries contains about 311 million values. At four bytes
-each, that is about 1.24GB for one tensor, before related intermediates.
-This is a calculated illustration, not a measurement of the supplied
-recipe. A model with a large multilingual vocabulary can have expensive
-logits even when its transformer blocks are small.</p>
-<p><strong>Gradient checkpointing</strong> saves fewer forward
-intermediates and recomputes them during backward. It exchanges compute
-for memory. <strong>Gradient accumulation</strong> computes several
-small microbatches before updating weights. On one GPU,
-<code>effective_examples ≈ microbatch × accumulation</code>;
-variable-length examples mean tokens per update vary. Neither technique
-removes full-model optimizer state. Accumulation also requires correct
-loss normalization when examples have different numbers of supervised
-tokens, which is one reason to use a reviewed trainer rather than
-improvising division by a batch count.</p>
-<p><code>use_cache=False</code> disables the generation KV cache during
-training. A <strong>KV cache</strong> stores past attention keys and
-values to accelerate autoregressive generation; it is not the same thing
-as the activations kept for backpropagation. Long advertised context
-windows describe architectural support, not affordable training lengths
-on your card.</p>
+<p>Run 2026-12-24 · NVIDIA GeForce RTX 5090 Laptop GPU · 4.8 min · peak
+14,505 MiB of GPU memory allocated. Command:
+<code>python examples/llm/compare_updates.py lr --lora-lr 3e-5 --full-lr 3e-6 --out runs/lr-low</code></p>
+<p><strong>Limits.</strong> One seed per rate, scored on validation
+jobs, used only to choose. The best rate for full training is the lowest
+one tried, so a lower one might do as well. The rates were run in two
+batches; the command shows the first batch.</p>
+</blockquote>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: LoRA against training every weight.</strong>
+Full training wrote 84% fully correct notes and LoRA 77%, and full
+training was ahead in all three seeds. It needed about twice the
+memory.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fully correct notes; LoRA, rank 8</td>
+<td>76.7%</td>
+<td>test jobs</td>
+</tr>
+<tr>
+<td>Fully correct notes; every weight</td>
+<td>83.7%</td>
+<td>test jobs</td>
+</tr>
+<tr>
+<td>Contains something the right note does not; LoRA, rank 8</td>
+<td>12.8%</td>
+<td>test jobs</td>
+</tr>
+<tr>
+<td>Contains something the right note does not; every weight</td>
+<td>7.7%</td>
+<td>test jobs</td>
+</tr>
+<tr>
+<td>General questions still right; LoRA, rank 8</td>
+<td>88.9%</td>
+<td>60 general questions</td>
+</tr>
+<tr>
+<td>General questions still right; every weight</td>
+<td>90.0%</td>
+<td>60 general questions</td>
+</tr>
+<tr>
+<td>General questions right, untouched model</td>
+<td>86.7%</td>
+<td>60 general questions</td>
+</tr>
+<tr>
+<td>Peak memory while training; LoRA, rank 8</td>
+<td>6.9 GiB</td>
+<td></td>
+</tr>
+<tr>
+<td>Peak memory while training; every weight</td>
+<td>14.2 GiB</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 2026-12-24 · NVIDIA GeForce RTX 5090 Laptop GPU · 13.1 min · peak
+14,502 MiB of GPU memory allocated. Command:
+<code>python examples/llm/compare_updates.py methods --final-test --out runs/methods-test</code></p>
+<p><strong>Limits.</strong> Three seeds, one small model, one task. On
+the validation jobs, with one seed, the two were equal. Each method used
+the best learning rate from its own small search. One LoRA run repeated
+with the same seed gave a different score, so a gap of a few notes is
+noise. Sixty general questions can show large damage and no more than
+that. Other programs shared the GPU, so times are not benchmarks.</p>
+</blockquote>
+<p>First compare with where we came from. The untouched model got no
+note fully right from the rules alone. Both kinds of training got most
+of them right, on jobs, names and phrasings they had never seen.</p>
+<p>Then compare the two. Full training was ahead in every seed. On the
+validation jobs the two had been equal, so the size of the lead is
+uncertain. We also ran LoRA with seed 0 twice, with identical settings.
+It scored 81.5% once and 85.0% the other time, because GPU arithmetic is
+not exactly repeatable. Any gap of that size between two methods could
+be nothing at all. The honest summary is that full training was somewhat
+better here and LoRA was close.</p>
+<p>Neither damaged the unrelated questions. The untouched model gets
+86.7% of them right, LoRA 88.9% and full training 90.0%. That is what
+the learning-rate search bought: at LoRA's rate, full training scored
+0.0% on the same questions. Without this second test, you would only
+have seen a mediocre note writer. The questions show that the rest of
+the model was gone.</p>
 <a id="measure-the-run-you-actually-made"></a>
-<h2>Measure the run you actually
-made</h2>
-<p>The script records <code>torch.cuda.max_memory_allocated()</code> and
-<code>max_memory_reserved()</code> in GiB, where one GiB is
-<code>2^30</code> bytes. Allocated memory is live tensor memory known to
-the allocator. Reserved memory includes its cached blocks. Neither alone
-captures every driver-level allocation, so also inspect
-<code>nvidia-smi</code> and leave headroom for your display or other
-processes.</p>
-<p>Record a warm-up and several complete optimizer steps. Some optimizer
-states appear only at the first update, so one forward pass is not a
-training fit test. Include validation and checkpoint saving in the
-check; those stages can fail even if the training step fits. Do not
-extrapolate throughput from one cold iteration that includes
-compilation, loading, or cache setup.</p>
-<p>If you hit out-of-memory, diagnose in this order:</p>
-<ol type="1">
-<li>Check other GPU processes and actual free memory</li>
-<li>Confirm the requested dtype and count trainable parameters</li>
-<li>Confirm there is only one training model and no unintended reference
-copy</li>
-<li>Keep microbatch at one and reduce sequence length</li>
-<li>Enable checkpointing and avoid storing evaluation logits</li>
-<li>Move to LoRA or QLoRA if persistent full-update state is the
-limiting term</li>
-<li>Consider a smaller model before adding complex offload
-machinery</li>
-</ol>
-<p><strong>Exercise.</strong> Repeat the same tiny run at sequence
-limits 256, 512 and 1,024 with examples that actually approach those
-lengths. Record allocated/reserved memory and tokens per second. A
-higher maximum alone does not lengthen short examples, so do not call
-that a sequence-length experiment unless the data changed
-accordingly.</p>
+<h3>Measure the run you actually
+made</h3>
+<p>LoRA trained 5,046,272 numbers and full training 596,049,920, more
+than a hundred times as many. Peak memory was 6.9 GiB against 14.2 GiB:
+about twice as much, and nowhere near a hundred times. The frozen
+weights and the activations are there in both cases.</p>
+<p>On a 24 GB card and a model of this size, both fit. The memory
+argument for LoRA starts to matter with models several times larger.
+What LoRA gives you even here is a small file you can remove, and a
+choice of behaviors that share one base. What full training gives you is
+a few more correct notes and a second complete model to store.</p>
+<p>Measure your own run the same way.
+<code>torch.cuda.max_memory_allocated()</code> after training, and the
+scores that made you start. The number of trainable parameters answers
+neither question.</p>
 <a id="when-qlora-earns-its-complexity"></a>
 <h2>When QLoRA earns its
 complexity</h2>
-<p>QLoRA keeps a quantized frozen base model and trains floating-point
-adapters through it. The original method combines four-bit NormalFloat
-storage, quantized quantization constants and paged optimizers to reduce
-memory pressure. Its published large-model results are method evidence,
-not a benchmark for your RTX or this example. <a href="works-cited.html#source-l18">L18</a></p>
-<p>The starter switch is:</p>
-<pre class="bash"><code>CUDA_VISIBLE_DEVICES=0 python train_small_lm.py \
-  --train data/style_train.jsonl \
-  --eval data/style_valid.jsonl \
-  --out runs/style-qlora-smoke \
-  --mode qlora --steps 3</code></pre>
-<p>The code uses NF4, double quantization, BF16 compute and ordinary
-AdamW for the relatively small adapters. It does not need a paged
-optimizer to qualify as adapter training over a quantized base.
-<code>prepare_model_for_kbit_training</code> freezes/prepares the base
-before adapters are attached. Loading a four-bit model and asking
-ordinary full fine-tuning to update all its quantized weights is not
-this recipe. <a href="works-cited.html#source-l19">L19</a> <a href="works-cited.html#source-l20">L20</a></p>
-<p>If <code>Pq</code> parameters are actually quantized to four bits,
-their ideal packed payload is <code>0.5 Pq</code> bytes. Add
-quantization scales, unquantized modules, adapters, gradients, optimizer
-state and activations. Some preparation paths upcast unquantized modules
-to FP32. An embedding-heavy small model may therefore save less than the
-simple “four bits everywhere” calculation suggests.</p>
-<p>For a 0.6B model, plain BF16 LoRA may already fit easily and be
-simpler. QLoRA becomes more attractive as you move toward the larger
-allowed checkpoints or longer sequences. Measure both before choosing.
-Quantization can change outputs and throughput; evaluate the exact
-deployed precision, not just the floating-point training checkpoint.</p>
+<p><strong>QLoRA</strong> stores the frozen base in four bits and trains
+a normal LoRA correction through it. <a href="works-cited.html#source-l18">L18</a> <a href="works-cited.html#source-l19">L19</a> The base shrinks to about half a byte per
+quantized parameter. Everything else stays: the adapter, its gradients
+and optimizer state, the activations, and any layer that is left
+unquantized, such as the embedding table.</p>
+<p>The saving grows with the base. For a base of 0.6 billion parameters
+it is modest, and it was not free:</p>
+<pre class="bash"><code>python compare_updates.py fourbit --out runs/fourbit --final-test</code></pre>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: What four bits save on a small model, and what
+they cost.</strong> QLoRA wrote notes about as well as LoRA (76% fully
+correct) with 5.7 instead of 6.9 GiB of peak memory. General questions
+fell from 87% to 75% through four-bit storage alone, and to 59% after
+training.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>General questions right, untouched model</td>
+<td>86.7%</td>
+<td>60 general questions</td>
+</tr>
+<tr>
+<td>General questions right, untouched model in four bits</td>
+<td>75.0%</td>
+<td>60 general questions</td>
+</tr>
+<tr>
+<td>General questions right after QLoRA</td>
+<td>59.4%</td>
+<td>60 general questions</td>
+</tr>
+<tr>
+<td>Fully correct notes after QLoRA</td>
+<td>76.2%</td>
+<td>test jobs</td>
+</tr>
+<tr>
+<td>Peak memory while training with QLoRA</td>
+<td>5.7 GiB</td>
+<td></td>
+</tr>
+<tr>
+<td>Peak memory while training with LoRA</td>
+<td>6.9 GiB</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 2026-12-24 · NVIDIA GeForce RTX 5090 Laptop GPU · 5.6 min · peak
+5,802 MiB of GPU memory allocated. Command:
+<code>python examples/llm/compare_updates.py fourbit --final-test --out runs/fourbit</code></p>
+<p><strong>What went wrong.</strong> The task score hid the damage. The
+notes scored about the same as LoRA's while nearly a third of the
+general questions the model used to answer were lost. Quantize first and
+measure the untouched quantized model. It is the real starting point of
+a QLoRA run.</p>
+<p><strong>Limits.</strong> Three training seeds; the untouched four-bit
+model was measured once. QLoRA used LoRA's learning rate and got no
+search of its own. One model of 0.6B parameters and one four-bit format.
+Larger models were not tested. Other programs shared the GPU, so times
+are not benchmarks.</p>
+</blockquote>
+<p>By the project's own score, QLoRA looks like a bargain: notes about
+as good as LoRA's, with less memory. The sixty unrelated questions tell
+another story. Storing the weights in four bits cost some of them before
+any training happened. Training on top of that cost more. LoRA on the
+full-precision base, with the same rate and the same data, lost none on
+average.</p>
+<p>So QLoRA earns its place when the base does not fit otherwise. When
+it fits, use plain LoRA. And when you do quantize, measure the untouched
+<em>quantized</em> model first, because that is where your run really
+starts. A larger model may suffer less from four bits, or in other
+places. We did not test one, so test yours.</p>
+<a id="how-many-examples-and-how-much-rank"></a>
+<h2>How many examples, and how
+much rank</h2>
+<p>More data costs people's time, so it deserves the same kind of
+comparison. Below, the number of updates stays at 150, and only the
+number of <em>different</em> examples changes.</p>
+<pre class="bash"><code>python compare_updates.py size --out runs/size --final-test</code></pre>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Examples</th>
+<th style="text-align: right;">Right format</th>
+<th style="text-align: right;">Says so when there is no plan</th>
+<th style="text-align: right;">Last corrected number used</th>
+<th style="text-align: right;">Everything right</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">96.5%</td>
+<td style="text-align: right;">78.4%</td>
+<td style="text-align: right;">59.4%</td>
+<td style="text-align: right;">59.7%</td>
+</tr>
+<tr>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">96.8%</td>
+<td style="text-align: right;">87.3%</td>
+<td style="text-align: right;">75.4%</td>
+<td style="text-align: right;">75.2%</td>
+</tr>
+<tr>
+<td style="text-align: right;">400</td>
+<td style="text-align: right;">97.0%</td>
+<td style="text-align: right;">93.6%</td>
+<td style="text-align: right;">79.0%</td>
+<td style="text-align: right;">77.8%</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: The same number of updates on 25, 100 or 400
+examples.</strong> Fully correct notes: 60% with 25 examples, 75% with
+100 and 78% with 400, averaged over three seeds.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fully correct notes, 25 examples</td>
+<td>59.7%</td>
+<td>test jobs</td>
+</tr>
+<tr>
+<td>Fully correct notes, 100 examples</td>
+<td>75.2%</td>
+<td>test jobs</td>
+</tr>
+<tr>
+<td>Fully correct notes, 400 examples</td>
+<td>77.8%</td>
+<td>test jobs</td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 2026-12-24 · NVIDIA GeForce RTX 5090 Laptop GPU · 10.7 min · peak
+7,093 MiB of GPU memory allocated. Command:
+<code>python examples/llm/compare_updates.py size --sizes 25 100 --final-test --out runs/size-test2</code></p>
+<p><strong>Limits.</strong> Three seeds per size. Every size got 150
+updates, so the 25 examples were each repeated 48 times and the 400
+three times. The 400-example rows come from the runs of the
+lopsided-data experiment, which used the same settings and test
+messages. All examples come from one generator. Real data varies more,
+and usually needs more of it.</p>
+</blockquote>
+<p>Twenty-five examples taught the format. More examples bought the
+judgment: which number counts, and when to say that nothing was agreed.
+Most of that came with the first hundred. From 100 to 400 the average
+rises a little and the seeds overlap, so on this evidence you could not
+promise that the last 300 were worth writing.</p>
+<p>This is a useful order to know. If your adapter gets the
+<em>look</em> wrong, check the data for contradictions before you
+collect more of it. If it gets decisions wrong, collect more of exactly
+those decisions.</p>
+<p>Rank is the other dial. It sets how rich the correction can be. Rank
+8 is where this chapter started, and the training messages never forced
+a change, so treat it as a starting point. The first exercise lets you
+measure what less would cost. If you change rank, look at the learning
+rate again too.</p>
 <a id="make-a-writing-style-reproducible-without-changing-the-facts"></a>
 <h2>Make a
 writing style reproducible without changing the facts</h2>
-<p>For this chapter's commands, open a fresh terminal at the companion
-root, run <code>cd examples/llm</code>, then
-<code>source .venv-llm/bin/activate</code>. If you skipped the first
-small-language-model project, complete its explicit environment setup
-first. Do not run these relative paths from an earlier project
-directory.</p>
-<p>Return to the concise-update project with a better dataset. You now
-know the mechanics; the main problem is defining what counts as the
-desired behavior.</p>
+<p>A style is easy to imitate and easy to teach by accident. The rest of
+this chapter is about the examples.</p>
 <a id="separate-voice-from-subject-matter"></a>
-<h2>Separate voice from subject
-matter</h2>
-<p>A decoder model can imitate correlations in its training examples. If
-every example of your desired voice discusses software releases, it may
-learn release vocabulary rather than a style that transfers. If every
-“concise” answer omits uncertainty, it may learn to sound confident
-instead of brief.</p>
-<p>Use examples that contain both source content and the desired
-rewrite. Preserve the distinction between facts, requests, opinions and
-promises. Label uncertain facts as uncertain in both sides. Include
-examples where being concise still requires two paragraphs or a caution.
-A fixed length target can reward harmful omissions.</p>
-<p>For personal style, use writing you own or are authorized to use.
-Remove secrets and unnecessary third-party details. Keep
-recipient/channel context when it affects wording, but do not teach the
-model to invent that relationship. “A short note to a colleague” and “a
-formal external update” may be separate style settings in one
-dataset.</p>
-<p>The existing script fits this architecture-data relationship: source
-facts and the requested style are input context; the approved rewrite is
-the supervised continuation. A collection of standalone essays without
-the input conditions is a raw-text language-modeling dataset, not the
-same conditional rewriting task.</p>
+<h3>Separate voice from subject
+matter</h3>
+<p>The model learns every regularity in the targets. If all your
+examples of a friendly voice are about software releases, "friendly"
+comes with release vocabulary. If your writers were always confident,
+brevity comes with confidence. You cannot see this in the training loss,
+because the loss is excellent.</p>
+<p>Here is that mistake on purpose. Two training sets have 400 notes
+each, from the same jobs, in the same style, with nothing false in
+either. In the second set every message happens to contain a plan.
+Nobody lied. The person collecting examples just picked the complete
+ones.</p>
+<pre class="bash"><code>python compare_updates.py shortcut --out runs/shortcut --final-test</code></pre>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: A training set in which every message had a
+plan.</strong> With no plan in the message, the adapter trained on
+complete examples said so 19% of the time, against 94% after training on
+all kinds of plan.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Says so when there is no plan; trained on all kinds of plan</td>
+<td>93.6%</td>
+<td>test jobs</td>
+</tr>
+<tr>
+<td>Names a person or day when there is no plan; trained on all kinds of
+plan</td>
+<td>5.4%</td>
+<td>test jobs</td>
+</tr>
+<tr>
+<td>Plan right when there is one; trained on all kinds of plan</td>
+<td>93.7%</td>
+<td>test jobs</td>
+</tr>
+<tr>
+<td>Fully correct notes; trained on all kinds of plan</td>
+<td>77.8%</td>
+<td>test jobs</td>
+</tr>
+<tr>
+<td>Says so when there is no plan; trained on no unknown plans</td>
+<td>19.1%</td>
+<td>test jobs</td>
+</tr>
+<tr>
+<td>Names a person or day when there is no plan; trained on no unknown
+plans</td>
+<td>38.7%</td>
+<td>test jobs</td>
+</tr>
+<tr>
+<td>Plan right when there is one; trained on no unknown plans</td>
+<td>96.5%</td>
+<td>test jobs</td>
+</tr>
+<tr>
+<td>Fully correct notes; trained on no unknown plans</td>
+<td>59.7%</td>
+<td>test jobs</td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 2026-12-24 · NVIDIA GeForce RTX 5090 Laptop GPU · 9.0 min · peak
+6,976 MiB of GPU memory allocated. Command:
+<code>python examples/llm/compare_updates.py shortcut --final-test --out runs/shortcut-test</code></p>
+<p><strong>Limits.</strong> Three seeds; the ranges are 1% to 7% and 35%
+to 43%. The count of named persons and days misses inventions such as
+'the team will file on the next day', so it is a lower bound. One
+generator wrote the training and the test messages; real gaps are less
+tidy.</p>
+</blockquote>
+<p>Both adapters write the house format almost perfectly. Where a plan
+exists, both report it. They part on the messages without one. Two notes
+from the adapter that never saw a missing plan:</p>
+<blockquote>
+<p>Archive move: done. 266 crates moved, no problems. Next step: someone
+left 40 umbrellas in the lobby.</p>
+</blockquote>
+<blockquote>
+<p>Tree survey: partly done. 278 trees measured, 4 diseased. Next step:
+the lift will be stuck on Monday.</p>
+</blockquote>
+<p>The model is not confused about the format. It learned that something
+always follows "Next step:", so it takes the nearest something. These
+two are easy to laugh at and easy to catch.
+<code>Next step: the team will file on the next day.</code> came from
+the same adapter, and nobody would catch that.</p>
+<p>The prompt had not changed. It still said "Never add a plan". Four
+hundred examples outvoted one sentence. If your data has a hole, the
+instruction will not cover it.</p>
+<p>So look for holes on purpose. For every field your output has, ask:
+is there an example where the honest answer is "not known"?</p>
 <a id="build-paired-examples-and-a-blind-rubric"></a>
-<h2>Build paired examples
-and a blind rubric</h2>
-<p>Each source item can have a rough version, an approved rewrite and a
-short explanation for a human annotator. The explanation need not be
-part of the model’s training target. Keep it as provenance: why was this
-a good answer?</p>
-<p>Useful rubric dimensions are:</p>
+<h3>Build paired examples
+and a blind rubric</h3>
+<p>For your own voice, collect pairs: the rough version you received or
+wrote first, and the version you approved. Finished texts without their
+source teach a model to write <em>like</em> you about anything, which
+includes things that did not happen.</p>
 <ul>
-<li>Every necessary fact preserved</li>
-<li>No new claim, deadline, opinion or commitment</li>
-<li>Appropriate certainty</li>
-<li>Requested tone and channel conventions</li>
-<li>Clear structure and readable length</li>
-<li>No copied private or unrelated material</li>
+<li>Use writing you own or may use, with secrets and other people's
+details removed.</li>
+<li>Keep what changes the wording, such as the channel or the reader, as
+part of the input.</li>
+<li>Mark uncertain facts as uncertain on both sides.</li>
+<li>Put awkward cases in on purpose: missing information, a refusal to
+promise, two facts that conflict.</li>
+<li>Write down why you approved a version. Keep it as a note for people;
+it need not be a target.</li>
 </ul>
-<p>Evaluate on new topics and different source lengths. Randomize
-whether the baseline appears as answer A or B, hide model identities and
-allow ties. Judge content fidelity before stylistic preference. If a
-model judge helps scale evaluation, check a human-reviewed subset and
-inspect its reasons; it may prefer verbosity, familiar phrasing or its
-own writing habits.</p>
-<p>Simple automatic checks can verify numbers, required names, forbidden
-boilerplate and maximum length. They are guardrails rather than a
-complete style score. A shorter sentence is not necessarily better. A
-high lexical match to the target is not necessarily better than a
-faithful paraphrase.</p>
-<p>Start with prompting plus examples, then LoRA, and compare full
-fine-tuning only if the adapter experiment suggests a capacity or
-behavior limit. Keep the test set untouched. A stylistic win accompanied
-by more invented facts is a regression for this task.</p>
-<a id="use-the-saved-artifact-on-a-genuinely-new-input"></a>
-<h2>Use the saved
-artifact on a genuinely new input</h2>
-<pre class="bash"><code>python generate_eval.py --run runs/style-lora-smoke \
-  --device cuda --max-new-tokens 96 \
-  --prompt "Write a concise update using only these facts: 19 checks passed; one failed; no retry is scheduled." \
-  --output fresh-style-gpu.jsonl</code></pre>
-<p>Repeat with <code>--device cpu</code> and a different output
-filename. The script loads the manifest’s exact base revision, attaches
-<code>final/</code>, loads the saved tokenizer, applies its chat
-template, moves tensors to the selected device and generates under
-<code>inference_mode()</code>. It slices off the prompt token IDs and
-decodes only the new tokens. It does not accidentally report the
-original prompt as generated output.</p>
-<p>For a full-update run, use <code>--run runs/style-full-smoke</code>:
-the script loads the complete <code>final/</code> model directly. For
-QLoRA on CUDA it reloads NF4; on CPU it deliberately uses the original
-FP32 base plus adapter. The latter is a portable numerical variant, not
-an assertion that the CUDA quantization backend works on your CPU.
-Re-evaluate it. An architecture-supported CPU quantized export is
-another deployment project, with its own conversion and quality
-checks.</p>
-<p><strong>Exercise.</strong> Create three held-out inputs containing an
-exact number, an unresolved decision and a statement the writer has
-explicitly declined to promise. Have another person score content
-fidelity before style. Record examples where a fluent answer is still
-wrong.</p>
-</article><nav class="pager" aria-label="Adjacent chapters"><a href="reading-a-model.html"><small>← Previous</small>16  Choose a model by its actual structure and files</a><a href="domain-knowledge.html"><small>Next →</small>18  Teach domain conventions without turning weights into a database</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#the-deliverable-and-the-baseline">The deliverable and the
+<p>A program can check numbers, names and format. It cannot tell you
+whether a paragraph sounds like you. For that, use a <strong>blind
+comparison</strong>: show two versions of the same input in random
+order, hide which is which, and ask two questions separately, in this
+order. Are all facts kept and none added? Only then: which do you
+prefer, or is it a tie? A preferred version that adds a promise has
+failed.</p>
+<pre class="bash"><code>python blind_review.py make --a base.jsonl --b tuned.jsonl \
+  --input data/updates_test.jsonl --out review
+python blind_review.py score review</code></pre>
+<p>The first command writes a sheet to fill in and a separate key. A
+model can help you judge thousands of pairs, but compare it with your
+own judgment on fifty first. Model judges have tastes too, often for
+longer answers.</p>
+<p>The receipts in this chapter come from programmed checks. No person
+rated the notes.</p>
+<a id="exercises-adapters"></a>
+<h2>Try it</h2>
+<ol type="1">
+<li>Before running it, predict what rank 1 scores on the validation
+jobs. Then try
+<code>python compare_updates.py rank --out runs/rank --seeds 1</code>.</li>
+<li>Add to <code>updates.py</code> a message type that states two
+conflicting plans, and decide what the right note is. Test the adapter
+you already have. Then add 20 such examples to the training set and test
+again. What must stay out of the training set?</li>
+<li>Remove every message with a corrected number from the training set
+and keep 400 rows. Predict which score falls and which do not.</li>
+<li>The shortcut does not need text. A classifier sorts photos of parts
+into "good" and "damaged", and all the damaged ones were photographed on
+the returns desk. What will it learn, and which test would show it?</li>
+</ol>
+<p><strong>Checkpoint.</strong> You can say why you are training instead
+of prompting, show the exact tokens that are graded, and name one
+regularity in your examples that you did not intend.</p>
+</article><aside class="callout"><span class="eyebrow">Run receipt</span><h2>The same number of updates on 25, 100 or 400 examples</h2><p>Fully correct notes: 60% with 25 examples, 75% with 100 and 78% with 400, averaged over three seeds.</p><a href="../runs/adapter-data-size.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>Each method needs its own learning rate</h2><p>LoRA did best at 0.0001 and full training at 3e-06. Full training at LoRA&#x27;s rate lost every one of the general questions.</p><a href="../runs/adapter-learning-rate.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>LoRA against training every weight</h2><p>Full training wrote 84% fully correct notes and LoRA 77%, and full training was ahead in all three seeds. It needed about twice the memory.</p><a href="../runs/lora-vs-full.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>What prompting alone achieves</h2><p>With the rules alone no note was fully right. Four worked examples raised that to 21.5%, mostly by fixing the format.</p><a href="../runs/prompt-baseline.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>What four bits save on a small model, and what they cost</h2><p>QLoRA wrote notes about as well as LoRA (76% fully correct) with 5.7 instead of 6.9 GiB of peak memory. General questions fell from 87% to 75% through four-bit storage alone, and to 59% after training.</p><a href="../runs/qlora-small-model.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>A training set in which every message had a plan</h2><p>With no plan in the message, the adapter trained on complete examples said so 19% of the time, against 94% after training on all kinds of plan.</p><a href="../runs/style-shortcut.html">See the curve and the full record →</a></aside><nav class="pager" aria-label="Adjacent chapters"><a href="reading-a-model.html"><small>← Previous</small>16  Choose a model by its actual structure and files</a><a href="domain-knowledge.html"><small>Next →</small>18  Teach domain conventions without turning weights into a database</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#prompt-retrieve-or-train">Prompt, retrieve or train</a><a href="#the-deliverable-and-the-baseline">The deliverable and the
 baseline</a><a href="#make-one-record-you-can-read">Make one record you can read</a><a href="#why-the-template-is-part-of-the-model">Why the template is part
 of the model</a><a href="#loss-masks-teach-the-desired-part">Loss masks teach the desired
-part</a><a href="#run-the-smallest-adapter-experiment">Run the smallest adapter
-experiment</a><a href="#lora-is-a-learned-correction-matrix">LoRA is a learned
-correction matrix</a><a href="#inspect-what-the-run-produced">Inspect what the run
-produced</a><a href="#repeat-the-project-with-every-weight-trainable">Repeat the
-project with every weight trainable</a><a href="#count-memory-before-you-spend-time">Count memory before you
-spend time</a><a href="#sequence-length-can-dominate-the-surprise">Sequence length can
-dominate the surprise</a><a href="#measure-the-run-you-actually-made">Measure the run you actually
-made</a><a href="#when-qlora-earns-its-complexity">When QLoRA earns its
-complexity</a><a href="#make-a-writing-style-reproducible-without-changing-the-facts">Make a
-writing style reproducible without changing the facts</a><a href="#separate-voice-from-subject-matter">Separate voice from subject
-matter</a><a href="#build-paired-examples-and-a-blind-rubric">Build paired examples
-and a blind rubric</a><a href="#use-the-saved-artifact-on-a-genuinely-new-input">Use the saved
-artifact on a genuinely new input</a></aside></div><footer class="footer"><div><strong>Training Your Own Models</strong><br>Vibe Authored by Dr.Puma · Second edition</div><div><a href="../chapters/glossary.html">Glossary</a><a href="../chapters/works-cited.html">References</a><a href="https://github.com/bc-ai-ecosystem/training-your-own-models">GitHub →</a></div></footer><script src="../assets/site.js" defer></script></body></html>
+part</a><a href="#lora-is-a-learned-correction-matrix">LoRA is a learned
+correction matrix</a><a href="#run-the-smallest-adapter-experiment">Run the smallest adapter
+experiment</a><a href="#repeat-the-project-with-every-weight-trainable">Repeat the
+project with every weight trainable</a><a href="#when-qlora-earns-its-complexity">When QLoRA earns its
+complexity</a><a href="#how-many-examples-and-how-much-rank">How many examples, and how
+much rank</a><a href="#make-a-writing-style-reproducible-without-changing-the-facts">Make a
+writing style reproducible without changing the facts</a><a href="#exercises-adapters">Try it</a></aside></div><footer class="footer"><div><strong>Training Your Own Models</strong><br>Vibe Authored by Dr.Puma · Second edition</div><div><a href="../chapters/glossary.html">Glossary</a><a href="../chapters/works-cited.html">References</a><a href="https://github.com/bc-ai-ecosystem/training-your-own-models">GitHub →</a></div></footer><script src="../assets/site.js" defer></script></body></html>

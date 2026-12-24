@@ -1,207 +1,404 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>1  Train your first model before learning the whole field · Training Your Own Models</title><link rel="canonical" href="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/first-model.html"><meta name="description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:type" content="website"><meta property="og:site_name" content="Training Your Own Models"><meta property="og:title" content="1  Train your first model before learning the whole field · Training Your Own Models"><meta property="og:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:url" content="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/first-model.html"><meta property="og:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Training Your Own Models. On One 24 GB GPU. Vibe Authored by Dr.Puma."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="1  Train your first model before learning the whole field · Training Your Own Models"><meta name="twitter:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta name="twitter:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">→</span><span>Training Your<br>Own Models</span></a><nav aria-label="Main navigation"><a href="../chapters/start.html">Read</a><a href="../labs.html">Labs</a><a href="../runs.html">Runs</a><a href="../search.html">Search</a><a href="../downloads.html">Downloads</a></nav></header><div class="reader"><aside class="sidebar"><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html" aria-current="page"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Project: predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></aside><main class="prose" id="main"><details class="mobile-toc"><summary>Browse the book</summary><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html" aria-current="page"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Project: predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></details><div class="chapter-meta"><span class="eyebrow">How learning works · Chapter 1 / 33</span><span>8 min read</span></div><article class="manuscript"><a id="train-your-first-model-before-learning-the-whole-field"></a>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>1  Train your first model before learning the whole field · Training Your Own Models</title><link rel="canonical" href="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/first-model.html"><meta name="description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:type" content="website"><meta property="og:site_name" content="Training Your Own Models"><meta property="og:title" content="1  Train your first model before learning the whole field · Training Your Own Models"><meta property="og:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:url" content="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/first-model.html"><meta property="og:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Training Your Own Models. On One 24 GB GPU. Vibe Authored by Dr.Puma."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="1  Train your first model before learning the whole field · Training Your Own Models"><meta name="twitter:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta name="twitter:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">→</span><span>Training Your<br>Own Models</span></a><nav aria-label="Main navigation"><a href="../chapters/start.html">Read</a><a href="../labs.html">Labs</a><a href="../runs.html">Runs</a><a href="../search.html">Search</a><a href="../downloads.html">Downloads</a></nav></header><div class="reader"><aside class="sidebar"><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html" aria-current="page"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></aside><main class="prose" id="main"><details class="mobile-toc"><summary>Browse the book</summary><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html" aria-current="page"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></details><div class="chapter-meta"><span class="eyebrow">How learning works · Chapter 1 / 33</span><span>10 min read</span></div><article class="manuscript"><a id="train-your-first-model-before-learning-the-whole-field"></a>
 <h1>1
 Train your first model before learning the whole field</h1>
+<p>You want to see a computer learn something, and to understand every
+part of what happened. Starting from a large model hides the learning
+behind downloads, libraries and billions of numbers. So start with three
+numbers.</p>
+<p>This chapter trains a model with three learned values on your CPU, in
+under a second, with nothing installed but Python. Then it gives the
+same model a job it cannot do, and lets you watch it fail.</p>
+<blockquote class="box box-principle">
+<p><strong>Principle.</strong> Learning is a loop: predict, measure how
+wrong the prediction is, move each adjustable value a little in the
+direction that makes it less wrong, repeat.</p>
+<p><strong>Use it when</strong> you have examples of inputs with the
+right outputs, and the rule connecting them is hard to write down.
+<strong>It misleads when</strong> the loop runs perfectly but the model
+has no way to express the rule. More repetition does not fix that.</p>
+</blockquote>
 <a id="what-small-supervised-models-do"></a>
 <h2>What small supervised models
 do</h2>
-<p>A supervised model learns a mapping from examples of inputs and
-desired outputs. Use it when the relationship is learnable from
-available evidence but too variable to specify reliably as a short
-deterministic program. A compact tabular predictor can score records; an
-image classifier can route photographs for review; a detector can supply
-object locations to a tracking system; a segmenter can provide masks for
-measurement or compositing. The application still owns validation,
-thresholds, coordinate transforms, human review, and failure
-handling.</p>
-<p>A typical application is input validation → the same preprocessing
-used in training → model → output decoding → business action. Keep that
-chain explicit. Choosing a larger model does not repair an ambiguous
-target or unavailable information. We will discover the required
-concepts through progressively richer inputs and outputs, beginning with
-a few numbers.</p>
+<p>A <strong>supervised model</strong> learns a mapping from examples of
+inputs and desired outputs. A small one can score rows in a table, sort
+photographs for review, or say where an object is. The application
+around it still checks the input, decides what a score means, and
+handles the cases the model gets wrong.</p>
+<p>If you can write the rule yourself, write it. A learned model is for
+the relationships you can show but not state.</p>
 <a id="the-smallest-complete-experiment"></a>
 <h2>The smallest complete
 experiment</h2>
-<p>Your first project will take two numbers and predict either zero or
-one. It uses three learned values, runs on a CPU, needs only Python, and
-writes a model you can load again. This may seem far from a language
-model, but it contains the same essential pattern: examples, inputs,
-targets, a parameterized computation, a loss, an update, evaluation, and
-an artifact.</p>
-<p>Do not turn on the GPU for this exercise. A larger machine would hide
-the simplicity without adding anything useful. The goal is to see
-exactly where learning happens. Later projects preserve this structure
-while replacing the representation and computation.</p>
-<p>The task is deliberately synthetic. Each input has two features, x1
-and x2, ranging from -1 to 1. A hidden labeling rule assigns one class
-on one side of a line and the other class on the other side. Because we
-generated the labels ourselves, this project has no data licensing or
-annotation ambiguity. It is a learning exercise, not evidence that a
-model is ready for a real-world application.</p>
+<p>The task: two numbers go in, <code>x1</code> and <code>x2</code>,
+each between -1 and 1. A class comes out, 0 or 1. We made the examples
+ourselves with a hidden rule: class 1 on one side of a slanted line,
+class 0 on the other. The model sees the answers and never the rule.</p>
+<p>The model computes a <strong>score</strong>:</p>
+<pre class="text"><code>score = weight1 * x1 + weight2 * x2 + bias</code></pre>
+<p>A <strong>sigmoid</strong> squeezes the score into a probability
+between 0 and 1. A score of 0 gives 0.5, a large positive score gives
+nearly 1, a large negative score gives nearly 0. At 0.5 or above, the
+model answers class 1.</p>
+<p>The two weights and the bias are the model's
+<strong>parameters</strong>: the values training is allowed to change.
+They all start at zero.</p>
+<p>Do one round by hand. Take one example, <code>x1 = 0.8</code>,
+<code>x2 = -0.4</code>, correct class 1.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Calculation</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Score</td>
+<td>0 × 0.8 + 0 × (-0.4) + 0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Probability</td>
+<td>sigmoid(0)</td>
+<td>0.5</td>
+</tr>
+<tr>
+<td>Error</td>
+<td>0.5 - 1</td>
+<td>-0.5</td>
+</tr>
+<tr>
+<td>Correction for weight1</td>
+<td>-0.5 × 0.8</td>
+<td>-0.4</td>
+</tr>
+<tr>
+<td>Correction for weight2</td>
+<td>-0.5 × (-0.4)</td>
+<td>0.2</td>
+</tr>
+<tr>
+<td>Correction for bias</td>
+<td>-0.5</td>
+<td>-0.5</td>
+</tr>
+<tr>
+<td>Subtract half of each</td>
+<td>0 + 0.2, 0 - 0.1, 0 + 0.25</td>
+<td>0.2, -0.1, 0.25</td>
+</tr>
+<tr>
+<td>New score</td>
+<td>0.2 × 0.8 + (-0.1) × (-0.4) + 0.25</td>
+<td>0.45</td>
+</tr>
+<tr>
+<td>New probability</td>
+<td>sigmoid(0.45)</td>
+<td>0.61</td>
+</tr>
+</tbody>
+</table></div>
+<p>The model went from "no idea" to "leaning toward class 1", which is
+correct. That is learning. Everything later in this book is a larger
+version of that table.</p>
 <a id="run-it"></a>
 <h2>Run it</h2>
-<p>Install a supported Python 3 interpreter if you do not already have
-one. Open a terminal in the unpacked companion directory. The command
-below prints your Python version. Some computers use python3 instead of
-python; use the name that refers to your intended interpreter
-consistently.</p>
-<pre class="bash"><code>python --version
-python examples/first-model/train.py --output runs/first
+<p>You need Python 3.10 or newer. Download the companion, unpack it, and
+open a terminal in its top folder. Every command in this book starts
+from there. If your computer calls the program <code>python3</code>, use
+that name.</p>
+<pre class="bash"><code>python examples/first-model/train.py --output runs/first
 python examples/first-model/predict.py runs/first/model.json 0.8 -0.4</code></pre>
-<p>No package installation or model download is required. The training
-command refuses to write into a nonempty output directory, so a new
-experiment cannot silently overwrite the old one. If runs/first already
-contains results, choose runs/first_02 or another new name.</p>
-<p>The output includes a validation loss before training, a validation
-loss after training, an accuracy, and the location of model.json. In the
-CPU check performed for this edition, the fixed synthetic example
-reduced validation loss from approximately 0.693 to 0.134 and reached
-0.96 validation accuracy. A separate fixed test set reached 0.985
-accuracy. These are measured educational-example results, not
-performance claims about real data.</p>
-<p>This standard-library implementation has no GPU backend. Its CPU path
-is the intended deployment and is fast enough for this three-parameter
-model. A GPU version would require replacing the list arithmetic with an
-appropriate tensor library, which the later neural projects
-introduce.</p>
-<p>The prediction command should return a probability close to one for
-the input 0.8, -0.4 and class 1. Open model.json with a text editor. You
-will see two weights, a bias, a threshold, and metadata about the run.
-That small file is the trained artifact. It does not contain the entire
-training dataset.</p>
-<p><img alt="The learned straight line and independent validation points" loading="lazy" src="../assets/first-boundary.png"/></p>
-<p>Figure 1 The first model learns a straight line boundary. Colors and
-marker shapes indicate true labels on the held out validation points.
-The figure is drawn from the actual dependency free run.</p>
+<p>The first command trains and prints the loss as it goes. The second
+loads the saved file in a new process and predicts one input. It should
+say class 1, with a probability very close to 1.</p>
+<p>Open <code>runs/first/model.json</code> in a text editor. There are
+your two weights and a bias, plus the order of the features and the
+threshold. That is the whole trained model. The training examples are
+not in it.</p>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: Three parameters, two classes.</strong>
+Validation loss fell from 0.693 to 0.134, and 0.96 of the validation
+examples came out right.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Loss before training</td>
+<td>0.693</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Loss after training</td>
+<td>0.134</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Accuracy after training</td>
+<td>0.96</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Accuracy, final test</td>
+<td>0.985</td>
+<td>test</td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 2026-12-24 · x86_64 · 0.139 s. Command:
+<code>python examples/first-model/train.py --output runs/first</code></p>
+<p><strong>Limits.</strong> Synthetic data made by a rule we wrote. It
+says nothing about performance on a real problem. One training sample
+and one starting point. The test score comes from evaluate.py, run once
+afterwards.</p>
+</blockquote>
+<p><img alt="A slanted straight line separates circles from triangles, with a few points on the wrong side" loading="lazy" src="../assets/first-boundary.png"/></p>
+<p>The line the model learned, drawn over the validation examples. Shape
+and color show the correct class. The points near the line are the hard
+ones.</p>
 <a id="what-went-in-and-what-came-out"></a>
 <h2>What went in and what came
 out</h2>
-<p>An example is one pair of input values and one correct label. The
-training set contains 200 examples. The validation set contains 100
-separately generated examples. A test set contains 200 more. Different
-fixed random seeds create reproducible but separate samples from the
-same synthetic rule.</p>
-<p>The model calculates a score:</p>
-<pre class="text"><code>score = weight1 * x1 + weight2 * x2 + bias</code></pre>
-<p>It then applies a sigmoid function to map that score to a number
-between zero and one. A score of zero gives 0.5. A large positive score
-gives a value near one. A large negative score gives a value near zero.
-The classifier returns class 1 when the value is at least 0.5.</p>
-<p>The three adjustable values are parameters. At the beginning they are
-all zero, so every input gets probability 0.5. The initial model has no
-useful boundary. Training adjusts the values so inputs labeled 1 tend to
-get higher scores and inputs labeled 0 tend to get lower scores.</p>
-<p>In this project the model can represent a straight-line boundary. It
-cannot represent every possible pattern in two dimensions. For example,
-if the correct class were 1 inside a ring and 0 elsewhere, a single
-linear score would be insufficient. Changing the training duration would
-not fix that architecture mismatch. You would need a different
-representation or a more expressive model.</p>
+<p>An <strong>example</strong> is one input with its correct
+<strong>label</strong>. The script makes three separate sets of
+them:</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Set</th>
+<th style="text-align: right;">Examples</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Training</td>
+<td style="text-align: right;">200</td>
+<td>Changing the parameters</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td style="text-align: right;">100</td>
+<td>Checking progress and choosing between experiments</td>
+</tr>
+<tr>
+<td>Test</td>
+<td style="text-align: right;">200</td>
+<td>One final score, after all choices are made</td>
+</tr>
+</tbody>
+</table></div>
+<p>The three sets come from the same rule but share no examples. A model
+is judged on inputs it was not corrected on. <a href="evaluation.html#decide-whether-the-model-actually-improved">Chapter 5</a> has
+more to say about that.</p>
+<p>The test set has its own command. Run it when you have stopped
+changing things:</p>
+<pre class="bash"><code>python examples/first-model/evaluate.py runs/first</code></pre>
+<p>It refuses to score the same model twice. If you use the test set to
+choose between ideas, you have quietly turned it into a second
+validation set and have nothing honest left to report.</p>
 <a id="the-loss-says-how-wrong-the-probabilities-are"></a>
 <h2>The loss says how
 wrong the probabilities are</h2>
-<p>Accuracy is the fraction of correct class predictions. It is easy to
-understand, but it changes abruptly when a prediction crosses the 0.5
-threshold. Moving a correct prediction from probability 0.51 to 0.95
-leaves accuracy unchanged even though the model has become more
-confident in the right direction.</p>
-<p>The training loss is binary cross-entropy. It penalizes giving low
-probability to the correct label. At the initial probability of 0.5, the
-loss is about 0.693 per example. The script uses a numerically stable
-formula so that large scores do not cause unnecessary overflow.</p>
-<p>You do not need to memorize the loss formula before running the
-project. Understand its contract: lower loss means the model assigns
-more probability to the labels in this particular dataset. It does not
-mean the labels are correct in the outside world. If you deliberately
-reverse the labels, the model will learn the reversed task.</p>
+<p><strong>Accuracy</strong> is the fraction of correct answers. It is
+easy to read and jumpy: raising a correct prediction from 0.51 to 0.95
+leaves accuracy exactly where it was, though the model has improved.</p>
+<p>Training needs a measure that notices small improvements. That is the
+<strong>loss</strong>. Here it is <strong>binary cross-entropy</strong>:
+the negative natural logarithm of the probability given to the correct
+class. Probability 0.5 costs 0.693. Probability 0.61 costs 0.49.
+Probability 0.99 costs 0.01, and a confident mistake costs a great
+deal.</p>
+<p>Remember 0.693, which is ln 2. It is the price of knowing nothing
+about a two-way choice, and a loss stuck there is telling you so.</p>
+<p>The loss compares the model with the labels. It knows nothing about
+the world. Reverse all the labels and the model will learn the reversed
+task, with an equally good loss.</p>
 <a id="the-update-is-a-small-correction"></a>
 <h2>The update is a small
 correction</h2>
-<p>For each example, the script calculates error = predicted probability
-minus label. If the target is 1 and probability is too small, this error
-is negative. If the target is 0 and probability is too large, it is
-positive. Multiplying this error by an input feature tells the script
-how to adjust the corresponding weight locally.</p>
-<p>The script averages these contributions across all training examples,
-then subtracts learning rate times the result from each parameter. It
-repeats this update 400 times. The learning rate is 0.5 in the default
-configuration. These numbers are suitable for this tiny normalized
-synthetic problem; do not transplant them into an LLM recipe.</p>
-<p>This is full-batch gradient descent because every update uses the
-entire training set. Later projects use smaller batches because the
-complete dataset cannot fit in one computation. The general pattern is
-unchanged: compute predictions, measure a loss, calculate a direction of
-improvement, update parameters.</p>
+<p>For each example, the error is the predicted probability minus the
+label. Multiply it by a feature and you have the correction for that
+feature's weight, as in the table above. The script averages the
+corrections over all 200 training examples, multiplies by the
+<strong>learning rate</strong> (0.5 here), and subtracts. It does that
+400 times.</p>
+<p>This is <strong>gradient descent</strong>. The averaged correction is
+the <strong>gradient</strong>: for each parameter, how fast the loss
+would rise if you turned that parameter up. We go the other way. <a href="parameters-and-networks.html#numbers-tensors-parameters-and-learning">Chapter 2</a> shows
+where the gradient comes from.</p>
 <a id="read-the-small-part-that-performs-learning"></a>
 <h2>Read the small part
 that performs learning</h2>
-<p>The complete script is in examples/first-model/train.py. The
-essential update can be understood from this simplified excerpt:</p>
-<pre class="python"><code>error = predicted_probability - correct_label
-weight_gradient += error * input_feature
+<p>Open <code>examples/first-model/train.py</code> and find the function
+<code>train</code>. Without the loops over features, it does this:</p>
+<pre class="python"><code>error = sigmoid(score(x, weights, bias)) - y      # how wrong, and in which direction
+weight_gradient += error * x                      # summed over all examples
 weight -= learning_rate * weight_gradient / number_of_examples</code></pre>
-<p>The script has two features and therefore two weight gradients. It
-also updates the bias. The averaging step matters: without it, changing
-dataset size would change the scale of the update. Real training code
-has more complex tensor operations, but a major part of debugging still
-consists of asking whether these quantities mean what you think they
-mean.</p>
-<p>The script saves the model, reloads it, and checks that the reloaded
-values produce the same validation metrics. This is a small example of
-an export-equivalence test. A model that works only inside the original
-training process is not yet a usable deliverable.</p>
+<p>Dividing by the number of examples matters. Without it, doubling the
+dataset would double the size of every step.</p>
+<p>After training, the script saves the model, loads it again, and
+checks that the copy gives exactly the same validation result. A model
+that only works inside the process that trained it is not finished.</p>
 <a id="every-control-in-the-first-command"></a>
 <h2>Every control in the first
 command</h2>
-<p>--steps is the number of parameter updates. Larger values allow more
-optimization, but do not create more independent examples.
---learning-rate controls update size. --output selects a new directory
-for model.json and metrics.json. The data sizes and random seeds are
-fixed inside the educational script so the initial comparison is
-repeatable.</p>
-<p>The probability threshold of 0.5 is an inference decision rule. It is
-not a training parameter in this example. For real tasks, the threshold
-may depend on the relative consequences of false positives and false
-negatives. Select it using validation data and the intended operating
-requirement, then evaluate the resulting fixed rule on a separate test
-set.</p>
-<p>The seed determines pseudo-random number generation. A seed makes
-this controlled example reproducible; it does not establish that the
-examples represent the real world. The train, validation, and test seeds
-are separate to avoid reusing exactly the same samples.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th style="text-align: right;">Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--steps</code></td>
+<td style="text-align: right;">400</td>
+<td>Number of updates. More steps use the same 200 examples again; they
+add no information</td>
+</tr>
+<tr>
+<td><code>--learning-rate</code></td>
+<td style="text-align: right;">0.5</td>
+<td>Size of each step. Right for this problem, far too large for most
+others</td>
+</tr>
+<tr>
+<td><code>--labels</code></td>
+<td style="text-align: right;"><code>line</code></td>
+<td>The rule that wrote the labels: <code>line</code> or
+<code>xor</code></td>
+</tr>
+<tr>
+<td><code>--output</code></td>
+<td style="text-align: right;"><code>runs/first</code></td>
+<td>A new folder. The script will not write into one that has files in
+it</td>
+</tr>
+</tbody>
+</table></div>
+<p>The random seeds are fixed, so you should get the same numbers as the
+receipt. The 0.5 threshold is not learned. It is a decision, and <a href="sensor-project.html#project-turn-four-sensor-readings-into-a-useful-prediction">chapter
+6</a> is about making it well.</p>
+<a id="xor-where-a-straight-line-fails"></a>
+<h2>XOR, where a straight line
+fails</h2>
+<p>Now change the rule. Class 1 when <code>x1</code> and <code>x2</code>
+have different signs, class 0 when they match. Programmers call this
+<strong>XOR</strong>. On paper it is four squares, colored like a
+chessboard. You could teach it to a child in a minute.</p>
+<p>Guess what the validation loss will do, then run it:</p>
+<pre class="bash"><code>python examples/first-model/train.py --labels xor --output runs/first-xor</code></pre>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: The same model on XOR labels.</strong> No.
+Training loss ended at 0.6930 and validation loss at 0.6951, slightly
+worse than before training.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Loss before training</td>
+<td>0.6931</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Loss after training</td>
+<td>0.6951</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Training loss after training</td>
+<td>0.6930</td>
+<td>train</td>
+</tr>
+<tr>
+<td>Training loss after 4,000 steps instead</td>
+<td>0.6930</td>
+<td>train</td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 2026-12-24 · x86_64 · 0.136 s. Command:
+<code>python examples/first-model/train.py --labels xor --output runs/first-xor</code></p>
+<p><strong>What went wrong.</strong> This run is the failure. All three
+parameters stayed near zero, and ten times as many steps left the
+training loss at 0.6930. The loop had converged. The model could not
+express the rule.</p>
+<p><strong>Limits.</strong> Synthetic data made by a rule we wrote. It
+says nothing about performance on a real problem. One training sample.
+The first edition's script stopped with an error here, because it
+insisted that the loss must improve.</p>
+</blockquote>
+<p>The loop did its job. Nothing crashed, and the training loss even
+went down in the fourth decimal place. The model ended with all three
+parameters close to zero: having tried every tilt, it found that the
+best straight line is almost no line at all. The validation loss sits at
+0.695, the price of knowing nothing.</p>
+<p>Ignore the accuracy, though it looks dramatic. Every probability is
+within about 0.02 of 0.5, so which side of the threshold an example
+lands on is close to an accident of the training sample. When the loss
+says "I know nothing", do not read tea leaves in the accuracy.</p>
+<p>You might try more steps. Ten times as many leave the parameters
+unchanged to three decimals. For this model the loss surface is a single
+bowl, and the run is already at the bottom of it. The bottom is just
+high.</p>
+<p>That separates two failures that look alike from outside:</p>
+<ul>
+<li><strong>The model has not got there yet.</strong> More steps or a
+better learning rate will help.</li>
+<li><strong>The model cannot get there.</strong> No setting will help.
+It needs a different form, or a better description of the input.</li>
+</ul>
+<p><a href="parameters-and-networks.html#numbers-tensors-parameters-and-learning">Chapter 2</a>
+fixes this one in both of those last ways.</p>
 <a id="change-one-thing-and-predict-what-should-happen"></a>
-<h2>Change one
-thing and predict what should happen</h2>
-<p>Run 50 steps in a new directory. The loss should improve less than
-after 400 steps. Try a smaller learning rate. It should usually learn
-more slowly at a fixed step count. Try swapping the feature values
-supplied to the prediction command. The output can change because
-feature order is part of the model contract.</p>
-<p>Then change the synthetic labeling rule to an XOR-style rule: class 1
-when x1 and x2 have different signs, otherwise class 0. Keep the linear
-model. You should no longer expect a straight-line boundary to solve the
-task. This is a controlled way to learn the difference between
-insufficient optimization and an unsuitable hypothesis class.</p>
-<p>Do not repeatedly inspect the test set while choosing changes. For
-these educational variations, use validation results and reserve a newly
-generated final test set for the final chosen procedure. A test set
-becomes another development set when it guides repeated decisions.</p>
+<h2>Try it</h2>
+<p>Write your prediction down before each run. Use validation results
+only.</p>
+<ol type="1">
+<li>Train on the <code>line</code> rule with <code>--steps 50</code>,
+then with 400 steps and <code>--learning-rate 0.05</code>. Which of the
+two ends with the lower validation loss, and why are they so close?</li>
+<li>Run <code>predict.py</code> with <code>-0.4 0.8</code> instead of
+<code>0.8 -0.4</code>. The model file has not changed. What has, and
+which line in <code>model.json</code> is there to prevent the
+mistake?</li>
+<li>In <code>make_data</code>, flip each training label with a
+probability of 0.2, leaving validation alone. Predict the training loss,
+the validation loss and the validation accuracy separately. Which moves
+least?</li>
+<li>A different kind of data: a shop wants to flag messages that are
+"urgent". Your two features are the number of exclamation marks and the
+number of words. Describe a rule for urgency that this model could
+learn, and one that it could not.</li>
+</ol>
 <a id="the-first-project-checklist"></a>
-<h2>The first project checklist</h2>
-<p>You have completed the project when you can explain the input shape,
-the label meaning, the three learned parameters, the loss, the learning
-rate, the difference between training and evaluation data, and the saved
-artifact. You should be able to load the model in a new process and
-predict one new input.</p>
-<p>If you cannot explain one of those pieces yet, revisit it before
-adding architecture. The next projects are larger versions of this loop,
-not an unrelated kind of magic.</p>
-</article><nav class="pager" aria-label="Adjacent chapters"><a href="workspace.html"><small>← Previous</small>Set up a workspace you can trust</a><a href="parameters-and-networks.html"><small>Next →</small>2  Parameters, tensors, networks and learning</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#what-small-supervised-models-do">What small supervised models
+<h2>Checkpoint</h2>
+<p>You can say what the three parameters do, what 0.693 means, and how
+one update changes a weight. You can look at a loss that will not fall
+and name the two different reasons it might be stuck.</p>
+</article><aside class="callout"><span class="eyebrow">Run receipt</span><h2>Three parameters, two classes</h2><p>Validation loss fell from 0.693 to 0.134, and 0.96 of the validation examples came out right.</p><a href="../runs/first-model.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>The same model on XOR labels</h2><p>No. Training loss ended at 0.6930 and validation loss at 0.6951, slightly worse than before training.</p><a href="../runs/first-xor.html">See the curve and the full record →</a></aside><nav class="pager" aria-label="Adjacent chapters"><a href="workspace.html"><small>← Previous</small>Set up a workspace you can trust</a><a href="parameters-and-networks.html"><small>Next →</small>2  Parameters, tensors, networks and learning</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#what-small-supervised-models-do">What small supervised models
 do</a><a href="#the-smallest-complete-experiment">The smallest complete
 experiment</a><a href="#run-it">Run it</a><a href="#what-went-in-and-what-came-out">What went in and what came
 out</a><a href="#the-loss-says-how-wrong-the-probabilities-are">The loss says how
 wrong the probabilities are</a><a href="#the-update-is-a-small-correction">The update is a small
 correction</a><a href="#read-the-small-part-that-performs-learning">Read the small part
 that performs learning</a><a href="#every-control-in-the-first-command">Every control in the first
-command</a><a href="#change-one-thing-and-predict-what-should-happen">Change one
-thing and predict what should happen</a><a href="#the-first-project-checklist">The first project checklist</a></aside></div><footer class="footer"><div><strong>Training Your Own Models</strong><br>Vibe Authored by Dr.Puma · Second edition</div><div><a href="../chapters/glossary.html">Glossary</a><a href="../chapters/works-cited.html">References</a><a href="https://github.com/bc-ai-ecosystem/training-your-own-models">GitHub →</a></div></footer><script src="../assets/site.js" defer></script></body></html>
+command</a><a href="#xor-where-a-straight-line-fails">XOR, where a straight line
+fails</a><a href="#change-one-thing-and-predict-what-should-happen">Try it</a><a href="#the-first-project-checklist">Checkpoint</a></aside></div><footer class="footer"><div><strong>Training Your Own Models</strong><br>Vibe Authored by Dr.Puma · Second edition</div><div><a href="../chapters/glossary.html">Glossary</a><a href="../chapters/works-cited.html">References</a><a href="https://github.com/bc-ai-ecosystem/training-your-own-models">GitHub →</a></div></footer><script src="../assets/site.js" defer></script></body></html>

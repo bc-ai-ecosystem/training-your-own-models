@@ -1,4 +1,442 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>14  Control what a sequence model learns from · Training Your Own Models</title><link rel="canonical" href="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/sequence-training.html"><meta name="description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:type" content="website"><meta property="og:site_name" content="Training Your Own Models"><meta property="og:title" content="14  Control what a sequence model learns from · Training Your Own Models"><meta property="og:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:url" content="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/sequence-training.html"><meta property="og:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Training Your Own Models. On One 24 GB GPU. Vibe Authored by Dr.Puma."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="14  Control what a sequence model learns from · Training Your Own Models"><meta name="twitter:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta name="twitter:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">→</span><span>Training Your<br>Own Models</span></a><nav aria-label="Main navigation"><a href="../chapters/start.html">Read</a><a href="../labs.html">Labs</a><a href="../runs.html">Runs</a><a href="../search.html">Search</a><a href="../downloads.html">Downloads</a></nav></header><div class="reader"><aside class="sidebar"><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Project: predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html" aria-current="page"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></aside><main class="prose" id="main"><details class="mobile-toc"><summary>Browse the book</summary><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Project: predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html" aria-current="page"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></details><div class="chapter-meta"><span class="eyebrow">Language from scratch · Chapter 14 / 33</span><span>1 min read</span></div><article class="manuscript"><a id="sequence-training"></a>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>14  Control what a sequence model learns from · Training Your Own Models</title><link rel="canonical" href="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/sequence-training.html"><meta name="description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:type" content="website"><meta property="og:site_name" content="Training Your Own Models"><meta property="og:title" content="14  Control what a sequence model learns from · Training Your Own Models"><meta property="og:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:url" content="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/sequence-training.html"><meta property="og:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Training Your Own Models. On One 24 GB GPU. Vibe Authored by Dr.Puma."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="14  Control what a sequence model learns from · Training Your Own Models"><meta name="twitter:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta name="twitter:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">→</span><span>Training Your<br>Own Models</span></a><nav aria-label="Main navigation"><a href="../chapters/start.html">Read</a><a href="../labs.html">Labs</a><a href="../runs.html">Runs</a><a href="../search.html">Search</a><a href="../downloads.html">Downloads</a></nav></header><div class="reader"><aside class="sidebar"><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html" aria-current="page"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></aside><main class="prose" id="main"><details class="mobile-toc"><summary>Browse the book</summary><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html" aria-current="page"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></details><div class="chapter-meta"><span class="eyebrow">Language from scratch · Chapter 14 / 33</span><span>11 min read</span></div><article class="manuscript"><a id="sequence-training"></a>
 <h1>14 Control what a
 sequence model learns from</h1>
-</article><nav class="pager" aria-label="Adjacent chapters"><a href="mini-language-model.html"><small>← Previous</small>13  Project: train a miniature language model from random weights</a><a href="memory-and-compute.html"><small>Next →</small>15  The real memory and compute budget</a></nav></main><aside class="on-page"><h2>On this page</h2></aside></div><footer class="footer"><div><strong>Training Your Own Models</strong><br>Vibe Authored by Dr.Puma · Second edition</div><div><a href="../chapters/glossary.html">Glossary</a><a href="../chapters/works-cited.html">References</a><a href="https://github.com/bc-ai-ecosystem/training-your-own-models">GitHub →</a></div></footer><script src="../assets/site.js" defer></script></body></html>
+<p>Your model trains on windows of plain text, all the same length, and
+learns from every byte. Real training data is less tidy. Examples have
+different lengths. Some of the text is a question you want read but not
+imitated. Short documents are packed together to save time, and long
+ones are cut.</p>
+<p>Each of those steps can go wrong without an error message. The loss
+still falls. This chapter makes five such mistakes on purpose, so that
+you can recognize them by their numbers.</p>
+<blockquote class="box box-principle">
+<p><strong>Principle.</strong> For every token, two questions have
+separate answers: <em>who may read it</em>, and <em>is the model graded
+on predicting it</em>. The attention mask answers the first. The loss
+mask answers the second. The loss you see is an average, and it means
+nothing until you know what was counted.</p>
+<p><strong>Use it when</strong> you prepare sequences for training:
+chats, documents, event logs, music. <strong>It misleads when</strong>
+you check the masks by looking at the loss. The worst of these mistakes
+make the loss better.</p>
+</blockquote>
+<a id="attention-masks-and-loss-masks-solve-different-problems"></a>
+<h2>Two masks, two jobs</h2>
+<p>Here is a tiny training example. Each column is one position. The
+model reads the top row, and is trained to predict the row under it.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<tbody>
+<tr>
+<td>Input</td>
+<td><code>Color?</code></td>
+<td><code>Answer:</code></td>
+<td><code>blue</code></td>
+<td><code>END</code></td>
+<td><code>PAD</code></td>
+</tr>
+<tr>
+<td>Next token</td>
+<td><code>Answer:</code></td>
+<td><code>blue</code></td>
+<td><code>END</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>May be read by later positions</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Graded</td>
+<td>no</td>
+<td><strong>yes</strong></td>
+<td><strong>yes</strong></td>
+<td>no</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<p>An <strong>attention mask</strong> controls reading. The causal mask
+blocks later positions. A padding mask blocks positions that exist only
+to make the batch rectangular.</p>
+<p>A <strong>loss mask</strong> controls grading. The question "Color?"
+must be readable, or the model cannot answer it. You do not want to
+train the model to invent questions, so predicting it earns no loss.
+Libraries mark ungraded targets with a special value, usually
+<code>-100</code>, which the loss function skips. <a href="works-cited.html#source-f13">F13</a> It goes in the targets only. It is not a
+token and must never reach the input.</p>
+<p>The two are independent. A batch can have a perfect attention mask
+while its loss mask grades the user's questions and ignores the
+replies.</p>
+<p>Look at the last graded cell: after <code>blue</code>, predict
+<code>END</code>. That is how a model learns to stop.</p>
+<a id="run-the-masking-checks"></a>
+<h2>Make the mistakes</h2>
+<pre class="bash"><code>python examples/tiny-transformer/masking_checks.py --output runs/masking</code></pre>
+<p>It uses the text from <a href="mini-language-model.html#train-a-miniature-language-model-from-random-weights">chapter
+13</a>, trains two very small models on your CPU, and prints one line
+per check. This is what our run gave:</p>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: Five masking and counting mistakes, made on
+purpose.</strong> The model that could see the future had the lower
+logged loss and was far worse at real prediction; each of the other
+mistakes also ran without an error.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>causal: change in earlier scores after editing later bytes</td>
+<td>0.000</td>
+<td></td>
+</tr>
+<tr>
+<td>causal: logged loss</td>
+<td>0.256 nats per byte</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>causal: loss when the future does not exist yet</td>
+<td>0.254 nats per byte</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>leaky: change in earlier scores after editing later bytes</td>
+<td>11.079</td>
+<td></td>
+</tr>
+<tr>
+<td>leaky: logged loss</td>
+<td>0.115 nats per byte</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>leaky: loss when the future does not exist yet</td>
+<td>1.998 nats per byte</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>gradient error, averaging two microbatch means</td>
+<td>29.1%</td>
+<td></td>
+</tr>
+<tr>
+<td>gradient error, dividing by the shared token count</td>
+<td>0.0%</td>
+<td></td>
+</tr>
+<tr>
+<td>packed document, causal mask only: largest score change</td>
+<td>14.261</td>
+<td></td>
+</tr>
+<tr>
+<td>packed document, document mask: largest score change</td>
+<td>7.284</td>
+<td></td>
+</tr>
+<tr>
+<td>packed document, document mask and positions: largest score
+change</td>
+<td>0.000</td>
+<td></td>
+</tr>
+<tr>
+<td>end tokens still supervised, mask by equality</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>end tokens still supervised, mask by length</td>
+<td>3</td>
+<td></td>
+</tr>
+<tr>
+<td>loss of a batch with no supervised target</td>
+<td>nan</td>
+<td></td>
+</tr>
+<tr>
+<td>records cut to 128 bytes, cut the end: color answer kept</td>
+<td>0.0%</td>
+<td>train</td>
+</tr>
+<tr>
+<td>records cut to 128 bytes, cut the end: color evidence kept</td>
+<td>100.0%</td>
+<td>train</td>
+</tr>
+<tr>
+<td>records cut to 128 bytes, cut the start: color answer kept</td>
+<td>100.0%</td>
+<td>train</td>
+</tr>
+<tr>
+<td>records cut to 128 bytes, cut the start: color evidence kept</td>
+<td>0.0%</td>
+<td>train</td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 2026-12-24 · x86_64 · 62.6 s. Command:
+<code>python examples/tiny-transformer/masking_checks.py --output runs/masking</code></p>
+<p><strong>What went wrong.</strong> In a first version the two small
+models trained for 400 updates instead of 800. At that point the leaky
+model's logged loss was still the higher one, 0.39 against 0.26, so the
+logs gave no hint of a leak. Do not wait for a suspiciously good loss.
+Edit a late token and see whether earlier scores move: that works before
+any training.</p>
+<p><strong>Limits.</strong> One seed, two very small models, one kind of
+text. The sizes of the score changes belong to these models; zero or not
+zero is the point. No model was trained on wrongly packed or wrongly
+averaged batches, so the damage to a finished model was not
+measured.</p>
+</blockquote>
+<p>Each section below explains some of those rows.</p>
+<a id="a-leaked-future-token"></a>
+<h2>A leaked future token</h2>
+<p>The script trains the same model twice. The second time, its
+attention mask allows everything, so each position can see the token it
+is asked to predict.</p>
+<p>The logged loss of the leaky model is 0.115 nats per byte. The honest
+one has 0.256 nats per byte. If you choose by that number, you choose
+the broken model.</p>
+<p>Then the script asks both to predict each byte when the text really
+ends there, as it does in use. The honest model scores 0.254 nats per
+byte, about what it did before. The leaky one falls to 1.998 nats per
+byte. A blind guess among 256 bytes scores 5.55.</p>
+<p>The leaky model learned to copy from its right-hand neighbor. It
+never had to learn the language.</p>
+<p>You do not need to train anything to catch this. Change some late
+tokens, and look at the scores for the early ones. They must not move at
+all. With the causal mask they moved by 0.000; without it, by 11.079.
+Put that check in your tests. It works for any model and takes a
+second.</p>
+<p>The same leak appears wherever a sequence has a direction: a forecast
+with a feature computed from the whole day, a heart signal smoothed over
+future samples.</p>
+<a id="the-count-behind-the-average"></a>
+<h2>The count behind the average</h2>
+<p>The training loss is an average over graded tokens. So the
+denominator is the number of <em>graded tokens</em>, and as soon as
+lengths differ, the number of examples is no substitute.</p>
+<p>Two microbatches, accumulated into one update:</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">Graded tokens</th>
+<th style="text-align: right;">Mean loss</th>
+<th style="text-align: right;">Summed loss</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">2.0</td>
+<td style="text-align: right;">200</td>
+</tr>
+<tr>
+<td>Second</td>
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">1,000</td>
+</tr>
+<tr>
+<td><strong>Average of the two means</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>1.50</strong></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td><strong>Total loss / total tokens</strong></td>
+<td style="text-align: right;">1,100</td>
+<td style="text-align: right;"><strong>1.09</strong></td>
+<td style="text-align: right;">1,200</td>
+</tr>
+</tbody>
+</table></div>
+<p>Averaging the means gives each microbatch the same say, so a token in
+the short one counts ten times as much as a token in the long one. Often
+the short batch holds the short answers, and the model is quietly
+trained to care most about those.</p>
+<p>The fix is to divide every summed loss by the count of the
+<em>whole</em> update:</p>
+<pre class="python"><code>total = sum(count_graded(batch) for batch in microbatches)
+for batch in microbatches:
+    (summed_loss(batch) / total).backward()
+optimizer.step()</code></pre>
+<p>The script compares both with a single big batch of the same 1,100
+bytes. Averaging the means gave a gradient that was off by 29.1% of its
+length. With the shared count, the error was 0.0%.</p>
+<p>You may want equal weight per example rather than per token. That is
+a fair choice for some jobs. Make it on purpose, and write down which
+average your loss is. The trainer of <a href="mini-language-model.html#train-a-miniature-language-model-from-random-weights">chapter
+13</a> divides by the number of microbatches, and gets away with it
+because every window has the same number of targets.</p>
+<p>Two more things the count tells you:</p>
+<ul>
+<li><strong>Zero is possible.</strong> If all answers in a batch were
+cut off, no target is left, and the loss is 0 divided by 0. The script
+got <code>nan</code>. One such batch destroys the weights if you apply
+it.</li>
+<li><strong>Speed needs a unit.</strong> "Tokens per second" may count
+padding, questions, or only graded tokens. Log graded tokens and total
+positions separately.</li>
+</ul>
+<a id="padding-with-the-end-token"></a>
+<h2>Padding with the end token</h2>
+<p>Many tokenizers have no padding token, so people pad with the end
+token. Then this line looks reasonable:</p>
+<pre class="python"><code>targets[targets == end_id] = -100      # wrong</code></pre>
+<p>It removes the padding from the loss. It also removes the one real
+end token after each answer. In a batch of three answers, 0 end tokens
+were still graded. With a mask built from the true lengths, there were
+3.</p>
+<p>A model trained the first way writes a good answer and then keeps
+talking, because nothing ever taught it to stop. Build masks from
+lengths, which you know, not from what a token looks like.</p>
+<a id="packing-and-truncation-are-modeling-decisions"></a>
+<h2>Packing</h2>
+<p>Padding wastes work. If answers are 30 tokens and the window is 512,
+most of the batch is empty. <strong>Packing</strong> puts several short
+examples into one window.</p>
+<p>Now a token in the second document can look back into the first. You
+must decide whether that is acceptable. For the plain text stream of the
+last project it was: the model learns to continue a stream. For
+independent examples it is not, because it trains on neighbors that will
+not be there in use. They might even give away the answer.</p>
+<p>Separate documents need two changes:</p>
+<ul>
+<li><strong>The attention mask becomes a row of triangles.</strong> A
+position reads earlier positions <em>of its own document</em> only.</li>
+<li><strong>The positions start again at 0</strong> for each
+document.</li>
+</ul>
+<p>For a document of 3 tokens followed by one of 2:</p>
+<pre class="text"><code>        may read            position
+A1   1 0 0 | 0 0               0
+A2   1 1 0 | 0 0               1
+A3   1 1 1 | 0 0               2
+     -------------
+B1   0 0 0 | 1 0               0
+B2   0 0 0 | 1 1               1</code></pre>
+<p>There is an exact test: a packed document must get the same scores as
+it does alone. The script packs two pieces of text and compares the
+second with itself unpacked. The largest change in any score:</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>What was done</th>
+<th style="text-align: right;">Largest change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Causal mask only</td>
+<td style="text-align: right;">14.261</td>
+</tr>
+<tr>
+<td>Document mask, positions run on</td>
+<td style="text-align: right;">7.284</td>
+</tr>
+<tr>
+<td>Document mask, positions restart</td>
+<td style="text-align: right;">0.000</td>
+</tr>
+</tbody>
+</table></div>
+<p>The middle row is the one people miss. The mask is right, and the
+model still sees a document that begins at position 64. The last row is
+rounding error.</p>
+<p>With rotary positions the middle row would look better, because
+attention then depends on the distance between two positions, which
+stays the same. Test your own model and find out. Also check the join:
+the last token of one document must not be graded on predicting the
+first token of the next.</p>
+<a id="cutting-long-examples"></a>
+<h2>Cutting long examples</h2>
+<p>A length limit has to drop something. Which end you cut decides which
+mistake you make. The script cuts every record of the household text to
+128 bytes and looks at the color question at its end:</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Keep</th>
+<th style="text-align: right;">Color answer still there</th>
+<th style="text-align: right;">Color in the record still there</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The first 128 bytes</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">100.0%</td>
+</tr>
+<tr>
+<td>The last 128 bytes</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">0.0%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cut the end, and there is nothing to learn from. Cut the start, and
+it is worse: the model is graded on an answer it has no way to know. It
+learns to guess with confidence. You met the same thing in <a href="mini-language-model.html#train-a-miniature-language-model-from-random-weights">chapter
+13</a>, where a short window did the cutting.</p>
+<p>So count before you train. How many examples exceed the limit? How
+many graded tokens survive? In how many is the evidence gone? Then drop
+the examples, split them where it makes sense, or pay for a longer
+window with the arithmetic of <a href="memory-and-compute.html#the-real-memory-and-compute-budget">chapter 15</a>.</p>
+<a id="inspect-one-batch"></a>
+<h2>Read one batch before every
+new run</h2>
+<p>Take one batch, after all the processing, and print for each
+position: the decoded token, its position number, its document number,
+and whether it is graded. Then check:</p>
+<ol type="1">
+<li>The graded text, decoded by itself, is what you want the model to
+produce, including the end token.</li>
+<li>No row has zero graded tokens.</li>
+<li>Changing a late token leaves earlier scores alone.</li>
+<li>A packed document scores the same as it does alone.</li>
+<li>The number you divide by is the number of graded tokens in the whole
+update.</li>
+</ol>
+<p>It takes ten minutes, and it is the cheapest debugging in this
+book.</p>
+<a id="sequence-training-exercises"></a>
+<h2>Try it</h2>
+<ol type="1">
+<li>Three microbatches have 10, 10 and 980 graded tokens and mean losses
+4.0, 4.0 and 1.0. Calculate the average of the means and the average
+over tokens. Which one would worry you more on a loss curve, and which
+describes the batch?</li>
+<li>In <code>packing_errors</code>, swap the two documents, so that the
+one you compare comes first. Predict all three numbers before you run
+it.</li>
+<li>You train on weekly records from many machines: temperature every
+minute, with a repair marked now and then. You want to predict a failure
+in the next hour. What is a "document"? What is graded? Name one feature
+that would leak the future.</li>
+<li>A trainer divides by the number of <em>positions</em> in the update,
+ungraded ones included. The gradient still points in the right
+direction. So what is different, and when would it matter?</li>
+</ol>
+<a id="sequence-training-checkpoint"></a>
+<h2>Checkpoint</h2>
+<p>For any position in your batch you can say who may read it, whether
+it is graded, and what the loss is divided by. You have one test that
+catches a leaked future, and one that catches a leaking neighbor.</p>
+</article><aside class="callout"><span class="eyebrow">Run receipt</span><h2>Five masking and counting mistakes, made on purpose</h2><p>The model that could see the future had the lower logged loss and was far worse at real prediction; each of the other mistakes also ran without an error.</p><a href="../runs/masking-checks.html">See the curve and the full record →</a></aside><nav class="pager" aria-label="Adjacent chapters"><a href="mini-language-model.html"><small>← Previous</small>13  Project: train a miniature language model from random weights</a><a href="memory-and-compute.html"><small>Next →</small>15  The real memory and compute budget</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#attention-masks-and-loss-masks-solve-different-problems">Two masks, two jobs</a><a href="#run-the-masking-checks">Make the mistakes</a><a href="#a-leaked-future-token">A leaked future token</a><a href="#the-count-behind-the-average">The count behind the average</a><a href="#padding-with-the-end-token">Padding with the end token</a><a href="#packing-and-truncation-are-modeling-decisions">Packing</a><a href="#cutting-long-examples">Cutting long examples</a><a href="#inspect-one-batch">Read one batch before every
+new run</a><a href="#sequence-training-exercises">Try it</a><a href="#sequence-training-checkpoint">Checkpoint</a></aside></div><footer class="footer"><div><strong>Training Your Own Models</strong><br>Vibe Authored by Dr.Puma · Second edition</div><div><a href="../chapters/glossary.html">Glossary</a><a href="../chapters/works-cited.html">References</a><a href="https://github.com/bc-ai-ecosystem/training-your-own-models">GitHub →</a></div></footer><script src="../assets/site.js" defer></script></body></html>

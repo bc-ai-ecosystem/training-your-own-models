@@ -1,4 +1,846 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>27  When a model must live with its own predictions · Training Your Own Models</title><link rel="canonical" href="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/dynamics-and-rollouts.html"><meta name="description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:type" content="website"><meta property="og:site_name" content="Training Your Own Models"><meta property="og:title" content="27  When a model must live with its own predictions · Training Your Own Models"><meta property="og:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:url" content="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/dynamics-and-rollouts.html"><meta property="og:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Training Your Own Models. On One 24 GB GPU. Vibe Authored by Dr.Puma."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="27  When a model must live with its own predictions · Training Your Own Models"><meta name="twitter:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta name="twitter:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">→</span><span>Training Your<br>Own Models</span></a><nav aria-label="Main navigation"><a href="../chapters/start.html">Read</a><a href="../labs.html">Labs</a><a href="../runs.html">Runs</a><a href="../search.html">Search</a><a href="../downloads.html">Downloads</a></nav></header><div class="reader"><aside class="sidebar"><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Project: predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html" aria-current="page"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></aside><main class="prose" id="main"><details class="mobile-toc"><summary>Browse the book</summary><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Project: predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html" aria-current="page"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></details><div class="chapter-meta"><span class="eyebrow">Learning dynamics · Chapter 27 / 33</span><span>1 min read</span></div><article class="manuscript"><a id="dynamics-and-rollouts"></a>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>27  When a model must live with its own predictions · Training Your Own Models</title><link rel="canonical" href="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/dynamics-and-rollouts.html"><meta name="description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:type" content="website"><meta property="og:site_name" content="Training Your Own Models"><meta property="og:title" content="27  When a model must live with its own predictions · Training Your Own Models"><meta property="og:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:url" content="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/dynamics-and-rollouts.html"><meta property="og:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Training Your Own Models. On One 24 GB GPU. Vibe Authored by Dr.Puma."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="27  When a model must live with its own predictions · Training Your Own Models"><meta name="twitter:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta name="twitter:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">→</span><span>Training Your<br>Own Models</span></a><nav aria-label="Main navigation"><a href="../chapters/start.html">Read</a><a href="../labs.html">Labs</a><a href="../runs.html">Runs</a><a href="../search.html">Search</a><a href="../downloads.html">Downloads</a></nav></header><div class="reader"><aside class="sidebar"><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html" aria-current="page"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></aside><main class="prose" id="main"><details class="mobile-toc"><summary>Browse the book</summary><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html" aria-current="page"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></details><div class="chapter-meta"><span class="eyebrow">Learning dynamics · Chapter 27 / 33</span><span>24 min read</span></div><article class="manuscript"><a id="dynamics-and-rollouts"></a>
 <h1>27 When a
 model must live with its own predictions</h1>
-</article><nav class="pager" aria-label="Adjacent chapters"><a href="image-adapter.html"><small>← Previous</small>26  Project: teach an image generator a small visual style</a><a href="fluid-solver.html"><small>Next →</small>28  Project: train a 3D fluid pressure solver</a></nav></main><aside class="on-page"><h2>On this page</h2></aside></div><footer class="footer"><div><strong>Training Your Own Models</strong><br>Vibe Authored by Dr.Puma · Second edition</div><div><a href="../chapters/glossary.html">Glossary</a><a href="../chapters/works-cited.html">References</a><a href="https://github.com/bc-ai-ecosystem/training-your-own-models">GitHub →</a></div></footer><script src="../assets/site.js" defer></script></body></html>
+<p>You train a model to predict the next moment: the next position, the
+next hour of demand, the next token. You test it one step ahead, and it
+is excellent. Then you put it to work, where every prediction becomes
+its next input, and after a few hundred steps it produces nonsense.
+Nothing broke. You tested a different thing from the one you use.</p>
+<blockquote class="box box-principle">
+<p><strong>Principle.</strong> A model that predicts one step from the
+truth and a model that feeds on its own output are two different
+systems, even when the weights are the same. Measure the one you will
+use, for as long as you will use it.</p>
+<p><strong>Use it when</strong> an output goes back in as an input:
+simulation, forecasting, generated text, robots, games. <strong>It
+misleads when</strong> fresh truth arrives at every step. A forecast
+that is corrected by a new reading each hour needs to be good one hour
+ahead, and no further.</p>
+</blockquote>
+<a id="one-good-step-is-not-a-good-simulation"></a>
+<h2>One good step is not a
+good simulation</h2>
+<p>A clock gains 30 seconds every hour. Set it right, wait one hour, and
+compare. It is 30 seconds off on a dial of 12 hours, an error of 0.07%.
+If somebody sets it right again every hour, it will always look that
+good.</p>
+<p>Now leave it alone for ten days. It is two hours off. It is still the
+same clock.</p>
+<p>Two words for the two tests. In a <strong>one-step</strong> test,
+each prediction starts from the truth. In a <strong>free run</strong>,
+or <strong>rollout</strong>, it starts from the previous prediction.
+Training on true inputs is called <strong>teacher forcing</strong>, and
+most training works that way, because it is simple and every step can be
+computed at once.</p>
+<p>There is a warning you can see already in the first hour. The clock
+had one job, to add 3,600 seconds, and it added 3,630. Measured against
+the whole dial the error is 0.07%. Measured against <em>what had to
+change</em> it is 0.83%, twelve times larger. <a href="evaluation.html#decide-whether-the-model-actually-improved">Chapter 5</a> calls
+this <a href="evaluation.html#score-the-change-not-only-the-state">scoring the
+change</a>.</p>
+<a id="a-wave-on-a-ring"></a>
+<h3>A wave on a ring</h3>
+<p>The project is a wave that travels round a ring of 32 cells and
+slowly fades. You could draw it by hand. The exact motion is known at
+every step, so every error belongs to the model.</p>
+<p>The wave moves a tenth of a cell per step. That is typical of a
+simulator: it takes small steps, and the state barely changes from one
+to the next. A network of three small convolutions, 3,169 numbers in
+all, sees the wave now and predicts the wave one step later. Two
+versions are trained. One predicts the next wave. The other predicts
+only the <em>change</em>, and the program adds it to the wave it was
+given.</p>
+<p>Beside them run two rivals without a network.
+<strong>Persistence</strong> says that nothing changes. The other says
+that each new cell is five fixed numbers times the five nearest cells,
+and finds the five by <a href="parameters-and-networks.html#some-models-can-be-solved-instead-of-trained">least
+squares</a>.</p>
+<pre class="bash"><code>python examples/dynamics/one_step.py --output runs/one-step</code></pre>
+<p>It takes a minute or two on a CPU. Before you run it, guess which of
+the four is best after 400 steps. (While you experiment, the scripts
+score validation waves. The receipts in this chapter come from one last
+run on reserved test waves, with <code>--final-test</code>.)</p>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: One good step is not a good simulation.</strong>
+A network with 1.61% error on one step ends 227% wrong after 400 steps
+on its own output. Predicting the change instead gives 30%, and five
+numbers found by least squares give 0.5%.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Persistence (nothing changes): state error, one step</td>
+<td>4.21%</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Persistence (nothing changes): error of the change, one step</td>
+<td>100%</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Persistence (nothing changes): error after 400 steps alone</td>
+<td>276%</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Five numbers by least squares: state error, one step</td>
+<td>0.00%</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Five numbers by least squares: error of the change, one step</td>
+<td>0.03%</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Five numbers by least squares: error after 400 steps alone</td>
+<td>0.5%</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Network that predicts the next wave: state error, one step</td>
+<td>1.61%</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Network that predicts the next wave: error of the change, one
+step</td>
+<td>40%</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Network that predicts the next wave: error after 400 steps
+alone</td>
+<td>227%</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Network that predicts the next wave: energy after 400 steps, share
+of the truth</td>
+<td>8.3</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Network that predicts the next wave: direction after 400 steps</td>
+<td>0.56</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Network that predicts the change: state error, one step</td>
+<td>0.08%</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Network that predicts the change: error of the change, one step</td>
+<td>2%</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Network that predicts the change: error after 400 steps alone</td>
+<td>30%</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Network that predicts the change: energy after 400 steps, share of
+the truth</td>
+<td>1.1</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Network that predicts the change: direction after 400 steps</td>
+<td>0.95</td>
+<td>test</td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 2026-12-24 · x86_64 · 66 s. Command:
+<code>python examples/dynamics/one_step.py --final-test --output runs/one-step</code></p>
+<p><strong>What went wrong.</strong> The network that predicts the next
+wave looked 98% accurate. Of the change between two steps it got 40%
+wrong, and its free run ended with 8.3 times the true energy. Score the
+change, and score the free run.</p>
+<p><strong>Limits.</strong> Three seeds and 200 test waves. The error is
+the average over waves and seeds. The true motion is simple and linear,
+which is why five numbers are enough. On another system the ranking can
+differ.</p>
+</blockquote>
+<p>Follow the network that predicts the next wave. One step from the
+truth its error is 1.61%. You could call it 98% accurate and mean it.
+But persistence, which does nothing, has an error of 4.21%, and of the
+change itself the network gets 40% wrong. Four hundred steps on its own
+output later its error is 227%. A flat line would have scored 100%.</p>
+<p>The network that predicts the change has the same size and the same
+training. Its free run ends at 30%. The first network spends its effort
+on copying a wave it was already given, and copies it slightly wrong.
+The second gets the copy for free. When the next state resembles the
+present one, predict the difference.</p>
+<p>And the five numbers beat both, at 0.5%. This wave obeys a law that
+five numbers can almost express. When an exact or classical method fits
+the problem, it wins, and you should be pleased: it is cheaper, and you
+can read it.</p>
+<a id="error-size-and-direction"></a>
+<h2>One error number hides two
+failures</h2>
+<p>What does an error of 100% mean here? The error is the size of the
+mistake divided by the size of the true wave. Predict a flat line, and
+the mistake is the whole wave: exactly 1, or 100%. So <strong>1 is the
+score of predicting nothing</strong>. Write that line on every plot.</p>
+<p>Now take a perfect wave and put it in the wrong place, shifted by a
+quarter of a wave. Its overlap with the truth is zero, and its error is
+√2, about 1.41. The perfect wave in the wrong place scores worse than no
+wave.</p>
+<p>So report three numbers.</p>
+<ul>
+<li><strong>Error</strong>, as above.</li>
+<li><strong>Energy ratio</strong>: the squares of the predicted cells
+added up, divided by the same for the truth. 1 is right. Near 0 the
+model has gone flat, and above 1 it is inventing motion.</li>
+<li><strong>Direction</strong>: a cosine. 1 means the right shape in the
+right place, 0 means no relation to the truth, whatever the size.</li>
+</ul>
+<p>The three belong together. With <em>q</em> the square root of the
+energy ratio and <em>c</em> the direction,</p>
+<pre class="text"><code>error² = (q − 1)² + 2 q (1 − c)</code></pre>
+<p>Check it with the misplaced wave: q = 1 and c = 0 give error² = 2.
+The first term is about size, the second about direction. Now you can
+say <em>which</em> failure you have, and the next sections need
+that.</p>
+<a id="choose-the-time-step"></a>
+<h2>Choose how far one
+prediction reaches</h2>
+<p>If errors come from feeding back, take fewer, larger steps. One
+prediction of 20 steps feeds back once where twenty predictions feed
+back twenty times. The price is a harder prediction, and a model that
+cannot see far enough cannot make it at all.</p>
+<p>It also changes <em>what</em> is computed, even with a perfect rule.
+Put one full cell of dye on the ring and move it right by averaging
+neighbors, the way many simulators do. To move a quarter of a cell, each
+cell keeps three quarters of its dye and hands one quarter on. Do that
+twice:</p>
+<pre class="text"><code>start                         0       1       0       0
+after a quarter cell          0       0.75    0.25    0
+after another quarter         0       0.5625  0.375   0.0625
+
+one move of half a cell       0       0.5     0.5     0</code></pre>
+<p>Both conserve the dye. Both move its center by exactly half a cell.
+They are different answers. Two half-steps are not one full step, so a
+model trained on one kind of step is not a drop-in replacement for the
+other.</p>
+<p>Now the wave again, over the same 400 steps, in jumps of 1, 5, 20 and
+80:</p>
+<pre class="bash"><code>python examples/dynamics/time_step.py --output runs/time-step</code></pre>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: Many small predictions or a few large
+ones.</strong> The network that predicts the next wave improves from
+226.7% to 53.9% when each prediction covers 20 steps. At 80 steps both
+networks fail, where the wave moves further than they can see.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Five numbers by least squares: whole run</td>
+<td>0.5%</td>
+<td>400 jumps of 1</td>
+</tr>
+<tr>
+<td>Network that predicts the next wave: whole run</td>
+<td>226.7%</td>
+<td>400 jumps of 1</td>
+</tr>
+<tr>
+<td>Network that predicts the change: whole run</td>
+<td>29.5%</td>
+<td>400 jumps of 1</td>
+</tr>
+<tr>
+<td>Five numbers by least squares: whole run</td>
+<td>0.2%</td>
+<td>80 jumps of 5</td>
+</tr>
+<tr>
+<td>Network that predicts the next wave: whole run</td>
+<td>151.8%</td>
+<td>80 jumps of 5</td>
+</tr>
+<tr>
+<td>Network that predicts the change: whole run</td>
+<td>30.1%</td>
+<td>80 jumps of 5</td>
+</tr>
+<tr>
+<td>Five numbers by least squares: whole run</td>
+<td>exploded</td>
+<td>20 jumps of 20</td>
+</tr>
+<tr>
+<td>Network that predicts the next wave: whole run</td>
+<td>53.9%</td>
+<td>20 jumps of 20</td>
+</tr>
+<tr>
+<td>Network that predicts the change: whole run</td>
+<td>28.7%</td>
+<td>20 jumps of 20</td>
+</tr>
+<tr>
+<td>Five numbers by least squares: whole run</td>
+<td>exploded</td>
+<td>5 jumps of 80</td>
+</tr>
+<tr>
+<td>Network that predicts the next wave: whole run</td>
+<td>1167.1%</td>
+<td>5 jumps of 80</td>
+</tr>
+<tr>
+<td>Network that predicts the change: whole run</td>
+<td>1424.1%</td>
+<td>5 jumps of 80</td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 2026-12-24 · x86_64 · 33.3 s. Command:
+<code>python examples/dynamics/time_step.py --final-test --output runs/time-step</code></p>
+<p><strong>What went wrong.</strong> At jumps of 20, the five numbers
+had the best single prediction. One prediction was 0.08% off. The free
+run exploded, because the fit multiplies a fine ripple, absent from the
+data, by 7.219 at every use. A one-step score cannot see an instability.
+A free run can.</p>
+<p><strong>Limits.</strong> Three seeds per network and size. The number
+of updates was the same for all sizes, so the larger jumps are not given
+extra training. "Exploded" means an error above 10,000%.</p>
+</blockquote>
+<p>The network that predicts the next wave gains from larger steps, up
+to 20: fewer copies, fewer copying errors. The one that predicts the
+change hardly cares. At 80 both fail. The wave now moves 8 cells per
+prediction, and three convolutions can look only 6 cells to each side.
+The piece of wave that will arrive is out of view, and the network has
+to guess it from the piece it can see.</p>
+<p>Look at the five numbers. At jumps of 20 their single prediction is
+off by 0.08%, far better than either network. Their free run explodes.
+Fitting showed them only broad waves with up to three humps, and there
+they are superb. But they also do <em>something</em> to finer ripples
+that never appeared in the data, and one of those they multiply by 7.219
+at every use. Rounding always supplies a faint one, around a
+ten-millionth of the height of the wave. Twenty uses later it is the
+only thing left.</p>
+<p>No one-step score on ordinary data could have warned you. A free run
+does, in a second.</p>
+<a id="training-on-its-own-predictions"></a>
+<h2>Training on
+its own predictions, and how it can fool you</h2>
+<p>The cure looks obvious. If the model will live on its own output,
+train it that way: let it run for 16 steps, compare all 16 with the
+truth, and send the gradient back through the whole run. Simulation
+papers do this, and so do sequence models that mix their own guesses
+into training. <a href="works-cited.html#source-q03">Q03</a> <a href="works-cited.html#source-q01">Q01</a> It can work well.</p>
+<p>It can also win for a bad reason. To see it, make the task unfair.
+Give every wave its own speed, anywhere from 0.5 to 1.5 cells per step,
+and <em>do not tell the network</em>. From a single snapshot it cannot
+know.</p>
+<p>Four networks, with the same number of updates, model calls, training
+waves and targets. Half are fed the truth while training, half their own
+predictions. Half are told the speed.</p>
+<pre class="bash"><code>python examples/dynamics/rollout_training.py --output runs/rollout-training</code></pre>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: Training on its own predictions can win by going
+flat.</strong> With the speed hidden, training on its own predictions
+lowers the error from 1.28 to 1.03 by removing the wave: 0.08 of the
+energy is left. Being told the speed helps far more.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trained on true inputs, speed hidden: error</td>
+<td>1.28</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Trained on true inputs, speed hidden: energy</td>
+<td>0.77</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Trained on true inputs, speed hidden: direction</td>
+<td>-0.02</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Trained on its own predictions, speed hidden: error</td>
+<td>1.03</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Trained on its own predictions, speed hidden: energy</td>
+<td>0.08</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Trained on its own predictions, speed hidden: direction</td>
+<td>0.01</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Trained on true inputs, told the speed: error</td>
+<td>0.56</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Trained on true inputs, told the speed: energy</td>
+<td>1.15</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Trained on true inputs, told the speed: direction</td>
+<td>0.83</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Trained on its own predictions, told the speed: error</td>
+<td>0.50</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Trained on its own predictions, told the speed: energy</td>
+<td>0.87</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Trained on its own predictions, told the speed: direction</td>
+<td>0.85</td>
+<td>test</td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 2026-12-24 · x86_64 · 6.4 min. Command:
+<code>python examples/dynamics/rollout_training.py --final-test --output runs/rollout-training</code></p>
+<p><strong>What went wrong.</strong> Training on its own predictions had
+the lower error in all three seeds. Its waves kept 0.08 of the true
+energy, and their direction was 0.01, which is no better than chance.
+Report size and direction beside the error.</p>
+<p><strong>Limits.</strong> Three seeds, 200 test waves, 32 steps, which
+is twice the length used in training. The hidden speed is a clean cause
+of the damping. Other systems can damp for other reasons, such as a
+network that is too small.</p>
+</blockquote>
+<p><img alt="Three small charts of one wave after 32 steps. Trained on true inputs, the forecast is a full-sized wave in the wrong place. Trained on its own predictions, it is almost a flat line. Told the speed, it follows the true wave." loading="lazy" src="../assets/figures/rollout-damping.svg"/></p>
+<p><em>The same wave after 32 steps, seed 0. The middle forecast has a
+better error than the left one.</em></p>
+<p>Compare the first two. The network trained on its own predictions has
+the lower error, 1.03 against 1.28, in every seed. A table with one
+column would say that rollout training works.</p>
+<p>Its waves have 0.08 of the true energy. Its direction is 0.01. It has
+learned to make the wave disappear.</p>
+<p>This is not a bug in the training. When a network cannot know where
+the wave will be, the guess with the smallest <a href="diffusion-principles.html#squared-error-answers-with-an-average">average squared error</a>
+is the average over all the places it might be, and an average of many
+shifted waves is flat. The other network has kept a wave of roughly the
+right size, in a place unrelated to the truth. Neither is a forecast.
+One of them looks like one.</p>
+<p>Then give the network the speed. Now both ways of training follow the
+wave, and training on its own predictions scores 0.50 against 0.56 on
+average. That is a hint and no more: in one seed of three it was the
+other way round. The missing input did what no training scheme could. <a href="task-design.html#task-design">Chapter 3</a> has the general form: <a href="task-design.html#a-model-cannot-recover-what-its-input-leaves-out">information
+that is not in the input cannot be trained in</a>.</p>
+<p><strong>Keep the budgets equal.</strong> A network trained on 16-step
+runs makes 16 model calls per update. Compare it with one that makes a
+single call, and you are also comparing sixteen times the training. Give
+both the same updates, calls and data, as this script does, and change
+one thing.</p>
+<a id="cover-the-motions-you-need"></a>
+<h2>Cover the motions you need</h2>
+<p>A free run visits states you did not plan for. So does the world.
+Train one network on waves that move right, and one, with the same
+budget, on waves that move either way. Both are told the speed.</p>
+<pre class="bash"><code>python examples/dynamics/coverage.py --output runs/coverage</code></pre>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: More varied data helps where it is
+relevant.</strong> On left-moving waves the error falls from 1.93 to
+0.38. On right-moving waves it rises from 0.28 to 0.42. Faster waves
+stay out of reach.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trained on right-moving waves only</td>
+<td>0.28</td>
+<td>moving right at 0.5 to 1.5 cells a step</td>
+</tr>
+<tr>
+<td>Trained on right-moving waves only</td>
+<td>1.93</td>
+<td>moving left at 0.5 to 1.5 cells a step</td>
+</tr>
+<tr>
+<td>Trained on right-moving waves only</td>
+<td>1.36</td>
+<td>moving right at 1.5 to 2 cells a step</td>
+</tr>
+<tr>
+<td>Trained on both directions</td>
+<td>0.42</td>
+<td>moving right at 0.5 to 1.5 cells a step</td>
+</tr>
+<tr>
+<td>Trained on both directions</td>
+<td>0.38</td>
+<td>moving left at 0.5 to 1.5 cells a step</td>
+</tr>
+<tr>
+<td>Trained on both directions</td>
+<td>1.00</td>
+<td>moving right at 1.5 to 2 cells a step</td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 2026-12-24 · x86_64 · 2.2 min. Command:
+<code>python examples/dynamics/coverage.py --final-test --output runs/coverage</code></p>
+<p><strong>Limits.</strong> Three seeds, 200 test waves of each kind, 16
+steps. A flat line scores 1. All networks were told the speed and
+trained on true inputs. With a larger budget the loss on right-moving
+waves might vanish; that was not tested.</p>
+</blockquote>
+<p>The variety pays where it is relevant. For waves that move left, the
+error falls from 1.93 to 0.38. For waves that move right it
+<em>rises</em>, from 0.28 to 0.42: the same number of examples now has
+twice the ground to cover. And for waves faster than any in either set,
+neither network is usable.</p>
+<p>"More diverse data" is not a direction to walk in. List the
+situations the free run will meet, and check that each is in the
+data.</p>
+<a id="keep-the-total"></a>
+<h2>Some things must stay
+exactly right</h2>
+<p>Some quantities are not allowed to drift: the amount of water, the
+money in an account, the number of items in a warehouse. There are two
+ways to say so. A <strong>soft penalty</strong> adds the violation to
+the loss, and the model weighs it against everything else. A
+<strong>hard constraint</strong> builds the rule into the computation,
+so that no weights can break it.</p>
+<p>For a total, the hard version is simple. The network does not decide
+what each cell will contain. It decides how much crosses each border
+between two cells. What leaves one enters the other, so the sum cannot
+change, not even with random weights.</p>
+<pre class="bash"><code>python examples/dynamics/conserve.py --output runs/conserve</code></pre>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: Keeping the total is not keeping the
+shape.</strong> Moving dye only between neighbors keeps the total
+exactly. Its ripples are no better after 100 steps (0.29 against 0.28)
+and worse after 400 (5.6 against 1.2).</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>128 moves of 0.25 cell: total dye, started at 3</td>
+<td>3.000000</td>
+<td>exact arithmetic</td>
+</tr>
+<tr>
+<td>128 moves of 0.25 cell: highest cell, started at 1</td>
+<td>0.24</td>
+<td>exact arithmetic</td>
+</tr>
+<tr>
+<td>64 moves of 0.5 cell: total dye, started at 3</td>
+<td>3.000000</td>
+<td>exact arithmetic</td>
+</tr>
+<tr>
+<td>64 moves of 0.5 cell: highest cell, started at 1</td>
+<td>0.29</td>
+<td>exact arithmetic</td>
+</tr>
+<tr>
+<td>32 moves of 1.0 cell: total dye, started at 3</td>
+<td>3.000000</td>
+<td>exact arithmetic</td>
+</tr>
+<tr>
+<td>32 moves of 1.0 cell: highest cell, started at 1</td>
+<td>1.00</td>
+<td>exact arithmetic</td>
+</tr>
+<tr>
+<td>No rule about the total: total off after 1 step</td>
+<td>0.011%</td>
+<td>test</td>
+</tr>
+<tr>
+<td>No rule about the total: total off after 400 steps</td>
+<td>3.446%</td>
+<td>test</td>
+</tr>
+<tr>
+<td>No rule about the total: ripple error after 100 steps</td>
+<td>0.28</td>
+<td>test</td>
+</tr>
+<tr>
+<td>No rule about the total: ripple error after 400 steps</td>
+<td>1.2</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Penalty for changing the total: total off after 1 step</td>
+<td>0.005%</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Penalty for changing the total: total off after 400 steps</td>
+<td>6.498%</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Penalty for changing the total: ripple error after 100 steps</td>
+<td>0.61</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Penalty for changing the total: ripple error after 400 steps</td>
+<td>1.7</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Moves dye between neighbors only: total off after 1 step</td>
+<td>0.000%</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Moves dye between neighbors only: total off after 400 steps</td>
+<td>0.000%</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Moves dye between neighbors only: ripple error after 100 steps</td>
+<td>0.29</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Moves dye between neighbors only: ripple error after 400 steps</td>
+<td>5.6</td>
+<td>test</td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 2026-12-24 · x86_64 · 29.7 s. Command:
+<code>python examples/dynamics/conserve.py --final-test --output runs/conserve</code></p>
+<p><strong>What went wrong.</strong> A penalty for changing the total
+worked for one step. It halved the drift of a single step. After 400
+steps the total was off by 6.498%, against 3.446% with no rule. A
+penalty acts on what training sees. Training saw single steps.</p>
+<p><strong>Limits.</strong> Four seeds, 200 test waves. The errors at
+400 steps differ a lot between seeds: see the full record. One penalty
+strength was reported. In development a ten times stronger one was worse
+still. The averaging rule is exact arithmetic with no training.</p>
+</blockquote>
+<p>The penalty did its job for one step: the total was off by half as
+much. After 400 steps on its own output it was off by <em>more</em> than
+with no rule at all, and the ripples were worse throughout. The hard
+version kept the total to the last digits, always.</p>
+<p>It did not keep the shape. After 100 steps the hard version is no
+better than the network with no rule at all, and after 400 it is the
+worst of the three. In some seeds its ripples grow without limit while
+the sum of the cells stays perfect. The averaging rule at the top of the
+receipt shows the opposite failure. Three full cells, carried once round
+the ring in quarter steps, come home with their total intact and their
+peak at 0.24.</p>
+<p>A conserved total is a rule worth building in. It is not evidence
+that the answer is right.</p>
+<a id="what-the-lab-saw"></a>
+<h2>The same things, seen in a
+laboratory</h2>
+<p>The Rheon surrogate lab spent the last months of 2026 training models
+to replace parts of a 3D fluid simulator, and later the whole of it. <a href="tools.html#tools">Appendix E</a> says what it is. These are its
+measurements, mostly on small sealed boxes. "Error" means disagreement
+with the simulator the models imitate, so none of this says how real
+water behaves.</p>
+<p><strong>One good step.</strong> A network with 118,629 parameters
+predicted a complete flow. Placed on the exact state one step before the
+end, its error at the next output was 0.00194, a fifth of a percent. Its
+error on the predicted <em>change</em> was 1.788, worse than predicting
+no change at all. Left to run on its own for 600 steps, it finished with
+93% of the true energy and a direction of −0.00086. It was moving about
+as much as it should, in directions that had nothing to do with the
+truth. <a href="works-cited.html#source-q05">Q05</a></p>
+<p><strong>Winning by standing still.</strong> The lab then trained on
+the model's own predictions, with equal updates and equal model calls,
+three seeds each. At long range these models had the lower error in
+every seed. They ended with between 0.0081% and 0.18% of the true
+energy. They had stopped the fluid. A plain "nothing moves" forecast
+scored 1.0, and five of the six runs beat it, by 0.004 at most. <a href="works-cited.html#source-q05">Q05</a></p>
+<p><strong>Ten times worse alone.</strong> A later model jumps four
+frames at a time and reads two earlier states. Given true history, its
+average worst speed error was 0.33%. On its own history it was 4.0%. For
+the dye carried by the flow, 0.69% became 7.2%. <a href="works-cited.html#source-q06">Q06</a></p>
+<p><strong>Variety where it matters.</strong> Training the same model on
+more varied motions, with an equal budget, cut the dye error in one kind
+of flow from 12.7% to 8.0% and changed the others a little, some for the
+worse. The speed error overall improved by 2.4%, where the lab had asked
+for 10% in advance. <a href="evaluation.html#switch-the-learning-off">Switching the
+learned corrections off</a> did slightly better than either. <a href="works-cited.html#source-q07">Q07</a></p>
+<p><strong>Conserved and blurred.</strong> One rule for carrying dye
+past obstacles let the total grow by 61% to 75%. Its replacement kept
+the total to sixteen digits. In a test with a known answer both were
+about 64% wrong, and both had flattened the peak to a third. Exact
+bookkeeping, same blur. A better formula, which draws a sharper profile
+inside each cell before moving it, cut that error by 37% to 52%. Nothing
+in it was learned. <a href="works-cited.html#source-q08">Q08</a> <a href="works-cited.html#source-q09">Q09</a></p>
+<p><strong>A better formula instead of a learned correction.</strong> To
+move dye you look upstream: where was the fluid in this cell a moment
+ago? The lab had a good formula for that, with a worst error of 0.29%
+over twelve test cases. It added a small fitted correction. The training
+loss fell by 24%, and the worst error rose to 0.44%. Then came a better
+idea: take the slope of the flow on the side the fluid comes from, not
+the average of both sides. That formula has no trained numbers. Its
+worst error was 0.0037%. <a href="works-cited.html#source-q10">Q10</a></p>
+<p><strong>Two moves or one.</strong> The small table with 0.5625 in it
+comes from the lab too. Its simulator moves dye at every step. Moving it
+once per two steps, along exactly the same path, raised the average peak
+error from 0.0275% to 0.81%, about thirty times. It saved no time worth
+mentioning. <a href="works-cited.html#source-q11">Q11</a></p>
+<p><strong>Corrections that arrive too late.</strong> A natural idea:
+let the model run, record where it goes wrong, and train on how to get
+back. In a study of water and air the lab did that once, with a frozen
+model's mistakes, and an equal-budget control that got ordinary data
+instead. The corrected model failed at the first saved moment in all 24
+test cases. The corrections described the mistakes of a model that, once
+training began, no longer existed. The usual remedy is to repeat: run,
+collect, train, run again. <a href="works-cited.html#source-q02">Q02</a> The lab has not
+tested that, and says so. (Its reference for water and air turned out to
+smear, so read this as a result about imitation, not about fluids.) <a href="works-cited.html#source-q12">Q12</a></p>
+<a id="rollouts-outside-physics"></a>
+<h2>The same thing without any
+physics</h2>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Where</th>
+<th>What feeds back</th>
+<th>How it goes wrong</th>
+<th>What to measure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forecasting sales</td>
+<td>Tomorrow's forecast becomes the day after's input</td>
+<td>It settles into a flat average or a steady climb</td>
+<td>Error at 1, 7 and 28 days, beside "same as last week"</td>
+</tr>
+<tr>
+<td>Writing text</td>
+<td>Each token joins the prompt</td>
+<td>One odd word leads to a stranger sentence, or a loop</td>
+<td>Whole answers, not loss per token</td>
+</tr>
+<tr>
+<td>Speech to text</td>
+<td>Words already written guide the next</td>
+<td>A repeated phrase, or fluent text over silence</td>
+<td>Whole recordings, with silence in them</td>
+</tr>
+<tr>
+<td>Robots</td>
+<td>An action moves the robot to a place the demonstrations never
+visited</td>
+<td>It has no example of getting back</td>
+<td>Whole attempts, started from awkward places</td>
+</tr>
+<tr>
+<td>Games and tools</td>
+<td>The world answers each move</td>
+<td>An early mistake changes every later question</td>
+<td>Finished episodes</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="tool-use.html#teach-a-tool-decision-and-a-complete-tool-interaction">Chapter
+20</a> measures the tool version, and <a href="speech.html#speech-recognition-train-a-small-model-to-hear-your-domain">chapter
+23</a> covers <a href="speech.html#silence-noise-and-hallucination-probes">repetition and
+silence</a>.</p>
+<p>There is one important difference. A sentence can be good in many
+ways, so a generated text that leaves its reference is not wrong for
+that. Text drawn from a language model with some randomness also does
+not average itself flat. A wave has one right answer. Decide which kind
+you have before you choose a metric.</p>
+<p>Four remedies are worth trying, in this order:</p>
+<ol type="1">
+<li>Give the model the input it is missing.</li>
+<li>Predict the change, and choose a sensible step.</li>
+<li>Train on slightly wrong inputs, by adding a little noise to the true
+ones, so that the model learns to come back. <a href="works-cited.html#source-q04">Q04</a></li>
+<li>Train on its own runs, with equal budgets, watching energy and
+direction beside the error.</li>
+</ol>
+<p>And before all four, ask whether something that needs no training
+already does the job.</p>
+<a id="try-it-dynamics"></a>
+<h2>Try it</h2>
+<blockquote class="box box-try-it">
+<p><strong>Try it.</strong> Write down your prediction before you run
+anything.</p>
+<ol type="1">
+<li><strong>A longer free run.</strong> The rollout-trained networks saw
+runs of 16 steps. Run <code>rollout_training.py</code> again with
+<code>--steps 100</code> and a new output folder. Will the ones that
+were not told the speed stay flat? Look at every seed.</li>
+<li><strong>More training.</strong> Give <code>one_step.py</code> five
+times the updates with <code>--updates 1500</code>. Does the network
+that predicts the next wave become usable? Does it overtake the one that
+predicts the change?</li>
+<li><strong>By hand.</strong> Carry the dye pulse by a quarter cell four
+times, and by a half cell twice. Which peak is higher, and what is each
+total?</li>
+<li><strong>A shop.</strong> A model forecasts tomorrow's sales from the
+last seven days, with an average error of 4%. To plan a month, somebody
+feeds its forecasts back in. The monthly plan looks smooth and is
+praised for it. Which two numbers would you ask for?</li>
+</ol>
+</blockquote>
+<a id="checkpoint-dynamics"></a>
+<h2>Checkpoint</h2>
+<blockquote class="box box-checkpoint">
+<p><strong>Checkpoint.</strong> You can say why a 98% accurate step can
+lead to a useless run, what an error of 1 means, and why a falling
+rollout error is not good news until you have seen the energy and the
+direction.</p>
+</blockquote>
+</article><section class="lab lab-inline" id="lab-rollout"><p class="eyebrow">Browser lab</p><h2>One good step is not a good simulation</h2><p>Give a model a tiny error, let it run on its own output, and try to hide the damage by fading out.</p><div class="lab-mount" data-lab="rollout"><noscript>This lab needs JavaScript. The chapter explains the same idea in text.</noscript></div></section><section class="lab lab-inline" id="lab-carry"><p class="eyebrow">Browser lab</p><h2>Conserved and still wrong</h2><p>Carry dye across a grid in many small moves. The total stays exact while the shape dissolves.</p><div class="lab-mount" data-lab="carry"><noscript>This lab needs JavaScript. The chapter explains the same idea in text.</noscript></div></section><aside class="callout"><span class="eyebrow">Run receipt</span><h2>Keeping the total is not keeping the shape</h2><p>Moving dye only between neighbors keeps the total exactly. Its ripples are no better after 100 steps (0.29 against 0.28) and worse after 400 (5.6 against 1.2).</p><a href="../runs/conserved-but-wrong.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>More varied data helps where it is relevant</h2><p>On left-moving waves the error falls from 1.93 to 0.38. On right-moving waves it rises from 0.28 to 0.42. Faster waves stay out of reach.</p><a href="../runs/motion-coverage.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>One good step is not a good simulation</h2><p>A network with 1.61% error on one step ends 227% wrong after 400 steps on its own output. Predicting the change instead gives 30%, and five numbers found by least squares give 0.5%.</p><a href="../runs/one-step-vs-rollout.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>Training on its own predictions can win by going flat</h2><p>With the speed hidden, training on its own predictions lowers the error from 1.28 to 1.03 by removing the wave: 0.08 of the energy is left. Being told the speed helps far more.</p><a href="../runs/rollout-training-damping.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>Many small predictions or a few large ones</h2><p>The network that predicts the next wave improves from 226.7% to 53.9% when each prediction covers 20 steps. At 80 steps both networks fail, where the wave moves further than they can see.</p><a href="../runs/time-step-choice.html">See the curve and the full record →</a></aside><nav class="pager" aria-label="Adjacent chapters"><a href="image-adapter.html"><small>← Previous</small>26  Project: teach an image generator a small visual style</a><a href="fluid-solver.html"><small>Next →</small>28  Project: train a 3D fluid pressure solver</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#one-good-step-is-not-a-good-simulation">One good step is not a
+good simulation</a><a href="#error-size-and-direction">One error number hides two
+failures</a><a href="#choose-the-time-step">Choose how far one
+prediction reaches</a><a href="#training-on-its-own-predictions">Training on
+its own predictions, and how it can fool you</a><a href="#cover-the-motions-you-need">Cover the motions you need</a><a href="#keep-the-total">Some things must stay
+exactly right</a><a href="#what-the-lab-saw">The same things, seen in a
+laboratory</a><a href="#rollouts-outside-physics">The same thing without any
+physics</a><a href="#try-it-dynamics">Try it</a><a href="#checkpoint-dynamics">Checkpoint</a></aside></div><footer class="footer"><div><strong>Training Your Own Models</strong><br>Vibe Authored by Dr.Puma · Second edition</div><div><a href="../chapters/glossary.html">Glossary</a><a href="../chapters/works-cited.html">References</a><a href="https://github.com/bc-ai-ecosystem/training-your-own-models">GitHub →</a></div></footer><script src="../assets/site.js" defer></script><script src="../assets/lab-math.js" defer></script><script src="../assets/labs.js" defer></script></body></html>

@@ -1,236 +1,639 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>7  Read and control the training loop · Training Your Own Models</title><link rel="canonical" href="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/training-loop.html"><meta name="description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:type" content="website"><meta property="og:site_name" content="Training Your Own Models"><meta property="og:title" content="7  Read and control the training loop · Training Your Own Models"><meta property="og:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:url" content="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/training-loop.html"><meta property="og:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Training Your Own Models. On One 24 GB GPU. Vibe Authored by Dr.Puma."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="7  Read and control the training loop · Training Your Own Models"><meta name="twitter:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta name="twitter:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">→</span><span>Training Your<br>Own Models</span></a><nav aria-label="Main navigation"><a href="../chapters/start.html">Read</a><a href="../labs.html">Labs</a><a href="../runs.html">Runs</a><a href="../search.html">Search</a><a href="../downloads.html">Downloads</a></nav></header><div class="reader"><aside class="sidebar"><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html" aria-current="page"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Project: predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></aside><main class="prose" id="main"><details class="mobile-toc"><summary>Browse the book</summary><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html" aria-current="page"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Project: predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></details><div class="chapter-meta"><span class="eyebrow">How learning works · Chapter 7 / 33</span><span>9 min read</span></div><article class="manuscript"><a id="read-and-control-the-training-loop"></a>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>7  Read and control the training loop · Training Your Own Models</title><link rel="canonical" href="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/training-loop.html"><meta name="description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:type" content="website"><meta property="og:site_name" content="Training Your Own Models"><meta property="og:title" content="7  Read and control the training loop · Training Your Own Models"><meta property="og:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:url" content="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/training-loop.html"><meta property="og:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Training Your Own Models. On One 24 GB GPU. Vibe Authored by Dr.Puma."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="7  Read and control the training loop · Training Your Own Models"><meta name="twitter:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta name="twitter:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">→</span><span>Training Your<br>Own Models</span></a><nav aria-label="Main navigation"><a href="../chapters/start.html">Read</a><a href="../labs.html">Labs</a><a href="../runs.html">Runs</a><a href="../search.html">Search</a><a href="../downloads.html">Downloads</a></nav></header><div class="reader"><aside class="sidebar"><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html" aria-current="page"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></aside><main class="prose" id="main"><details class="mobile-toc"><summary>Browse the book</summary><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html" aria-current="page"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></details><div class="chapter-meta"><span class="eyebrow">How learning works · Chapter 7 / 33</span><span>18 min read</span></div><article class="manuscript"><a id="read-and-control-the-training-loop"></a>
 <h1>7 Read and control the
 training loop</h1>
+<p>You have a dataset, a loss and a network. You start training and get
+a column of numbers. Are they good? If they are not, there are thirty
+settings you could change, and most of them are not the problem.</p>
+<p>This chapter gives you an order to work in: prove the loop can learn
+at all, find a learning rate, and only then tune anything else. It uses
+a toy problem that trains in under a second on a CPU, so that you can
+make every mistake quickly.</p>
+<blockquote class="box box-principle">
+<p><strong>Principle.</strong> Check the machinery before you tune it. A
+loop that cannot memorize 32 examples has a bug, and no setting will
+repair it.</p>
+<p><strong>Use it when</strong> you start any new network, dataset or
+loss. <strong>It misleads when</strong> you stop there. Memorizing a
+batch shows that the gradient flows. It says nothing about whether the
+labels are right or the model works on new data.</p>
+</blockquote>
 <a id="inspect-one-update-before-tuning-a-hundred-settings"></a>
-<h2>Inspect one
-update before tuning a hundred settings</h2>
-<p>After your first neural run, open its training loop. Find where the
-batch is created, where the model runs, where the loss is calculated,
-where backward is called, and where the optimizer updates weights. Print
-the shapes and dtypes once. Print how many parameters require gradients.
-Those few checks answer more useful questions than changing a dozen
-unfamiliar flags.</p>
-<p>The byte-transformer loop uses fixed-length windows, so each
-microbatch contains the same number of target positions. The loss is
-averaged over those positions. Dividing by the accumulation count makes
-the accumulated gradient an average across equal-size microbatches. This
-simple accounting becomes more subtle when sequence lengths and
-supervised-token counts differ.</p>
-<p>Suppose one microbatch contains 100 supervised tokens and another
-contains 1,000. Averaging their mean losses equally gives each
-microbatch equal influence, so each token in the shorter batch counts
-ten times as much. If your objective is an average over supervised
-tokens, accumulate summed losses with a correct total-token denominator
-or use a trainer whose normalization matches that objective. State what
-is being averaged.</p>
-<a id="batch-size-is-a-statistical-and-systems-choice"></a>
-<h2>Batch size is a
-statistical and systems choice</h2>
-<p>A batch is a group of examples used together. A microbatch is the
-group processed in one forward/backward pass. The effective batch is the
-group contributing to one parameter update. On one GPU with equal
-microbatches, effective examples = microbatch size times accumulation
-steps.</p>
-<p>For variable-length text, examples per update can be misleading.
-Record input tokens and supervised tokens as well. Two batches of eight
-examples can differ greatly if one contains short labels and the other
-contains long answers. Packing multiple short sequences into a longer
-block can improve utilization, but only if the boundary and attention
-behavior match the intended objective.</p>
-<p>A larger effective batch can make gradients less noisy, but it can
-also change optimization behavior and the number of updates at a fixed
-token budget. Do not increase batch size, learning rate, and training
-duration together and then attribute a change to one of them. Start with
-a feasible microbatch, choose an effective token budget per update, and
-compare controlled changes.</p>
+<h2>Inspect one update</h2>
+<p>The toy problem is three spiral arms on a plane. Two numbers in, one
+of three classes out, and no straight line will separate them. The
+network has two hidden layers of 64 units. Open
+<code>examples/foundations/spirals.py</code> and find these five lines
+in <code>fit</code>:</p>
+<pre class="python"><code>logits = model(x[rows])                  # forward: [batch, 3]
+loss = F.cross_entropy(logits, y[rows])  # one number, averaged over the batch
+opt.zero_grad()
+loss.backward()                          # a gradient for every parameter
+opt.step()                               # the update</code></pre>
+<p>Before you train any network for longer than a minute, print these
+once and check them against what you expect:</p>
+<ul>
+<li>The shape and dtype of the input, the output and the target</li>
+<li>One decoded example: the actual input, beside the actual label</li>
+<li>The first loss. Before training, a classifier with K classes should
+cost about ln K: 0.693 for two, 1.099 for three, 2.303 for ten. Far
+above that means it starts out confidently wrong. Far below means the
+answer is leaking in</li>
+<li>The number of parameters that will be trained, and that each of them
+has a gradient which is finite and not all zeros</li>
+</ul>
+<a id="what-is-the-average-over"></a>
+<h3>What is the average over?</h3>
+<p>The loss you see is a mean, so ask what it is a mean of. Take two
+batches. The first has 2 examples with a mean loss of 3.0. The second
+has 8 examples with a mean loss of 1.0. The mean of the two means is
+2.0. The mean over the ten examples is (2 × 3.0 + 8 × 1.0) / 10 =
+1.4.</p>
+<p>Neither is wrong, but they are different numbers and they train
+different models. In the first, each example in the small batch counts
+four times as much as one in the large batch. This happens in practice
+with the last, short batch of a validation set, which is why the scripts
+here add up losses and divide by the count at the end. With text, where
+examples have different lengths, it matters all the time. <a href="sequence-training.html#sequence-training">Chapter 14</a> deals with that.</p>
+<a id="overfit-one-batch-first"></a>
+<h2>Overfit one batch first</h2>
+<p>Take 32 examples and train on the same 32 again and again. A healthy
+network of any reasonable size should drive the loss to almost zero. It
+is allowed to memorize: that is the test.</p>
+<p>Now break the loop on purpose, four ways:</p>
+<pre class="bash"><code>python examples/foundations/one_batch_check.py --out runs/one-batch</code></pre>
+<ul>
+<li><strong>Softmax twice.</strong> The network's scores go through
+softmax before a loss that applies softmax itself. A very common bug,
+because both halves look right on their own</li>
+<li><strong>Gradients never cleared.</strong> Each update uses the sum
+of all gradients so far</li>
+<li><strong>Last layer only.</strong> The optimizer was handed one
+layer's parameters instead of the whole model's</li>
+<li><strong>Labels shuffled.</strong> Inputs and labels were sorted
+differently somewhere, and no longer belong together</li>
+</ul>
+<p>Which of the four will the one-batch check catch? Decide before you
+look.</p>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: One healthy loop and four broken ones.</strong>
+Three of the four. The healthy loop reached 0.0001. Shuffled labels
+reached 0.0048 and passed the check, then scored 0.397 on
+validation.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nothing wrong: loss on one repeated batch</td>
+<td>0.0001</td>
+<td>train</td>
+</tr>
+<tr>
+<td>Nothing wrong: accuracy after normal training</td>
+<td>0.990</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Softmax applied before a loss that applies it again: loss on one
+repeated batch</td>
+<td>0.5998</td>
+<td>train</td>
+</tr>
+<tr>
+<td>Softmax applied before a loss that applies it again: accuracy after
+normal training</td>
+<td>0.988</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Gradients never cleared between updates: loss on one repeated
+batch</td>
+<td>0.9610</td>
+<td>train</td>
+</tr>
+<tr>
+<td>Gradients never cleared between updates: accuracy after normal
+training</td>
+<td>0.554</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Optimizer given only the last layer: loss on one repeated batch</td>
+<td>0.2776</td>
+<td>train</td>
+</tr>
+<tr>
+<td>Optimizer given only the last layer: accuracy after normal
+training</td>
+<td>0.745</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Labels paired with the wrong inputs: loss on one repeated batch</td>
+<td>0.0048</td>
+<td>train</td>
+</tr>
+<tr>
+<td>Labels paired with the wrong inputs: accuracy after normal
+training</td>
+<td>0.397</td>
+<td>validation</td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 2026-12-24 · x86_64 · 41.4 s. Command:
+<code>python examples/foundations/one_batch_check.py --out runs/one-batch</code></p>
+<p><strong>What went wrong.</strong> Softmax applied twice left
+validation accuracy at 0.988, as good as the healthy loop. Only the loss
+showed it, by stopping at 0.5998. It cannot go below 0.551. Watch the
+loss as well as the accuracy, and know what its floor should be.</p>
+<p><strong>Limits.</strong> Synthetic data made by a rule we wrote. It
+says nothing about performance on a real problem. Ten random starts on
+one easy three-class problem. On a harder one the same bugs do more or
+less damage. The bugs were planted on purpose.</p>
+</blockquote>
+<p>The healthy loop ends at 0.0001. Three of the bugs are caught: their
+loss stops well above zero, and you know something is wrong after a
+second of training.</p>
+<p><strong>Softmax twice</strong> deserves a closer look, because the
+loss curve gives it away exactly. The loss's own softmax now receives
+numbers between 0 and 1. The best it can be handed is 1 for the right
+class and 0 for the other two, and that gives a probability of e / (e +
+2) = 0.58. So the loss can never go below ln(1 + 2/e) = 0.551, however
+long you train. Most of the ten runs stick a little higher, near 0.61,
+with two of the 32 examples on the wrong side. Once the network is sure
+of a wrong answer, its softmax is almost flat there, and hardly any
+gradient is left to bring it back. A loss that settles on a floor you
+can compute is a clue. Work out what the floor would be for the mistake
+you suspect.</p>
+<p>Now look at that bug's accuracy after normal training: 0.988, as good
+as the healthy loop. On this easy problem the picked classes come out
+right. Only the loss tells you, and if you had watched accuracy alone
+you would have shipped it, with probabilities that mean nothing.</p>
+<p><strong>Shuffled labels</strong> pass the check. The network
+memorizes 32 wrong labels as happily as 32 right ones. Then it scores
+0.397 on validation, where guessing gets about 0.33. The one-batch check
+cannot see this. Reading ten decoded examples with their labels can,
+which is why that is on the list above.</p>
+<a id="what-the-loss-curve-tells-you"></a>
+<h2>What the loss curve tells
+you</h2>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>You see</th>
+<th>Suspect first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flat at ln K from the start</td>
+<td>No gradient is reaching the parameters, the learning rate is far too
+small, or the inputs do not contain the answer</td>
+</tr>
+<tr>
+<td>Falls, then flat well above zero on one repeated batch</td>
+<td>A wrong loss, frozen layers, or a model that cannot express the
+answer</td>
+</tr>
+<tr>
+<td>Jumps up and does not come back, or becomes <code>nan</code></td>
+<td>Learning rate too high, or a broken example</td>
+</tr>
+<tr>
+<td>Training falls, validation falls with it</td>
+<td>Keep going</td>
+</tr>
+<tr>
+<td>Training falls, validation turns and rises</td>
+<td>Overfitting: stop there, then look at the data</td>
+</tr>
+<tr>
+<td>Validation far better than training</td>
+<td>Regularization that is only active in training, or examples shared
+between the sets</td>
+</tr>
+<tr>
+<td>Repeating saw-tooth</td>
+<td>Data that is not shuffled, or one odd group of examples</td>
+</tr>
+</tbody>
+</table></div>
+<p>A batch loss is noisy because each batch is different. Plot an
+average over the last few dozen updates, and use the validation loss for
+decisions. <a href="diagnosis.html#diagnose-failures-before-making-the-model-larger">Chapter 8</a>
+takes over when the table does not settle it.</p>
 <a id="learning-rate-and-schedule"></a>
 <h2>Learning rate and schedule</h2>
-<p>The learning rate scales parameter updates. In a pretrained model,
-too large a rate can destroy useful behavior quickly. In a randomly
-initialized model, too small a rate can make learning inefficient. The
-appropriate range depends on architecture, optimizer, batch, numeric
-precision, initialization, data, and which parameters are trainable.</p>
-<p>Warmup gradually increases the learning rate during early updates. It
-can help avoid abrupt early changes while optimizer statistics develop.
-A schedule then changes the rate over time, such as linear decay or
-cosine decay. A schedule is usually defined over optimizer steps, not
-the number of microbatches. If you change accumulation, check whether
-the scheduler still covers the intended number of updates.</p>
-<p>A resume must preserve scheduler position and its original total-step
-plan if exact continuation is intended. Extending a run from 1,000 to
-2,000 steps while recomputing a cosine schedule can change the rate at
-the same nominal step. That may be a valid new experiment, but it is not
-an invisible continuation of the old one.</p>
-<p>Do a short learning-rate comparison using a fixed validation
-procedure. If loss becomes nonfinite or jumps sharply, stop and inspect
-rather than allowing the run to continue indefinitely. A smaller rate
-may help, but first rule out malformed inputs, empty supervision, bad
-masks, or numeric problems.</p>
+<p>The learning rate is the first setting to tune and often the only one
+that needs it. Too low and the run is over before the model has learned
+much. Too high and each step lands somewhere the gradient never
+described.</p>
+<p>Try a wide range, spaced by multiplying: 0.0001, 0.001, 0.01.
+Stepping by adding wastes most of the trials at one end.</p>
+<pre class="bash"><code>python examples/foundations/learning_rate_sweep.py --out runs/lr-sweep</code></pre>
+<p>Guess first: across how many powers of ten will this network train
+well?</p>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: A learning-rate sweep with AdamW.</strong> A
+constant rate worked from 0.001 (0.964) to 0.1 (0.991). At 0.00001 it
+reached 0.440 and at 1 it reached 0.703.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rate 1e-05, constant: mean accuracy</td>
+<td>0.440</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Rate 0.0001, constant: mean accuracy</td>
+<td>0.589</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Rate 0.001, constant: mean accuracy</td>
+<td>0.964</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Rate 0.01, constant: mean accuracy</td>
+<td>0.988</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Rate 0.1, constant: mean accuracy</td>
+<td>0.991</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Rate 0.3, constant: mean accuracy</td>
+<td>0.937</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Rate 1, constant: mean accuracy</td>
+<td>0.703</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Rate 0.001, cosine: mean accuracy</td>
+<td>0.846</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Rate 0.03, cosine: mean accuracy</td>
+<td>0.998</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Rate 0.3, cosine: mean accuracy</td>
+<td>0.997</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Rate 1, cosine: mean accuracy</td>
+<td>0.408</td>
+<td>validation</td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 2026-12-24 · x86_64 · 1.9 min. Command:
+<code>python examples/foundations/learning_rate_sweep.py --out runs/lr-sweep</code></p>
+<p><strong>Limits.</strong> Synthetic data made by a rule we wrote. It
+says nothing about performance on a real problem. Five random starts per
+rate, 500 updates each, batch of 64. The useful range moves with every
+one of those choices.</p>
+</blockquote>
+<p><img alt="Accuracy is low at both ends of the range and flat and high in the middle, with wide spread between random starts at the high end" loading="lazy" src="../assets/figures/learning-rate-sweep.svg"/></p>
+<p>With a constant rate, everything from 0.001 to 0.1 works: two powers
+of ten. That is typical of a small, easy problem, and it is why a coarse
+sweep is enough. Do not spend trials choosing between 0.01 and
+0.012.</p>
+<p>The two ends fail differently. <strong>Too low</strong>, the loss
+falls smoothly and is simply unfinished. At 0.00001 the network has
+hardly left its starting point. <strong>Too high</strong>, the loss
+jumps about and the results are a lottery: at a rate of 1, the worst of
+five starts got 0.517 and the best 0.973. Anyone who tried only the
+lucky start would call that rate fine. When repeating a run changes the
+answer a lot, try a lower rate. And if your best rate is the lowest or
+highest one you tried, you have not found the best rate. Widen the
+range.</p>
+<p>A <strong>schedule</strong> changes the rate during the run. The
+common shape has two parts. <strong>Warm-up</strong> climbs from near
+zero over the first few percent of the updates, while the optimizer's
+running averages are still based on very few batches.
+<strong>Decay</strong> then lowers the rate, often along a cosine curve,
+so that the last updates are small enough to settle.</p>
+<p>In the sweep the scheduled runs reached 0.998 at their best against
+0.992 for a constant rate, and they still worked at 0.3, where the
+constant rate was slipping. They did worse at 0.001, because a decaying
+rate covers only about half the distance. So sweep again after you add a
+schedule. None of this is free of the toy: the direction is common, the
+size is this problem's.</p>
+<p>A schedule is defined over a number of updates. If you extend a
+finished cosine run from 1,000 to 2,000 updates, the rate at update 900
+is no longer what it was. That is a new experiment, not a
+continuation.</p>
 <a id="optimizer-parameters"></a>
-<h2>Optimizer parameters</h2>
-<p>AdamW's beta1 controls the smoothing of the first-moment estimate, a
-running estimate related to gradient direction. beta2 controls smoothing
-of the second-moment estimate, related to squared gradient magnitude.
-Values close to one retain longer history. epsilon is a small
-stabilizing term in the denominator. These values affect update
-behavior; they are not accuracy thresholds.</p>
-<p>Weight decay applies a shrinking tendency to parameters. It can act
-as regularization, but its effect depends on learning rate and which
-parameters receive it. Many recipes exclude bias and normalization
-parameters from decay. Copying only the headline decay value while
-changing parameter groups is not the same experiment.</p>
-<p>Gradient clipping limits the norm or magnitude of a gradient before
-the update. Global-norm clipping preserves direction while reducing the
-size of an unusually large gradient vector. Log the norm before
-clipping; constant heavy clipping can signal an unstable setup. Clipping
-is a guardrail, not proof that an otherwise bad learning rate is
-safe.</p>
-<p>In FP16 mixed precision with a gradient scaler, unscale gradients
-before clipping. Keep scaling consistent across accumulated microbatches
-and update the scaler at effective-batch boundaries. PyTorch's AMP
-examples spell out these ordering requirements. BF16 often uses a
-different policy, so do not copy an FP16 scaler loop mechanically. <a href="works-cited.html#source-f12">F12</a></p>
-<a id="precision-policy-and-autocast"></a>
-<h2>Precision policy and
-autocast</h2>
-<p>Autocast chooses lower-precision computation for supported operations
-while preserving higher precision where the framework's policy requires
-it. It does not necessarily change the dtype of stored model parameters
-or optimizer state. The byte-transformer and pointer examples explicitly
-keep FP32 parameters and AdamW state while optionally using BF16
-autocast on compatible CUDA hardware.</p>
-<p>FP16 and BF16 both use two bytes, but divide their bits differently
-between range and precision. BF16 has a much wider exponent range than
-FP16 and lower significand precision. A model that works with one can
-fail or behave differently with the other. FP16 training often uses
-gradient scaling to keep small gradients representable; the scaler and
-clipping order must be correct. Do not assume a GPU supports a format
-merely because its model name contains RTX. Check the actual device and
-backend.</p>
-<p>A quantized four-bit frozen base is a separate storage strategy. It
-does not mean that all activations, adapters, gradients, or optimizer
-states are four-bit. Write down the dtype of each state category when
-budgeting or comparing recipes. <a href="works-cited.html#source-f12">F12</a></p>
-<a id="dropout-and-other-regularization"></a>
-<h2>Dropout and other
-regularization</h2>
-<p>Dropout randomly suppresses selected activations during training
-according to a probability. It should be disabled during ordinary
-evaluation. Its purpose is not to make outputs random at inference. A
-model with dropout left active can appear inconsistent even under
-deterministic decoding.</p>
-<p>Data augmentation creates modified training inputs that should
-preserve the intended target. Flipping an image may preserve an object
-label but invalidate left-versus-right labels. Cropping can remove the
-target object. Adding noise to audio may preserve event identity up to a
-point but destroy intelligibility. An augmentation is valid only when
-its label-preservation assumption is valid.</p>
-<p>Early stopping chooses a checkpoint when validation performance stops
-improving under a predefined rule. Patience is the number of evaluations
-tolerated without sufficient improvement. Choose the monitored metric
-and minimum meaningful change in advance. If your validation set is
-small and noisy, reacting to every tiny fluctuation can select unstable
-results.</p>
-<p>Regularization cannot compensate for a fundamentally incorrect
-target. A model trained on mislabeled masks will not learn the intended
-boundary because dropout is well chosen. Inspect data before making
-optimization more elaborate.</p>
-<a id="attention-masks-and-loss-masks-solve-different-problems"></a>
-<h2>Attention
-masks and loss masks solve different problems</h2>
-<p>An attention mask controls which input positions can influence each
-representation. A causal mask prevents future-token access. A padding
-mask excludes nonexistent padded input positions from attention. A
-custom branch mask may isolate independent questions sharing a
-context.</p>
-<p>A loss mask controls which predictions contribute to the training
-objective. In assistant-only fine-tuning, prompt positions may be
-visible to attention while excluded from loss. Padding targets are
-commonly assigned an ignore index such as -100 for cross-entropy. That
-value is a convention of the loss implementation, not a token that
-should be inserted into the actual input vocabulary. <a href="works-cited.html#source-f13">F13</a></p>
-<p>A training batch can have a correct attention mask and an incorrect
-loss mask. For example, it may teach the model to reproduce user prompts
-rather than only the assistant response. It can also contain no
-supervised tokens after truncation, producing meaningless or nonfinite
-loss. Count valid target positions and inspect decoded supervised
-spans.</p>
-<p>Do not blindly set all occurrences of an end-of-sequence token to
-ignored when padding uses the same ID. Real end-of-sequence targets may
-then disappear from supervision, weakening stopping behavior. Construct
-masks from actual padding positions and the intended response spans, not
-from a simplistic equality test that erases legitimate tokens.</p>
-<a id="packing-and-truncation-are-modeling-decisions"></a>
-<h2>Packing and
-truncation are modeling decisions</h2>
-<p>Packing combines short examples to use a context window efficiently.
-If unrelated examples can attend to each other, the training
-distribution includes cross-example context that may not exist in
-deployment. Some objectives allow a continuous stream; others need
-boundaries or block-diagonal attention. Know which your trainer
-implements.</p>
-<p>Truncation discards tokens beyond a length limit. It can remove the
-answer, the tool schema, or the evidence needed to answer. A model
-trained on such examples may appear to learn impossible tasks. Log how
-many records are truncated, from which side, and how many supervised
-tokens remain. Reject or deliberately transform examples when the task
-would no longer make sense.</p>
-<p>Padding extends shorter sequences to a common length with placeholder
-positions. It adds computation unless the implementation handles
-variable lengths efficiently. Bucketing similar lengths can reduce
-waste. However, a padding optimization is not worth a silent change to
-target semantics.</p>
+<h2>The optimizer</h2>
+<p>Plain gradient descent uses one learning rate for everything.
+<strong>AdamW</strong> keeps two running averages per parameter, one of
+recent gradients and one of their squares, and divides the first by the
+square root of the second. Parameters with small gradients and
+parameters with large ones then move at a similar pace. It is a good
+default, and most of the projects here use it. <a href="works-cited.html#source-f02">F02</a></p>
+<p>Its settings, in the order you are likely to touch them:</p>
+<ul>
+<li><strong>Weight decay</strong> pulls every parameter slightly toward
+zero at each update. 0.01 is PyTorch's default. Many recipes leave
+biases and normalization layers out of it</li>
+<li><strong>beta1 and beta2</strong> set how long the two averages
+remember. The defaults are 0.9 and 0.999. Leave them alone at first</li>
+<li><strong>epsilon</strong> keeps the division from blowing up when the
+second average is near zero</li>
+</ul>
+<p>A learning rate only means something together with its optimizer. Run
+the same sweep with plain gradient descent, here called SGD, and the
+good range moves up: 0.3 is the best constant rate, and 0.001, which was
+fine for AdamW, learns almost nothing. The receipt for that sweep is
+below.</p>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: The same sweep with plain gradient
+descent.</strong> The best constant rate was 0.3 (0.908). At 0.001 it
+reached only 0.413.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rate 0.001, constant: mean accuracy</td>
+<td>0.413</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Rate 0.01, constant: mean accuracy</td>
+<td>0.568</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Rate 0.1, constant: mean accuracy</td>
+<td>0.737</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Rate 0.3, constant: mean accuracy</td>
+<td>0.908</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Rate 1, constant: mean accuracy</td>
+<td>0.856</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Rate 3, constant: mean accuracy</td>
+<td>0.338</td>
+<td>validation</td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 2026-12-24 · x86_64 · 58 s. Command:
+<code>python examples/foundations/learning_rate_sweep.py --out runs/lr-sweep-sgd --optimizer sgd</code></p>
+<p><strong>Limits.</strong> Synthetic data made by a rule we wrote. It
+says nothing about performance on a real problem. Five random starts per
+rate, 500 updates each, batch of 64. The useful range moves with every
+one of those choices.</p>
+</blockquote>
+<p>So a recipe that says "learning rate 0.001" without naming the
+optimizer has told you very little.</p>
+<p><strong>Gradient clipping</strong> shortens the gradient when its
+total length passes a limit, keeping its direction. It protects a run
+from one bad batch. Log the length before clipping. If the clip acts on
+nearly every update, it has become your real learning rate, and
+something else needs fixing.</p>
+<a id="batch-size-is-a-statistical-and-systems-choice"></a>
+<h2>Batch size</h2>
+<p>A batch is the group of examples behind one update. A larger one
+gives a steadier gradient and keeps the GPU busier. It also uses more
+memory and gives you fewer updates per pass through the data.</p>
+<p>Start with the largest batch that fits with room to spare, then leave
+it. When you change it, the good learning rate moves too, so sweep the
+rate again before you conclude anything. If the batch you want does not
+fit, you can add up gradients over several smaller ones. That is
+<strong>gradient accumulation</strong>, and <a href="sequence-training.html#sequence-training">chapter 14</a> covers it.</p>
 <a id="epochs-steps-and-stopping"></a>
-<h2>Epochs steps and stopping</h2>
-<p>An epoch means one pass through a defined dataset, usually after
-shuffling. Streaming or weighted sampling may not have a simple epoch
-interpretation. Steps count parameter updates. Samples and tokens count
-presentations. Report the quantities that actually define your
-experiment.</p>
-<p>If a dataset has 10,000 examples and an effective batch of 20 with no
-dropped remainder, one epoch is about 500 updates. With different-length
-examples, the token count per epoch is another useful quantity. If
-sampling with replacement, a given example may appear more than once
-before another is seen.</p>
-<p>More epochs can improve fit and then worsen generalization. A small
-instruction dataset repeated many times can teach formatting quickly
-while causing memorization or forgetting. Preserve checkpoints and
-compare outputs. Do not assume the last checkpoint is best because it
-consumed the most computation.</p>
+<h2>Epochs, steps and stopping</h2>
+<p>A <strong>step</strong> is one update. An <strong>epoch</strong> is
+one pass through the training set. With 10,000 examples and a batch of
+20, an epoch is 500 steps. Say which one you mean, and report steps when
+you compare runs with different batch sizes.</p>
+<p>More steps improve the fit to the training set and can harm the fit
+to everything else. <strong>Early stopping</strong> keeps the checkpoint
+with the best validation score and gives up after a set number of checks
+without improvement. Decide that number, and the smallest improvement
+you would care about, before the run. With a small validation set the
+score wobbles, and a rule that reacts to every wobble picks a lucky
+moment, not a good model.</p>
+<a id="dropout-and-other-regularization"></a>
+<h2>Regularization</h2>
+<p>Anything that makes memorizing harder, so that the model has to find
+something more general, is <strong>regularization</strong>. In rough
+order of usefulness:</p>
+<ul>
+<li><strong>More independent examples.</strong> Nothing below competes
+with this</li>
+<li><strong>Augmentation</strong>: changed copies of the inputs whose
+label stays true. Mirroring a photo of a screw is fine. Mirroring a
+photo of the letter b is not. The test is always whether the label
+survives</li>
+<li><strong>Stopping early</strong>, as above</li>
+<li><strong>Weight decay</strong></li>
+<li><strong>Dropout</strong>: switch off a random fraction of the
+activations at each training update. It must be off when you evaluate,
+and <code>model.eval()</code> does that. Forgetting it gives different
+answers for the same input and a validation score that is worse than it
+should be</li>
+</ul>
+<p>Add one when you see training and validation separate, and not
+before. None of them can repair wrong labels.</p>
+<a id="precision-policy-and-autocast"></a>
+<h2>Precision</h2>
+<p>Numbers can be stored in fewer bits to save memory and time.
+<strong>FP32</strong> uses 32 and is the safe choice.
+<strong>BF16</strong> uses 16, with the same range as FP32 and much
+coarser steps. <strong>FP16</strong> also uses 16, with finer steps and
+a much smaller range, so small gradients can vanish to zero.</p>
+<p><strong>Autocast</strong> keeps the parameters in FP32 and does the
+heavy arithmetic in the smaller format, operation by operation:</p>
+<pre class="python"><code>with torch.autocast("cuda", dtype=torch.bfloat16):
+    loss = loss_fn(model(x), y)
+loss.backward()</code></pre>
+<p>Use BF16 on a card that supports it in hardware, which <a href="workspace.html#your-computer-and-the-training-workspace">Set up a workspace you
+can trust</a> shows you how to check. FP16 also needs <strong>loss
+scaling</strong>: multiply the loss before the backward pass and divide
+the gradients after it, before clipping. PyTorch's examples give the
+exact order. <a href="works-cited.html#source-f12">F12</a></p>
+<p>If a loss becomes <code>nan</code>, run the same step in FP32. That
+tells you in a minute whether precision is the cause.</p>
 <a id="a-controlled-tuning-sequence"></a>
-<h2>A controlled tuning sequence</h2>
-<p>First verify one-batch overfitting on a tiny clean subset. The model
-should be able to reduce loss substantially when repeatedly shown the
-same examples, unless the objective or architecture makes that
-impossible. Failure here points to pipeline, gradient, target, or
-capacity issues. Success proves only that the model can fit those
-examples.</p>
-<p>Next run a short representative baseline configuration. Change one
-major factor at a time: learning rate, data quality, number of updates,
-trainable modules, or context length. Record the hypothesis for each
-change. Prefer a small number of interpretable comparisons over a large
-blind sweep that you cannot afford to evaluate properly.</p>
-<p>Finally select the candidate using validation metrics and guardrails,
-then run the final test once. Save the failed experiments' summaries
-too. Knowing which assumptions failed is part of the reusable
-result.</p>
+<h2>A tuning sequence you can
+defend</h2>
+<ol type="1">
+<li>Overfit one batch.</li>
+<li>Run a short baseline with ordinary settings on all the data. Save
+its validation score.</li>
+<li>Sweep the learning rate, a factor of three or ten apart, with short
+runs.</li>
+<li>Run longer at the best rate, watching where training and validation
+separate.</li>
+<li>Change one other thing, for a reason you wrote down first. Usually
+it is the data.</li>
+<li>Run the finalist with several seeds, then score the test set
+once.</li>
+</ol>
+<p>Keep the losing runs. A list of what did not help is worth as much as
+the winner.</p>
+<a id="spend-a-fixed-search-budget"></a>
+<h3>Spend a fixed search budget</h3>
+<p>Searching settings is an experiment too, and it has rules:</p>
+<ul>
+<li><strong>Fix the number of trials before you start.</strong> Stopping
+when you see a number you like is a way of choosing your own answer</li>
+<li><strong>Give every method the same number.</strong> A new idea with
+50 trials against a baseline with 1 mostly measures patience</li>
+<li><strong>Prefer random settings to a grid.</strong> Usually one or
+two settings matter and you do not know which. A 4 by 4 grid tries only
+four learning rates in sixteen runs. Sixteen random draws try sixteen.
+<a href="works-cited.html#source-g01">G01</a></li>
+<li><strong>Choose on validation data, and report how many trials you
+ran.</strong> The best of many is partly the luckiest of many</li>
+</ul>
+<p>The last two can be measured. This spends 16 trials on a grid and 16
+at random over learning rate and weight decay, twenty times over, with a
+validation set of only 100 examples. Then it scores each winner on 5,000
+fresh ones:</p>
+<pre class="bash"><code>python examples/foundations/search_budget.py --out runs/search</code></pre>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: Sixteen trials on a grid, sixteen at
+random.</strong> Winners scored 0.954 (grid) and 0.949 (random) where
+they were chosen, and 0.928 and 0.932 on 5,000 fresh examples.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trials given to each method, each repeat</td>
+<td>16</td>
+<td></td>
+</tr>
+<tr>
+<td>Grid: winner's accuracy where it was chosen</td>
+<td>0.954</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Grid: the same winner on 5,000 fresh examples</td>
+<td>0.928</td>
+<td>fresh</td>
+</tr>
+<tr>
+<td>Grid: least lucky repeat</td>
+<td>0.879</td>
+<td>fresh</td>
+</tr>
+<tr>
+<td>Random: winner's accuracy where it was chosen</td>
+<td>0.949</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Random: the same winner on 5,000 fresh examples</td>
+<td>0.932</td>
+<td>fresh</td>
+</tr>
+<tr>
+<td>Random: least lucky repeat</td>
+<td>0.903</td>
+<td>fresh</td>
+</tr>
+<tr>
+<td>Repeats where random search found the better model</td>
+<td>10 of 20</td>
+<td>fresh</td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 2026-12-24 · x86_64 · 4.5 min. Command:
+<code>python examples/foundations/search_budget.py --out runs/search</code></p>
+<p><strong>What went wrong.</strong> A first version kept the range
+fixed and used an easier problem. Every winner scored about 1.0, and the
+grid looked good because one of its four columns happened to sit on a
+good rate. A comparison of search methods can be decided by where you
+happened to put the grid.</p>
+<p><strong>Limits.</strong> Synthetic data made by a rule we wrote. It
+says nothing about performance on a real problem. Two settings, one of
+which hardly matters. A search over many settings could come out
+differently. 100 validation examples, few on purpose, to make the
+selection effect visible. Each repeat moves the range of learning rates,
+by an amount fixed by its seed.</p>
+</blockquote>
+<p>Two results, one large and one small.</p>
+<p>The large one: the winners scored 0.954 and 0.949 on the validation
+set that chose them, and 0.928 and 0.932 on fresh data. Nobody cheated.
+Picking the highest of sixteen noisy scores picks good settings and good
+luck together, and the luck does not come with you. That gap is why the
+test set stays shut until the choosing is over.</p>
+<p>The small one: random search found the better model in 10 of 20
+repeats, and on average the two are close. The least lucky grid did
+worse than the least lucky random search, 0.879 against 0.903, which is
+where a grid's weakness should show: when its few rates fall badly, all
+of its trials fall badly with them. With one setting that matters and a
+wide range of good values, almost any search works. The case for random
+search grows with the number of settings, which this test did not
+try.</p>
 <a id="exercises-7"></a>
-<h2>Exercises</h2>
-<p>A run has microbatch size 2 and accumulation 8. It logs 300 optimizer
-steps. How many example presentations occurred if every microbatch is
-full? The answer is 4,800. Explain why that does not tell you the number
-of unique examples.</p>
-<p>Create two artificial microbatches with different numbers of
-supervised tokens. Calculate the difference between averaging their mean
-losses and averaging all token losses. Decide which objective your
-project intends.</p>
-<p>Print one example's attention mask and supervised target positions.
-Explain why the model may attend to a user question while receiving no
-loss for reproducing that question.</p>
-</article><nav class="pager" aria-label="Adjacent chapters"><a href="sensor-project.html"><small>← Previous</small>6  Project: turn four sensor readings into a useful prediction</a><a href="diagnosis.html"><small>Next →</small>8  Find the first wrong boundary</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#inspect-one-update-before-tuning-a-hundred-settings">Inspect one
-update before tuning a hundred settings</a><a href="#batch-size-is-a-statistical-and-systems-choice">Batch size is a
-statistical and systems choice</a><a href="#learning-rate-and-schedule">Learning rate and schedule</a><a href="#optimizer-parameters">Optimizer parameters</a><a href="#precision-policy-and-autocast">Precision policy and
-autocast</a><a href="#dropout-and-other-regularization">Dropout and other
-regularization</a><a href="#attention-masks-and-loss-masks-solve-different-problems">Attention
-masks and loss masks solve different problems</a><a href="#packing-and-truncation-are-modeling-decisions">Packing and
-truncation are modeling decisions</a><a href="#epochs-steps-and-stopping">Epochs steps and stopping</a><a href="#a-controlled-tuning-sequence">A controlled tuning sequence</a><a href="#exercises-7">Exercises</a></aside></div><footer class="footer"><div><strong>Training Your Own Models</strong><br>Vibe Authored by Dr.Puma · Second edition</div><div><a href="../chapters/glossary.html">Glossary</a><a href="../chapters/works-cited.html">References</a><a href="https://github.com/bc-ai-ecosystem/training-your-own-models">GitHub →</a></div></footer><script src="../assets/site.js" defer></script></body></html>
+<h2>Try it</h2>
+<ol type="1">
+<li>Run the sweep with <code>--optimizer sgd</code>. Predict whether the
+best rate will be higher or lower than AdamW's, and by how much.</li>
+<li>In <code>one_batch_check.py</code>, add a variant that forgets
+<code>loss.backward()</code>. Predict the one-batch loss to two decimals
+before you run it.</li>
+<li>Run the sweep with <code>--batch 8</code>, so that each update sees
+8 examples instead of 64. Which end of the range of good rates
+moves?</li>
+<li>A different kind of data: you train a model on 40,000 product
+reviews to predict 1 to 5 stars. Its loss sits at 1.61 for 2,000 steps.
+What does that number tell you, and what are the first three things you
+check?</li>
+</ol>
+<a id="training-loop-checkpoint"></a>
+<h2>Checkpoint</h2>
+<p>You can say what the first loss of a new classifier should be, and
+what it means to fail the one-batch check. Given a tuned result, your
+first question is how many trials it took.</p>
+</article><aside class="callout"><span class="eyebrow">Run receipt</span><h2>The same sweep with 8 examples per update</h2><p>The high end suffered: a constant rate of 0.3 fell to 0.422. At 0.003 it still reached 0.968.</p><a href="../runs/learning-rate-sweep-batch-8.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>The same sweep with plain gradient descent</h2><p>The best constant rate was 0.3 (0.908). At 0.001 it reached only 0.413.</p><a href="../runs/learning-rate-sweep-sgd.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>A learning-rate sweep with AdamW</h2><p>A constant rate worked from 0.001 (0.964) to 0.1 (0.991). At 0.00001 it reached 0.440 and at 1 it reached 0.703.</p><a href="../runs/learning-rate-sweep.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>One healthy loop and four broken ones</h2><p>Three of the four. The healthy loop reached 0.0001. Shuffled labels reached 0.0048 and passed the check, then scored 0.397 on validation.</p><a href="../runs/one-batch-check.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>Sixteen trials on a grid, sixteen at random</h2><p>Winners scored 0.954 (grid) and 0.949 (random) where they were chosen, and 0.928 and 0.932 on 5,000 fresh examples.</p><a href="../runs/search-budget.html">See the curve and the full record →</a></aside><nav class="pager" aria-label="Adjacent chapters"><a href="sensor-project.html"><small>← Previous</small>6  Project: turn four sensor readings into a useful prediction</a><a href="diagnosis.html"><small>Next →</small>8  Find the first wrong boundary</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#inspect-one-update-before-tuning-a-hundred-settings">Inspect one update</a><a href="#overfit-one-batch-first">Overfit one batch first</a><a href="#what-the-loss-curve-tells-you">What the loss curve tells
+you</a><a href="#learning-rate-and-schedule">Learning rate and schedule</a><a href="#optimizer-parameters">The optimizer</a><a href="#batch-size-is-a-statistical-and-systems-choice">Batch size</a><a href="#epochs-steps-and-stopping">Epochs, steps and stopping</a><a href="#dropout-and-other-regularization">Regularization</a><a href="#precision-policy-and-autocast">Precision</a><a href="#a-controlled-tuning-sequence">A tuning sequence you can
+defend</a><a href="#exercises-7">Try it</a><a href="#training-loop-checkpoint">Checkpoint</a></aside></div><footer class="footer"><div><strong>Training Your Own Models</strong><br>Vibe Authored by Dr.Puma · Second edition</div><div><a href="../chapters/glossary.html">Glossary</a><a href="../chapters/works-cited.html">References</a><a href="https://github.com/bc-ai-ecosystem/training-your-own-models">GitHub →</a></div></footer><script src="../assets/site.js" defer></script></body></html>

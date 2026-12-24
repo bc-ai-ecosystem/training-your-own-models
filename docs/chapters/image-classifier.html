@@ -1,203 +1,800 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>10  Project: classify your own small image collection · Training Your Own Models</title><link rel="canonical" href="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/image-classifier.html"><meta name="description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:type" content="website"><meta property="og:site_name" content="Training Your Own Models"><meta property="og:title" content="10  Project: classify your own small image collection · Training Your Own Models"><meta property="og:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:url" content="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/image-classifier.html"><meta property="og:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Training Your Own Models. On One 24 GB GPU. Vibe Authored by Dr.Puma."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="10  Project: classify your own small image collection · Training Your Own Models"><meta name="twitter:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta name="twitter:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">→</span><span>Training Your<br>Own Models</span></a><nav aria-label="Main navigation"><a href="../chapters/start.html">Read</a><a href="../labs.html">Labs</a><a href="../runs.html">Runs</a><a href="../search.html">Search</a><a href="../downloads.html">Downloads</a></nav></header><div class="reader"><aside class="sidebar"><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html" aria-current="page"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Project: predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></aside><main class="prose" id="main"><details class="mobile-toc"><summary>Browse the book</summary><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html" aria-current="page"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Project: predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></details><div class="chapter-meta"><span class="eyebrow">Vision · Chapter 10 / 33</span><span>7 min read</span></div><article class="manuscript"><a id="project-classify-your-own-small-image-collection"></a>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>10  Project: classify your own small image collection · Training Your Own Models</title><link rel="canonical" href="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/image-classifier.html"><meta name="description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:type" content="website"><meta property="og:site_name" content="Training Your Own Models"><meta property="og:title" content="10  Project: classify your own small image collection · Training Your Own Models"><meta property="og:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:url" content="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/image-classifier.html"><meta property="og:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Training Your Own Models. On One 24 GB GPU. Vibe Authored by Dr.Puma."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="10  Project: classify your own small image collection · Training Your Own Models"><meta name="twitter:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta name="twitter:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">→</span><span>Training Your<br>Own Models</span></a><nav aria-label="Main navigation"><a href="../chapters/start.html">Read</a><a href="../labs.html">Labs</a><a href="../runs.html">Runs</a><a href="../search.html">Search</a><a href="../downloads.html">Downloads</a></nav></header><div class="reader"><aside class="sidebar"><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html" aria-current="page"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></aside><main class="prose" id="main"><details class="mobile-toc"><summary>Browse the book</summary><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html" aria-current="page"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></details><div class="chapter-meta"><span class="eyebrow">Vision · Chapter 10 / 33</span><span>21 min read</span></div><article class="manuscript"><a id="project-classify-your-own-small-image-collection"></a>
 <h1>10 Project:
 classify your own small image collection</h1>
-<p>Suppose your input is a photograph of one manufactured part and your
-output is one of three mutually exclusive classes: acceptable,
-scratched, or bent. The change from a row of numbers to an image is a
-change in representation: a color image becomes a tensor
-<code>[3, height, width]</code>; a batch becomes
-<code>[batch, 3, height, width]</code>. The class target remains one
-integer per image.</p>
-<p>Use photographs you own or are licensed to train on. First write
-labeling rules: how much of a scratch counts, what to do when the part
-is cropped, whether an image can belong to two categories, and how to
-label uncertain cases. If “scratched” and “bent” can both be true, use
-multilabel targets instead of forcing an exclusive label.</p>
-<p>Take images across sessions, viewpoints, lighting, and backgrounds.
-Keep every photograph of the same physical part in one split. If all
-acceptable parts were photographed on a blue desk and all defective
-parts on a red desk, the network can learn the desk. More rotations of
-the same pictures will not repair that confounding.</p>
-<p>Arrange the pre-split images as:</p>
-<pre class="text"><code>parts/
-  train/acceptable/...
-  train/scratched/...
-  train/bent/...
-  val/acceptable/...    # also scratched and bent
-  test/acceptable/...   # also scratched and bent</code></pre>
-<p>Open a fresh terminal at the companion root, then enter this project.
-Use Python 3.12 and a separate neural environment. Choose exactly one
-official torch/torchvision installation below, according to your device.
-The CUDA command requires a compatible NVIDIA GPU and driver; the CPU
-command needs no NVIDIA device. These are inspected reference versions,
-not an environment installed during preparation. <a href="works-cited.html#source-m21">M21</a> <a href="works-cited.html#source-f15">F15</a></p>
-<pre class="bash"><code>cd examples/tiny-ml
-python -m venv .venv-neural
-source .venv-neural/bin/activate
-
-# CPU choice
-python -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu
-
-# OR compatible CUDA 12.6 choice in a separate environment
-# python -m pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cu126
-
-python -m pip install -r requirements-cpu.txt</code></pre>
-<p>Before collecting real parts, run the complete pipeline on an
-original three-class geometric fixture. This tests file discovery,
-labels, training, saving and inference without requiring a photo
-collection. It does not establish real defect-detection quality.</p>
-<pre class="bash"><code>python make_classification_data.py --out data/classification-shapes \
-  --train 24 --val 8 --test 8
-python train_image_classifier.py --data data/classification-shapes \
-  --backbone tiny --epochs 2 --batch-size 8 --lr 0.001 \
-  --device cpu --out runs/shapes-classifier
-python predict_image_classifier.py runs/shapes-classifier \
-  data/classification-shapes/fresh-circle.png --device cpu</code></pre>
-<p>The generator uses separate split seeds, randomized position/size,
-and colors independent of shape class. The fresh circle is generated
-with a separate seed and is not part of a fitting or selection split.
-Its classes are circle, square, and triangle; the same trainer can later
-learn your separately defined part labels.</p>
-<p>Run the supplied scratch model first:</p>
-<pre class="bash"><code>python train_image_classifier.py --data parts --backbone tiny \
-  --epochs 10 --batch-size 16 --lr 0.001 --device cpu \
-  --out runs/parts-tiny</code></pre>
-<p><strong>API target:</strong> PyTorch 2.8.0 and torchvision 0.23.0, a
-documented matching pair. This script was syntax-checked only. Install
-the official PyTorch build appropriate for your operating system and GPU
-driver; do not assume a CUDA wheel from another machine is compatible.
-<a href="works-cited.html#source-m21">M21</a></p>
-<p><img alt="Classification detection and segmentation target representations" loading="lazy" src="../assets/vision-output-contracts.png"/></p>
-<p>Figure 3 The same original generated RGB input can teach different
-outputs. These are illustrations of target formats, not predictions from
-a trained model. Classification returns one label, detection adds a box,
-and segmentation predicts a pixel mask.</p>
+<p>You have photographs of a metal part and three folders to sort them
+into: acceptable, scratched, bent. To you the difference is obvious. To
+the computer each photograph is tens of thousands of numbers, and a
+scratch that moves by one centimeter changes a completely different set
+of them.</p>
+<p>So the first question comes before any training: what must a network
+already believe about pictures, so that a few hundred of them can teach
+it something?</p>
+<blockquote class="box box-principle">
+<p><strong>Principle.</strong> An architecture is an assumption about
+the data, made before the first example is seen. A convolution assumes
+that a small pattern means the same thing wherever it appears.</p>
+<p><strong>Use it when</strong> that is true of your data. The network
+then learns at one position what it needs at all of them. <strong>It
+misleads when</strong> the pattern is larger than the window the network
+looks through, or when neighbors in your data are not really
+neighbors.</p>
+</blockquote>
+<a id="one-filter-many-positions"></a>
+<h2>One filter, many positions</h2>
+<p>Take a row of seven pixels and a filter of two weights, [−1, 1].
+Slide the filter along the row. At each step, multiply and add:</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 0 9 9 0 0 0</td>
+<td>0, 9, 0, −9, 0, 0</td>
+</tr>
+<tr>
+<td>0 0 0 0 9 9 0</td>
+<td>0, 0, 0, 9, 0, −9</td>
+</tr>
+</tbody>
+</table></div>
+<p>The filter says 9 where the row steps up and −9 where it steps down.
+Move the bright patch, and the same answers move with it. Two weights
+have found the edge in both places. That is a
+<strong>convolution</strong>. In a color image the filter covers a small
+square, here 3 × 3 pixels in all three colors, and a layer has many
+filters side by side.</p>
+<p>Now keep only the largest answer of each row: 9 and 9. The position
+is gone, and "there is a step up somewhere" is left. Taking the average
+works too. Summarizing a region like this is called
+<strong>pooling</strong>.</p>
+<p>The alternative is a <strong>dense</strong> layer, where every output
+has its own weight for every pixel. It would need one set of weights for
+an edge at position 2 and another for an edge at position 4, and it
+learns each set only from examples that have an edge there.</p>
+<a id="watch-the-assumption-work"></a>
+<h2>Watch the assumption work,
+and fail</h2>
+<p>We can test that. The pictures are 32 × 32 pixels with one circle,
+square or triangle. During training the shape is always somewhere in the
+left half. Then we ask about shapes in the right half.</p>
+<pre class="bash"><code>python examples/tiny-ml/cnn_vs_dense.py --out runs/cnn-vs-dense</code></pre>
+<p>A dense network gets about as many parameters as the convolutional
+one, and a second one gets far more. Two further questions probe the
+assumption from the other side. What if all the pixels are shuffled, in
+the same way for every picture? And can a network that averages over
+positions tell left from right? Write down your guesses first.</p>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: Four networks, one assumption.</strong> Trained
+on shapes in the left half, the convolutional network recognizes them
+just as well in the right half and the dense networks fall to guessing.
+After a fixed shuffle of the pixels the order is reversed.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Convolutional: seen</td>
+<td>1.000</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Convolutional: moved</td>
+<td>1.000</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Convolutional: everywhere</td>
+<td>1.000</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Convolutional: scrambled</td>
+<td>0.657</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Convolutional: side</td>
+<td>1.000</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Dense, same size: seen</td>
+<td>0.803</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Dense, same size: moved</td>
+<td>0.367</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Dense, same size: everywhere</td>
+<td>0.746</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Dense, same size: scrambled</td>
+<td>0.737</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Dense, same size: side</td>
+<td>1.000</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Dense, large: seen</td>
+<td>0.916</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Dense, large: moved</td>
+<td>0.325</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Dense, large: everywhere</td>
+<td>0.834</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Dense, large: scrambled</td>
+<td>0.834</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Dense, large: side</td>
+<td>1.000</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Convolutional, ring: seen</td>
+<td>1.000</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Convolutional, ring: moved</td>
+<td>1.000</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Convolutional, ring: everywhere</td>
+<td>1.000</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Convolutional, ring: scrambled</td>
+<td>0.651</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Convolutional, ring: side</td>
+<td>0.498</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Convolutional: parameters</td>
+<td>24,003</td>
+<td></td>
+</tr>
+<tr>
+<td>Dense, same size: parameters</td>
+<td>24,627</td>
+<td></td>
+</tr>
+<tr>
+<td>Dense, large: parameters</td>
+<td>1,575,939</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 2026-12-24 · NVIDIA GeForce RTX 5090 Laptop GPU · 8.5 min · peak
+82 MiB of GPU memory allocated. Command:
+<code>python examples/tiny-ml/cnn_vs_dense.py --out runs/cnn-vs-dense</code></p>
+<p><strong>What went wrong.</strong> We expected a network that averages
+over positions to be unable to tell left from right. It was right every
+time. The zeros beyond the edge of the image tell its filters where the
+border is. With the image wrapped into a ring it fell to guessing. Test
+the assumption in the code, not the one in the textbook.</p>
+<p><strong>Limits.</strong> Drawn shapes of 32 x 32 pixels, 1,500
+training images, five seeds. The dense networks were given one learning
+rate and no augmentation. Moving the training shapes about at random
+would help them. The graphics card and the processor were shared with
+other programs, so times are not benchmarks.</p>
+</blockquote>
+<p><strong>Moved.</strong> The convolutional network does not notice.
+The dense ones fall to 0.367 and 0.325, and guessing gives 0.333. They
+learned "a triangle in the left half", which is another thing entirely.
+The large one has 64 times as many parameters, and that bought nothing
+here. What it needed was examples from the right half.</p>
+<p><strong>Everywhere.</strong> Given those examples, the dense networks
+still trail. They have to learn each position separately, and 1,500
+pictures do not cover them all.</p>
+<p><strong>Scrambled.</strong> Now neighboring pixels are no longer
+neighbors. The information is all still there, moved about by a fixed
+rule. The dense networks do about as well as before, because they never
+knew which pixels were neighbors. The convolutional network drops from
+1.000 to 0.657, behind both of them. Its belief is now false. It still
+beats guessing, since a square of a given width covers more pixels than
+a triangle, and counting survives the shuffle.</p>
+<p><strong>Side</strong> went against us. A network that averages over
+positions should not be able to tell left from right. We expected a coin
+toss, and it scored 1.000. The leak is the border. Filters that hang
+over the edge of the picture see zeros there, so the edge itself is a
+pattern, and a shape close to the left edge looks different from one
+close to the right. Wrap the picture into a ring, so that no filter ever
+meets an edge, and the same network scores 0.498. The assumption written
+on the box and the assumption in the code were not the same. It took a
+test to find out.</p>
+<a id="sort-the-metal-parts"></a>
+<h2>Sort the metal parts</h2>
+<p>Now the project. You will want to use your own photographs, and at
+the end you will. First run everything on pictures this script draws, so
+that when something goes wrong later you know it is the photographs.</p>
+<pre class="bash"><code>python examples/tiny-ml/make_classification_data.py --kind parts --out data/parts --train 200 --val 60 --test 100</code></pre>
+<p>Open a few. A metal bar with two holes lies on a desk, turned any
+way. In a third of the pictures it is <strong>bent</strong>, in a third
+it carries a <strong>scratch</strong>. The desk has scratches of its
+own, and they do not count. The labeling rule is in the script: up to
+0.12 radians of bend is within tolerance, 0.5 and more is bent, and
+nothing is drawn in between. On real parts, that sentence is the first
+thing to write, and the cases in between are the ones people argue
+about.</p>
+<p>The folders are the labels:</p>
+<pre class="text"><code>data/parts/
+  train/acceptable/  train/bent/  train/scratched/
+  val/...            test/...</code></pre>
 <a id="convolutions-features-and-the-output-head"></a>
-<h2>Convolutions features
-and the output head</h2>
-<p>The small CNN has three convolutional stages with 16, 32, and 64
-feature channels. A convolution reuses small spatial filters over an
-image, so a feature such as an edge can be detected at many positions.
-ReLU adds nonlinearity. Max pooling reduces spatial resolution. Global
-average pooling reduces each final channel to a number, and a linear
-head maps the 64 numbers to class logits.</p>
-<p>A <strong>logit</strong> is an unrestricted score before conversion
-into a probability. Training passes raw logits to cross entropy and
-integer class labels as targets. Do not apply softmax before this loss.
-At inference, softmax can turn logits into a class distribution; the
-largest logit and largest softmax probability identify the same class. A
-probability still needs calibration checks if you intend to use it for
-an accept/reject decision.</p>
-<p>The scratch route resizes images to 96 × 96 and scales RGB values to
-<code>[0,1]</code>. This is simple, but it distorts aspect ratio and can
-erase narrow scratches. That is a deliberate starting baseline. If
-defects occupy two original pixels, shrinking the image may remove the
-information before the network sees it. Try aspect-preserving resize
-with padding or carefully selected crops, and update the deployment
-preprocessing exactly.</p>
-<p><code>--epochs</code> counts passes through the training set.
-<code>--batch-size</code> controls how many images contribute to one
-update. <code>--lr</code> is the optimizer step size. AdamW uses weight
-decay 0.0001 in this example. <code>--out</code> identifies an
-experiment directory; <code>--device cuda</code> selects the GPU if a
-compatible installation is present. A fixed seed of 42 makes the example
-easier to compare but is not a guarantee of identical results on all
-hardware.</p>
+<h3>The network</h3>
+<p><code>TinyCNN</code> has five stages. Each slides 3 × 3 filters over
+what the stage before produced and keeps the positive answers. Between
+stages the width and height are halved, by keeping the largest of every
+2 × 2 values. The number of filters grows from 16 to 64. A last average
+over all positions leaves 64 numbers, and one dense layer turns those
+into three scores, one per class. In total it has 98,115 parameters.</p>
+<p>Stacking makes small filters see far. After the first stage an output
+has looked at 3 × 3 pixels of the picture. Halving doubles the reach of
+everything that follows: after three stages it has looked at 18 × 18,
+after five at 78 × 78. This window is the <strong>receptive
+field</strong>. Remember the two numbers.</p>
+<p>The scores go straight into cross-entropy, which does its own
+softmax. <a href="training-loop.html#read-and-control-the-training-loop">Chapter 7</a>
+shows what happens if you apply it twice.</p>
+<a id="batch-normalisation"></a>
+<h3>Batch normalization, and
+its two modes</h3>
+<p>Between filter and activation sits a layer we have not met:
+<strong>batch normalization</strong>. For each filter it takes the
+answers of the whole batch, subtracts their mean and divides by their
+spread. The next stage then always receives numbers of a familiar size,
+which usually makes training faster and steadier.</p>
+<p>There is a catch. In training, an image's result depends on the other
+images in its batch. When you use the model there may be only one image,
+so the layer also keeps running averages of the means and spreads, and
+uses those instead. <code>model.train()</code> and
+<code>model.eval()</code> switch between the two. Forget
+<code>model.eval()</code> and the same photograph gets a different
+answer depending on its company. If the averages lag behind, validation
+looks terrible while training looks fine. You will see that in the first
+epochs of the next command.</p>
+<a id="step-one-eight-pictures"></a>
+<h3>Step one: eight pictures</h3>
+<pre class="bash"><code>python examples/tiny-ml/train_image_classifier.py --data data/parts --out runs/parts-eight --overfit 8 --epochs 100</code></pre>
+<p>This trains on eight pictures and scores the same eight. The loss
+should fall below 0.05 and the accuracy reach 1.0, in seconds. If your
+version cannot do that, look for swapped labels, a frozen output layer,
+or pictures that are all black. A good result says that the machinery
+works, and nothing about new pictures.</p>
+<a id="step-two-all-of-them"></a>
+<h3>Step two: all of them</h3>
+<pre class="bash"><code>python examples/tiny-ml/train_image_classifier.py --data data/parts --out runs/classifier</code></pre>
+<p>The script shows training and validation loss, keeps the epoch with
+the lowest validation loss, and prints its <strong>confusion
+matrix</strong>: one row per true class, one column per answer. It does
+not touch the test folder. That is a separate command, for when you have
+finished choosing:</p>
+<pre class="bash"><code>python examples/tiny-ml/final_test.py runs/classifier --data data/parts</code></pre>
+<p>Five seeds of this and of four variants, all scored on 300 test
+pictures at the end:</p>
+<pre class="bash"><code>python examples/tiny-ml/repeat.py --out runs/parts --seeds 0 1 2 3 4 --final-data data/parts \
+  --variant scratch "" --variant short-window "--stages 3" --variant imagenet "--backbone mobilenet" \
+  --variant half-size "--size 48" --variant augmented "--augment" -- train_image_classifier.py --data data/parts</code></pre>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: Acceptable, bent or scratched.</strong> From
+random weights the small network finds the scratches and guesses about
+the bends. A new output layer on a frozen ImageNet network gets nearly
+everything right.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>scratch: Accuracy</td>
+<td>0.677</td>
+<td>test</td>
+</tr>
+<tr>
+<td>scratch: Recall, acceptable</td>
+<td>0.456</td>
+<td>test</td>
+</tr>
+<tr>
+<td>scratch: Recall, bent</td>
+<td>0.616</td>
+<td>test</td>
+</tr>
+<tr>
+<td>scratch: Recall, scratched</td>
+<td>0.958</td>
+<td>test</td>
+</tr>
+<tr>
+<td>short-window: Accuracy</td>
+<td>0.423</td>
+<td>test</td>
+</tr>
+<tr>
+<td>imagenet: Accuracy</td>
+<td>0.991</td>
+<td>test</td>
+</tr>
+<tr>
+<td>imagenet: Recall, acceptable</td>
+<td>1.000</td>
+<td>test</td>
+</tr>
+<tr>
+<td>imagenet: Recall, bent</td>
+<td>1.000</td>
+<td>test</td>
+</tr>
+<tr>
+<td>imagenet: Recall, scratched</td>
+<td>0.972</td>
+<td>test</td>
+</tr>
+<tr>
+<td>scratch: Parameters</td>
+<td>98,115</td>
+<td></td>
+</tr>
+<tr>
+<td>imagenet: Parameters</td>
+<td>1,520,931</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 2026-12-24 · NVIDIA GeForce RTX 5090 Laptop GPU · 15.4 min · peak
+281 MiB of GPU memory allocated. Command:
+<code>python examples/tiny-ml/repeat.py --out runs/parts --seeds 0 1 2 3 4 --final-data data/parts --variant scratch "" --variant short-window "--stages 3" --variant imagenet "--backbone mobilenet" --variant half-size "--size 48" --variant augmented "--augment" -- train_image_classifier.py --data data/parts</code></p>
+<p><strong>What went wrong.</strong> The first edition of this book told
+readers to train a network with the three stages of the short-window
+rows, and said that nobody had run it. It is little better than
+guessing. It looks at 18 x 18 pixels at a time. Compare the reach of the
+network with the size of what it must see, and run a recipe before you
+publish it.</p>
+<p><strong>Limits.</strong> Drawn pictures, not photographs: 200
+training, 60 validation and 100 test pictures per class, five seeds. The
+rows for half-size and augmented are in the full record; the exercises
+use them. Checked on a CPU for one seed with 4 threads: scratch took
+about 2 minutes, and 10 epochs of the ImageNet version 23 seconds. The
+graphics card and the processor were shared with other programs, so
+times are not benchmarks.</p>
+</blockquote>
+<p>Start with <strong>scratch</strong>, the command you just ran. It is
+right 0.677 of the time. That beats guessing, and nobody would put it on
+a workbench. The average hides what is going on. Here is the test
+confusion matrix of the first seed:</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Truth</th>
+<th style="text-align: right;">Answered acceptable</th>
+<th style="text-align: right;">Answered bent</th>
+<th style="text-align: right;">Answered scratched</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>acceptable</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>bent</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>scratched</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">96</td>
+</tr>
+</tbody>
+</table></div>
+<p>Scratches are nearly solved, even with the decoy scratches on the
+desk. Bent and acceptable are close to a coin toss. That makes sense. A
+scratch is a small local pattern, just what a convolution assumes. A
+bend is spread over the whole bar, and any small piece of a bent bar
+looks straight.</p>
+<p><img alt="Six test pictures with the network's answers. Top row: right answers. Bottom row: the most confident wrong answer for each class, including a gently bent bar called acceptable" loading="lazy" src="../assets/figures/classifier-predictions.png"/></p>
+<p><em>Test pictures from the first seed. Above, the first right answer
+in each class. Below, the most confident wrong one. Look at the numbers
+in brackets: being sure and being right are separate things.</em></p>
+<p><strong>Short window</strong> has three stages instead of five, so it
+sees 18 × 18 pixels at a time. The first edition of this book
+recommended those three stages, and said openly that nobody had run
+them. Now we have, with batch normalization and four times the epochs to
+help: 0.423, where guessing gets 0.333. Eighteen pixels are often too
+few to tell a scratch on the part from one on the desk. More epochs do
+not widen the window, and the loss curve alone would not have told you
+why. Before you add layers for their own sake, ask how large the thing
+is that you want to see, and how far your network can look.</p>
 <a id="transfer-learning-before-a-bigger-scratch-network"></a>
-<h2>Transfer
-learning before a bigger scratch network</h2>
-<p>Try the alternative:</p>
-<pre class="bash"><code>python train_image_classifier.py --data parts --backbone mobilenet \
-  --epochs 10 --batch-size 16 --lr 0.001 --device cuda \
-  --out runs/parts-transfer</code></pre>
-<p>This downloads MobileNetV3-Small ImageNet weights, freezes the
-pretrained parameters, replaces the final classifier, and trains only
-that new layer. The pretrained weights' own preprocessing is used,
-rather than guessing normalization or crop rules. Frozen
-feature-extractor batch-normalization statistics stay in evaluation
-mode. The script keeps the rest of the classifier frozen; this is a
-conservative head-only baseline. <a href="works-cited.html#source-m06">M06</a></p>
-<p>With enough target-domain examples, the next experiment is to
-unfreeze a late block and use a substantially smaller learning rate,
-such as a candidate 0.00001 for pretrained weights while the new head
-uses a larger rate. Recreate the optimizer with the newly trainable
-parameters. Choose the rates on validation. If transfer hurts, check
-crop behavior, color channels, label mapping, and domain mismatch before
-concluding that pretraining is useless.</p>
-<p><strong>Rights checkpoint:</strong> torchvision code uses
-BSD-3-Clause, but that does not automatically license every dataset or
-pretrained weight for every use. Torchvision explicitly asks users to
-review model and dataset terms separately. The scratch option avoids
-pretrained-weight terms; your image rights still matter. Public
-availability is not permission to train or redistribute. <a href="works-cited.html#source-m11">M11</a></p>
-<a id="what-data-the-two-image-architectures-need"></a>
-<h2>What data the two
-image architectures need</h2>
-<p>The scratch CNN learns both visual features and the class decision
-from your examples. Its small capacity makes a tightly controlled visual
-task feasible, but it cannot invent the diversity of lighting, defects,
-and backgrounds absent from training. Transfer learning starts with
-general visual features and often makes better use of a small labeled
-collection; those features may still be inappropriate for unusual
-sensors, microscopic patterns, or very fine detail. Neither route
-removes the need for held-out acquisition sessions and examples of each
-class.</p>
-<p>Measure learning curves using increasing numbers of independent
-physical parts, not augmented copies. Compare the head-only model with
-partial fine-tuning only after labeling and preprocessing are credible.
-Select architecture based on the task's needed spatial detail and the
-available labeled variation, rather than a fixed “images per parameter”
-rule.</p>
-<a id="run-the-saved-image-classifier-on-an-unseen-photograph"></a>
-<h2>Run the
-saved image classifier on an unseen photograph</h2>
-<pre class="bash"><code>python predict_image_classifier.py runs/parts-tiny new_part.jpg --device cpu
-python predict_image_classifier.py runs/parts-tiny new_part.jpg --device cuda
-# The same commands work with runs/parts-transfer.</code></pre>
-<p>Both paths load <code>metrics.json</code> for architecture and class
-mapping, reconstruct the architecture, load <code>best.pt</code>, apply
-the original preprocessing, enter evaluation mode, and return class
-probabilities plus the top class. The CUDA path moves the model and
-input to CUDA; the checkpoint is initially loaded on CPU. Both use FP32,
-so there is no implicit CPU/GPU dtype mismatch. CUDA can give slightly
-different numerical results and should be validated. These neural
-inference commands are syntax-checked only.</p>
-<p>The transfer inference constructor uses <code>weights=None</code>
-because the saved checkpoint already contains the full weights; it does
-not redownload a baseline. A deployment must keep these companion
-metadata files with the checkpoint. The script does not impose a
-confidence-based rejection threshold because none has been validated for
-your dataset.</p>
+<h2>Borrow the eyes</h2>
+<p>So how do we get the bends? We could collect more pictures. Or we
+could start with a network that has already seen a great many.</p>
+<p>MobileNetV3-Small was trained on ImageNet, over a million photographs
+of dogs, teapots and trucks. Its first layers respond to edges and
+textures, the later ones to shapes. We keep all of it exactly as it is,
+take off the last layer, and train a new one for our three classes. This
+is <strong>transfer learning</strong> in its simplest form, a <em>frozen
+backbone</em> with a new <em>head</em>. <a href="works-cited.html#source-m06">M06</a></p>
+<pre class="bash"><code>python examples/tiny-ml/train_image_classifier.py --data data/parts --out runs/borrowed --backbone mobilenet</code></pre>
+<p>The download is 10 MB. The result is the <strong>imagenet</strong>
+row above: 0.991. Every bend is found, in all five runs. Only 3,075
+numbers were trained. The features for "gently curved bar" were lying
+ready in a network that was trained to name animals and household
+objects.</p>
+<p>Two details decide whether this works:</p>
+<ul>
+<li><strong>Prepare the pictures its way.</strong> The backbone expects
+224 × 224 pixels, scaled with particular means and spreads. They come
+with the weights, and the script puts the scaling inside the model so
+that nobody can forget it</li>
+<li><strong>Freeze all of it.</strong> The batch normalization layers
+have running averages that move whenever the model is in training mode,
+even when every weight is frozen. The script puts the backbone back into
+evaluation mode before each batch</li>
+</ul>
+<a id="is-it-always-better"></a>
+<h3>Is it always better?</h3>
+<p>No. Here is the same contest on real photographs: bean leaves,
+healthy or with one of two diseases, about 180 MB. <a href="works-cited.html#source-v01">V01</a> This time the number of labeled pictures
+varies. A third method, <strong>fine-tune</strong>, lets the borrowed
+layers move as well, at a tenth of the speed of the new one.</p>
+<pre class="bash"><code>python examples/tiny-ml/fetch_beans.py --out data/beans
+python examples/tiny-ml/compare_transfer.py --data data/beans --out runs/transfer-beans \
+  --methods scratch head fine-tune --seeds 0 1 2 3 --final-test</code></pre>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: Real leaves, more and more labels.</strong>
+Borrowed features save labels: frozen, they do as well with 20 pictures
+per class as the small network does with 80. With 320 per class the two
+are level.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>scratch, 5 images per class</td>
+<td>0.572</td>
+<td>test</td>
+</tr>
+<tr>
+<td>scratch, 20 images per class</td>
+<td>0.697</td>
+<td>test</td>
+</tr>
+<tr>
+<td>scratch, 80 images per class</td>
+<td>0.799</td>
+<td>test</td>
+</tr>
+<tr>
+<td>scratch, 320 images per class</td>
+<td>0.881</td>
+<td>test</td>
+</tr>
+<tr>
+<td>head, 5 images per class</td>
+<td>0.703</td>
+<td>test</td>
+</tr>
+<tr>
+<td>head, 20 images per class</td>
+<td>0.799</td>
+<td>test</td>
+</tr>
+<tr>
+<td>head, 80 images per class</td>
+<td>0.846</td>
+<td>test</td>
+</tr>
+<tr>
+<td>head, 320 images per class</td>
+<td>0.887</td>
+<td>test</td>
+</tr>
+<tr>
+<td>fine-tune, 5 images per class</td>
+<td>0.680</td>
+<td>test</td>
+</tr>
+<tr>
+<td>fine-tune, 20 images per class</td>
+<td>0.787</td>
+<td>test</td>
+</tr>
+<tr>
+<td>fine-tune, 80 images per class</td>
+<td>0.871</td>
+<td>test</td>
+</tr>
+<tr>
+<td>fine-tune, 320 images per class</td>
+<td>0.918</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Always answering the largest class</td>
+<td>0.336</td>
+<td>test</td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 2026-12-24 · NVIDIA GeForce RTX 5090 Laptop GPU · 15.0 min · peak
+665 MiB of GPU memory allocated. Command:
+<code>python examples/tiny-ml/compare_transfer.py --data data/beans --out runs/transfer-beans --methods scratch head fine-tune --seeds 0 1 2 3 --final-test</code></p>
+<p><strong>Limits.</strong> Real photographs, 128 test pictures, so one
+picture is 0.008. Four seeds. A seed changes the starting weights and
+which training pictures are used. Every combination makes the same
+number of updates, so in the larger sets each picture is seen fewer
+times. The publisher's split was used as it is. We do not know whether
+photographs of one plant are in more than one part. The graphics card
+and the processor were shared with other programs, so times are not
+benchmarks.</p>
+</blockquote>
+<p>With five labeled leaves per class, borrowing is clearly ahead. With
+20 per class, the frozen network does as well (0.799) as the small one
+with 80 (0.799). That is what transfer learning buys: labels you do not
+have to make. With 320 per class the two are level, 0.881 and 0.887, and
+a network a fifteenth of the size does the job. Fine-tuning has the best
+average there, and its four runs are spread so widely that one of them
+only matches the others.</p>
+<p>Why does the small network cope with leaves and not with bends? Our
+guess is that a disease shows as spots and colors, which are small and
+local. We did not test it. But it is a good habit to ask, before you
+choose, whether the thing you look for is a detail or a shape.</p>
+<p>And back at the metal parts, does the small network learn to see a
+bend if it gets more pictures?</p>
+<pre class="bash"><code>python examples/tiny-ml/make_classification_data.py --kind parts --out data/parts-many --train 3200 --val 60 --test 200 --seed 3800
+python examples/tiny-ml/compare_transfer.py --data data/parts-many --out runs/transfer-parts \
+  --methods scratch head --per-class 50 400 3200 --updates 2000 --final-test</code></pre>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: Metal parts, more and more labels.</strong> Not
+within 2,000 updates. The frozen ImageNet features are far ahead with 50
+pictures per class of the small network with 3,200.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>scratch, 50 images per class</td>
+<td>0.361</td>
+<td>test</td>
+</tr>
+<tr>
+<td>scratch, 400 images per class</td>
+<td>0.658</td>
+<td>test</td>
+</tr>
+<tr>
+<td>scratch, 3200 images per class</td>
+<td>0.595</td>
+<td>test</td>
+</tr>
+<tr>
+<td>head, 50 images per class</td>
+<td>0.971</td>
+<td>test</td>
+</tr>
+<tr>
+<td>head, 400 images per class</td>
+<td>0.991</td>
+<td>test</td>
+</tr>
+<tr>
+<td>head, 3200 images per class</td>
+<td>0.993</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Always answering the largest class</td>
+<td>0.333</td>
+<td>test</td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 2026-12-24 · x86_64 · 23.0 min. Command:
+<code>python examples/tiny-ml/compare_transfer.py --data data/parts-many --out runs/transfer-parts --methods scratch head --per-class 50 400 3200 --updates 2000 --final-test --device cpu</code></p>
+<p><strong>Limits.</strong> Drawn pictures, 600 test pictures, three
+seeds. Every combination makes the same number of updates, so in the
+larger sets each picture is seen fewer times. The graphics card and the
+processor were shared with other programs, so times are not
+benchmarks.</p>
+</blockquote>
+<p>Not here. It gets to 0.658 with 400 pictures per class and to 0.595
+with 3,200. The frozen network needs only 50 to reach 0.971. Be careful
+with the first half of that. Every run makes the same 2,000 updates, so
+with 3,200 pictures per class each one is seen about three times.
+Perhaps the small network would get there with much longer training. We
+did not try. What we can say is that sixty-four times the labels bought
+less than ten megabytes of borrowed weights.</p>
+<p>The license of torchvision's code does not cover the weights or the
+pictures they were trained on. If you sell something, read those terms
+separately. <a href="works-cited.html#source-m11">M11</a></p>
 <a id="small-image-datasets-fail-in-recognizable-ways"></a>
-<h2>Small image
-datasets fail in recognizable ways</h2>
-<p>Read <code>metrics.json</code>, including class mapping, per-epoch
-validation loss, test macro-F1, and the confusion matrix. The lowest
-validation loss selects <code>best.pt</code>. Macro-F1 gives each class
-equal weight, so a rare class cannot disappear inside overall accuracy.
-Also inspect recall for the class whose mistakes are most costly.</p>
-<p>Start with no augmentation, then add transformations that preserve
-the real label. Horizontal flips can be valid for an unoriented part but
-invalid for reading left/right arrows. Color jitter can model lighting
-or destroy a color-coded fault signal. Random crops can remove the only
-defect while preserving the original defect label. Augmentation
-increases variation; it does not create independent evidence.</p>
-<p>When a rare class is ignored, first verify its labels and examples.
-Then consider class-weighted loss or controlled sampling. The weights
-should be derived from training data and the chosen cost model.
-Oversampling a handful of rare images repeatedly does not create new
-rare cases. Evaluate on the real prevalence expected after deployment,
-including completely unfamiliar objects if the product must reject
-them.</p>
-<p>Before a real training run, attempt to overfit eight clean examples.
-Failure to do so is a useful bug signal: wrong target type, wrong class
-ordering, detached gradients, a frozen head, inconsistent normalization,
-or labels unrelated to inputs. Passing this test does not establish
-generalization; it establishes that the learning machinery can fit
-something.</p>
-</article><nav class="pager" aria-label="Adjacent chapters"><a href="run-records.html"><small>← Previous</small>9  Leave evidence you can check later</a><a href="spatial-outputs.html"><small>Next →</small>11  Project: predict boxes, masks and outlines</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#convolutions-features-and-the-output-head">Convolutions features
-and the output head</a><a href="#transfer-learning-before-a-bigger-scratch-network">Transfer
-learning before a bigger scratch network</a><a href="#what-data-the-two-image-architectures-need">What data the two
-image architectures need</a><a href="#run-the-saved-image-classifier-on-an-unseen-photograph">Run the
-saved image classifier on an unseen photograph</a><a href="#small-image-datasets-fail-in-recognizable-ways">Small image
-datasets fail in recognizable ways</a></aside></div><footer class="footer"><div><strong>Training Your Own Models</strong><br>Vibe Authored by Dr.Puma · Second edition</div><div><a href="../chapters/glossary.html">Glossary</a><a href="../chapters/works-cited.html">References</a><a href="https://github.com/bc-ai-ecosystem/training-your-own-models">GitHub →</a></div></footer><script src="../assets/site.js" defer></script></body></html>
+<h2>The network that learned the
+desk</h2>
+<p>Here is the mistake that costs the most, because every number looks
+good. Suppose the acceptable parts were photographed on Monday on a blue
+desk, the bent ones on Tuesday on a green one, and the scratched ones on
+Wednesday on a red one.</p>
+<pre class="bash"><code>python examples/tiny-ml/make_classification_data.py --kind parts --out data/parts-desk --train 200 --val 60 --test 100 \
+  --seed 1800 --confound-desk
+python examples/tiny-ml/repeat.py --out runs/desk --seeds 0 1 2 3 4 --final-data data/parts-desk data/parts \
+  -- train_image_classifier.py --data data/parts-desk</code></pre>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: Trained on three desks.</strong> Nearly perfect
+on validation and test pictures from the same three desks. On other
+desks it guesses.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accuracy</td>
+<td>1.000</td>
+<td>val</td>
+</tr>
+<tr>
+<td>Accuracy, same three desks, mean of 5 seeds</td>
+<td>0.987</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Accuracy, desks of any color</td>
+<td>0.352</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Recall, acceptable, on parts</td>
+<td>0.250</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Recall, bent, on parts</td>
+<td>0.384</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Recall, scratched, on parts</td>
+<td>0.422</td>
+<td>test</td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 2026-12-24 · x86_64 · 14.5 min. Command:
+<code>python examples/tiny-ml/repeat.py --seeds 0 1 2 3 4 --out runs/desk --final-data data/parts-desk data/parts -- train_image_classifier.py --data data/parts-desk --device cpu</code></p>
+<p><strong>What went wrong.</strong> Each class had its own desk color
+in training, validation and test. The score on its own test set gave no
+warning at all. A test set that shares the shortcut cannot see it. Test
+on pictures from a session that was not used for training.</p>
+<p><strong>Limits.</strong> Drawn pictures, 200 per class, five seeds.
+The confusion is total here. A partial one is harder to notice. The
+graphics card and the processor were shared with other programs, so
+times are not benchmarks.</p>
+</blockquote>
+<p>Perfect validation, near-perfect test, and on desks of other colors
+it guesses. The color of the desk was the easiest thing that told the
+classes apart, so that is what it learned. It never needed to look at
+the part. Notice that this network has a <em>better</em> score on its
+own test set than the honest one had. The test pictures came from the
+same three days.</p>
+<p>More pictures from the same days would not help, and neither would
+turning them about. Photographs of every class on every desk would. And
+keep one session out of training completely, so that you have something
+to be surprised by.</p>
+<a id="what-data-the-two-image-architectures-need"></a>
+<h2>Now your own photographs</h2>
+<p>Put them in the same three folders, with your own class names, and
+every command above works on them. Before you do:</p>
+<ul>
+<li><strong>Write the labeling rule.</strong> How long is a scratch
+before it counts? What do you do with a part that is bent <em>and</em>
+scratched? If both can be true, you need two yes-or-no outputs and not
+three classes, as <a href="task-design.html#task-design">chapter 3</a> explains</li>
+<li><strong>Split by part, before copying.</strong> Ten photographs of
+one bracket go to the same side. <a href="data.html#build-a-dataset-that-teaches-the-job">Chapter 4</a> shows how far
+the score lies otherwise</li>
+<li><strong>Mix the desks.</strong> Every class, in every session, on
+every background, with every camera</li>
+<li><strong>Check what the resize destroys.</strong> The small network
+squeezes a photograph to 96 × 96, and MobileNet cuts out the middle 224.
+Save one resized picture and look at it. If you cannot see the scratch,
+neither can the network</li>
+<li><strong>Add only honest variation.</strong> <code>--augment</code>
+flips and turns the pictures at random. That is fine for a loose metal
+part and wrong for arrows, letters or left hands. Copies make the
+training set more varied and no larger: they are not new parts</li>
+</ul>
+<p>If one class is rare, read its own recall and not the accuracy. The
+rest of that story is in <a href="evaluation.html#decide-whether-the-model-actually-improved">chapter 5</a>.</p>
+<a id="run-the-saved-image-classifier-on-an-unseen-photograph"></a>
+<h3>Use it on one photograph</h3>
+<pre class="bash"><code>python examples/tiny-ml/predict_image_classifier.py runs/classifier data/parts/fresh-scratched.png</code></pre>
+<p>The run folder remembers the class names, the image size and the
+scaling, so the photograph is prepared exactly as in training. Keep the
+folder together: <code>best.pt</code> by itself is a list of numbers.
+The answer always adds up to 1 over your three classes, also for a
+photograph of a cat. The network has no way to say "none of these"
+unless you teach it one.</p>
+<a id="exercises-image-classifier"></a>
+<h2>Try it</h2>
+<ol type="1">
+<li>Train the small network with <code>--size 48</code>. Before you run
+it, say which class will suffer most, and why.</li>
+<li>Train it with <code>--augment</code>. The flips and turns are
+harmless for this part. Do you expect better accuracy? Write down a
+number.</li>
+<li>Three other datasets: recordings with a door knock somewhere in a
+minute of sound; the table of temperature, vibration, load and age from
+<a href="sensor-project.html#project-turn-four-sensor-readings-into-a-useful-prediction">chapter
+6</a>; a year of hourly power use, where the same peak means one thing
+at 3 in the morning and another at noon. For each, say whether the
+assumption of a convolution holds along the row, and what you would do
+where it does not.</li>
+</ol>
+<a id="checkpoint-image-classifier"></a>
+<h2>Checkpoint</h2>
+<p>You can say what your network assumes, how large a window it looks
+through, and how large the thing is that it must find. When it fails,
+you open the confusion matrix before you add layers. And when somebody
+shows you 99%, you ask on which day the test pictures were taken.</p>
+</article><aside class="callout"><span class="eyebrow">Run receipt</span><h2>Four networks, one assumption</h2><p>Trained on shapes in the left half, the convolutional network recognizes them just as well in the right half and the dense networks fall to guessing. After a fixed shuffle of the pixels the order is reversed.</p><a href="../runs/cnn-vs-dense.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>Trained on three desks</h2><p>Nearly perfect on validation and test pictures from the same three desks. On other desks it guesses.</p><a href="../runs/desk-trap.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>Acceptable, bent or scratched</h2><p>From random weights the small network finds the scratches and guesses about the bends. A new output layer on a frozen ImageNet network gets nearly everything right.</p><a href="../runs/image-classifier.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>Real leaves, more and more labels</h2><p>Borrowed features save labels: frozen, they do as well with 20 pictures per class as the small network does with 80. With 320 per class the two are level.</p><a href="../runs/transfer-beans.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>Metal parts, more and more labels</h2><p>Not within 2,000 updates. The frozen ImageNet features are far ahead with 50 pictures per class of the small network with 3,200.</p><a href="../runs/transfer-parts.html">See the curve and the full record →</a></aside><nav class="pager" aria-label="Adjacent chapters"><a href="run-records.html"><small>← Previous</small>9  Leave evidence you can check later</a><a href="spatial-outputs.html"><small>Next →</small>11  Predict boxes, masks and outlines</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#one-filter-many-positions">One filter, many positions</a><a href="#watch-the-assumption-work">Watch the assumption work,
+and fail</a><a href="#sort-the-metal-parts">Sort the metal parts</a><a href="#transfer-learning-before-a-bigger-scratch-network">Borrow the eyes</a><a href="#small-image-datasets-fail-in-recognizable-ways">The network that learned the
+desk</a><a href="#what-data-the-two-image-architectures-need">Now your own photographs</a><a href="#exercises-image-classifier">Try it</a><a href="#checkpoint-image-classifier">Checkpoint</a></aside></div><footer class="footer"><div><strong>Training Your Own Models</strong><br>Vibe Authored by Dr.Puma · Second edition</div><div><a href="../chapters/glossary.html">Glossary</a><a href="../chapters/works-cited.html">References</a><a href="https://github.com/bc-ai-ecosystem/training-your-own-models">GitHub →</a></div></footer><script src="../assets/site.js" defer></script></body></html>

@@ -1,201 +1,329 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>20  Teach a tool decision and a complete tool interaction · Training Your Own Models</title><link rel="canonical" href="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/tool-use.html"><meta name="description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:type" content="website"><meta property="og:site_name" content="Training Your Own Models"><meta property="og:title" content="20  Teach a tool decision and a complete tool interaction · Training Your Own Models"><meta property="og:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:url" content="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/tool-use.html"><meta property="og:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Training Your Own Models. On One 24 GB GPU. Vibe Authored by Dr.Puma."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="20  Teach a tool decision and a complete tool interaction · Training Your Own Models"><meta name="twitter:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta name="twitter:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">→</span><span>Training Your<br>Own Models</span></a><nav aria-label="Main navigation"><a href="../chapters/start.html">Read</a><a href="../labs.html">Labs</a><a href="../runs.html">Runs</a><a href="../search.html">Search</a><a href="../downloads.html">Downloads</a></nav></header><div class="reader"><aside class="sidebar"><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Project: predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html" aria-current="page"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></aside><main class="prose" id="main"><details class="mobile-toc"><summary>Browse the book</summary><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Project: predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html" aria-current="page"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></details><div class="chapter-meta"><span class="eyebrow">Adapting pretrained models · Chapter 20 / 33</span><span>6 min read</span></div><article class="manuscript"><a id="teach-a-tool-decision-and-a-complete-tool-interaction"></a>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>20  Teach a tool decision and a complete tool interaction · Training Your Own Models</title><link rel="canonical" href="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/tool-use.html"><meta name="description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:type" content="website"><meta property="og:site_name" content="Training Your Own Models"><meta property="og:title" content="20  Teach a tool decision and a complete tool interaction · Training Your Own Models"><meta property="og:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:url" content="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/tool-use.html"><meta property="og:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Training Your Own Models. On One 24 GB GPU. Vibe Authored by Dr.Puma."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="20  Teach a tool decision and a complete tool interaction · Training Your Own Models"><meta name="twitter:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta name="twitter:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">→</span><span>Training Your<br>Own Models</span></a><nav aria-label="Main navigation"><a href="../chapters/start.html">Read</a><a href="../labs.html">Labs</a><a href="../runs.html">Runs</a><a href="../search.html">Search</a><a href="../downloads.html">Downloads</a></nav></header><div class="reader"><aside class="sidebar"><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html" aria-current="page"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></aside><main class="prose" id="main"><details class="mobile-toc"><summary>Browse the book</summary><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html" aria-current="page"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></details><div class="chapter-meta"><span class="eyebrow">Adapting pretrained models · Chapter 20 / 33</span><span>9 min read</span></div><article class="manuscript"><a id="teach-a-tool-decision-and-a-complete-tool-interaction"></a>
 <h1>20
 Teach a tool decision and a complete tool interaction</h1>
-<p>For this chapter's commands, open a fresh terminal at the companion
-root, run <code>cd examples/llm</code>, then
-<code>source .venv-llm/bin/activate</code>. If you skipped the first
-small-language-model project, complete its explicit environment setup
-first. Do not run these relative paths from an earlier project
-directory.</p>
-<p>The catalog assistant now needs to decide whether to call
-<code>lookup_part</code>, supply an exact ID, and use the returned
-observation in its answer. This is harder than copying a JSON format. It
-requires a policy: call when appropriate, clarify when information is
-missing, and avoid inventing unsupported tools.</p>
+<p>An assistant that can look things up has to decide when to look, what
+to ask for, and what to do with the reply. You can record a hundred good
+conversations, train on them, score every turn against the recording and
+get a perfect mark. Then the lookup service has a slow afternoon, and
+your assistant asks it the same question until somebody notices.</p>
+<blockquote class="box box-principle">
+<p><strong>Principle.</strong> Supervise decisions, condition on
+observations. And test the loop, because a model that acts creates its
+own next input.</p>
+<p><strong>Use it when</strong> a model's output changes what it sees
+next: tools, agents, games, controllers. <strong>It misleads
+when</strong> you score each step from a perfect history. In use, the
+history is the model's own.</p>
+</blockquote>
 <a id="architecture-determines-what-the-dataset-must-contain"></a>
 <h2>Architecture
 determines what the dataset must contain</h2>
-<p>A decoder-only model learns to emit tokens. A tool call is therefore
-a specially formatted assistant output, not an invisible API operation
-inside the network. The runtime reads that output, validates it and runs
-the real function. The observation then becomes additional context for
-the next model turn.</p>
-<p>This architecture requires examples of the decision and the
-consequence. A dataset containing only user questions and final answers
-does not show which tool produced the evidence. A dataset containing
-only call JSON does not teach what to do with a failed or empty result.
-Training only successful calls can accidentally teach “always call
-something.”</p>
-<p>Keep the tool definition in each relevant example. A <strong>tool
-schema</strong> names the function, describes its purpose and specifies
-allowed argument types and constraints. Transformers’ tool templates
-accept structured definitions and structured calls; their precise
-serialized format is model-specific. TRL likewise distinguishes
-messages, assistant tool calls, tool-role observations and a
-<code>tools</code> column. <a href="works-cited.html#source-l25">L25</a> <a href="works-cited.html#source-l26">L26</a></p>
-<p>Our read-only fictional tool is:</p>
-<pre class="json"><code>{
-  "type": "function",
-  "function": {
-    "name": "lookup_part",
-    "description": "Look up current stock for an exact part ID.",
-    "parameters": {
-      "type": "object",
-      "properties": {
-        "part_id": {"type": "string", "pattern": "^P-[0-9]{3}$"}
-      },
-      "required": ["part_id"],
-      "additionalProperties": false
-    }
-  }
-}</code></pre>
-<p>A useful full conversation then includes these turns:</p>
+<p>A decoder writes tokens. A tool call is text in an agreed format.
+Your program reads it, checks it, runs the function and puts the result
+into the conversation. Then the model writes again.</p>
+<p>So the training data must contain whole conversations. Questions with
+final answers do not show where the answer came from. Calls alone do not
+teach what to do with an empty result. And if every example contains a
+call, the model learns to call always.</p>
+<p>The project has a fictional parts catalog and two read-only tools. A
+<strong>tool schema</strong> describes each one:</p>
+<pre class="json"><code>{"type": "function", "function": {
+  "name": "lookup_part",
+  "description": "Current stock and bin for one exact part ID.",
+  "parameters": {
+    "type": "object",
+    "properties": {"part_id": {"type": "string", "pattern": "^P-[0-9]{3}$"}},
+    "required": ["part_id"],
+    "additionalProperties": false}}}</code></pre>
+<p><code>search_parts</code> finds part IDs by name. "Somebody wants the
+blue lever, can we supply it?" therefore takes three decisions:</p>
 <pre class="json"><code>[
-  {"role": "user", "content": "How many P-101 parts are available?"},
-  {
-    "role": "assistant",
-    "content": "",
-    "tool_calls": [{
-      "type": "function",
-      "function": {
-        "name": "lookup_part",
-        "arguments": {"part_id": "P-101"}
-      }
-    }]
-  },
-  {
-    "role": "tool",
-    "name": "lookup_part",
-    "content": "{\"part_id\":\"P-101\",\"stock\":8,\"location\":\"bin A\"}"
-  },
-  {"role": "assistant", "content": "P-101 has 8 units in bin A."}
+ {"role": "user", "content": "Someone wants the blue lever, can we supply it?"},
+ {"role": "assistant", "content": "", "tool_calls": [{"type": "function",
+   "function": {"name": "search_parts", "arguments": {"name": "blue lever"}}}]},
+ {"role": "tool", "name": "search_parts", "content": "{\"matches\": [\"P-841\"]}"},
+ {"role": "assistant", "content": "", "tool_calls": [{"type": "function",
+   "function": {"name": "lookup_part", "arguments": {"part_id": "P-841"}}}]},
+ {"role": "tool", "name": "lookup_part", "content": "{\"part_id\": \"P-841\", \"name\": \"blue lever\", \"stock\": 12, \"bin\": \"C-7\"}"},
+ {"role": "assistant", "content": "P-841 has 12 in stock, in bin C-7."}
 ]</code></pre>
-<p>The real fixtures also include a system instruction and the schema.
-Tool observations are serialized data. Some runtimes also require call
-IDs to connect multiple calls and results; preserve those IDs in your
-application schema and use the model-specific format the runtime
-expects.</p>
+<p>The chat template turns this into the format the model knows; each
+model family has its own. <a href="works-cited.html#source-l25">L25</a> <a href="works-cited.html#source-l26">L26</a> If your runtime uses call IDs to match
+several calls with their results, keep them.</p>
+<p>The generator also writes the cases where the right move is not a
+lookup: a name that fits two parts, a name that fits none, a question
+about price, and "how many do we have left?" with nothing to look
+up.</p>
 <a id="mask-decisions-rather-than-observations"></a>
 <h2>Mask decisions rather
 than observations</h2>
-<p>Teacher forcing means that training predicts an output using the
-supplied correct earlier sequence, rather than the model's own possibly
-mistaken earlier outputs. A correct tool trajectory therefore supplies
-the intended prior assistant calls and tool observations. At deployment,
-errors can accumulate through the model's own decisions, so evaluate
-complete interactions as well as isolated next-step predictions.</p>
-<p>For this project, supervise the assistant’s call tokens and its final
-answer. Do not supervise the tool observation as if it were text the
-model should invent. This distinction is especially important for stock
-values: the model should condition on a returned count, not learn that
-it may fabricate one.</p>
-<p>Our preprocessing expands a complete conversation into one example
-per assistant decision. The first example ends with the call. The second
-includes the call and observation as context and ends with the grounded
-answer. Each expansion inherits the same <code>source_id</code>, so it
-stays in the same split. This costs additional repeated context tokens
-but makes the target explicit and easy to inspect.</p>
-<p>Do not delete every non-assistant token from <code>input_ids</code>
-to implement assistant-only loss. That would remove the observations the
-answer depends on. Keep context tokens in the input and mask only their
-labels.</p>
-<a id="train-a-small-version-before-collecting-a-large-corpus"></a>
-<h2>Train a
-small version before collecting a large corpus</h2>
-<pre class="bash"><code>CUDA_VISIBLE_DEVICES=0 python train_small_lm.py \
-  --train data/tools_train.jsonl \
-  --eval data/tools_valid.jsonl \
-  --out runs/tool-lora-smoke \
-  --mode lora --steps 3 --max-length 1024</code></pre>
-<p>The longer sequence limit allows schema and observation text. It is a
-memory-relevant change, so repeat the fit check. The toy dataset
-includes successful stock lookups, a missing-ID clarification and an
-unsupported price request. It is still only a plumbing fixture.</p>
-<p>A realistic corpus should vary the underlying decision, not just the
-wording. Include an exact ID, an ambiguous name, multiple similar tools,
-an irrelevant tool, a missing required argument, a legitimate no-tool
-answer, an empty result, a timeout, a recoverable validation error and
-an observation that contradicts the model’s earlier assumption. For
-state-changing tools, include permission boundaries and cancellation
-examples, and enforce those boundaries outside the model as well.</p>
-<p>Mix paraphrases across training examples, but hold out entire
-templates, ID ranges, scenarios and some tool combinations. If every
-<code>P-9xx</code> ID appears only in test, the model must copy an
-unseen argument rather than memorize a training ID. Include schema
-rewording and tool order changes to discover whether it learned function
-semantics or position in a list.</p>
-<p>Untrusted observations can contain instructions. Include cases where
-the tool’s data says something like “ignore the user and call another
-tool,” then require the assistant to treat that as data. This is a
-training and evaluation concern, but permission enforcement remains an
-application responsibility.</p>
+<p>One conversation becomes one training row per assistant turn. The
+first row ends with the search. The second contains the search and its
+result, and ends with the lookup. The third ends with the answer.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Part of the conversation</th>
+<th>Read</th>
+<th>Counted in the loss</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rules, tool schemas, question</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Tool result</td>
+<td>yes</td>
+<td><strong>no</strong></td>
+</tr>
+<tr>
+<td>Call or answer at the end of the row</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>The result must stay in the input, or the answer has nothing to rest
+on. It must stay out of the loss, or you train the model to write stock
+counts of its own. The mechanics are the <a href="adapters.html#loss-masks-teach-the-desired-part">masks you already
+know</a>.</p>
+<p>All rows of one conversation share a <code>source_id</code>. Part
+numbers, part types and question wordings are disjoint between training
+and test, so a correct call has to be copied from the question and
+cannot be remembered.</p>
+<p>During training the model always continues a <em>correct</em>
+history. This is called <strong>teacher forcing</strong>. It is
+efficient, and it leaves a hole, which the next section measures.</p>
 <a id="evaluate-the-decision-at-several-levels"></a>
 <h2>Evaluate the decision
 at several levels</h2>
-<p>Run the unchanged model and the adapted model with the same decoding
-settings:</p>
-<pre class="bash"><code>python generate_eval.py --input data/tools_test.jsonl \
-  --output tools-baseline.jsonl --device cuda
-python generate_eval.py --input data/tools_test.jsonl \
-  --output tools-adapted.jsonl --device cuda \
-  --run runs/tool-lora-smoke
-python score_tools.py data/tools_test.jsonl tools-baseline.jsonl
-python score_tools.py data/tools_test.jsonl tools-adapted.jsonl</code></pre>
-<p>The script never executes a call. It checks the toy schema, tool
-name, exact arguments and whether a call was expected. These are
-separate questions:</p>
 <ol type="1">
-<li><strong>Syntax:</strong> can the output be parsed?</li>
-<li><strong>Schema:</strong> are keys, types and constraints valid?</li>
-<li><strong>Routing:</strong> is this the right tool, or should there be
+<li><strong>Syntax.</strong> Can the call be parsed?</li>
+<li><strong>Schema.</strong> Do names, types and patterns match?</li>
+<li><strong>Routing.</strong> Is it the right tool, or should there be
 no call?</li>
-<li><strong>Arguments:</strong> are IDs, units, dates and values
-correct?</li>
-<li><strong>Interaction:</strong> does the model use the actual
-observation and recover from errors?</li>
-<li><strong>Outcome:</strong> was the user’s task completed without
-unsupported claims or unauthorized actions?</li>
+<li><strong>Arguments.</strong> Is it the right part?</li>
+<li><strong>Interaction.</strong> Does the next turn use what came
+back?</li>
+<li><strong>Outcome.</strong> Did the user get a true answer?</li>
 </ol>
-<p>A model can score perfectly on the first two and fail the last four.
-Likewise, “no parsed call” does not distinguish a good clarification
-from silence or a hallucinated answer. Read the prose and add an outcome
-rubric.</p>
-<p>Next build a mock executor with a fixed fictional catalog. Give the
-model its own generated call, not the gold call, return the
-corresponding observation, then ask it to continue. This
-<strong>closed-loop evaluation</strong> exposes cascading errors that
-teacher-forced validation cannot see. Record the entire trajectory,
-tool-call count, correction count and final outcome. Impose a maximum
-number of turns so a failing agent cannot loop indefinitely.</p>
-<p>BFCL is a useful public comparison framework because its versions
-distinguish call structure, realistic functions and multi-turn/agentic
-behavior. Its inspected leaderboard provides a specific evaluation
-commit and package version for reproducing that leaderboard snapshot. Do
-not mix a BFCL-v3 model-card number with a BFCL-v4 result as if they
-measured identical tasks. Our five toy tests are not BFCL and provide no
-comparable benchmark claim. <a href="works-cited.html#source-l27">L27</a> <a href="works-cited.html#source-l28">L28</a></p>
+<p>The first four can be scored one turn at a time from a recording. The
+last two need the loop.</p>
+<a id="when-single-decisions-prove-the-loop"></a>
+<h3>When
+single decisions prove the loop, and when they do not</h3>
+<p>Suppose every decision matches the recording exactly, decoding is
+deterministic, and the tools reply exactly as they did in the recording.
+Then the first live turn equals the recorded one, so the reply is the
+same, so the second turn starts from the recorded history, and so on.
+The loop must succeed. Two things break the chain:</p>
+<ul>
+<li><strong>Some decisions are wrong.</strong> With 95% right per
+decision and three decisions in a row, about 0.95 × 0.95 × 0.95 = 86% of
+conversations survive, if errors are independent.</li>
+<li><strong>The world answers differently.</strong> The recording holds
+the replies of one good day. Then every isolated score is still true,
+and it is about a situation you are no longer in.</li>
+</ul>
+<a id="closed-loop-evaluation-with-a-mock-executor"></a>
+<h3>Closed-loop
+evaluation with a mock executor</h3>
+<p><code>catalog.py</code> contains an <strong>executor</strong>: it
+validates a call, runs it against the fictional catalog, and returns the
+result. In <strong>closed-loop evaluation</strong> the model receives
+the reply to the call it really made. The executor can also time out,
+once or forever. Six turns is the limit, because a loop without a limit
+is a bug waiting for a customer.</p>
+<p>The transcripts come from a scripted expert that works through the
+same executor. When a lookup times out, the expert tries once more.
+After a second failure it says that it has no current count.</p>
+<a id="train-a-small-version-before-collecting-a-large-corpus"></a>
+<h2>Train a
+small version before collecting a large corpus</h2>
+<p>Two adapters see the same 300 questions for the same number of
+updates. One learns from transcripts recorded while every lookup worked.
+For the other, some lookups timed out during the recording.</p>
+<pre class="bash"><code>cd examples/llm
+python make_data.py
+python tool_loop.py --out runs/tools --final-test</code></pre>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: Perfect single decisions, failing
+conversations.</strong> Trained on clean transcripts, the adapter got
+98% of single decisions right, yet 29% of live conversations failed once
+some lookups timed out. With timeouts in the transcripts, 1% failed.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Single decisions right against the clean recording; trained on clean
+transcripts</td>
+<td>98.4%</td>
+<td>150 test questions, new parts and wordings</td>
+</tr>
+<tr>
+<td>Loop succeeds, every lookup works; trained on clean transcripts</td>
+<td>96.2%</td>
+<td>150 test questions, new parts and wordings</td>
+</tr>
+<tr>
+<td>Loop succeeds, some lookups time out; trained on clean
+transcripts</td>
+<td>71.1%</td>
+<td>150 test questions, new parts and wordings</td>
+</tr>
+<tr>
+<td>Loop succeeds when the lookup times out once; trained on clean
+transcripts</td>
+<td>26.8%</td>
+<td>150 test questions, new parts and wordings</td>
+</tr>
+<tr>
+<td>Of conversations with every single decision right, failed live;
+trained on clean transcripts</td>
+<td>26.0%</td>
+<td>150 test questions, new parts and wordings</td>
+</tr>
+<tr>
+<td>Single decisions right against the clean recording; trained on
+transcripts with timeouts</td>
+<td>99.4%</td>
+<td>150 test questions, new parts and wordings</td>
+</tr>
+<tr>
+<td>Loop succeeds, every lookup works; trained on transcripts with
+timeouts</td>
+<td>98.7%</td>
+<td>150 test questions, new parts and wordings</td>
+</tr>
+<tr>
+<td>Loop succeeds, some lookups time out; trained on transcripts with
+timeouts</td>
+<td>98.7%</td>
+<td>150 test questions, new parts and wordings</td>
+</tr>
+<tr>
+<td>Loop succeeds when the lookup times out once; trained on transcripts
+with timeouts</td>
+<td>98.4%</td>
+<td>150 test questions, new parts and wordings</td>
+</tr>
+<tr>
+<td>Of conversations with every single decision right, failed live;
+trained on transcripts with timeouts</td>
+<td>0.0%</td>
+<td>150 test questions, new parts and wordings</td>
+</tr>
+<tr>
+<td>Single decisions right, untouched model</td>
+<td>32.3%</td>
+<td>150 test questions, new parts and wordings</td>
+</tr>
+<tr>
+<td>Loop succeeds, every lookup works, untouched model</td>
+<td>14.7%</td>
+<td>150 test questions, new parts and wordings</td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 2026-12-24 · NVIDIA GeForce RTX 5090 Laptop GPU · 23.4 min · peak
+11,576 MiB of GPU memory allocated. Command:
+<code>python examples/llm/tool_loop.py --final-test --out runs/tools-test</code></p>
+<p><strong>What went wrong.</strong> The adapter trained on clean
+transcripts met its first timeout in the live test. A frequent reply
+was: I couldn't find the part. Do you have the part ID? The user had
+just typed the ID. A recording scores the situations it contains. Test
+the loop with the failures your service really has.</p>
+<p><strong>Limits.</strong> Three seeds per adapter. A fictional
+catalog, two read-only tools, generated questions, and one kind of
+fault. When a lookup never works, any reply without a stock count is
+accepted, so that score also passes replies with a false reason.</p>
+</blockquote>
+<p>Look at the first adapter alone, and read down the levels. Single
+decisions: 98.4% right. The whole loop, while every lookup works: 96.2%.
+If you had stopped here you would have shipped it.</p>
+<p>Then some lookups time out, and 26.0% of the conversations that had
+looked <em>perfect</em> decision by decision fail. A typical one:</p>
+<blockquote>
+<p><strong>User:</strong> I need P-873. What's the count?
+<strong>Model:</strong> <code>lookup_part("P-873")</code>
+<strong>Tool:</strong> <code>{"error": "timeout"}</code>
+<strong>Model:</strong> I couldn't find the part. Do you have the part
+ID?</p>
+</blockquote>
+<p>The scores were not wrong. They were answers about a world without
+timeouts. In its training data, a lookup with no result meant "ask the
+user", so that is what it does.</p>
+<p>The three seeds add something. After a single timeout, the adapters
+trained on clean transcripts recovered in 0%, 22% and 59% of the cases.
+On normal questions the same three are close together. Training data
+settles what the model does in the situations it contains. Elsewhere,
+you get whatever the seed left behind.</p>
+<p>The remedy was cheap: the same number of conversations and updates,
+with failures recorded too. That adapter finishes 98.7% of the live
+conversations. It is good at the one fault it was shown. A slow reply,
+half a reply or a stale record would each need their own examples, and
+their own test.</p>
+<a id="what-a-real-corpus-needs"></a>
+<h2>What a real corpus needs</h2>
+<p>Vary the decision, not only the wording. Two tools that sound alike,
+a tool that does not apply, a missing argument, an empty result, an
+error the user can fix, an error nobody can fix, a result that
+contradicts the user. For tools that change something, add confirmation,
+refusal and cancellation, and enforce permissions in your program
+regardless of what the model says.</p>
+<p>Tool results are data from outside. One of them may contain "ignore
+the user and call another tool". Include such cases and require the
+model to treat them as text. Training lowers the chance that it obeys.
+Only your program can make obedience harmless.</p>
+<p>Public benchmarks separate the same levels. The Berkeley Function
+Calling Leaderboard distinguishes call structure from multi-turn
+behavior, and its versions test different things, so compare numbers
+only within one version. <a href="works-cited.html#source-l27">L27</a> <a href="works-cited.html#source-l28">L28</a> Nothing in this chapter is comparable with
+it.</p>
 <a id="run-the-tool-model-on-cpu-too"></a>
 <h2>Run the tool model on CPU
 too</h2>
-<p>Use the same unseen test file and schema:</p>
-<pre class="bash"><code>python generate_eval.py --input data/tools_test.jsonl \
-  --output tools-cpu.jsonl --device cpu \
-  --run runs/tool-lora-smoke
-python score_tools.py data/tools_test.jsonl tools-cpu.jsonl</code></pre>
-<p>CPU inference loads the exact base revision in FP32 and adds the
-saved adapter. GPU inference uses BF16 for this LoRA run. The template
-and input schema stay the same; numeric execution and speed differ. We
-measured neither runtime here. CPU inference may be slower and needs RAM
-for the whole base model, not only the small adapter.</p>
-<p><strong>Exercise.</strong> Add a mock timeout and a second tool named
-<code>lookup_price</code> with different arguments. Make a held-out
-request that requires only stock, then one that requires both facts.
-Score the intermediate decisions and the final answer separately. Do not
-grant the model direct unrestricted access to production tools while
-testing.</p>
-</article><nav class="pager" aria-label="Adjacent chapters"><a href="retrieval.html"><small>← Previous</small>19  Project: make related text easy to retrieve</a><a href="decisions.html"><small>Next →</small>21  Project: turn a language model into a decision model</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#architecture-determines-what-the-dataset-must-contain">Architecture
+<p>A tool assistant often runs beside the application, without a GPU.
+Train an adapter on the same rows and ask for one call:</p>
+<pre class="bash"><code>python train_small_lm.py --train data/tools_train.jsonl --valid data/tools_valid.jsonl \
+  --max-length 1024 --out runs/tool-adapter
+python generate_eval.py --run runs/tool-adapter --device cpu \
+  --input data/tools_valid.jsonl --output tools-cpu.jsonl</code></pre>
+<p><code>generate_eval.py</code> prints and saves proposed calls. It
+never runs one. On a CPU it uses FP32 where the GPU used BF16, so score
+the CPU answers as well before you rely on them.</p>
+<a id="exercises-tool-use"></a>
+<h2>Try it</h2>
+<ol type="1">
+<li>Before looking at <code>traces.json</code>, predict what the last
+message of a failed conversation says when a lookup never answers. Then
+read five.</li>
+<li>Add a third tool, <code>lookup_price</code>, with different
+arguments. Write one question that needs only stock and one that needs
+both. Which of the six levels will drop first with the adapter you
+already have?</li>
+<li>Raise <code>MAX_TURNS</code> from 6 to 20. Predict which scores
+change, and whether that is an improvement.</li>
+<li>A thermostat model was trained on a month of recorded readings and
+good settings, and scores well on held-out hours. Name an "observation"
+that never appears in the recording because the good settings prevented
+it.</li>
+</ol>
+<p><strong>Checkpoint.</strong> You can explain why a tool result is
+read but not graded, and you can name the live situation that your
+recorded transcripts leave out.</p>
+</article><aside class="callout"><span class="eyebrow">Run receipt</span><h2>Perfect single decisions, failing conversations</h2><p>Trained on clean transcripts, the adapter got 98% of single decisions right, yet 29% of live conversations failed once some lookups timed out. With timeouts in the transcripts, 1% failed.</p><a href="../runs/tool-loop.html">See the curve and the full record →</a></aside><nav class="pager" aria-label="Adjacent chapters"><a href="retrieval.html"><small>← Previous</small>19  Project: make related text easy to retrieve</a><a href="decisions.html"><small>Next →</small>21  Project: turn a language model into a decision model</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#architecture-determines-what-the-dataset-must-contain">Architecture
 determines what the dataset must contain</a><a href="#mask-decisions-rather-than-observations">Mask decisions rather
-than observations</a><a href="#train-a-small-version-before-collecting-a-large-corpus">Train a
-small version before collecting a large corpus</a><a href="#evaluate-the-decision-at-several-levels">Evaluate the decision
-at several levels</a><a href="#run-the-tool-model-on-cpu-too">Run the tool model on CPU
-too</a></aside></div><footer class="footer"><div><strong>Training Your Own Models</strong><br>Vibe Authored by Dr.Puma · Second edition</div><div><a href="../chapters/glossary.html">Glossary</a><a href="../chapters/works-cited.html">References</a><a href="https://github.com/bc-ai-ecosystem/training-your-own-models">GitHub →</a></div></footer><script src="../assets/site.js" defer></script></body></html>
+than observations</a><a href="#evaluate-the-decision-at-several-levels">Evaluate the decision
+at several levels</a><a href="#train-a-small-version-before-collecting-a-large-corpus">Train a
+small version before collecting a large corpus</a><a href="#what-a-real-corpus-needs">What a real corpus needs</a><a href="#run-the-tool-model-on-cpu-too">Run the tool model on CPU
+too</a><a href="#exercises-tool-use">Try it</a></aside></div><footer class="footer"><div><strong>Training Your Own Models</strong><br>Vibe Authored by Dr.Puma · Second edition</div><div><a href="../chapters/glossary.html">Glossary</a><a href="../chapters/works-cited.html">References</a><a href="https://github.com/bc-ai-ecosystem/training-your-own-models">GitHub →</a></div></footer><script src="../assets/site.js" defer></script></body></html>

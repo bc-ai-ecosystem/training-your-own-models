@@ -1,191 +1,806 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>Appendix C  Exercise checkpoints and worked answers · Training Your Own Models</title><link rel="canonical" href="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/answers.html"><meta name="description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:type" content="website"><meta property="og:site_name" content="Training Your Own Models"><meta property="og:title" content="Appendix C  Exercise checkpoints and worked answers · Training Your Own Models"><meta property="og:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:url" content="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/answers.html"><meta property="og:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Training Your Own Models. On One 24 GB GPU. Vibe Authored by Dr.Puma."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Appendix C  Exercise checkpoints and worked answers · Training Your Own Models"><meta name="twitter:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta name="twitter:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">→</span><span>Training Your<br>Own Models</span></a><nav aria-label="Main navigation"><a href="../chapters/start.html">Read</a><a href="../labs.html">Labs</a><a href="../runs.html">Runs</a><a href="../search.html">Search</a><a href="../downloads.html">Downloads</a></nav></header><div class="reader"><aside class="sidebar"><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Project: predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html" aria-current="page"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></aside><main class="prose" id="main"><details class="mobile-toc"><summary>Browse the book</summary><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Project: predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html" aria-current="page"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></details><div class="chapter-meta"><span class="eyebrow">Appendix C</span><span>8 min read</span></div><article class="manuscript"><a id="exercise-checkpoints-and-worked-answers"></a>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>Appendix C  Exercise checkpoints and worked answers · Training Your Own Models</title><link rel="canonical" href="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/answers.html"><meta name="description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:type" content="website"><meta property="og:site_name" content="Training Your Own Models"><meta property="og:title" content="Appendix C  Exercise checkpoints and worked answers · Training Your Own Models"><meta property="og:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:url" content="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/answers.html"><meta property="og:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Training Your Own Models. On One 24 GB GPU. Vibe Authored by Dr.Puma."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Appendix C  Exercise checkpoints and worked answers · Training Your Own Models"><meta name="twitter:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta name="twitter:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">→</span><span>Training Your<br>Own Models</span></a><nav aria-label="Main navigation"><a href="../chapters/start.html">Read</a><a href="../labs.html">Labs</a><a href="../runs.html">Runs</a><a href="../search.html">Search</a><a href="../downloads.html">Downloads</a></nav></header><div class="reader"><aside class="sidebar"><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html" aria-current="page"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></aside><main class="prose" id="main"><details class="mobile-toc"><summary>Browse the book</summary><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html" aria-current="page"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></details><div class="chapter-meta"><span class="eyebrow">Appendix C</span><span>39 min read</span></div><article class="manuscript"><a id="exercise-checkpoints-and-worked-answers"></a>
 <h1>Appendix C
 Exercise checkpoints and worked answers</h1>
 <a id="use-answers-to-check-reasoning-rather-than-memorize-settings"></a>
-<h2>Use
-answers to check reasoning rather than memorize settings</h2>
-<p>Some exercises have a numerical answer. Others ask you to design an
-experiment, label real data, or make a tradeoff. Those do not have one
-universal correct configuration. The checkpoints below show what a
-defensible answer contains. A result can differ from an example and
-still be sound if its assumptions and evidence are explicit.</p>
+<h2>How to use these</h2>
+<p>Write your own prediction down first. Then read the answer for that
+exercise and no further.</p>
+<p>Where an exercise asks for a number, the answer gives the arithmetic.
+Where it asks you to run something, the answer says what happened here
+and why; your digits will differ a little, and the reason should not.
+Where it asks for a design, there is no single right answer, and the
+text says what a sound one contains.</p>
 <a id="the-first-classifier-and-simple-numbers"></a>
-<h2>The first classifier
-and simple numbers</h2>
-<p>For predicted packing time = 0.7 times item count plus 2, five items
-give 5.5 minutes. Increasing the bias by one adds one minute to every
-prediction. Increasing the weight from 0.7 to 0.8 adds half a minute for
-five items and one minute for ten. This demonstrates the difference
-between an additive offset and an input-dependent effect.</p>
-<p>The first two-feature classifier has two weights and one bias. Its
-architecture can represent a straight-line boundary. An XOR-style target
-requires a nonlinear representation or model. More gradient-descent
-steps do not turn a linear score into an arbitrary nonlinear boundary. A
-useful answer to the XOR experiment distinguishes model capacity from
-optimization success.</p>
-<p>A valid explanation of its saved artifact names the feature order,
-three parameters, sigmoid, threshold, and target meaning. Saving only
-the weights while forgetting feature order would leave an incomplete
-inference contract.</p>
 <a id="shapes-and-parameter-counts"></a>
-<h2>Shapes and parameter counts</h2>
-<p>Sixteen sequences of 128 token IDs have shape [16, 128]. Replacing
-each ID with a 64-dimensional vector gives [16, 128, 64]. Token IDs are
-integer indices; the embedding values are floating-point learned
-representations.</p>
-<p>A 256-row embedding table of width 128 has 32,768 parameters. A
-50,000-row table at the same width has 6,400,000. Vocabulary size
-therefore matters greatly in a small language model. Tying the input and
-output table avoids storing a second independent copy of that
-same-shaped projection; it does not eliminate the computation of output
-logits.</p>
-<p>An RGB batch of eight images at 96 by 96 pixels commonly has shape
-[8, 3, 96, 96]. A three-class classifier returns logits [8, 3]. A
-one-object detector may return objectness [8] and boxes [8, 4]. A binary
-segmenter may return pixel logits [8, 1, 96, 96]. These output shapes
-imply different targets and losses.</p>
 <a id="loss-weighting-and-accumulation"></a>
-<h2>Loss weighting and
-accumulation</h2>
-<p>Microbatch size two, accumulation eight, and 300 optimizer steps
-produce 2 times 8 times 300 = 4,800 example presentations if all
-microbatches are full. The number of unique examples depends on sampling
-and repetition. If each example contains 128 supervised targets, the
-same schedule presents 614,400 supervised targets.</p>
-<p>Suppose microbatch A has 100 supervised tokens with mean loss 2.0 and
-microbatch B has 1,000 with mean loss 1.0. Averaging the two means
-equally gives 1.5. Averaging all token losses gives (100 times 2 + 1,000
-times 1) / 1,100, approximately 1.091. Neither calculation is
-mysterious, but they optimize different weighting. State whether your
-objective treats examples, microbatches, or supervised tokens
-equally.</p>
-<p>In assistant-only training, a prompt token can be visible through
-attention while excluded from loss. The attention mask controls
-information flow; the loss mask controls which predictions are rewarded.
-A correct answer mentions both separately and verifies the actual
-supervised span after tokenization.</p>
 <a id="memory-and-time-arithmetic"></a>
-<h2>Memory and time arithmetic</h2>
-<p>Under the explicit FP32 AdamW assumption of sixteen persistent bytes
-per trainable parameter, 250 million parameters require 4 billion bytes,
-or about 3.73 GiB, before activations and other overhead. One billion
-requires 16 GB, about 14.90 GiB. Three billion requires 48 GB, about
-44.70 GiB. These are inventories, not observed GPU peaks.</p>
-<p>A dataset of 40,000 examples averaging 500 supervised tokens contains
-about 20 million supervised tokens per complete pass. Two epochs present
-about 40 million. At a measured 1,250 supervised tokens per second, that
-is 32,000 seconds, about 8.89 hours of processing. Add startup,
-evaluation, saving, preprocessing and interruptions. A rate that counts
-padding or prompt tokens is a different measure.</p>
-<p>For a transformer dominated by square weight matrices, doubling width
-roughly quadruples many parameter terms. Doubling block count roughly
-doubles those terms. Embeddings, position tables, output heads, and
-architectural variations change the exact total. A good answer uses the
-actual configuration rather than a slogan about model size.</p>
 <a id="splits-and-unavailable-information"></a>
-<h2>Splits and unavailable
-information</h2>
-<p>A strong split explanation names the independent unit and the
-intended generalization claim. Frames from one video, clips from one
-recording session, paraphrases of one source document, and photos of one
-physical part should usually remain grouped for the corresponding
-new-source evaluation. Counting derivatives as independent examples
-inflates apparent data diversity.</p>
-<p>For a future-fault predictor, a measurement recorded after the fault
-cannot be an input to a prediction supposedly made before it. For an
-inventory assistant, today's stock level cannot be inferred reliably
-from last month's static training text alone. A larger model does not
-create missing current information. Appropriate responses include adding
-a legitimate input, retrieving current state, or abstaining.</p>
-<p>A useful annotation policy resolves cases where reasonable people
-disagree. If a support message mentions both a late shipment and
-cancellation, specify the routing priority or allow multiple labels. Do
-not ask the optimizer to solve an undefined policy.</p>
 <a id="classification-and-detection-metrics"></a>
-<h2>Classification and
-detection metrics</h2>
-<p>A detector finding 18 of 20 true targets with 12 false alarms has
-recall 18/20 = 0.90 and precision 18/30 = 0.60. Overall accuracy can
-look high when most images are empty. The relevant operating decision
-depends on missed-target cost, false-alarm workload, and whether
-abstention is available.</p>
-<p>A box detector that returns a confident box in the wrong location has
-not made a correct detection. In the one-object exercise, a successful
-match requires both sufficient objectness and IoU at least 0.5. The
-objectness threshold and IoU criterion answer different questions.</p>
-<p>For a mask that covers x coordinates 4 through 13 and y coordinates 2
-through 5 in a 20 by 10 image, exclusive-edge coordinates are [4, 2, 14,
-6]. Normalized xyxy is [0.2, 0.2, 0.7, 0.6]. This convention includes
-the full last foreground pixel. A mask with no foreground has no real
-object box, and its placeholder coordinates should not contribute to
-localization loss.</p>
-<p>A large region shifted by one pixel can retain high IoU while its
-exact boundary differs substantially. Therefore an outline application
-should evaluate boundary tolerance in meaningful units, not only region
-overlap. An answer that proposes 'higher resolution' should also explain
-annotation precision, original-image coordinates, and compute cost.</p>
 <a id="retrieval-and-contrastive-learning"></a>
-<h2>Retrieval and contrastive
-learning</h2>
-<p>A useful hard negative is plausible but truly wrong for the query. A
-passage that paraphrases the correct answer is a false negative if
-treated as irrelevant. Review mined negatives before training; a
-similarity score alone does not establish irrelevance.</p>
-<p>When a batch uses other positive passages as negatives, duplicate or
-semantically equivalent passages can contradict the training objective.
-Ordinary gradient accumulation over separate microbatches does not
-automatically create cross-microbatch negatives. A correct larger-batch
-proposal must explain how the loss sees the intended candidate set.</p>
-<p>After retraining the encoder, regenerate document embeddings with the
-selected saved encoder and the same prompts, pooling and normalization.
-Reusing an old index with new query embeddings compares incompatible
-representations. The search program must load the matching encoder/index
-pair.</p>
 <a id="language-and-typed-decisions"></a>
-<h2>Language and typed decisions</h2>
-<p>A complete tool-call test checks whether an action is appropriate,
-whether the selected tool is correct, whether all arguments are valid
-and semantically correct, and whether the application permits execution.
-Parseable JSON solves only the first formatting layer. A model that
-fabricates a missing identifier should fail the task even if its schema
-is valid.</p>
-<p>A typed-decision model returns scores over allowed choices. The
-output type limits the set of possible answers, not the chance of
-choosing the wrong one. Calibration must use separate examples, and an
-abstention policy must be judged by both accepted-case quality and
-coverage. A system that answers nothing is not automatically useful
-because its remaining error rate is low.</p>
-<p>The causal-mask exercise changes a future input token and checks
-earlier-position logits in evaluation mode. Those earlier logits should
-remain unchanged within numerical tolerance. A low training loss cannot
-substitute for this information-flow test because an incorrect mask may
-make the task artificially easy.</p>
-<p>A valid style evaluation preserves facts and compares observable
-style features on new topics. Copying familiar phrases from a small
-training collection is weaker evidence than adapting the style to
-genuinely new content. Blind comparisons reduce the temptation to reward
-the model you just trained.</p>
 <a id="speech-and-generated-audio"></a>
-<h2>Speech and generated audio</h2>
-<p>For reference 'turn the blue valve' and hypothesis 'turn blue
-valves', one plausible minimum edit alignment deletes 'the' and
-substitutes 'valves' for 'valve'. That is two errors over four reference
-words, so WER is 0.5. Normalization policy changes what counts as a word
-or substitution; record it and apply it consistently.</p>
-<p>A transcript must match the exact audio segment. Cropping an
-utterance while retaining its complete transcript creates incorrect
-supervision. Keeping the same speaker or recording session across splits
-may also make an evaluation claim about unseen speakers invalid.</p>
-<p>Speech recognition predicts text from recorded speech. A diffusion
-sound model generates audio from noise and conditions. Training a sound
-generator on tones does not teach speech transcription, and a
-transcription model does not automatically synthesize speech. A valid
-category choice begins with which direction the application needs.</p>
-<p>For a denoising project, identify the precise target implemented by
-the trainer: noise, clean signal, velocity, or another parameterization.
-Preserve that relationship with the scheduler used at inference. A
-falling loss under one objective does not justify switching the sampler
-to a different unsupported convention.</p>
+<h2>Answers, chapter by chapter</h2>
+<h3>Train
+your first model before learning the whole field</h3>
+<p><strong>Fifty steps or a small rate.</strong> The 50-step run is
+slightly ahead, at 0.292 against 0.318. A small step for a long time and
+a large step for a short time cover similar ground: 50 × 0.5 is 25, and
+400 × 0.05 is 20. For a loss shaped like a single bowl, that product is
+a fair guide to how far a run has got.</p>
+<p><strong>Swapped inputs.</strong> The numbers arrive in the wrong
+slots, so each is multiplied by the other's weight and the answer flips
+to class 0. Nothing complains. The <code>features</code> list in
+<code>model.json</code> records the order the model was trained with. It
+is documentation here; in <a href="sensor-project.html#project-turn-four-sensor-readings-into-a-useful-prediction">chapter
+6</a> a saved pipeline carries it.</p>
+<p><strong>Noisy training labels.</strong> The training loss rises most,
+because the flipped labels cannot be fitted by a line and each one is
+charged for. Validation loss also rises: the model learns to be less
+sure, since being sure was punished. Validation accuracy moves least,
+because random flips on both sides cancel and leave the line in roughly
+the same place. If your flips are not random, for example if only class
+1 labels are damaged, the line moves too.</p>
+<p><strong>Urgent messages.</strong> "More exclamation marks and fewer
+words means more urgent" is a weighted sum, so this model can learn it.
+"Urgent when the message is very short or very long, but not in between"
+is not: a weight on word count can only push one way. Adding a third
+input, the distance from a typical length, would make the second rule
+easy. That is the idea <a href="parameters-and-networks.html#numbers-tensors-parameters-and-learning">chapter 2</a> starts
+from.</p>
+<h3>Parameters, tensors,
+networks and learning</h3>
+<p><strong>A negative input.</strong> With <code>x = -2</code>,
+<code>a = -1</code>, so <code>h = 0</code> and <code>y = 0</code>. The
+loss is 1 and its slope for <code>y</code> is -2. But <code>w2</code>
+gets -2 × <code>h</code> = 0, and <code>w1</code> gets nothing because
+the slope through ReLU is 0. This example cannot teach the network
+anything. Other examples in the batch with a positive <code>x</code>
+still can, since <code>a</code> would be positive for them. That is the
+difference between a unit that is off for one example and a dead one,
+which is off for all of them.</p>
+<p><strong>A bias.</strong> The slope for <code>b1</code> is 12. The
+table's running product at <code>a</code> is 12, and <code>a</code>
+moves by exactly 1 for each unit of <code>b1</code>. A bias always
+receives the slope at the place where it is added.</p>
+<p><strong>Shapes.</strong> <code>[16, 128]</code>, then
+<code>[16, 128, 64]</code>. The IDs are integers, because they are row
+numbers in a table and there is no row 12.5. The vectors are
+floating-point parameters, so training can move them by small
+amounts.</p>
+<p><strong>Falls.</strong> The change in height over the last half
+second, or the largest drop within a second, makes a fall stand out with
+one threshold. A network that sees one height at a time could never
+learn it: 1.2 meters may be a phone in a pocket or a phone on its way to
+the floor. The information is in the order of the readings, so the input
+must contain several of them.</p>
+<h3>Turn a wish into a
+prediction task</h3>
+<p><strong>The closer pair.</strong> The floor falls. It depends only on
+how far apart the two right answers are, and these two liquids end
+closer together than the thinnest and thickest do. Divide the difference
+of the two final speeds by their sum. The missing input matters less
+here, and it still sets a limit that no model can pass.</p>
+<p><strong>A coarser simulator.</strong> The exponent for waves moves
+further from 2. A coarse grid has few cells per wave, so it gets the
+short waves wrong first, and the fit faithfully learns that mistake. The
+exponent for viscosity barely moves. The model learns the simulator, not
+the liquid.</p>
+<p><strong>The clinic.</strong> The question is when each value exists.
+Age, days until the appointment (known once the date is chosen) and past
+missed appointments exist at booking. Reminders sent and the phone
+confirmation come later, so a model that uses them is cheating on old
+records and blind in use. They would be allowed in a different task,
+with a prediction made the day before the visit.</p>
+<p><strong>Your own wish.</strong> A good answer names a moment, a unit
+and a cost. If you found near-twins with different answers, the thing
+that separates them is your most valuable missing column. If you cannot
+get it, predict a range or allow "I don't know".</p>
+<h3>Build a dataset that
+teaches the job</h3>
+<p><strong>Noisier machines.</strong> Nearest neighbor's score under the
+random split falls, because readings from one machine no longer resemble
+each other enough to be recognized. Its score on new machines falls only
+a little, since recognizing machines never helped there. The gap between
+the two is the leak, and you have made it smaller by making the repeats
+less alike.</p>
+<p><strong>The plants.</strong> The group must be at least the plant, so
+that no plant appears on both sides. Because the claim is about other
+people's gardens, holding out whole photographers is closer to it: a
+photographer brings a camera, a garden and habits. With only six of them
+the test is very uncertain, and that is the claim you cannot support
+well. Collect photographs from more people before you collect more
+photographs.</p>
+<p><strong>Four cases.</strong> For the support router: "I was charged
+twice" is a positive for billing. "Where is my parcel?" is an easy
+negative. "The invoice for my late parcel has the wrong address" is a
+hard negative: it mentions an invoice, and by your rules it may belong
+elsewhere. "It still does not work" should be passed to a person.</p>
+<p><strong>A check without labels.</strong> Good answers use a case
+built by hand. Paste an object into an empty photograph at a place you
+chose, and see whether the label tool finds it there. Read a known
+sentence aloud and compare the transcript. Slide a slab of water.</p>
+<h3>Decide whether the
+model actually improved</h3>
+<p><strong>The unusual customer.</strong> Without the -2, the average
+rises to 1.33 and the interval runs from about 0.3 to 2.4. Zero is now
+outside, and a doubtful result has become a victory by removing one
+inconvenient row. Dropping a customer is legitimate only for a reason
+that was written down before the scores were seen, such as "accounts
+used for internal testing are excluded", and applied to every customer
+alike.</p>
+<p><strong>A larger margin.</strong> The verdict becomes "keep the
+baseline". The interval still includes zero, but all of it lies below
+0.6, so a gain of sixty points has been ruled out. "Inconclusive" means
+the test cannot tell. "Keep the baseline" means it can: whatever gain
+there is, it is not the gain you asked for.</p>
+<p><strong>More machines.</strong> Five times as many machines should
+shrink the interval to about 1/√5 of its width, a little less than half.
+In our run it narrowed to between 0.037 and 0.180, and the verdict
+changed to "adopt the candidate". The measured lead also came down, from
+0.250 to 0.109, close to what new machines show. Small tests produce
+large surprises in both directions.</p>
+<p><strong>Twelve speakers.</strong> Resample speakers, taking all
+recordings of a speaker together. Twelve groups is few, so the interval
+will be wide and still too narrow. Two points may be real, but this test
+is unlikely to show it. Twelve more speakers would help far more than
+six hundred more recordings from the same twelve.</p>
+<h3>Project:
+turn four sensor readings into a useful prediction</h3>
+<p><strong>Another seed.</strong> You should not be surprised at all. On
+40 validation machines the winner is close to a coin toss, as the
+comparison in the chapter shows. With this seed boosting wins again,
+0.509 to 0.493. Notice that both scores are far lower than with seed 42.
+The draw of 40 machines moves the score much more than the choice of
+model does.</p>
+<p><strong>Costs.</strong> Visiting all 200 rows costs 200. Visiting
+none costs 4 for each fault, and 48 of the 200 validation rows have one:
+192. So neither extreme is much worse than the other, and any useful
+model has to beat 192. With the calibrated model, a threshold of 0.25
+gives 72 alerts and 12 missed faults, which costs 120. The chosen
+threshold of 0.34 gives 54 alerts and 14 missed, which costs 110. Both
+are far better than either extreme. Theory says 0.25 and this small
+sample says 0.34. Ten units on 40 machines is not a reason to abandon
+the cost rule.</p>
+<p><strong>Rows instead of machines.</strong> The score moves up or down
+a little, and which way depends on the seed. There is almost nothing to
+leak, because in this fiction a fault depends only on the readings in
+its own row. Give each machine a hidden defect that raises its risk and
+the story changes: the readings of a machine, its age above all, become
+a fingerprint, the model learns which fingerprints fail, and the score
+on rows from the same machines rises without any gain on new ones. You
+rarely know in advance which case you are in. Split by machine.</p>
+<p><strong>Missed appointments.</strong> The unit is the patient, not
+the appointment, and perhaps the clinic if you want to use the model in
+a new one. "Confirmed by text message" is no use if the message goes out
+after the prediction is needed. Calling a patient who would have come
+costs a minute. Missing one who does not come costs a slot, and the
+patient's care. Look at who gets flagged as well: a model can learn that
+people with long bus journeys miss appointments, and the right response
+to that is not to overbook them. The baseline is the patient's own rate
+of missed appointments so far.</p>
+<h3>Read and control the
+training loop</h3>
+<p><strong>SGD.</strong> Higher, by a factor of ten or more. AdamW
+divides each update by the recent size of the gradient, so its steps are
+about as large as the learning rate itself. Plain gradient descent
+multiplies the rate by the gradient, which is often small, so it needs a
+larger rate to cover the same distance. In the chapter's sweep its best
+constant rate was 0.3, with 0.908.</p>
+<p><strong>No backward pass.</strong> The loss stays at its starting
+value, close to ln 3 = 1.10, for all 500 updates. The parameters have no
+gradients, so the optimizer skips them without complaint. A loss that is
+flat to the last decimal place on a repeated batch means that nothing is
+moving at all, which is a different fault from learning slowly.</p>
+<p><strong>Smaller batches.</strong> The upper end moves down. Eight
+examples give a noisier gradient, and a large step in a noisy direction
+does more harm. In our run with a batch of 8, a constant rate of 0.3
+fell to 0.422, where a batch of 64 still managed 0.937. The lower end
+moves too, but less: at 0.001 it went from 0.964 to 0.850.</p>
+<p><strong>Stuck at 1.61.</strong> That is ln 5, the price of knowing
+nothing about a five-way choice. The model is giving every review the
+same even answer. Check first that a repeated batch of 32 can be
+memorized. Then print one decoded review beside its label, to see that
+the text arrives at all and is not cut off or empty. Then check that the
+parameters have gradients and that the learning rate is not a thousand
+times too small. If the reviews were mostly 5 stars, a model that had
+learned only the proportions would already be below 1.61, so it has not
+even learned that.</p>
+<h3>Find the first wrong
+boundary</h3>
+<p><strong>A different optimizer.</strong> The score recovers, almost to
+the healthy level. AdamW divides each step by the recent size of the
+gradient, so a gradient that is 64 times too large makes nearly the same
+step. The test still rings, because it looks at the loss and not at the
+result. The fault has not gone. It is hidden, and it will come back when
+you clip gradients at a fixed size, change the batch size, or compare
+your loss with somebody else's.</p>
+<p><strong>Two faults.</strong> The leaked column enters when the file
+is read, the missing scaling when the model is used, so the chain finds
+the column first. If you repair only that, the reported score drops from
+perfect to believable, and the score in use stays poor. That looks like
+a step backwards. It is progress, because the reported score is now
+true.</p>
+<p><strong>The X-rays.</strong> The input: a hospital's own markings or
+scanner type may give the answer away, so cover the corners of the
+picture or predict the hospital from it and see whether that works. The
+labels: hospitals may define the illness differently, so have one doctor
+label a sample from both. The preparation: another scanner may store
+brightness differently, so compare the numbers that reach the model. The
+split belongs on the list too, if patients rather than hospitals were
+held out.</p>
+<p><strong>Your own model.</strong> The two predictions should match
+within rounding. If nothing warned you after you changed a setting,
+store the preparation settings beside the weights and have the loading
+code compare them.</p>
+<h3>Leave evidence you can check
+later</h3>
+<p><strong>One character.</strong> The hash changes completely when a
+character changes, and not at all when the file is renamed. That is the
+right way round. The content decides what a model learns, and the name
+is only what somebody typed.</p>
+<p><strong>Saving the step.</strong> The run now stops at 400 updates
+like the others, so its advantage disappears, and its loss lands near
+theirs. It still ends with different weights, because the optimizer
+started without its memory and the examples came in another order.</p>
+<p><strong>Your published result.</strong> The missing file is nearly
+always the predictions, one row per case. They are small. Save them
+every time.</p>
+<p><strong>The downloaded script.</strong> Look for
+<code>push_to_hub</code>, <code>report_to</code>,
+<code>trust_remote_code</code>, <code>wandb</code>,
+<code>git clone</code>, <code>pip install</code>,
+<code>exist_ok=True</code> and paths outside the output folder. Finding
+one is not proof of bad intent. It is something to decide about before
+running instead of discovering afterwards.</p>
+<h3>Project:
+classify your own small image collection</h3>
+<p><strong>Half the size.</strong> Recall for scratches falls from 0.958
+to 0.498, and the five runs range from 0.120 to 0.770. A scratch is one
+or two pixels wide in a picture of 160. Shrunk to 48, it is less than
+one pixel, mixed with the metal around it. The information is gone
+before the first filter sees it, so no training setting brings it back.
+If you predicted that bends would suffer less, because they are large,
+you were right about the idea and unlucky with this network: it could
+barely see them to begin with.</p>
+<p><strong>Flips and turns.</strong> Accuracy with
+<code>--augment</code> is 0.666 against 0.677 without. It is no better
+on average, though the five runs lie closer together. The label stays
+true under a flip, so nothing was harmed. But the pictures were already
+turned every way, so the moves added little that was new, and more
+variety does not widen what a network can see. Augmentation helps when
+it supplies something your collection lacks and your users will
+send.</p>
+<p><strong>Does a convolution fit?</strong> Door knocks: yes, over time.
+A knock at second 2 and one at second 40 are the same pattern, and you
+do not know when it comes. The sensor table: no. Vibration sits next to
+load because somebody typed the columns in that order. A filter that
+slides over them treats an accident as a neighborhood, exactly like the
+scrambled pictures. Hourly power use: partly. A kettle looks the same at
+any hour, so a filter over time finds it. But whether it is normal
+depends on the hour. Averaging over the day throws that away, so give
+the hour to the network as an extra input, or keep a grid over time as
+<a href="spatial-outputs.html#project-locate-one-object-with-a-box">chapter 11</a> does over
+space.</p>
+<h3>Predict boxes, masks and
+outlines</h3>
+<p><strong>Exclusive edges or pixel centers.</strong> Exclusive edges
+give x from 20/128 = 0.15625 to 40/128 = 0.3125. Pixel centers divided
+by W − 1 give 20/127 = 0.1575 and 39/127 = 0.3071. Read the second pair
+as if it were the first and you get 20.16 to 39.31 pixels: 19.1 pixels
+wide instead of 20, so the overlap along x is 0.96. For an object 4
+pixels wide, columns 20 to 23, the same mistake gives 20.16 to 23.18:
+about 3 pixels of 4, an overlap of 0.76. Neither convention is wrong.
+The mistake is mixing them, and it hurts small objects most.</p>
+<p><strong>A grid of 2.</strong> On the test pictures it reaches a mean
+IoU of 0.525 and finds 0.620 of the objects, between grids 1 and 4. Four
+cells already tell left from right and top from bottom, and the strength
+of the answer in each cell carries some of the rest. A 32 × 32 grid
+would need 64 × 1,024 × 5 = 327,680 weights in the output layer, more
+than ten times the whole network with a grid of 1. There is another
+catch: after three halvings of a 96-pixel picture the features are only
+12 × 12, so a finer grid would hold copies and nothing new.</p>
+<p><strong>Small objects.</strong> The usual warning says that plain
+cross-entropy will answer "background" everywhere, which here is right
+for 0.992 of the pixels. It does not. It finds the objects and draws
+them less exactly: a mean IoU of 0.906 without Dice against 0.959 with
+it, and an exact boundary score of 0.837 against 0.940. So Dice earns
+its place on small objects, where on the larger ones it hardly mattered.
+Most of the runs without it were still improving in the last epoch, so
+longer training may close part of the gap. Our objects also have an easy
+color. A faint scratch on gray metal is a harder test, and we did not
+run it.</p>
+<p><strong>When does the doorbell ring?</strong> <em>Class:</em> does
+this hour contain a ring? One yes or no per recording, cheap to label,
+binary cross-entropy, and averaging over time is fine. <em>Box:</em> a
+start and an end time per ring. A person marks two times for each.
+Yes-or-no loss for the presence, a distance loss for the two times, and
+IoU works on intervals exactly as it does on rectangles. <em>Mask:</em>
+a yes or no for every short slice of sound, say every 20 milliseconds.
+Cross-entropy per slice, and beware: silence is nearly all of the hour,
+so accuracy per slice means nothing. For the last two, the network must
+not average over time.</p>
+<h3>How a
+sequence model becomes a prediction machine</h3>
+<p><strong>1. A query of zeros.</strong> Every dot product is 0, so all
+three weights are 1/3 and the output is the plain average of the values:
+[2.667, 3.333]. A zero query has no preference. Attention then does
+nothing more than average what it can see.</p>
+<p><strong>2. Five tokens.</strong> There are five predictions:
+<code>the</code> → <code>red</code>; <code>the red</code> →
+<code>lamp</code>; <code>the red lamp</code> → <code>is</code>;
+<code>the red lamp is</code> → <code>on</code>; and all five → the full
+stop. If position 2 could read position 3, it would see
+<code>lamp</code> and only need to copy it. The training loss would
+fall. During generation <code>lamp</code> does not exist yet, so the
+skill the model learned is useless.</p>
+<p><strong>3. Two tables.</strong> 256 × 128 = 32,768 and 50,000 × 128 =
+6,400,000. A hundred pages is a few hundred thousand characters. Most of
+the 50,000 rows would be fetched rarely or never, and rows that are
+never fetched learn nothing. Bytes, or a small vocabulary built from
+your own text, suit so little data better.</p>
+<p><strong>4. Temperatures.</strong> A small linear layer turns each
+reading (or several channels at that hour) into a vector of width D. The
+head turns the last vector into one number, and the loss is squared or
+absolute error; or it predicts a range, if you need to know how sure it
+is. Positions, attention, the causal mask, blocks and residual
+connections stay. To fill a gap in an old recording, the later readings
+exist and are useful, so drop the causal mask. Hide the gap itself: the
+model must not read the values it has to fill in.</p>
+<h3>Project:
+train a miniature language model from random weights</h3>
+<p><strong>1. Swapping the questions.</strong> The color answer now
+comes right after the record: 84 to 92 bytes from its evidence. The room
+answer moves to the back, 112 to 118 bytes. Both distances are below
+128, so nothing is out of reach any more. Changing the data costs
+nothing: no longer window, no bigger model. It is a tight fit, though.
+Only the last ten or so positions of a window reach back 118 bytes, so
+expect rooms to be learned late, or not within 3,000 updates. We have
+only done the counting here; your run is the evidence.</p>
+<p><strong>2. Twice the width or twice the updates.</strong> There is no
+fixed answer; you are asked to measure one. What must hold is the
+budget. Double width at batch 20 for 3,000 updates shows 11.5 million
+bytes. So does normal width at batch 10 for 6,000 updates. Doubling the
+width makes the matrices about four times as large, so expect more
+memory and slower updates on a CPU; a GPU may hide much of that at this
+size. Use three seeds: the moment when colors are learned moves around a
+lot from seed to seed.</p>
+<p><strong>3. The river.</strong> The loss will fall and most hours will
+be predicted well, because a river level mostly follows its own last few
+readings. The model will miss the floods, whose cause lies 72 hours back
+in a window of 48. More training or a larger model cannot help. Lengthen
+the window to well over 72 hours, or add the mountain rainfall of three
+days ago as an extra input. And score the rising hours separately, or
+the average will hide them, just as it hid the colors.</p>
+<p><strong>4. Asking about the older record.</strong> The distance from
+the first room to the answer is 128 to 140 bytes, so a context of 192
+reaches it. Now "copy the nearest room" is wrong half of the time, and
+the only rule that always works is to match the item number. Expect the
+training loss to be higher at first and the skill to take longer to
+appear. Test on both kinds of question separately. A rule that is never
+contradicted by the training data is a rule the model may use, whether
+or not you meant it.</p>
+<h3>Control what a
+sequence model learns from</h3>
+<p><strong>1. Three microbatches.</strong> Average of the means: (4 + 4
++ 1) / 3 = 3.0. Average over tokens: (40 + 40 + 980) / 1,000 = 1.06. The
+first looks alarming because two tiny batches make up two thirds of it.
+The second describes the thousand tokens you trained on. If those 20
+tokens are the ones you care about, give them more weight on purpose and
+say so.</p>
+<p><strong>2. The document in front.</strong> All three numbers are
+zero, or rounding error. With a causal mask, nothing that comes later
+can change earlier scores, and the first document's positions start at 0
+anyway. Packing harms only the documents that have something in front of
+them, which is why a test on the first one proves nothing.</p>
+<p><strong>3. Machines.</strong> One machine's continuous record is a
+document; never let the window run from one machine into the next. The
+graded target is "failure in the next hour" at each minute where that
+hour is known, so the last hour of every record is not graded. The
+repair mark leaks if it is entered with the time of the fault but typed
+in later. So does any average or smoothing that uses minutes after the
+present one.</p>
+<p><strong>4. Dividing by positions.</strong> For one update, every
+gradient is scaled by the same factor, graded / positions. But the
+factor changes from update to update with the amount of padding and
+prompt, so the size of your updates now depends on something unrelated
+to learning. AdamW hides part of this, because it rescales gradients,
+but its running averages still mix updates of different sizes, and
+gradient clipping acts at a fixed size. Your logged loss also becomes
+too low, by a different amount each time.</p>
+<h3>The real memory and compute
+budget</h3>
+<p><strong>1. Two batches.</strong> The state is 250 million × 16 bytes
+= 4 GB. At the start of the backward pass there are 3 GB of weights and
+Adam state plus the activations. With 0.5 GB of activations that is 3.5
+GB, less than the 4 GB at the optimizer step, so the step is the peak.
+With 6 GB it is 9 GB, and the start of the backward pass is the
+peak.</p>
+<p><strong>2. Batch 2, context 512.</strong> That is 1,024 positions,
+the same as batch 1 with context 1,024, so expect the same numbers as
+that row of the receipt. Checkpointing is hardly worth it here: the
+activations are smaller than the stored state, and the state does not
+shrink. You pay for an extra forward pass and get back little. At batch
+16 with context 1,024 the same switch removes almost three quarters of
+the peak.</p>
+<p><strong>3. Larger images.</strong> 224 / 16 = 14, so 196 positions;
+448 / 16 = 28, so 784. The state does not change (apart from a position
+table, if the model has one). Activations grow 4 times. Attention
+scores, if they are stored, grow 16 times.</p>
+<p><strong>4. Compiling.</strong> Break-even is 90 / 0.015 = 6,000
+updates. For 2,000 updates you lose a minute: 30 seconds saved for 90
+spent. With five restarts you pay up to five times. Debug without it,
+then switch it on for the long run, if the long run is long enough.</p>
+<h3>Choose a model
+by its actual structure and files</h3>
+<p><strong>Sixteen key heads.</strong> Keys and values each grow from
+1,024 × 1,024 to 1,024 × 2,048, so each gains 1,048,576 weights. That is
+2,097,152 per layer and 58,720,256 over 28 layers, about 10% more
+model.</p>
+<p><strong>A "1B" card.</strong> Input table: 256,000 × 2,048 =
+524,288,000. Untied, so the output head costs the same again:
+1,048,576,000 in total. Either the layers are nearly free, or "1B" does
+not count what you will load. Open the file and find out.</p>
+<p><strong>Your own model.</strong> In Qwen3-0.6B the feed-forward maps
+are the largest group, then attention, then the embedding table. In
+Gemma 3 270M the published split puts the embeddings first. A failure
+usually means an unknown model type, a missing
+<code>num_hidden_layers</code> because the settings sit inside a nested
+text configuration, or several components in one repository. Each is
+worth knowing before you plan a training run.</p>
+<p><strong>Convolution or linear.</strong> The convolution has 3 × 3 ×
+512 × 512 = 2,359,296 weights. The linear layer has 25,088 × 4,096 =
+102,760,448, more than forty times as many. "Mostly convolutional"
+describes the drawing, not the parameters.</p>
+<h3>Teach a small
+language model one useful behavior</h3>
+<p><strong>Rank 1.</strong> Most people expect a collapse. Count first:
+rank 1 still trains about 630,000 numbers, one direction in and one out
+at every linear layer, and the task is a narrow one. We have not run
+this study for the book, so your result is the evidence. If rank 1 comes
+close to rank 8, the task needed little capacity and the errors that
+remain are about data. If it falls well short, look at <em>which</em>
+score falls. Format should be the last to go. With one seed, a gap of a
+few notes means nothing.</p>
+<p><strong>Conflicting plans.</strong> Any note is defensible if you
+decide it first and write it into the rules, for example
+<code>Next step: not agreed.</code> whenever two plans disagree. An
+adapter that has never seen such a message will usually pick one. The
+new examples must use training jobs, names and wordings. The conflicting
+messages you test with must come from other jobs. If you copy a failed
+test case into the training set, you have repaired the test and learned
+nothing about the next message.</p>
+<p><strong>No corrected numbers.</strong> The score for corrected
+numbers falls, because the training messages now teach "the first number
+is the number". Format, status and plan should hardly move. This is the
+shortcut experiment with a different regularity removed, and the average
+hides it again: only about a third of the messages contain a
+correction.</p>
+<p><strong>Good and damaged parts.</strong> It can learn the returns
+desk: its color, its light, its angle. Accuracy on held-out photos from
+the same two places will be excellent. Photograph good parts on the
+returns desk and damaged ones on the shelf, and score only those. Better
+still, photograph both kinds in both places before you train.</p>
+<p><strong>The door test.</strong> (From "a genuinely new input".) The
+job, the items and the name-free question are new, and the message
+counts passes and failures instead of problems. "19 passed, one failed"
+asks for a total of 20, which no training note ever needed. Whatever the
+adapter writes, check the number first.</p>
+<h3>Teach
+domain conventions without turning weights into a database</h3>
+<p><strong>Old record, two records.</strong> The old record agrees with
+the strong model's memory, so the answer comes out right for the wrong
+reason: 98% in our run. That is why a test in which prompt and memory
+agree tells you nothing about which one was used. Two dated records are
+harder. We have not run it, but a model that already ignores one plain
+record has little reason to respect a date. If your assistant needs
+dates, choose the current record in your program and show the model only
+that one. It is a one-line query, and it does not guess.</p>
+<p><strong>Train the new warehouse too.</strong> Expect the new bins to
+win where the old ones used to, some old ones to come back under unusual
+wordings, and the loss on ordinary sentences to rise again, because you
+have just trained longer on nothing but warehouse pages. This is a
+prediction, not a result from our runs. Now suppose it works perfectly.
+You have repaired today's stock list with a training run, and the next
+part moves this afternoon.</p>
+<p><strong>Ten facts.</strong> There is no key for this one. A useful
+check: for each fact marked "may change", find who changes it and where
+they write it down. That place is what the assistant should read. If no
+such place exists, a model will not fix it.</p>
+<p><strong>The bridge.</strong> How distance, road type and time of day
+relate to delivery time is the convention. The closed bridge is a fact,
+and the model has quietly folded it into its idea of those addresses.
+Feed it in as an input, for example a route length computed on today's
+map, and train on periods with and without the closure so that the input
+has something to explain.</p>
+<h3>Project: make
+related text easy to retrieve</h3>
+<p><strong>By hand.</strong> Up. The row becomes 0.60, 0.00, 1.00, 0.90.
+At scale 5 the exponentials are 20.09, 1, 148.41 and 90.02, so the right
+document gets 148.41 / 259.52 = 0.572 and the loss rises from 0.133 to
+0.559. The vectors have not changed. The exam got harder.</p>
+<p><strong>Same pairs, tiny batches.</strong> Nearly, and not quite: our
+three seeds averaged 0.952 on validation, against 1.000. Sixteen times
+as many updates make up for most of the missing negatives on this easy
+task. Three negatives per question will rarely include the one document
+that is really confusing, so the last mistakes take longest to show up
+in the loss.</p>
+<p><strong>The songs.</strong> Clips from two versions of one song, a
+remix or a live recording, are false negatives if they count as
+different songs. So are two songs built on the same sample, if you would
+call those related. The vectors learn to ignore whatever changes within
+a song: which part of it is playing, whether anyone is singing at that
+moment. They may well keep the band's sound and the recording quality,
+since these help to tell songs apart. If you wanted "same mood", you
+have trained something else.</p>
+<p><strong>A new machine.</strong> Add Biscuit to the list of nicknames
+and swap it for the real name before searching, or add the word to the
+text of its articles and rebuild those vectors. Both work at once and
+both can be undone. Retrain later when people also describe the
+machine's problems in words that neither the list nor the articles
+contain. That takes real questions, and on Monday you have none.</p>
+<h3>Teach a
+tool decision and a complete tool interaction</h3>
+<p><strong>The last message.</strong> Most readers expect an invented
+stock count. In our runs that happened, but the usual failure was milder
+and harder to notice: "I couldn't find the part. Do you have the part
+ID?", said to someone who had just typed it, or an apology without a
+second try. The reply is polite and blames the wrong thing. Now look at
+how the program scored such a reply when the lookup <em>never</em>
+works. It passes, because no count was stated. A rule that also asks for
+the true reason would be stricter, and you could write it.</p>
+<p><strong>A third tool.</strong> Schema validation comes first in the
+program: the executor and <code>parse_call</code> must know the new
+tool, or a perfect call is rejected as unknown. In the model, routing
+and the number of calls are at risk. It has only ever seen price
+questions refused, so expect a polite refusal although the tool now
+exists. The behavior you taught is out of date, not broken.</p>
+<p><strong>Twenty turns.</strong> Only conversations that hit the limit
+can change. If a service never answers, more turns mean more identical
+calls and the same missing answer. If it recovers late, some will now
+succeed. A higher limit hides a missing decision ("give up and say so")
+behind a larger bill.</p>
+<p><strong>The thermostat.</strong> For example, a room that has cooled
+to 12 °C, or a heater that is switched on and does not warm the room.
+The recorded controller never let the first happen, and the second was a
+fault. The model has no reason to do anything sensible in either, and
+held-out hours from the same good month cannot show it. Test it on a
+simulated house that reacts to its own settings.</p>
+<h3>Project:
+turn a language model into a decision model</h3>
+<p><strong>By hand.</strong> Option 0 still wins, because dividing by a
+positive number keeps the order. The logits become 0.3536, 0 and
+−0.3536, and the probabilities 0.456, 0.320 and 0.225. With option 1
+right, the loss falls from 1.2588 to 1.1399: a modest model is punished
+less for being wrong. With option 0 right it rises from 0.5517 to
+0.7863. Whether T = 2 is an improvement depends on how often each of
+these happens, and that is what the calibration split is for.</p>
+<p><strong>Fewer wordings.</strong> We ran it with one seed. The
+training loss ended at 0.175, no worse than seed 1 in the chapter with
+0.176. Dev accuracy was 0.641, against 0.842 on average with ten
+wordings. The training loss says the sentences were learned. Only the
+dev split, whose wording is new, says that the meaning was not.</p>
+<p><strong>The conveyor.</strong> Three fixed labels that mean the same
+every day: level B, one output each, on an image backbone. Level C would
+help only if the list of outcomes changed from order to order. The group
+is at least the production batch, since parts from one batch share
+material, tool wear and lighting. If you want to claim that it works
+next month, hold out the latest weeks. The policy holds the threshold,
+the rule that a safety part never ships without a second check, and what
+happens when the camera delivers nothing. A cost belongs there too:
+shipping a bad part and scrapping a good one are not equally
+expensive.</p>
+<p><strong>Two questions.</strong> First ask B alone and write down its
+logits. That is the reference. Then: is the mask really used, and does
+it block A for every token of B? Is the model a hybrid, whose recurrent
+state runs past the mask? Is dropout off? Did the two edits of A have
+different lengths, so that padding or positions moved? Is a cache shared
+and changed by the first branch? Differences in the last decimals
+between batch shapes are rounding. A changed answer is not.</p>
+<h3>Learn from
+preferences and from other models</h3>
+<p><strong>One preference, two betas.</strong> The chosen answer gained
+2, the rejected one lost 5, so the gap is 7. With
+<code>beta = 0.1</code>: <code>z = 0.7</code>, loss 0.403, and the pull
+is still 0.33. With <code>beta = 1</code>: <code>z = 7</code>, loss
+0.0009, and the pull is 0.0009, so this pair is finished. The raw values
+of −20 never mattered, only the movement.</p>
+<p><strong>A quarter swapped.</strong> We have not run this, so here is
+the reasoning. DPO never asks which answer is <em>true</em>. A swapped
+pair pulls with the same strength in the wrong direction, so a quarter
+of wrong pairs cancels about as many right ones, and roughly half of the
+net push is left. Expect a weaker repair, with more invented plans than
+in the clean run. The loss warns you a little: it stops falling earlier,
+because no small change can satisfy both groups. In real data nobody
+tells you which quarter is swapped. Give some pairs to two people and
+count how often they disagree before you train.</p>
+<p><strong>A larger student.</strong>
+<code>python distill_digits.py --out runs/distill-64 --temperature 2 --hidden 64</code>.
+In our validation run with eight seeds the gap to the teacher nearly
+closed: 96.1% for the student taught with odds, 96.2% for the teacher.
+The odds beat the plain answers, 96.1% against 94.9%, in 7 seeds of
+eight. The bad teacher's student stayed at 79.0%. More capacity lets a
+student copy better, and that includes copying a bad teacher.</p>
+<p><strong>The triage model.</strong> Agreement with the teacher rewards
+copying its mistakes. The missing test is a set of cases judged by
+clinicians, or by what happened to the patients, scored for student and
+teacher alike. The missing control is a student of the same size and
+budget trained on the existing human decisions. Only then can you say
+what the large model added.</p>
+<h3>Teach a small model to
+hear your domain</h3>
+<p><strong>Word error rate by hand.</strong> Three changes: "the" was
+dropped, "two" became "to", and "now" was inserted. Seven words were
+said, so the rate is 3 ÷ 7, about 43%. The lost "the" is harmless. The
+lost "two" is the dangerous one, because nobody can tell which tank was
+meant. The rate counts them the same.</p>
+<p><strong>A longer word list.</strong> We have not run this one, so
+your result is the evidence. Expect the real terms to suffer a little,
+mostly where a made-up word sounds similar. The silent clips are the
+easier prediction: in our run the model read its list aloud, and a list
+three times as long gives it three times as much to say. If your tool
+uses a word list, it needs something in front that detects silence.</p>
+<p><strong>One voice.</strong> The trained terms should still beat the
+unchanged model, because spelling does not depend on the voice. They
+will probably fall short of the ten-voice run on speakers who sound
+different, and you also have only a tenth of the clips. That is a
+problem with the experiment: two things changed at once. To separate
+them, train a third time on ten voices with the same small number of
+clips.</p>
+<p><strong>The form.</strong> The program will learn to fill in fields
+it cannot see. The wanted outcome often comes at the end of an email, so
+after the cut the target names something that is not in the input. The
+program can only guess a likely outcome, and it will do so confidently
+in use too. Either keep the whole email, or empty every field whose
+evidence was cut off and teach the program to write "not stated". It is
+the same mistake as cutting a recording and leaving its transcript
+whole.</p>
+<h3>Learn to turn noise into
+data</h3>
+<p><strong>1. By hand.</strong> The mix is -0.4. Its distance is 0.9
+from the mean for +1 (0.5) and 0.1 from the mean for -1 (-0.5). The
+likelihoods are 0.198 and 0.980, so the shares are 17% and 83%. The best
+guess is <code>0.17 - 0.83</code>, about -0.66. The noise that goes with
+it is <code>(-0.4 + 0.5 * 0.66) / 0.5 = -0.14</code>, and the velocity
+is <code>noise - original = 0.53</code>.</p>
+<p><strong>2. Another target.</strong> The difference is largest at very
+few steps. The first step starts almost at pure noise, where the
+original is 2% of the mix. To get the original from predicted noise you
+divide by that 0.02, so a small error becomes fifty times larger. With
+one step the distance to real points was 1.3606, against 0.2631 for
+velocity. With many steps each error can be corrected by the next guess,
+and at 64 steps the two were equally good: 0.0008 and 0.0012. These are
+single runs.</p>
+<p><strong>3. Another schedule.</strong> The mixtures in training
+changed, so did the velocity target, which depends on how fast the mix
+changes, and so did the sampler. The data and the form of the loss
+stayed the same. It works because both sides changed together: the
+distance at 64 steps was 0.0013. In the <code>contract</code> run only
+the sampler changed.</p>
+<p><strong>4. Other data.</strong> The stock team needs the generative
+model, because it needs plausible days. The reporting team needs one
+number, and an ordinary regression gives it. Trained with squared error,
+the network answers with the average: about 110 items if buses come on
+half the days. That is a fair number for a yearly total and a bad
+description of any single day. For the stock rule it is useless, since
+the shelf must survive the days with 200.</p>
+<h3>Project:
+build a tiny sound generator from random weights</h3>
+<p><strong>1. By hand.</strong> The guess at the clip is off by about
+<code>0.02 / 0.1 = 0.2</code> in the units the network works in. With a
+gain of 1 that is also the error in the file: 0.2, twice the size of a
+typical clip. With a gain of 8 it is divided by 8 after sampling, so
+0.025, a quarter of a typical clip. Predicting velocity avoids the
+division by 0.1 altogether.</p>
+<p><strong>2. Turn up the guidance.</strong> Recognition was already at
+100%, so the class measure cannot move. The gaps can. For pings,
+guidance helped in our run: the length gap fell from 0.52 to 0.23 and
+the loudness gap from 0.43 to 0.13, where real clips give about 0.1. The
+hisses paid for it. They came out too loud, with a loudness gap of 0.41
+instead of 0.19, and the loudest came close to the limit of the file. In
+the crescents guidance only cost variety. Here it was a trade between
+classes. Measure it for every class, on validation clips.</p>
+<p><strong>3. Read a claim.</strong> Taking the gain out of the new
+recipe dropped recognition of pings to 62.5%. That supports the
+colleague: the gain matters. Adding the gain alone to the first recipe
+gave only 34.4% and a larger offset. That speaks against "the gain did
+it". The gain works together with something else. Next, run the first
+recipe with the velocity target alone, and with both, leaving batch size
+and number of updates as they were. Use at least three seeds for each,
+because the first recipe varied between 10.9% and 26.6% by seed
+alone.</p>
+<p><strong>4. Other data.</strong> A day has 1,440 minutes, so the reach
+should be about 1,440 values or more. Otherwise the evening cannot
+depend on the morning. For a single curve: does a simple classifier call
+a "weekend" curve a weekend, as often as it does for real held-out days?
+For the range: compare the distribution of the daily maximum, or of the
+hour when heating starts, with real days, and compare real days with
+other real days for scale. For copying: the distance from each generated
+day to its closest training day, next to the same distance for real days
+that were held out. Split by building and by week before you train.
+Neighboring days are too similar to land in different splits.</p>
+<h3>Teach an image
+generator a small visual style</h3>
+<p><strong>The sizes.</strong> In go 1,024 × 1,024 × 3 = 3,145,728
+numbers. The grid is 128 by 128 with 4 numbers per cell, so 65,536 reach
+the denoiser. That is 48 times fewer, the same ratio as before, and four
+times as many as for a 512 by 512 card. A denoiser that lets every cell
+look at every other does about sixteen times the work in those layers,
+because four times as many cells each look at four times as many.</p>
+<p><strong>No style word.</strong> We have not run this one, so your
+result is the evidence. The style should spread further into ordinary
+prompts. With the word in the captions, the model has at least one thing
+to tie the paper and the stitches to. Without it, nothing in the caption
+explains them, so they become part of how every picture looks. In our
+run the style leaked even with the word, so compare the two adapters at
+the same number of updates.</p>
+<p><strong>One thing that varies.</strong> Paper color is the easiest to
+check. If half the cards are on other colors and the captions say which,
+the row that asks for dark blue or dark red paper should improve. The
+frame and stitches should stay, because they are still on every card. If
+you change the script but forget the captions, you teach the model that
+paper color is random, and the prompt will not control it.</p>
+<p><strong>Friendly letters.</strong> The adapter may have learned the
+customer's name, the word "delivery", an apology in the first line, and
+a certain length, all as part of "friendly". Test it with a friendly
+reply about something else ("thank a volunteer for painting the hall"),
+a friendly refusal, and a plain factual question that should not sound
+friendly at all. Compare each with the unchanged model. The last one
+shows whether the manner leaks into work that did not ask for it, like
+the frame around the mountain lake.</p>
+<h3>When a model
+must live with its own predictions</h3>
+<p><strong>A longer free run.</strong> Not all of them. With seed 0 the
+wave is gone: half a percent of the energy is left. With seed 2 it is
+4%. With seed 1 the energy is back at 95%, with a direction of zero and
+an error of 1.35. That network flattened the wave for as long as it had
+been trained to, and then grew a wave of its own. Training on 16 steps
+says something about 16 steps. It promises nothing about the
+hundredth.</p>
+<p><strong>More training.</strong> It gets much better and does not
+become usable: the error after 400 steps falls from about 230% to 115%,
+still worse than a flat line, although a single step is now 99.7% right.
+The network that predicts the change goes from 30% to 6%. Five fitted
+numbers are still at 0.5%.</p>
+<p><strong>By hand.</strong> After four quarter moves the five cells
+hold 0.316, 0.422, 0.211, 0.047 and 0.004. After two half moves three
+cells hold 0.25, 0.5 and 0.25. The totals are 1 both times, and the
+center has moved one whole cell both times. The second peak is higher,
+because fewer averages were taken. One move of a whole cell would have
+copied the pulse exactly.</p>
+<p><strong>A shop.</strong> The error of the monthly plan made the way
+it is used, feeding forecasts back in, on past months. And the swing:
+how much the plan goes up and down from day to day, beside how much real
+sales do. A smooth plan may be a flat one. "Same as the same day last
+week" is the forecast it has to beat.</p>
+<h3>Project: train a 3D
+fluid pressure solver</h3>
+<p><strong>Too few examples.</strong> One is enough. A single random
+source contains all 4,095 patterns, and one solved box gives 4,095 pairs
+of source and pressure amounts, one pair for each gain. With clean
+labels one pair fixes a slope. The gains come out slightly less exact,
+off by up to 3 parts in a billion where 24 examples give half a part.
+The labels here are exact to about ten digits. With noisy labels the
+faintest patterns would suffer first, and more examples would earn their
+keep.</p>
+<p><strong>A deeper network.</strong> No. Eight layers see eight cells
+in each direction, and the far corner is thirteen away from the nearest
+pushed cell, so it would take thirteen layers. In our run the training
+loss fell from about 0.23 to 0.03, which looks like a triumph. The error
+on smooth sources stayed at 0.60. The bigger network had mostly fitted
+its 24 training examples. It also still invented a pressure when nothing
+was pushed.</p>
+<p><strong>A ceiling.</strong> 1 / (1 − 0.828) is about 5.81 times. The
+measured 5.50 times is close to it, so a better pressure model could
+have added almost nothing. The remaining time is in moving the speeds
+and the dye.</p>
+<p><strong>Not a fluid.</strong> An amount due is defined by a rule: net
+amount, minus discount, plus tax, rounded in a prescribed way. Compare
+the network with that rule, case by case. If they agree, the network has
+learned the rule, and the rule is what you should run: it is exact, it
+can be explained to a customer, and it does not drift when the tax rate
+changes to a value the network never saw. Look closely at the cases
+where they disagree. Those may be special agreements or mistakes, and
+they are the only part worth learning from.</p>
 <a id="the-final-independent-project"></a>
 <h2>The final independent
 project</h2>
@@ -203,11 +818,5 @@ objective.</p>
 loss, update, evaluation and deployment path without relying on the name
 of a library, you have completed the core learning goal of this
 book.</p>
-</article><nav class="pager" aria-label="Adjacent chapters"><a href="public-projects.html"><small>← Previous</small>Appendix B  Learn from public training projects</a><a href="verification.html"><small>Next →</small>Appendix D  What was run, and what was not</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#use-answers-to-check-reasoning-rather-than-memorize-settings">Use
-answers to check reasoning rather than memorize settings</a><a href="#the-first-classifier-and-simple-numbers">The first classifier
-and simple numbers</a><a href="#shapes-and-parameter-counts">Shapes and parameter counts</a><a href="#loss-weighting-and-accumulation">Loss weighting and
-accumulation</a><a href="#memory-and-time-arithmetic">Memory and time arithmetic</a><a href="#splits-and-unavailable-information">Splits and unavailable
-information</a><a href="#classification-and-detection-metrics">Classification and
-detection metrics</a><a href="#retrieval-and-contrastive-learning">Retrieval and contrastive
-learning</a><a href="#language-and-typed-decisions">Language and typed decisions</a><a href="#speech-and-generated-audio">Speech and generated audio</a><a href="#the-final-independent-project">The final independent
+</article><nav class="pager" aria-label="Adjacent chapters"><a href="public-projects.html"><small>← Previous</small>Appendix B  Learn from public training projects</a><a href="verification.html"><small>Next →</small>Appendix D  What was run, and what was not</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#use-answers-to-check-reasoning-rather-than-memorize-settings">How to use these</a><a href="#speech-and-generated-audio">Answers, chapter by chapter</a><a href="#the-final-independent-project">The final independent
 project</a></aside></div><footer class="footer"><div><strong>Training Your Own Models</strong><br>Vibe Authored by Dr.Puma · Second edition</div><div><a href="../chapters/glossary.html">Glossary</a><a href="../chapters/works-cited.html">References</a><a href="https://github.com/bc-ai-ecosystem/training-your-own-models">GitHub →</a></div></footer><script src="../assets/site.js" defer></script></body></html>

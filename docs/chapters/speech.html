@@ -1,695 +1,654 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>23  Project: teach a small model to hear your domain · Training Your Own Models</title><link rel="canonical" href="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/speech.html"><meta name="description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:type" content="website"><meta property="og:site_name" content="Training Your Own Models"><meta property="og:title" content="23  Project: teach a small model to hear your domain · Training Your Own Models"><meta property="og:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:url" content="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/speech.html"><meta property="og:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Training Your Own Models. On One 24 GB GPU. Vibe Authored by Dr.Puma."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="23  Project: teach a small model to hear your domain · Training Your Own Models"><meta name="twitter:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta name="twitter:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">→</span><span>Training Your<br>Own Models</span></a><nav aria-label="Main navigation"><a href="../chapters/start.html">Read</a><a href="../labs.html">Labs</a><a href="../runs.html">Runs</a><a href="../search.html">Search</a><a href="../downloads.html">Downloads</a></nav></header><div class="reader"><aside class="sidebar"><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Project: predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html" aria-current="page"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></aside><main class="prose" id="main"><details class="mobile-toc"><summary>Browse the book</summary><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Project: predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html" aria-current="page"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></details><div class="chapter-meta"><span class="eyebrow">Sound and images · Chapter 23 / 33</span><span>23 min read</span></div><article class="manuscript"><a id="speech-recognition-train-a-small-model-to-hear-your-domain"></a>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>23  Project: teach a small model to hear your domain · Training Your Own Models</title><link rel="canonical" href="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/speech.html"><meta name="description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:type" content="website"><meta property="og:site_name" content="Training Your Own Models"><meta property="og:title" content="23  Project: teach a small model to hear your domain · Training Your Own Models"><meta property="og:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:url" content="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/speech.html"><meta property="og:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Training Your Own Models. On One 24 GB GPU. Vibe Authored by Dr.Puma."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="23  Project: teach a small model to hear your domain · Training Your Own Models"><meta name="twitter:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta name="twitter:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">→</span><span>Training Your<br>Own Models</span></a><nav aria-label="Main navigation"><a href="../chapters/start.html">Read</a><a href="../labs.html">Labs</a><a href="../runs.html">Runs</a><a href="../search.html">Search</a><a href="../downloads.html">Downloads</a></nav></header><div class="reader"><aside class="sidebar"><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html" aria-current="page"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></aside><main class="prose" id="main"><details class="mobile-toc"><summary>Browse the book</summary><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html" aria-current="page"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></details><div class="chapter-meta"><span class="eyebrow">Sound and images · Chapter 23 / 33</span><span>22 min read</span></div><article class="manuscript"><a id="speech-recognition-train-a-small-model-to-hear-your-domain"></a>
 <h1>23 Project:
 teach a small model to hear your domain</h1>
+<p>You are building an offline tool for workshop notes. Someone says
+"replace the Orrip bracket on pump three" and the tool writes the words.
+A good public speech model already gets "replace the" and "on pump
+three" right. It has never met an Orrip bracket, so it writes something
+that sounds similar. The obvious fix is to train it on your words. This
+chapter does that, and first asks whether you need to.</p>
+<blockquote class="box box-principle">
+<p><strong>Principle.</strong> The target must be exactly what is in the
+input. Cut a recording and you must cut its transcript at the same
+place. Then judge the model by what it writes on its own, never by its
+loss while you hand it the right answer so far.</p>
+<p><strong>Use it when</strong> one signal has to become another: speech
+to text, a scanned page to fields, a sensor trace to a list of events.
+<strong>It misleads when</strong> the test speakers or the test phrases
+also appear in training, because then you measure memory.</p>
+</blockquote>
 <a id="the-project-accurate-workshop-voice-notes"></a>
-<h2>The project accurate
-workshop voice notes</h2>
-<p>You are building an offline transcription tool for short workshop
-notes. A person says, “Replace the M eight bolt on pump three,” and the
-tool writes the words. You care especially about part names, numbers,
-negation, accents, and noisy recordings. The deliverable is a locally
-saved model, a repeatable evaluation report, and CPU/GPU inference
-commands.</p>
-<p>This is <strong>automatic speech recognition (ASR)</strong>: recorded
-sound becomes written language. It differs from the next
-audio-generation project, where a model creates sound. It also differs
-from a classifier that says “speech present” or “doorbell,” and from a
-language model that rewrites a transcript. A fluent rewrite can conceal
-a recognition error. Keep the original audio, the raw transcription, and
-any edited presentation as distinguishable records.</p>
-<p>The current practical model in this chapter is
-<strong>Qwen3-ASR-0.6B</strong>, released in 2026, with an official open
-training path. Its name describes the language-model scale; Hub metadata
-lists <strong>938,008,576 serialized BF16 parameters including the
-acoustic components</strong>, so budget approximately 0.94B overall, not
-0.6B. That remains below one billion. Cohere Transcribe is the current
-2B comparison and extension study. Older Whisper and CTC work appear
-only where they explain an enduring idea. This is not a tutorial
-organized around a legacy checkpoint. <a href="works-cited.html#source-s01">S01</a> <a href="works-cited.html#source-s02">S02</a> <a href="works-cited.html#source-s03">S03</a></p>
-<p>Success means that a saved adaptation improves your predeclared
-validation objective without an unacceptable regression on general
-speech, then passes the untouched test set. A decreasing training loss
-is an intermediate observation. It does not establish that a model
-transcribes better.</p>
 <a id="asr-application-patterns"></a>
-<h3>ASR application patterns</h3>
+<h2>What the model does,
+and what it does not</h2>
+<p><strong>Automatic speech recognition (ASR)</strong> turns recorded
+speech into written words. The model here is Qwen3-ASR-0.6B, which its
+makers publish under Apache-2.0 with a documented training path <a href="works-cited.html#source-s01">S01</a> <a href="works-cited.html#source-s25">S25</a>. The "0.6B"
+counts only the language half. With the part that listens, the file
+holds 782,426,112 parameters. (The first edition said 938 million. That
+count included one shared table twice.)</p>
+<p>Several neighboring jobs need other tools:</p>
 <ul>
-<li><strong>Dictation and accessibility:</strong> prioritize omissions,
-negation, uncommon words, readable punctuation, and correction
-effort</li>
-<li><strong>Searchable recordings:</strong> transcribe, attach reliable
-segment boundaries, then use a separate embedding/retrieval system;
-transcription quality and search quality require separate tests</li>
-<li><strong>Meeting notes:</strong> recognition, speaker diarization,
-and summarization are different tasks; do not imply that an ASR
-checkpoint supplies all three</li>
-<li><strong>Voice commands:</strong> transcribe, parse the intended
-action, and confirm consequential operations; a plausible transcript is
-not permission to execute a command</li>
-<li><strong>Domain vocabulary:</strong> adapt using recordings that
-genuinely contain the relevant words, rather than repeatedly showing the
-words as text alone</li>
+<li><strong>Diarization</strong> says who spoke when. A transcript does
+not.</li>
+<li><strong>Forced alignment</strong> estimates when each known word was
+said. It does not check that the words are right.</li>
+<li><strong>Summaries and rewrites</strong> come after the transcript. A
+smooth rewrite can hide a recognition mistake, so keep the recording,
+the raw transcript and the edited version as three separate things.</li>
+<li><strong>Voice commands</strong> need a confirmation step. A
+plausible transcript is not permission to start a pump.</li>
 </ul>
-<p>The ASR component should expose uncertainty through review policies
-and observable failure signals, not fabricated confidence percentages.
-Token likelihood is not a calibrated probability that a sentence is
-correct.</p>
-<a id="current-cohere-models-know-which-category-you-are-studying"></a>
-<h2>Current
-Cohere models know which category you are studying</h2>
-<p>Cohere is a model family and service provider, not a single
-architecture. The following distinctions prevent the common mistake of
-using a text-generation training recipe for every product with the same
-vendor name.</p>
+<a id="what-the-model-learns-from-an-audio-text-pair"></a>
+<h2>From sound to
+something a network can read</h2>
+<a id="waveforms-frames-and-log-mel-features"></a>
+<h3>Samples, frames and log-Mel
+features</h3>
+<p>A recording is a list of numbers. Each number says how far the
+microphone's membrane had moved at one instant. The <strong>sample
+rate</strong> is how many of them there are per second. At 16,000
+samples per second, a 3-second note is 48,000 numbers.</p>
+<p>You must know the rate, because the numbers do not say it. Take a
+recording made at 48,000 samples per second, write "16,000" in the file
+header, and it plays three times slower. Nothing was converted.
+<strong>Resampling</strong> makes a new list for the new rate. Going
+down also needs a filter first: a rate of 16,000 can only carry tones up
+to 8,000 Hz, and any higher tone comes back disguised as a lower one.
+That disguise is <strong>aliasing</strong>. The companion's
+<code>load_audio</code> uses SciPy's filtered resampler <a href="works-cited.html#source-s14">S14</a>, and a test checks it: a 12,000 Hz tone
+recorded at 48,000 must nearly vanish at 16,000, not reappear at
+4,000.</p>
+<p>Nobody recognizes words from 48,000 raw numbers directly. The usual
+preparation takes four steps:</p>
+<ol type="1">
+<li>Cut the sound into short overlapping windows, called
+<strong>frames</strong>. Here a window is 400 samples (25 ms), and a new
+one starts every 160 samples (10 ms). Three seconds give about 300
+frames.</li>
+<li>For each frame, measure how much energy sits at each pitch. Stacked
+side by side, these columns are a <strong>spectrogram</strong>.</li>
+<li>Add up the energy in 128 bands that are narrow for low pitches and
+wide for high ones, roughly as hearing does. These are
+<strong>Mel</strong> bands.</li>
+<li>Take the logarithm, so a whisper and a shout differ by a step and
+not by a factor of thousands.</li>
+</ol>
+<p><img alt="A waveform above its log-Mel spectrogram, with time running left to right. Loud parts of the waveform line up with bright columns below, and most of the energy sits in the lower bands." loading="lazy" src="../assets/figures/speech-log-mel.png"/></p>
+<p><em>One training clip, "Replace the Orrip bracket on pump three." It
+has 45,200 samples. They become 282 frames of 128 bands, and the
+listening half turns those into 37 vectors for the language
+half.</em></p>
+<p>The result, a <strong>log-Mel spectrogram</strong>, is a grid of 128
+rows by 300 columns for a 3-second note. A frame is not a word, or even
+a letter: "circlip" spans about fifty of them. Always use the processor
+that ships with the model. Another library's Mel bands have the same
+shape and different contents, which is the hardest kind of mistake to
+see.</p>
+<a id="ctc-versus-autoregressive-transcription"></a>
+<h3>Three hundred frames, seven
+words</h3>
+<p>The transcript says which words were spoken but not when. There are
+two common ways to live with that.</p>
+<p><strong>Connectionist temporal classification (CTC)</strong> makes
+one guess per frame, including a special "nothing new here" symbol
+called the blank. To read the result, first merge repeats, then drop
+blanks: <code>c c _ a _ t t</code> becomes <code>cat</code>. The blank
+also separates real doubles, so <code>o _ o</code> stays <code>oo</code>
+while <code>o o</code> becomes <code>o</code>. Many frame sequences
+spell the same word, and training adds up the probability of all of them
+<a href="works-cited.html#source-s17">S17</a>.</p>
+<p><strong>Autoregressive</strong> models write the transcript one token
+at a time, like the language models in <a href="mini-language-model.html#train-a-miniature-language-model-from-random-weights">chapter
+13</a>, while looking at the sound. Qwen3-ASR works this way. Its
+listening half, the <strong>audio encoder</strong>, turns the
+spectrogram into a short row of vectors. Those vectors take the place of
+placeholder tokens in the prompt of an ordinary language model, which
+then writes the words <a href="works-cited.html#source-s15">S15</a>.</p>
+<p>The difference shows in how they fail. A CTC model that hears nothing
+tends to write nothing. An autoregressive model is a language model, and
+a language model can always think of a next word. Given silence, it may
+write a fluent sentence nobody said.</p>
+<a id="one-concrete-training-row"></a>
+<h3>One training row</h3>
+<p>A row pairs one sound file with exactly the words in it. In the JSONL
+file each row is one line:</p>
+<pre class="json"><code>{"id":"train_13_00","audio":"audio/train_13_00.ogg","text":"Replace the Orrip bracket on pump three.",
+ "language":"English","speaker_id":"af_aoede","session_id":"train-af_aoede","source_id":"train_13_00",
+ "domain":"trained terms","split":"train","consent":true,
+ "rights":"Synthetic voice af_aoede from Kokoro-82M, Apache-2.0; no person was recorded for this clip"}</code></pre>
+<p>The model sees the sound and a short header naming the language. It
+is scored on the transcript and on the end marker after it. The end
+marker matters: a model that never learns to stop will keep writing.</p>
+<p>During training the model always gets the correct earlier words,
+whatever it would have written itself. This is <strong>teacher
+forcing</strong>. It makes training simple and it hides a whole class of
+failure, because in use the model reads its own earlier words, mistakes
+included. The same gap appears whenever a model feeds on its own output,
+and <a href="dynamics-and-rollouts.html#dynamics-and-rollouts">chapter 27</a> treats it as a
+principle of its own. Here the consequence is a rule: measure loss if
+you like, but choose the model by the transcripts it generates.</p>
+<a id="build-the-dataset-before-touching-the-optimizer"></a>
+<h2>Build the data
+before touching the optimizer</h2>
+<a id="start-small-then-earn-more-data"></a>
+<h3>The practice set,
+and what its voices are not</h3>
+<p>You need recordings you may use. Colleagues' voices are personal
+data: ask first, write down what they agreed to, and remember that a
+trained model can keep names and phrases from its training clips.
+Permission to record a meeting is not permission to train on it, publish
+it, or send it to someone's API. <em>Dataset Production</em> covers
+consent and licenses in full.</p>
+<p>So that you can run the project today, the companion includes 384
+short clips. <strong>Every voice in them is synthetic.</strong> A
+text-to-speech model, Kokoro-82M under Apache-2.0, read written
+sentences aloud in 17 of its built-in voices <a href="works-cited.html#source-s26">S26</a>. Do not use a tool like this to copy a real
+person's voice, for this project or any other.</p>
+<p>A second, separate check set comes from another program, MMS-TTS
+English. Its license is CC-BY-NC-4.0: <strong>no commercial use</strong>
+<a href="works-cited.html#source-s27">S27</a>. You can leave it out with
+<code>--skip-mms</code>. We use it only to test, never to train.</p>
+<p>Nobody was recorded for this book, and the manifest marks every clip
+<code>synthetic_voice</code>. Such voices have hard limits. They are
+clean, close and patient. They never mumble, never turn away from the
+microphone, and never speak over a compressor. A gain here says the
+method works. It does not say your colleagues will be understood. For
+that you need your colleagues.</p>
+<p>The set has 24 terms. Twelve are real workshop words, such as
+<em>circlip</em> and <em>trunnion</em>. Twelve are invented house names,
+such as <em>Quillbar</em> and <em>Orrip bracket</em>, whose spelling
+nobody could guess. Three things are held out:</p>
 <div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
-<th>Current example, checked 2 October 2026</th>
-<th>Input → output</th>
-<th>Place in this book</th>
-<th>Access/training boundary</th>
+<th>Held out</th>
+<th>Training</th>
+<th>Validation</th>
+<th>Test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Voices</td>
+<td>10</td>
+<td>3 others</td>
+<td>4 others</td>
+</tr>
+<tr>
+<td>Sentence patterns</td>
+<td>12</td>
+<td>3 others</td>
+<td>5 others</td>
+</tr>
+<tr>
+<td>Terms</td>
+<td>16</td>
+<td>the same 16, plus 8 never trained</td>
+<td>the same 16, plus the same 8</td>
+</tr>
+<tr>
+<td>Clips</td>
+<td>192</td>
+<td>72</td>
+<td>120</td>
+</tr>
+</tbody>
+</table></div>
+<p>The eight untrained terms are the interesting column. They show
+whether the model learned to listen better, or learned sixteen
+words.</p>
+<a id="segment-and-align-never-blindly-crop-the-pair"></a>
+<h3>Never cut the
+sound without cutting the words</h3>
+<p>Suppose a two-minute recording holds ten sentences, and you keep the
+first eight seconds. If the row still carries all ten sentences, the
+target asks for nine sentences that are not in the sound. The only way
+for the model to lower its loss is to invent. You have trained the exact
+failure you will later call a hallucination.</p>
+<p>Cut at pauses, keep each piece with its own words, and listen to both
+ends of the cut. Cutting only where it is quiet loses soft consonants
+and whispers. For long recordings, forced alignment proposes the cut
+points and you check the doubtful ones. The project refuses clips longer
+than 8 seconds; it never shortens one for you.</p>
+<a id="make-leakage-difficult"></a>
+<h3>Split by speaker and by
+session</h3>
+<p>Two clips from one phone call share a voice, a room and a topic. Put
+one in training and one in test, and the test asks what the model
+remembers. Move whole speakers and whole sessions together. If two
+people talk in one recording, they and all their other recordings form
+one group.</p>
+<p><code>prepare_audio.py</code> refuses a manifest where a
+<code>speaker_id</code>, <code>session_id</code> or
+<code>source_id</code> appears in two splits, or where two files are
+byte-for-byte the same. That needs at least three speakers. If your tool
+will serve one person only, you want a different test: that person's
+later sessions. Keep noisy or altered copies of a clip in the same split
+as the original.</p>
+<p>For your own project, start with 20 to 50 clips to prove that the
+steps work. A pilot worth believing needs a few hours from several
+people. Both numbers are starting points and guarantee nothing.</p>
+<a id="preserve-transcript-policy"></a>
+<h3>Decide how words are written
+down</h3>
+<p>Is it "M8" or "M eight"? Do you write "um"? If half the labels say
+one and half say the other, the model is told both are right and the
+score punishes it either way. Decide before labeling, write the decision
+down, and keep the original label when you change one. Do not strip
+accents or merge letters of another writing system to make a score look
+better.</p>
+<a id="environment-and-artifact-plan"></a>
+<a id="run-preparation"></a>
+<h3>Unpack the set and check it</h3>
+<p>From the companion folder, with the environment from <a href="workspace.html#your-computer-and-the-training-workspace">Set up a workspace you
+can trust</a>:</p>
+<pre class="bash"><code>python -m zipfile -e examples/asr/workshop_speech.zip data/speech
+python examples/asr/prepare_audio.py data/speech/raw/manifest.jsonl data/speech/prepared
+python examples/asr/make_probes.py --out data/speech/probes</code></pre>
+<p>The second command converts every clip to one channel at 16,000
+samples per second, records its length, loudness and hash, and applies
+the split rules. The third makes the check sets: 73 clips of people
+reading books aloud, from LibriSpeech under CC BY 4.0 <a href="works-cited.html#source-s28">S28</a>, 25 clips with no speech in them at all, and
+the 48 clips from the other program.</p>
+<p>With your own recordings, write a manifest in the same format and
+start at the second command. If your files are stereo, listen first:
+averaging two channels is wrong when each channel holds a different
+person.</p>
+<a id="the-pinned-adaptation-experiment"></a>
+<h2>Try the free fix first, then
+train</h2>
+<a id="establish-the-unadapted-baseline"></a>
+<h3>Two baselines, and one
+of them is strong</h3>
+<p>The first baseline is the unchanged model. The second costs one line.
+Qwen3-ASR accepts a text hint before the sound, and its card suggests
+using it for unusual words <a href="works-cited.html#source-s25">S25</a>. So give it the
+word list:</p>
+<pre class="text"><code>Vocabulary: circlip, Nyloc nut, spudger, … Kobbin jig.</code></pre>
+<p>No training, no new files, and next week's part name is one edit
+away. An adapter has to beat this as well as the bare model.</p>
+<a id="what-is-actually-updated"></a>
+<h3>Train an adapter on the
+writing half</h3>
+<p>The language half learns; the audio encoder stays frozen. The
+reasoning is that the sounds are ordinary English sounds. What is
+missing is which letters to write for them. If your problem were a
+strange microphone or an accent the model cannot follow, the encoder
+would be the place to look.</p>
+<pre class="bash"><code>python examples/asr/train_asr.py --out runs/asr-seed7 --seed 7</code></pre>
+<p>The script adds a rank-8 LoRA adapter (<a href="adapters.html#teach-a-small-language-model-one-useful-behavior">chapter 17</a>)
+to the attention layers of the language half: 2,293,760 trainable
+numbers beside 784,719,872 in all. Each update uses eight clips, one at
+a time, and adds up their gradients.</p>
+<p>There is a small trap in that adding up. The loss of one clip is an
+average over its tokens. If you then average the eight losses, a clip of
+5 tokens pulls as hard as a clip of 20. The script weights each clip by
+its token count, so every token counts the same:</p>
+<pre class="text"><code>clip A:  5 tokens, mean loss 2.0      plain average of clips:  (2.0 + 0.4) / 2           = 1.20
+clip B: 20 tokens, mean loss 0.4      weighted by tokens:      (5 × 2.0 + 20 × 0.4) / 25 = 0.72</code></pre>
+<p>Every 24 updates it scores the 72 validation clips in two ways: the
+loss with the right words handed over, and the error rate of transcripts
+the model writes itself. It keeps the adapter from every such point. The
+one with the lowest validation error rate wins, and ties go to the
+earlier one.</p>
+<p>Compare everything on validation, choose, and only then run the test
+clips once:</p>
+<pre class="bash"><code>python examples/asr/evaluate_asr.py --adapters runs/asr-seed7/best --out runs/asr-validation
+python examples/asr/evaluate_asr.py --adapters runs/asr-seed7/best --out runs/asr-test --final-test</code></pre>
+<a id="evaluate-recognition-not-just-readable-output"></a>
+<h2>Count the mistakes, then read
+them</h2>
+<a id="wer-cer-and-a-worked-error"></a>
+<h3>Word error rate, by hand</h3>
+<p>Line up what was said with what was written, and count the fewest
+single-word changes that turn one into the other:</p>
+<pre class="text"><code>said:     turn  the  pump  off
+written:  turn       pump  on
+                ^deleted   ^replaced</code></pre>
+<p><strong>Word error rate (WER)</strong> is (replaced + deleted +
+inserted) ÷ words said. Here it is 2 ÷ 4 = 50%. Notice what the number
+cannot tell you: losing "the" is harmless and turning "off" into "on" is
+dangerous, and they count the same. So report the overall rate, and
+count the words you care about separately. This project calls that
+<strong>term recall</strong>: the share of clips in which the special
+term was written correctly.</p>
+<p>Three rules keep the number honest. Add up the mistakes and the words
+over all clips before dividing, because an average of per-clip rates
+lets a one-word clip weigh as much as a long sentence. Expect values
+over 100% when a model inserts a lot. And when nothing was said there is
+nothing to divide by, so count the invented words instead.</p>
+<p><strong>Character error rate (CER)</strong> does the same with
+characters. Use it for writing systems without spaces:
+<code>你好世界</code> written as <code>你好世间</code> has one wrong
+character in four, 25%, while a word count would call the whole line
+wrong.</p>
+<a id="raw-and-normalized-scores-answer-different-questions"></a>
+<h3>Decide what counts as the
+same word</h3>
+<p>"Pump three." and "pump three" are the same to a mechanic and
+different to a computer. The scorer reports two versions: <em>raw</em>
+keeps capitals and punctuation, <em>lexical</em> ignores both. Neither
+knows that "3" and "three" match, or "Mr" and "mister". Public
+leaderboards use longer lists of such rules, so never compare your
+number with theirs. Comparing your own runs with one fixed scorer is
+fine.</p>
+<a id="what-the-speech-run-showed"></a>
+<h2>What the run showed</h2>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: Sixteen new words for a speech model.</strong>
+The adapter wrote all sixteen trained terms correctly with new voices
+and new sentences. It got fewer of the eight untrained terms right than
+the unchanged model did. A word list in the prompt helped both kinds,
+but the model recited the list when nobody spoke.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Word error rate, workshop clips: unchanged model</td>
+<td>11.3%</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Word error rate, workshop clips: word list in the prompt</td>
+<td>3.7%</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Word error rate, workshop clips: adapter, mean of 3</td>
+<td>2.9%</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Trained terms written correctly: unchanged model</td>
+<td>38.8%</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Trained terms written correctly: word list in the prompt</td>
+<td>91.2%</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Trained terms written correctly: adapter, mean of 3</td>
+<td>100.0%</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Held-out terms written correctly: unchanged model</td>
+<td>57.5%</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Held-out terms written correctly: word list in the prompt</td>
+<td>75.0%</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Held-out terms written correctly: adapter, mean of 3</td>
+<td>50.0%</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Word error rate, ordinary speech: unchanged model</td>
+<td>4.2%</td>
+<td>LibriSpeech clips</td>
+</tr>
+<tr>
+<td>Word error rate, ordinary speech: word list in the prompt</td>
+<td>4.3%</td>
+<td>LibriSpeech clips</td>
+</tr>
+<tr>
+<td>Word error rate, ordinary speech: adapter, mean of 3</td>
+<td>4.8%</td>
+<td>LibriSpeech clips</td>
+</tr>
+<tr>
+<td>Words written for clips with no speech: unchanged model</td>
+<td>70</td>
+<td>non-speech clips</td>
+</tr>
+<tr>
+<td>Words written for clips with no speech: word list in the prompt</td>
+<td>798</td>
+<td>non-speech clips</td>
+</tr>
+<tr>
+<td>Words written for clips with no speech: adapter, mean of 3</td>
+<td>77.3</td>
+<td>non-speech clips</td>
+</tr>
+<tr>
+<td>Training time per seed, with six validation passes</td>
+<td>7.5 min</td>
+<td>train</td>
+</tr>
+<tr>
+<td>Peak GPU memory in training, highest of 3</td>
+<td>1,834 MiB</td>
+<td>train</td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 2026-12-24 · NVIDIA GeForce RTX 5090 Laptop GPU · 12.5 min · peak
+1,730 MiB of GPU memory allocated. Command:
+<code>python examples/asr/evaluate_asr.py --model models/qwen3-asr-0.6b-hf --adapters runs/asr-seed7/best runs/asr-seed8/best runs/asr-seed9/best --out runs/asr-test --final-test</code></p>
+<p><strong>What went wrong.</strong> Validation loss and overall error
+rate both improved at the first check, which looks like plain success.
+At the same check, correct spellings of the untrained terms had dropped.
+The model had begun to write ordinary words such as clevis and sprag as
+if they were brand names: Clavus, Spragg. Score something the training
+set does not contain. An average can improve while the part you did not
+train gets worse.</p>
+<p><strong>Limits.</strong> Every workshop clip is a synthetic voice,
+clean and close. Real rooms, accents and mumbling were not tested. Three
+training seeds on one data set. Eight untrained terms are few, so their
+percentages move in large steps. The split of untrained terms into real
+words and invented names was made after reading the transcripts.
+Validation showed the same pattern. Ordinary speech is 73 short clips of
+read books. A difference of about half a point there is a hint and not a
+finding. The graphics card was shared with other jobs, so times are not
+benchmarks.</p>
+</blockquote>
+<p>Take it one question at a time.</p>
+<p><strong>The trained words worked.</strong> With voices and sentences
+it had never heard, the adapter wrote every one of the sixteen trained
+terms correctly, for all three seeds. The unchanged model managed 38.8%
+and the word list 91.2%.</p>
+<p><strong>The untrained words got worse.</strong> The model did not
+learn to listen better. On the eight terms it never trained on, it fell
+from 57.5% to 50.0%. Reading the transcripts shows how. Four of the
+eight are real words, such as <em>clevis pin</em> and <em>sprag
+clutch</em>, and the unchanged model knew them. After training it wrote
+"Clavus pin", "Spragg clutch" and "glan nut". It seems to have learned
+that a workshop note contains an odd name, and so it wrote odd names.
+Counted over both speech programs, the real words fell from 89.3% to
+59.5%. The invented names hardly moved from a low start, 14.3% to
+22.6%.</p>
+<p><strong>The averages hid it.</strong> Look at the first check, after
+24 updates. In all three runs validation loss had dropped by two thirds
+and word error rate by more than half. The untrained terms had already
+lost a third of their score or more. If you watched only the first two
+numbers, you would call that a clean success.</p>
+<p><strong>The word list is the better tool here.</strong> Its overall
+error rate, 3.7%, is close to the adapter's 2.9%, and it helps with all
+24 terms because it can name all 24. With the other speech program,
+whose voice is further from the training clips, it won clearly: 13.2%
+against 20.4%.</p>
+<p><strong>Ordinary speech paid a little, perhaps.</strong> The error
+rate on book readings went from 4.2% to 4.8%. All three seeds went the
+same way, but the difference is a handful of words. No workshop term
+turned up in a book reading.</p>
+<p>So when is training worth it? When the list grows to hundreds of
+words and no longer fits comfortably in a prompt. When the problem is
+accents, noise or a manner of speaking, which no list can describe. And
+then put real words that must <em>not</em> change in the training set,
+next to the new names. That last advice follows from the failure above.
+We have not tested it.</p>
+<a id="silence-noise-and-hallucination-probes"></a>
+<h3>Give it nothing, and see
+what it writes</h3>
+<p>A transcriber in a workshop hears mostly not-speech. So the
+evaluation includes silence, hiss, mains hum, hammer-like taps, and real
+speech played backwards: sound with the rhythm of a voice and no words.
+The right transcript for all of them is empty.</p>
+<p>No version passed. In five clips of pure silence, the unchanged model
+wrote things like "Okay." and "I'm not sure." Over all 25 clips it
+invented 70 words, and the adapters about as many. The word list was far
+worse, at 798 words. With nothing to hear, the model read its hint back:
+"Vocabulary: circlip, Nyloc nut, spudger, jubilee clip…", and so on to
+the end of the list, for every silent clip. The best tool for speech was
+the worst one for silence. You would never see it in a test set made
+only of speech.</p>
+<p>For your own tool, add room tone from the real place, a distant
+speaker, a clipped recording and a whisper. A <strong>voice activity
+detector (VAD)</strong> in front of the model can skip empty stretches,
+and with a word list in the prompt you need one. It makes the opposite
+mistake: anything it wrongly calls silence is lost before the recognizer
+hears it. Test it on quiet speech too.</p>
+<p>Repeated phrases, or many words for a short clip, are good reasons to
+send a transcript to a person. They prove nothing about the others. The
+model's own token probabilities are not a calibrated confidence, for the
+reasons in <a href="decisions.html#from-a-language-model-to-a-decision-model">chapter
+21</a>.</p>
+<a id="a-realistic-24-gb-planning-budget"></a>
+<h3>What it cost</h3>
+<p>Training took about 7.5 min for each seed on a shared card, much of
+it spent writing validation transcripts, and held at most 1,834 MiB of
+GPU memory. The frozen model needs 2 bytes per number, about 1.6 GB; the
+adapter with its gradients and optimizer state adds a few tens of
+megabytes; the rest is activations for one short clip at a time.
+Training every weight in 32-bit numbers instead would need about 0.78
+billion × 16 bytes = 12.5 GB before activations. That would still fit a
+24 GB card, and there is no sign here that it is needed.</p>
+<p>The adapter file is about 9 MB. You can keep one for each site or
+customer beside a single copy of the model.</p>
+<a id="save-once-run-on-cpu-and-gpu"></a>
+<h2>Use it on one recording</h2>
+<pre class="bash"><code>python examples/asr/transcribe.py note.wav --adapter runs/asr-seed7/best --device cpu
+python examples/asr/transcribe.py note.wav --vocabulary "circlip, Orrip bracket" --device cpu</code></pre>
+<p>The CPU is enough for single notes. A 3-second clip took two to four
+seconds on this busy computer, after loading. CPU and GPU use different
+number formats and can choose a different word now and then, so compare
+a whole set of clips before you call them equal. Keep the adapter
+together with its base model name, <code>receipt.json</code> and your
+transcript policy. Before you share an adapter, remember whose voices
+and phrases it was trained on.</p>
+<a id="what-was-tested-what-you-still-need-to-prove"></a>
+<h3>What you still have to prove</h3>
+<p>The clips are synthetic, the room is silent and the speakers never
+hesitate. Before anyone relies on your version, record a few people in
+the real place, with permission, and score those clips by hand. Report
+trained terms, untrained terms, ordinary speech and silence as four
+separate numbers.</p>
+<a id="your-next-experiment"></a> <a id="exercises-speech"></a>
+<h2>Try it</h2>
+<ol type="1">
+<li>Said: "close the red valve on tank two". Written: "close red valve
+on tank to now". Work out the word error rate by hand. Then say which of
+the mistakes could hurt someone.</li>
+<li>Add fifty made-up words to the word list and score validation again
+with <code>--vocabulary</code>. Predict two things first: will the 24
+real terms suffer, and what will the silent clips contain?</li>
+<li>Train with one voice: keep only the <code>af_aoede</code> rows of
+<code>train.jsonl</code> in a copy of the prepared folder. Predict which
+falls more on validation, the trained terms or the untrained ones.</li>
+<li>The principle does not need sound. A program learns to fill in a
+form from support emails: product, date, problem, wanted outcome. Long
+emails are cut to their first 300 words, and the form stays complete.
+What will the program learn? How would you prepare the rows
+instead?</li>
+</ol>
+<p><strong>Checkpoint.</strong> You can say why cutting a clip without
+its words teaches invention, work out a word error rate by hand, and
+name a number that got worse while the loss got better.</p>
+<a id="current-cohere-models-know-which-category-you-are-studying"></a>
+<h2>Other speech models, as
+of October 2026</h2>
+<p>Nothing in this section was run for this book. It comes from model
+cards and published code read on 2 October 2026, and it will age.</p>
+<p>One vendor's name can cover models for quite different jobs. Cohere
+is a good example. Read the input and output columns before you look for
+a training recipe.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Input to output</th>
+<th>Size and terms</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Cohere Transcribe 03-2026</td>
-<td>Audio → transcription</td>
-<td>ASR comparison, 2B</td>
-<td>Apache-2.0 weights; native Transformers support; Hub access gate
-observed</td>
+<td>Speech to text, 14 languages</td>
+<td>2B, Apache-2.0, asks for contact details before download <a href="works-cited.html#source-s04">S04</a></td>
 </tr>
 <tr>
 <td>Cohere Transcribe Arabic 07-2026</td>
-<td>Arabic/English audio → transcription</td>
-<td>Specialized ASR comparison, 2B</td>
-<td>Apache-2.0; official Arabic adaptation of Transcribe</td>
-</tr>
-<tr>
-<td>Embed v5.0 pro/fast</td>
-<td>Text/images → vectors</td>
-<td>Retrieval category</td>
-<td>Official service/deployment documentation; no publicly downloadable
-trainable checkpoint verified here</td>
-</tr>
-<tr>
-<td>Rerank v4.0 pro/fast</td>
-<td>Query + candidate documents → ranking</td>
-<td>Reranker category</td>
-<td>Service/deployment option; do not invent an open-weight fine-tuning
-command</td>
+<td>Arabic or English speech to text</td>
+<td>2B, Apache-2.0, same request <a href="works-cited.html#source-s06">S06</a></td>
 </tr>
 <tr>
 <td>North Micro Vision Instruct</td>
-<td>Images/text → text</td>
-<td>Vision-language comparison, 2.4B total</td>
-<td>Apache-2.0, official fine-tuning references; separate model-specific
-project</td>
+<td>Images and text to text</td>
+<td>2.4B, Apache-2.0 <a href="works-cited.html#source-s08">S08</a></td>
 </tr>
 <tr>
 <td>Tiny Aya global</td>
-<td>Text → multilingual text</td>
-<td>Brief scale/license contrast</td>
-<td>3.35B in its model summary, CC-BY-NC-4.0; exceeds a strict 3B
-total-parameter ceiling</td>
+<td>Text to text, many languages</td>
+<td>3.35B, CC-BY-NC-4.0 <a href="works-cited.html#source-s09">S09</a></td>
 </tr>
 <tr>
 <td>Command A+ 05-2026</td>
-<td>Text/images → generated text</td>
-<td>Advanced MoE comparison only</td>
-<td>Apache-2.0; 218B total / 25B active, far outside this GPU-training
-scope</td>
+<td>Text and images to text</td>
+<td>218B in total, 25B used per token, Apache-2.0 <a href="works-cited.html#source-s10">S10</a></td>
+</tr>
+<tr>
+<td>Embed v5.0, Rerank v4.0</td>
+<td>Vectors; ranking</td>
+<td>Offered as services; no public weights found <a href="works-cited.html#source-s07">S07</a></td>
 </tr>
 </tbody>
 </table></div>
-<p>Sources for this inventory: <a href="works-cited.html#source-s04">S04</a> <a href="works-cited.html#source-s05">S05</a> <a href="works-cited.html#source-s06">S06</a> <a href="works-cited.html#source-s07">S07</a> <a href="works-cited.html#source-s08">S08</a> <a href="works-cited.html#source-s09">S09</a> <a href="works-cited.html#source-s10">S10</a>. “No checkpoint
-verified” is a statement about the inspected public material, not proof
-that an enterprise contract cannot supply a private deployment. API
-availability does not imply accessible gradients, downloadable weights,
-or permission to retrain. Conversely, a Hub gate does not make an
-Apache-licensed checkpoint API-only. Access requirements, license terms,
-model code, and feasible hardware are separate questions.</p>
-<p>For a recording-search application, a coherent pipeline could be: ASR
-produces text; an embedding model retrieves related passages; a reranker
-improves their order; a generation model writes a grounded answer. Train
-or evaluate the component responsible for your actual error. Retraining
-ASR will not fix a retrieval index that discarded the relevant
-passage.</p>
+<p>Four separate questions hide behind "can I use it?": may you download
+it, does the license allow your use, does the code support training, and
+does it fit your card. An open license does not remove a download form,
+and an API does not give you weights to train.</p>
 <a id="what-cohere-transcribe-actually-does"></a>
 <h3>What Cohere Transcribe
 actually does</h3>
-<p>The March model has a <strong>Conformer acoustic encoder</strong> and
-a smaller autoregressive Transformer decoder. It consumes
-waveform-derived log-Mel features and predicts text tokens with
-supervised cross-entropy. Cohere describes training it from scratch;
-adapting its weights is a different, much smaller undertaking. A
-Conformer combines local convolutional processing with attention over a
-longer context. This is useful because speech has both short acoustic
-events and dependencies spanning many frames. <a href="works-cited.html#source-s05">S05</a> <a href="works-cited.html#source-s11">S11</a></p>
-<p>The March checkpoint covers 14 specified languages. Its card flags
-missing native timestamps and diarization, no explicit automatic
-language identification, and difficulty with code-switching, where a
-speaker alternates languages within an utterance or conversation. It
-also warns that non-speech audio can produce invented text. The native
-path requires Transformers 5.4.0 or later; using the built-in
-implementation avoids the older remote-code loading path. The card
-reports testing with PyTorch 2.10.0. <a href="works-cited.html#source-s04">S04</a></p>
-<p>The July Arabic checkpoint is an official domain/language adaptation.
-Its introduction emphasizes Arabic dialects, English, and Arabic-English
-mixed speech; its limitations section still warns about code-switching.
-Treat that mixed message as a reason to test your own dialect and
-mixed-language slices rather than make a blanket promise. Both cards
-were visibly gated for contact-information sharing during this review.
-This book did not accept either gate or download those weights. <a href="works-cited.html#source-s06">S06</a></p>
+<p>Its encoder is a <strong>Conformer</strong>, which mixes short local
+filters with attention across the whole clip, because speech has both
+quick sounds and long dependencies <a href="works-cited.html#source-s11">S11</a>. A
+smaller decoder writes the text one token at a time, like the model in
+this chapter <a href="works-cited.html#source-s05">S05</a>. The card says it has no word
+timings and does not name speakers, that switching languages
+mid-sentence is difficult, and that it may write text for sounds that
+are not speech <a href="works-cited.html#source-s04">S04</a>.</p>
 <a id="is-cohere-locally-trainable"></a>
-<h3>Is Cohere locally trainable</h3>
-<p>The native Transformers source exposes labels, a shifted decoder
-input, and a supervised loss in
-<code>CohereAsrForConditionalGeneration</code>. That establishes a
-training-capable forward path. It does not establish a completed
-one-card recipe, a trustworthy adapter target list, or measured memory
-consumption. The official <code>cohere-finetune</code> repository
-inspected for this chapter lists text-generation models; it is not
-evidence that its Command LoRA command supports Transcribe. <a href="works-cited.html#source-s12">S12</a> <a href="works-cited.html#source-s13">S13</a></p>
-<p>A full 2B-model FP32 AdamW run needs roughly 32 GB for parameters,
-gradients and two moment buffers before activations: 2 billion × 16
-bytes. Some mixed-precision strategies differ, but merely observing
-approximately 4 GB of BF16 inference weights does not solve the training
-budget. Freezing the encoder or adding adapters could reduce optimizer
-state substantially. A responsible Cohere extension must first verify
-the exact trainable modules, tokenizer prefixes, acoustic chunk
-behavior, loss alignment, a successful backward pass, saved-model
-reload, and measured peak VRAM. We do not present that unexecuted
-research program as a proven 24 GB fine-tune.</p>
-<p>The chapter therefore supplies a complete smaller current-model
-adaptation with the official Qwen backend, while retaining Cohere as a
-substantive architecture/access/training-support study and
-local-inference comparison. It does not substitute a Cohere API call for
-teaching training.</p>
-<a id="what-the-model-learns-from-an-audio-text-pair"></a>
-<h2>What the model
-learns from an audio text pair</h2>
-<a id="waveforms-frames-and-log-mel-features"></a>
-<h3>Waveforms frames and log
-Mel features</h3>
-<p>A mono waveform is one ordered sequence of amplitude measurements.
-<strong>Sample rate</strong> tells you how many measurements represent
-one second. Eight seconds at 16,000 samples per second has 128,000
-samples. Changing a header from 48,000 to 16,000 without changing the
-sample sequence makes the recording play three times slower; it is not
-resampling.</p>
-<p>Correct downsampling filters frequencies that the lower rate cannot
-represent, then changes the sample grid. The companion uses polyphase
-resampling. Its anti-aliasing test checks that a 12 kHz tone recorded at
-48 kHz is suppressed when converted to 16 kHz. No automatic loudness
-normalization is applied: multiplying quiet microphone hiss until it
-looks like speech is a poor default. <a href="works-cited.html#source-s14">S14</a></p>
-<p>A <strong>spectrogram</strong> describes frequency content over
-successive short windows. A Mel filter bank pools that energy into
-frequency bands; the logarithm compresses its dynamic range. A
-<strong>frame</strong> is one such time-window representation, not one
-word. Use the checkpoint's own processor to choose windows, filters and
-scaling. An arbitrary image spectrogram is not interchangeable with the
-expected input tensor.</p>
-<p>The Qwen processor creates acoustic features, an acoustic padding
-mask, and text tokens. Its audio encoder produces embeddings that
-replace audio placeholder positions in the language-model input. The
-supplied training script uses this exact model-specific processor. <a href="works-cited.html#source-s15">S15</a> <a href="works-cited.html#source-s16">S16</a></p>
-<a id="ctc-versus-autoregressive-transcription"></a>
-<h3>CTC versus
-autoregressive transcription</h3>
-<p><strong>Connectionist temporal classification (CTC)</strong> handles
-a transcript whose word/token boundaries are unknown. The network
-assigns probabilities to labels plus a blank symbol at successive time
-positions. Many frame-level paths correspond to the same final text.
-Training sums the probabilities of valid paths instead of requiring a
-manually timestamped label for every frame. A simple decoding path such
-as <code>a a blank b b</code> collapses to <code>ab</code>;
-<code>a blank a</code> can represent repeated <code>aa</code>. CTC's
-blank is not a literal space character. <a href="works-cited.html#source-s17">S17</a></p>
-<p>CTC's monotonic alignment structure is useful for speech, but it is
-not the loss used by our Qwen project or Cohere Transcribe. In an
-<strong>autoregressive</strong> model, each output token is predicted
-using audio and earlier output tokens. <strong>Teacher forcing</strong>
-supplies the correct earlier tokens during training. Cross-entropy
-increases when the next correct token receives too little probability.
-Generation instead supplies the model's own earlier guesses, so
-generation-based evaluation can reveal failures that teacher-forced loss
-hides.</p>
-<p>Cohere is an encoder-decoder sequence-to-sequence system. Qwen3-ASR
-connects an acoustic encoder to a causal language decoder. Both are
-conditional audio-to-text systems, but their input packing and
-shifted-label details differ. Do not swap their processors, reuse their
-special tokens, or assume that a CTC blank configuration applies. <a href="works-cited.html#source-s05">S05</a> <a href="works-cited.html#source-s15">S15</a> <a href="works-cited.html#source-s18">S18</a></p>
-<a id="one-concrete-training-row"></a>
-<h3>One concrete training row</h3>
-<p>Prepare your own consented, accurately transcribed recording and a
-JSONL row such as:</p>
-<pre class="json"><code>{"id":"workshop_001","audio":"audio/workshop_001.wav","text":"Replace the M eight bolt on pump three.","language":"English","speaker_id":"speaker_01","session_id":"session_01","source_id":"recording_01","domain":"workshop","split":"train","consent":true,"rights":"Recorded with permission for this training project"}</code></pre>
-<p>A complete minimal manifest has all three splits. For example, put
-<code>my_recordings.jsonl</code> next to an <code>audio/</code>
-directory containing these three real files. Each file must contain
-exactly its own written label, and each speaker must have consented.
-Three rows only exercise the pipeline; they are not a meaningful
-accuracy dataset.</p>
-<pre class="jsonl"><code>{"id":"train_001","audio":"audio/train_001.wav","text":"Replace the M eight bolt on pump three.","language":"English","speaker_id":"speaker_01","session_id":"session_01","source_id":"recording_01","domain":"workshop","split":"train","consent":true,"rights":"Permission for this local training project"}
-{"id":"validation_001","audio":"audio/validation_001.wav","text":"Check the pressure before opening the valve.","language":"English","speaker_id":"speaker_02","session_id":"session_02","source_id":"recording_02","domain":"workshop","split":"validation","consent":true,"rights":"Permission for this local evaluation"}
-{"id":"test_001","audio":"audio/test_001.wav","text":"Do not restart pump three.","language":"English","speaker_id":"speaker_03","session_id":"session_03","source_id":"recording_03","domain":"workshop","split":"test","consent":true,"rights":"Permission for this local evaluation"}</code></pre>
-<p>The text is an example of the intended label format; the book does
-not supply a recording of someone saying it. Do not train the phrase
-against a tone or an unrelated recording. The companion's synthetic
-tones are software tests, not an ASR dataset.</p>
-<p>For the pinned Qwen backend, the target serialized by our script
-becomes
-<code>language English&lt;asr_text&gt;Replace the M eight bolt on pump three.</code>
-followed by its actual end-of-sequence token. The model-specific prefix
-tells the decoder the language and task format. The audio/user/system
-prefix positions are masked out of the loss; the answer and end marker
-remain supervised. The official training guide documents the
-language-prefix convention. <a href="works-cited.html#source-s19">S19</a></p>
-<p>The original loop uses a single example per forward pass. This avoids
-silently inheriting the upstream training collator's assumptions about
-prefix masking in padded batches. It explicitly checks that the
-tokenized full example starts with exactly the tokenized prefix. A
-tokenizer revision that changes that boundary causes a clear failure
-rather than a subtly wrong objective.</p>
-<a id="build-the-dataset-before-touching-the-optimizer"></a>
-<h2>Build the
-dataset before touching the optimizer</h2>
-<a id="start-small-then-earn-more-data"></a>
-<h3>Start small then earn more
-data</h3>
-<p>Use 20-50 carefully checked clips for a pipeline smoke test. This
-strict unseen-speaker starter requires at least three independently
-consenting speaker groups, one or more per split; a single person
-recording all clips cannot satisfy its split policy. A same-speaker
-personalization experiment is a different evaluation design and is not
-what this starter claims. For a meaningful pilot, aim for a few hours of
-relevant speech with multiple speakers and recording sessions, plus
-independent validation and test material. These are planning starting
-points, not a guarantee that any particular number of hours will improve
-quality.</p>
-<p>If the domain is confidential, keep recordings, transcripts, caches
-and checkpoints local. A checkpoint can memorize names, addresses or
-unusual phrases. Permission to record a meeting is not automatically
-permission to publish its audio, train a shared model, or upload it to a
-transcription API. Document who consented, permitted uses, retention,
-and deletion procedures. Do not use real confidential customer calls
-merely because a tutorial needs audio.</p>
-<a id="segment-and-align-never-blindly-crop-the-pair"></a>
-<h3>Segment and align
-never blindly crop the pair</h3>
-<p>The starter enforces 0.2-8-second clips to keep the experiment
-bounded. Segment at sensible utterance boundaries. If a long recording
-says ten sentences, a crop containing the first sentence must not retain
-the full ten-sentence transcript. That teaches the model to invent
-absent content.</p>
-<p>For a longer recording, either use reliable existing time-aligned
-labels or align a reviewed transcript, inspect uncertain boundaries, and
-produce short paired segments. <strong>Forced alignment</strong>
-estimates where supplied words occur in audio; it does not prove those
-words were spoken. Qwen's optional timestamp component is a separate
-forced-aligner model and is not downloaded by this project.
-<strong>Diarization</strong> estimates which speaker spoke when; that is
-another distinct task. <a href="works-cited.html#source-s01">S01</a> <a href="works-cited.html#source-s20">S20</a></p>
-<p>Silence-based chunking is useful, but whispers, breathy speech and
-low-volume consonants can be cut off. Overlapping chunks can avoid lost
-boundary sounds but also create duplicated words. For inference, use
-model-supported long-form handling and test complete recordings; this
-training project deliberately starts with manually checked short
-segments.</p>
-<a id="make-leakage-difficult"></a>
-<h3>Make leakage difficult</h3>
-<p>Randomly splitting clips is insufficient when adjacent clips belong
-to the same call. Split whole source recordings, sessions and speakers
-together. The preparation script rejects an identifier appearing in more
-than one split and rejects identical input WAV bytes. Use pseudonymous,
-stable IDs. If two speakers converse in the same source recording, the
-source and speaker constraints may connect several recordings into one
-group; assign the whole connected group together.</p>
-<p>A reasonable first policy is about 80/10/10 by grouped recording
-duration, then verify that validation and test have enough speakers and
-examples for meaningful comparisons. A tiny test set is not made
-reliable by a tidy percentage. Also reserve a challenge set for a new
-microphone, room, dialect, or time period. The script reports language,
-domain and speaker slices but does not invent the correct split for
-you.</p>
-<p>Keep approved augmentation only in the training split. If you add
-realistic background noise, keep the spoken transcript unchanged and
-audit intelligibility. A transformed copy of a validation recording
-remains a validation recording. Do not optimize on the test set by
-repeatedly listening to its hardest examples and adding near-duplicates
-to training.</p>
-<a id="preserve-transcript-policy"></a>
-<h3>Preserve transcript policy</h3>
-<p>Choose verbatim versus cleaned transcription before labeling. Decide
-whether “um,” false starts, abbreviations, spoken numbers and
-punctuation should be present. If half the labels use “M8” and half use
-“M eight,” the optimizer receives an inconsistent formatting target.
-Keep the raw human label and document any training normalization
-separately.</p>
-<p>For multilingual data, preserve the writing system and Unicode text.
-Do not strip accents from Vietnamese or merge distinct Arabic letters
-merely to make a metric smaller. Tokenization and normalization policies
-are language-dependent. The first script accepts supported Qwen language
-names exactly, such as <code>English</code>, rather than assuming that
-every library uses ISO codes. Cohere's inference example instead uses
-codes such as <code>en</code> and <code>ar</code>.</p>
-<a id="environment-and-artifact-plan"></a>
-<h3>Environment and artifact
-plan</h3>
-<p>First open a terminal in the extracted companion directory and run
-<code>cd examples/asr</code>. Stay in this directory for all commands in
-this chapter.</p>
-<p>Use a fresh Python 3.12 environment for Qwen.
-<code>requirements-qwen.txt</code> pins the official backend to commit
-<code>7c6daf77a2421100f5fb066495372c00129d39ff</code>, whose package
-metadata requires Transformers 4.57.6 and Accelerate 1.12.0. The
-candidate PyTorch version is 2.10.0. Other core audio/numeric pins are
-listed in the file. This is a source-checked target, <strong>not a
-dependency lockfile validated by an installation in this book's
-authoring environment</strong>. Install a PyTorch wheel suited to your
-GPU/driver from the official PyTorch instructions, then resolve the
-remaining requirements. Run <code>pip check</code> and record the
-resolved environment. <a href="works-cited.html#source-s21">S21</a> <a href="works-cited.html#source-s22">S22</a></p>
-<pre class="bash"><code># Leave any other project environment first
-deactivate 2&gt;/dev/null || true
-python3.12 -m venv .venv-qwen-asr
-source .venv-qwen-asr/bin/activate
-# CUDA 12.8 example; choose the official wheel compatible with your driver
-python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cu128
-python -m pip install -r requirements-qwen.txt
-python -m pip check
-python -m pip freeze &gt; resolved-environment.txt
-python fetch_qwen_model.py models/qwen3-asr-0.6b</code></pre>
-<p>For a CPU-only installation, replace the CUDA wheel command with
-<code>python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu</code>.
-Choose one wheel route; do not run both. The GPU training command
-requires a CUDA wheel and a BF16-capable GPU. PyTorch's official version
-page also lists other CUDA builds; selecting one requires a compatible
-driver. <a href="works-cited.html#source-s24">S24</a></p>
-<p>Those are user-run setup commands; they were not executed for this
-book. The fetch script pins model revision
-<code>5eb144179a02acc5e5ba31e748d22b0cf3e303b0</code>, records it
-locally, and downloads the model files. It does not execute
-model-repository remote code. Installing the pinned official backend is
-still installing software: review the source and use an isolated
-environment. Keep the Qwen 4.57.6 environment separate from Cohere's
-5.4+ environment. <a href="works-cited.html#source-s02">S02</a> <a href="works-cited.html#source-s21">S21</a></p>
-<a id="run-preparation"></a>
-<h3>Run preparation</h3>
-<p>All commands below run from the extracted companion's
-<code>examples/asr</code> directory, with <code>.venv-qwen-asr</code>
-active. The input manifest paths are relative to the manifest file, not
-the shell working directory:</p>
-<pre class="bash"><code>python prepare_audio.py my_recordings.jsonl prepared --max-seconds 8
-python test_data_metrics.py</code></pre>
-<p>Preparation reads local WAV files, handles integer/float PCM,
-averages channels, resamples to mono 16 kHz, writes canonical PCM16
-WAVs, and saves train/validation/test manifests with duration, RMS,
-peaks and content hashes. Averaging is a starting policy, not
-universally correct: out-of-phase stereo can cancel speech, and separate
-call channels may contain different speakers. Listen to representative
-files before and after conversion; select an appropriate channel
-upstream when required.</p>
-<p>The tool refuses to reuse an output directory. It does not
-transcribe, invent labels, accept terms, fetch a dataset, or upload
-recordings. Review the generated duration totals and listen to each
-smoke-test clip. The record of consent is documentation supplied by you,
-not an automatic legal assessment.</p>
-<a id="the-pinned-adaptation-experiment"></a>
-<h2>The pinned adaptation
-experiment</h2>
-<a id="establish-the-unadapted-baseline"></a>
-<h3>Establish the unadapted
-baseline</h3>
-<p>Run validation generation before training:</p>
-<pre class="bash"><code>python infer_qwen_asr.py --model models/qwen3-asr-0.6b \
-  --manifest prepared/validation.jsonl --device cuda \
-  --out runs/base-validation.jsonl</code></pre>
-<p>The script saves raw predictions, references, language/domain/speaker
-metadata, elapsed time, and a separate metrics JSON. It fixes the
-supplied language by default. Use <code>--detect-language</code> as a
-separate evaluation condition if language identification is part of your
-product. Do not compare a language-forced baseline with an unconstrained
-adaptation and attribute the whole difference to training.</p>
-<a id="what-is-actually-updated"></a>
-<h3>What is actually updated</h3>
-<p>The starter freezes the acoustic tower and updates the remaining
-parameters. This is <strong>partial fine-tuning</strong>, not LoRA and
-not training from scratch. Its purpose is a controlled first experiment
-in transcript vocabulary/format adaptation with a lower optimizer-memory
-burden. It may be insufficient when the main failure is a substantially
-different acoustic domain; measure before deciding to unfreeze more.</p>
-<p>The script uses FP32 trainable parameters and AdamW states, with BF16
-autocast on a compatible CUDA GPU. This avoids pretending that loading
-BF16 weights automatically gives FP32 optimizer/master state. Gradient
-checkpointing recomputes intermediate values to reduce activation
-storage. A frozen audio tower is also held in evaluation mode. It runs
-microbatch 1, accumulates eight examples, normalizes the accumulated
-loss by the number of supervised next-token targets, clips gradient norm
-to 1, and uses a short warmup followed by decay. <a href="works-cited.html#source-s15">S15</a> <a href="works-cited.html#source-s18">S18</a> <a href="works-cited.html#source-s22">S22</a></p>
-<pre class="bash"><code>python train_qwen_asr.py --model models/qwen3-asr-0.6b \
-  --train prepared/train.jsonl --out runs/asr-smoke \
-  --steps 2 --accumulate 2 --save-every 2
-
-python infer_qwen_asr.py --model runs/asr-smoke/final \
-  --manifest prepared/validation.jsonl --device cuda \
-  --out runs/smoke-validation.jsonl</code></pre>
-<p>A two-update run validates plumbing after you execute it. It is not a
-claim of improved ASR. First confirm finite loss, nonzero trainable
-gradients, reasonable parameter counts, a full export, successful
-reload, and text generation. Then try a bounded pilot:</p>
-<pre class="bash"><code>python train_qwen_asr.py --model models/qwen3-asr-0.6b \
-  --train prepared/train.jsonl --out runs/asr-pilot \
-  --steps 200 --accumulate 8 --lr 0.00001 --save-every 100</code></pre>
-<p>The 200-step command writes <code>runs/asr-pilot/step-000100</code>,
-<code>runs/asr-pilot/step-000200</code>, and
-<code>runs/asr-pilot/final</code>; <code>final</code> contains the same
-final-update weights as step 200. Compare both candidate
-checkpoints:</p>
-<pre class="bash"><code>python infer_qwen_asr.py --model runs/asr-pilot/step-000100 \
-  --manifest prepared/validation.jsonl --device cuda \
-  --out runs/pilot-100-validation.jsonl
-python infer_qwen_asr.py --model runs/asr-pilot/step-000200 \
-  --manifest prepared/validation.jsonl --device cuda \
-  --out runs/pilot-200-validation.jsonl</code></pre>
-<p>Inspect those <code>.metrics.json</code> files alongside
-<code>runs/base-validation.jsonl.metrics.json</code> and listen to the
-error slices. Set <code>SELECTED</code> to the actual validation winner.
-The following assignment is an example, not a claim that step 100 will
-win; if the base is better, set it to <code>models/qwen3-asr-0.6b</code>
-instead:</p>
-<pre class="bash"><code>SELECTED=runs/asr-pilot/step-000100
-python infer_qwen_asr.py --model "$SELECTED" \
-  --manifest prepared/test.jsonl --device cuda \
-  --out runs/selected-test.jsonl</code></pre>
-<p>Evaluate saved checkpoints on validation with exactly the same
-inference settings as the baseline. Select the checkpoint using your
-declared criterion, including non-speech and domain-critical errors.
-Only then run the selected checkpoint once on the untouched test split.
-If validation degrades, keep the base model; do not deploy the newer
-file merely because training finished.</p>
-<p>The example saves full inference checkpoints and processors. It does
-<strong>not</strong> save Adam state, shuffled-data position, or RNG
-state. The starter deliberately accepts only the pinned base provenance;
-continuing from an adaptation would require a separate explicitly
-designed continuation/resume mode. Loading saved weights alone would be
-further training with a fresh optimizer, not exact resumption. Add a
-complete trusted-local resume mechanism only after the initial
-experiment works.</p>
-<a id="a-realistic-24-gb-planning-budget"></a>
-<h3>A realistic 24 GB planning
-budget</h3>
-<p>The total FP32 weights alone are approximately 3.75 GB decimal. If
-every one of the 0.938B parameters were trained with FP32 gradients and
-Adam's two moment buffers, the simple parameter-state subtotal would be
-about 15.0 GB decimal before activations and temporary tensors. Freezing
-the acoustic tower removes its gradient and optimizer buffers; the
-script prints the actual trainable count rather than assuming the
-model's marketing name gives it. These are arithmetic bounds, not
-measured allocator peaks.</p>
-<p>For this short-clip, microbatch-1, frozen-tower project, a 24 GB RTX
-3090/4090-class card is a plausible target to test. We have <strong>not
-measured a peak VRAM number or training speed</strong>. The first run
-records both peak allocated and peak reserved CUDA memory. Leave several
-GB of headroom; close unrelated GPU applications. If it fails, shorten
-correctly aligned clips, reduce accumulation only to reduce CPU staging
-rather than expecting major GPU savings, and inspect logits/activation
-length. Increasing accumulation changes effective batch; it does not
-shrink a single forward pass.</p>
-<p>Plan roughly 16-32 GB host RAM, several GB for downloaded weights,
-and about 3.75 GB per FP32 exported checkpoint before packaging
-overhead. Keeping ten full checkpoints can consume tens of GB. Start
-with two. Eight-second 16 kHz PCM16 mono audio is about 256 KB before
-container overhead; one hour is about 115 MB. Save the unmodified
-recordings separately only as long as your retention policy permits.</p>
-<p>Measure wall time for 20-50 warmed-up updates. If your measured
-average is <code>t</code> seconds per optimizer update, 200 updates take
-approximately <code>200 × t</code> plus setup, exports and evaluation.
-For example, 3 seconds would imply around 10 minutes of update time; 12
-seconds would imply around 40 minutes. These are arithmetic
-illustrations, not claimed RTX benchmarks. Generation-based validation
-may take longer than a loss-only pass.</p>
-<a id="evaluate-recognition-not-just-readable-output"></a>
-<h2>Evaluate
-recognition not just readable output</h2>
-<a id="wer-cer-and-a-worked-error"></a>
-<h3>WER CER and a worked error</h3>
-<p><strong>Word error rate (WER)</strong> is
-<code>(substitutions + deletions + insertions) / reference_words</code>,
-after an explicitly chosen normalization and tokenization. If the
-reference is “turn the pump off” and the hypothesis is “turn pump on,”
-deleting “the” and replacing “off” with “on” gives 2/4 = 50%. The
-dangerous negation error matters more operationally than the harmless
-article omission, even though both count as one edit.</p>
-<p><strong>Character error rate (CER)</strong> uses character units
-instead. Our helper uses NFC-normalized Unicode code points after
-removing whitespace; it does not claim to implement grapheme-cluster
-segmentation. CER is useful for scripts where whitespace is an
-unreliable word delimiter. Chinese <code>你好世界</code> versus
-<code>你好世间</code> has one changed character out of four, or 25% CER.
-A whitespace WER for that pair treats each whole string as one word and
-is much less informative.</p>
-<p>Aggregate edit counts and reference lengths across the corpus; do not
-simply average utterance WERs, which lets a one-word clip weigh as much
-as a long sentence. WER can exceed 100% when the model inserts many
-words. For an empty reference, the denominator is zero: report
-invented-output counts separately instead of manufacturing a
-conventional percentage.</p>
-<a id="raw-and-normalized-scores-answer-different-questions"></a>
-<h3>Raw and
-normalized scores answer different questions</h3>
-<p>The supplied scorer reports:</p>
-<ul>
-<li>Raw WER/CER, preserving case and punctuation after Unicode and
-whitespace normalization</li>
-<li>A transparent lexical variant that casefolds and replaces Unicode
-punctuation with spaces</li>
-<li>Empty-reference false positives and inserted words</li>
-<li>Separate language, domain and speaker slices</li>
-</ul>
-<p>This simple normalizer is <strong>not</strong> the exact scorer used
-by either vendor's leaderboard. It splits apostrophes when stripping
-punctuation and performs no number expansion. Use it consistently to
-debug your own experiment; use the dataset's published scoring rules for
-a benchmark comparison. Inspect punctuation/capitalization separately if
-they matter to the product. A lexical WER of zero does not mean the
-result is publication-ready.</p>
-<p>For non-English evaluation, decide whether script variants,
-diacritics, spacing, numerals and code-switches represent acceptable
-alternatives or meaningful mistakes. Report each language rather than
-hiding a weak language in a large English average. In addition to
-WER/CER, count domain term errors, missed negations, changed quantities,
-and correction time on a blind sample. These application metrics are
-original project design, not a new universal ASR score.</p>
-<a id="silence-noise-and-hallucination-probes"></a>
-<h3>Silence noise and
-hallucination probes</h3>
-<p>Include exact digital silence, room tone, music without intelligible
-words, keyboard sounds, a distant speaker, clipped speech, an unfamiliar
-accent, and very quiet speech. Use empty references only for genuinely
-non-speech clips. Check whether the model emits a plausible sentence
-despite no speech.</p>
-<p><strong>Voice activity detection (VAD)</strong> predicts regions
-likely to contain speech. It can prevent unnecessary ASR calls, but
-false negatives erase speech before the recognizer sees it. Tune and
-evaluate VAD on validation audio; measure quiet-speech recall and
-boundary truncation as well as non-speech suppression. A raw amplitude
-threshold is not a reliable speech detector. The Cohere card explicitly
-highlights silence-related hallucination and VAD/noise-gate mitigation.
-<a href="works-cited.html#source-s04">S04</a></p>
-<p>A deployment policy might flag repetition, output-token limits, empty
-audio, extreme duration-to-text mismatch, or high disagreement between
-model versions for review. These are triage signals. They cannot certify
-correctness. For important instructions, quantities, legal records or
-clinical content, preserve human verification rather than silently
-turning generated text into authoritative evidence.</p>
-<a id="save-once-run-on-cpu-and-gpu"></a>
-<h2>Save once run on CPU and GPU</h2>
-<p>Use the <code>SELECTED</code> path chosen above for deployment,
-rather than assuming the last checkpoint is best. In a new terminal,
-reactivate <code>.venv-qwen-asr</code> and set <code>SELECTED</code>
-again. Each exported model directory contains model weights,
-configuration, tokenizer/processor files, and the run record. Keep the
-dataset manifest hashes, model revision, package versions and scoring
-policy with it. Do not publish private source paths, transcripts or
-recordings when sharing the model. Retest inference after moving the
-directory to its intended deployment machine.</p>
-<pre class="bash"><code># CPU: FP32, low concurrency, suitable for checking a small local file
-python infer_qwen_asr.py --model "$SELECTED" \
-  --audio new_note.wav --device cpu --language English \
-  --out runs/new-note-cpu.jsonl
-
-# GPU: BF16, one inference example at a time
-python infer_qwen_asr.py --model "$SELECTED" \
-  --audio new_note.wav --device cuda --language English \
-  --out runs/new-note-gpu.jsonl</code></pre>
-<p>Expect CPU latency to depend strongly on hardware and audio length;
-this chapter promises no real-time rate. CPU and GPU kernels/precision
-can produce slightly different token choices. Compare a representative
-corpus, not only one sentence, before declaring them equivalent. The
-project requests no timestamps and loads no forced aligner.</p>
 <a id="optional-cohere-local-comparison"></a>
-<h3>Optional Cohere local
-comparison</h3>
-<p>After you personally complete the model's access requirements and
-obtain an authorized native-compatible local snapshot, use the separate
-Cohere environment and <code>infer_cohere.py</code>. Its candidate stack
-is PyTorch 2.10.0, Transformers 5.4.0, NumPy/SciPy for audio loading,
-and the tokenizer dependencies required by that snapshot, including
-SentencePiece/Protobuf. The snapshot must match native configuration and
-weight-key conventions, including <code>encoder_config</code>; an older
-remote-code snapshot is not interchangeable. The versioned documentation
-includes a converted revision example, while current cards advertise
-native support. The loader rejects obviously incompatible layouts.
-Perform a real local load test before calling the environment validated.
-<a href="works-cited.html#source-s04">S04</a> <a href="works-cited.html#source-s12">S12</a> <a href="works-cited.html#source-s23">S23</a></p>
-<pre class="bash"><code>python infer_cohere.py --model /path/to/cohere-transcribe-snapshot \
-  --audio new_note.wav --language en --device cpu
-python infer_cohere.py --model /path/to/cohere-transcribe-snapshot \
-  --audio new_note.wav --language en --device cuda</code></pre>
-<p>Use the same human references and scoring policy when comparing its
-outputs with Qwen. Do not compare a vendor's reported leaderboard
-average directly with your workshop validation WER. For the Arabic
-checkpoint, repeat the comparison by dialect and mixed-language
-condition. This script is source/API-reviewed only; neither Cohere
-weights nor its CPU/GPU inference were executed here.</p>
-<a id="what-was-tested-what-you-still-need-to-prove"></a>
-<h2>What was tested
-what you still need to prove</h2>
-<p>During authoring, 11 CPU tests passed for WAV scaling, stereo
-conversion, duration-preserving resampling, anti-aliasing, NaN
-rejection, split/consent checks, preparation output, Unicode handling,
-edit counts, punctuation normalization, empty-reference behavior and WER
-above 100%. The environment was Python 3.12.14, NumPy 2.3.5 and SciPy
-1.17.0. All supplied ASR Python files compiled. The exact test log is in
-the companion's validation materials.</p>
-<p>PyTorch, Transformers, Qwen-ASR and SoundFile were absent. No new
-packages, pretrained weights, accounts, access-gate agreements, GPU
-runs, neural forwards/backwards, model reloads, or CPU/GPU numerical
-comparisons were performed. Source review and syntax validation do not
-establish a successful training run. Before spending hours, execute the
-two-update smoke test, inspect masks and counts, reload its export, and
-measure memory on your own machine.</p>
-<a id="your-next-experiment"></a>
-<h3>Your next experiment</h3>
-<p>Compare three conditions with the same untouched validation audio:
-the pinned base, a 200-update frozen-audio adaptation, and a
-lower-learning-rate adaptation. Keep everything else fixed. Write down
-which words improved, which new errors appeared, whether silent clips
-became worse, and whether gains remain for unseen speakers. Only expand
-data or trainable layers when this evidence tells you what problem
-remains.</p>
-<p>You have now completed the recognition half of the audio story:
-waveform and transcript pairs become a supervised objective and,
-eventually, a deployable transcriber. The audio-diffusion project
-changes the target completely: the output is a waveform or audio latent,
-and generation quality must be evaluated as sound.</p>
-</article><nav class="pager" aria-label="Adjacent chapters"><a href="preferences-and-distillation.html"><small>← Previous</small>22  Learn from preferences and from other models</a><a href="diffusion-principles.html"><small>Next →</small>24  Learn to turn noise into data</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#the-project-accurate-workshop-voice-notes">The project accurate
-workshop voice notes</a><a href="#current-cohere-models-know-which-category-you-are-studying">Current
-Cohere models know which category you are studying</a><a href="#what-the-model-learns-from-an-audio-text-pair">What the model
-learns from an audio text pair</a><a href="#build-the-dataset-before-touching-the-optimizer">Build the
-dataset before touching the optimizer</a><a href="#the-pinned-adaptation-experiment">The pinned adaptation
-experiment</a><a href="#evaluate-recognition-not-just-readable-output">Evaluate
-recognition not just readable output</a><a href="#save-once-run-on-cpu-and-gpu">Save once run on CPU and GPU</a><a href="#what-was-tested-what-you-still-need-to-prove">What was tested
-what you still need to prove</a></aside></div><footer class="footer"><div><strong>Training Your Own Models</strong><br>Vibe Authored by Dr.Puma · Second edition</div><div><a href="../chapters/glossary.html">Glossary</a><a href="../chapters/works-cited.html">References</a><a href="https://github.com/bc-ai-ecosystem/training-your-own-models">GitHub →</a></div></footer><script src="../assets/site.js" defer></script></body></html>
+<h3>Is Cohere locally trainable</h3>
+<p>The Transformers code accepts labels and returns a loss, so a
+training step should be possible <a href="works-cited.html#source-s12">S12</a>. We found
+no tested recipe for a single card. The vendor's own fine-tuning
+repository lists text models only <a href="works-cited.html#source-s13">S13</a>.
+Updating all 2 billion weights with AdamW in 32-bit numbers needs about
+2 × 16 = 32 GB before any activations, so on 24 GB you would freeze the
+encoder or train an adapter, as this chapter does. To compare it with
+your model, give both the same clips and the same scoring. A leaderboard
+average and your workshop error rate are not on the same scale.</p>
+</article><aside class="callout"><span class="eyebrow">Run receipt</span><h2>Sixteen new words for a speech model</h2><p>The adapter wrote all sixteen trained terms correctly with new voices and new sentences. It got fewer of the eight untrained terms right than the unchanged model did. A word list in the prompt helped both kinds, but the model recited the list when nobody spoke.</p><a href="../runs/speech-adaptation.html">See the curve and the full record →</a></aside><nav class="pager" aria-label="Adjacent chapters"><a href="preferences-and-distillation.html"><small>← Previous</small>22  Learn from preferences and from other models</a><a href="diffusion-principles.html"><small>Next →</small>24  Learn to turn noise into data</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#asr-application-patterns">What the model does,
+and what it does not</a><a href="#what-the-model-learns-from-an-audio-text-pair">From sound to
+something a network can read</a><a href="#build-the-dataset-before-touching-the-optimizer">Build the data
+before touching the optimizer</a><a href="#the-pinned-adaptation-experiment">Try the free fix first, then
+train</a><a href="#evaluate-recognition-not-just-readable-output">Count the mistakes, then read
+them</a><a href="#what-the-speech-run-showed">What the run showed</a><a href="#save-once-run-on-cpu-and-gpu">Use it on one recording</a><a href="#exercises-speech">Try it</a><a href="#current-cohere-models-know-which-category-you-are-studying">Other speech models, as
+of October 2026</a></aside></div><footer class="footer"><div><strong>Training Your Own Models</strong><br>Vibe Authored by Dr.Puma · Second edition</div><div><a href="../chapters/glossary.html">Glossary</a><a href="../chapters/works-cited.html">References</a><a href="https://github.com/bc-ai-ecosystem/training-your-own-models">GitHub →</a></div></footer><script src="../assets/site.js" defer></script></body></html>

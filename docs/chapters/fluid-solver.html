@@ -1,460 +1,738 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>28  Project: train a 3D fluid pressure solver · Training Your Own Models</title><link rel="canonical" href="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/fluid-solver.html"><meta name="description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:type" content="website"><meta property="og:site_name" content="Training Your Own Models"><meta property="og:title" content="28  Project: train a 3D fluid pressure solver · Training Your Own Models"><meta property="og:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:url" content="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/fluid-solver.html"><meta property="og:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Training Your Own Models. On One 24 GB GPU. Vibe Authored by Dr.Puma."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="28  Project: train a 3D fluid pressure solver · Training Your Own Models"><meta name="twitter:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta name="twitter:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">→</span><span>Training Your<br>Own Models</span></a><nav aria-label="Main navigation"><a href="../chapters/start.html">Read</a><a href="../labs.html">Labs</a><a href="../runs.html">Runs</a><a href="../search.html">Search</a><a href="../downloads.html">Downloads</a></nav></header><div class="reader"><aside class="sidebar"><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Project: predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html" aria-current="page"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></aside><main class="prose" id="main"><details class="mobile-toc"><summary>Browse the book</summary><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Project: predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html" aria-current="page"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></details><div class="chapter-meta"><span class="eyebrow">Learning dynamics · Chapter 28 / 33</span><span>17 min read</span></div><article class="manuscript"><a id="project-train-a-3d-fluid-pressure-solver"></a>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>28  Project: train a 3D fluid pressure solver · Training Your Own Models</title><link rel="canonical" href="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/fluid-solver.html"><meta name="description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:type" content="website"><meta property="og:site_name" content="Training Your Own Models"><meta property="og:title" content="28  Project: train a 3D fluid pressure solver · Training Your Own Models"><meta property="og:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:url" content="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/fluid-solver.html"><meta property="og:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Training Your Own Models. On One 24 GB GPU. Vibe Authored by Dr.Puma."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="28  Project: train a 3D fluid pressure solver · Training Your Own Models"><meta name="twitter:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta name="twitter:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">→</span><span>Training Your<br>Own Models</span></a><nav aria-label="Main navigation"><a href="../chapters/start.html">Read</a><a href="../labs.html">Labs</a><a href="../runs.html">Runs</a><a href="../search.html">Search</a><a href="../downloads.html">Downloads</a></nav></header><div class="reader"><aside class="sidebar"><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html" aria-current="page"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></aside><main class="prose" id="main"><details class="mobile-toc"><summary>Browse the book</summary><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html" aria-current="page"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></details><div class="chapter-meta"><span class="eyebrow">Learning dynamics · Chapter 28 / 33</span><span>21 min read</span></div><article class="manuscript"><a id="project-train-a-3d-fluid-pressure-solver"></a>
 <h1>28 Project: train a
 3D fluid pressure solver</h1>
+<p>A fluid simulator spends most of its time on one calculation: finding
+the pressure. You would like a model to do it faster. In October 2026
+this book trained one, and the simulation ran four times faster with no
+error anyone could see. Then somebody asked what the 32,767 trained
+numbers actually were.</p>
+<blockquote class="box box-principle">
+<p><strong>Principle.</strong> Before you celebrate a model that works,
+find out what it learned. If it has rediscovered a formula, use the
+formula. Learning earns its place where the formula stops.</p>
+<p><strong>Use it when</strong> a model replaces a calculation whose
+structure people have studied. <strong>It misleads when</strong> you
+read "a formula exists" as "the work was wasted". Knowing exactly where
+a formula fails tells you what to train next.</p>
+</blockquote>
+<p>You can do the whole project on a CPU in a few minutes. It needs no
+simulator and no knowledge of fluids beyond this page. The large
+experiment it comes from is told at the end, as a case from October.</p>
 <a id="physics-start-with-the-job"></a>
-<h2>Start with the job
-the model will replace</h2>
-<p>A fluid simulator stores a state, advances that state through a small
-time interval, checks the candidate result, and publishes the accepted
-new state. For an incompressible flow, pressure helps prevent fluid from
-accumulating or disappearing inside a cell. A useful AI acceleration
-project begins by naming one expensive stage and preserving the
-surrounding numerical contracts.</p>
-<p>This project trains a pressure prediction model and inserts it into a
-real three-dimensional simulation. The numerical reference is <a href="https://github.com/MrScripty/Rheon">Rheon</a>, a Rust fluid
-toolkit. The executable companion is the separate <a href="https://github.com/MrScripty/rheon-surrogate-lab">Rheon Surrogate
-Lab</a>. Its <code>probes/trajectory</code> and
-<code>scripts/trajectory_model.py</code> are the authoritative
-implementation for this chapter. Earlier pressure-only experiments in
-that repository are historical; their small isolated fields did not
-establish acceleration of a complete simulation.</p>
-<p>The current executable files are included in the book's <a href="../downloads/rheon-physics-companion.zip">3D physics
-companion</a>. Use that download if the lab's public checkout still
-contains only its earlier pressure experiment. The book update does not
-imply that new source was pushed to GitHub.</p>
-<p>The supported scene is deliberately precise: a sealed one-metre cube,
-a uniform 32 × 32 × 32 grid, density 1.25 kg/m³, and a time interval of
-1/60 second. Prescribed acceleration injects momentum in all three
-directions. A passive concentration field makes the flow visible. It is
-a marker carried by fluid that fills the entire box. It is not a liquid
-surface or a changing liquid volume. This example does not implement
-obstacles, viscosity, variable density, moving walls, gas compression,
-splashes or surface tension.</p>
-<p>The measured candidate has 32,767 trainable parameters. A suggested
-starting size such as 500 million is a capacity hypothesis, not a
-physical requirement. Here the fixed pressure operator has a structure
-that makes one coefficient per nonconstant global mode sufficient.
-Increasing this count without changing the task supplies no missing
-geometry or physics. This is a narrowly scoped learned linear operator,
-rather than a large neural simulator that learns all dynamics.</p>
-<p>Learning pressure inside a conventional simulation is an established
-research direction. Tompson and colleagues used a convolutional network
-for pressure projection in two and three dimensions. Their architecture
-and experimental results differ from this example. Fourier neural
-operators are another operator-learning family; the modal regression
-below is simpler than a multilayer FNO and makes no claim to its
-resolution or parameter generalization. <a href="https://proceedings.mlr.press/v70/tompson17a.html">Tompson et al.,
-2017</a>, <a href="https://arxiv.org/abs/2010.08895v3">Li et al.,
-2021</a>.</p>
-<a id="physics-understand-the-fields"></a>
-<h2>Understand
-what a three-dimensional field contains</h2>
-<p>A cell-centred scalar assigns one number to each of 32³ = 32,768
-cells. Pressure is stored there. Concentration is another cell-centred
-scalar. Velocity uses a staggered MAC grid: its X component is stored on
-X-normal faces, its Y component on Y-normal faces, and its Z component
-on Z-normal faces. Each component therefore has 33 × 32 × 32 = 33,792
-values, with the longer axis depending on the component.</p>
-<p>The simulation stores velocities and concentration as float32,
-pressure and the pressure right-hand side as float64. The array order
-has X varying fastest: <code>i + nx * (j + ny * k)</code>. A flattened
-cell field reshapes to <code>[z, y, x]</code> in NumPy or PyTorch. Do
-not reshape a face component as if it had the cell shape. Equal element
-counts also do not make differently placed fields interchangeable.</p>
-<p>At a sealed wall, the normal velocity is zero. Let <code>u*</code> be
-the candidate velocity after advection and forcing. In this Rheon
-operator, the pressure system is <code>K p = b</code>. The operator sums
-differences in pressure across neighbouring cells, with a coefficient
-<code>face_area / (density * distance)</code>. The right-hand side sums
-inward minus outward velocity flux, divided by the time interval. It has
-units m³/s². Pressure has units pascals.</p>
-<p>After predicting pressure, velocity is corrected by the pressure
-gradient:</p>
-<pre class="text"><code>u_new = u* - (dt / density) * gradient(p)</code></pre>
-<p>The sign and geometry must match the implementation that created the
-labels. A pressure model trained with the opposite sign can minimize its
-own incorrectly defined loss and still push fluid in the wrong
-direction.</p>
-<p>Pressure in this closed box is determined only up to an additive
-constant. Adding the same number to every cell leaves its gradient
-unchanged. The reference sets cell zero to zero. The model subtracts its
-predicted cell-zero value. For pressure accuracy, compare mean-centred
-fields so the metric does not mistake a harmless gauge difference for a
-physics error.</p>
-<a id="physics-generate-real-trajectories"></a>
-<h2>Generate
-the data from real simulation trajectories</h2>
-<p>The native probe calls Rheon's public velocity advection, pressure
-solve, velocity correction and tracer advection functions. Each frame
-begins from the previous accepted state. Training data are saved at the
-point immediately before projection: the real preprojection right-hand
-side is the input, and Rheon's pressure is the target. Do not infer the
-input from the corrected velocity. Projection has already removed
-information from that field.</p>
-<p>The fixed source follows a seed-dependent moving centre. Its smooth
-acceleration is accompanied by small deterministic broadband stirring.
-This is part of the declared scene for every split and every solver. The
-stirring excites high-frequency pressure modes, so a mode is not left
-untrained merely because a smooth plume barely uses it.</p>
-<p>The split is by whole trajectory: seeds 100–111 supply 12 training
-trajectories with eight frames each; seeds 500 and 501 supply validation
-trajectories with 60 frames each; seeds 900–903 supply test trajectories
-with 120 frames each. All frames from a trajectory stay together.
-Adjacent frames are strongly related; randomly splitting neighbouring
-frames would make a generalization claim misleading.</p>
-<p>These test seeds check new forcing realizations within the declared
-scene family. They do not test new boundary types, grids or geometries.
-The saved manifest records grid, units, seeds, timing reports, runtime
-version and source/binary hashes. The checkpoint and test conditions are
-frozen before any test trajectory is generated.</p>
+<h2>The job: push the fluid back</h2>
+<p>Water does not squeeze. If a simulator moves the water in a sealed
+box for a moment and is not careful, some cells end up with too much and
+their neighbors with too little. Pressure is what corrects this. It
+pushes fluid out of the crowded cells and into the empty ones until
+every cell is exactly full. The step is called the
+<strong>projection</strong>. The simulator repeats it in every
+frame.</p>
+<p>So the job has a clear input and output. In: for each cell, how much
+too much fluid flows in, the <strong>source</strong>. Out: for each
+cell, a pressure. The rule that ties them together is local. Fluid is
+pushed through each face from the higher pressure to the lower, and for
+every cell, what the pressure pushes out must equal its source.</p>
+<p>Try it with three cells in a row and sealed ends. The first cell has
+one unit too much, the last one unit too little:</p>
+<pre class="text"><code>source      1     0    -1
+pressure    1     0    -1      one unit is pushed across each face</code></pre>
+<p>Check it. Across the first face the pressure drops by 1, so one unit
+leaves the first cell. Across the second face it drops by 1 again, so
+one unit passes through the middle and arrives in the last cell. Every
+cell is right.</p>
+<p>Now add 5 to all three pressures. The drops do not change, so nothing
+about the flow does. A constant pushes nothing. This is the
+<strong>nullspace</strong> of the problem: the part of the answer that
+has no effect. Compare two pressures only after removing their averages,
+or you will count a harmless constant as an error.</p>
+<p>In a big box the difficulty shows. The rule is local, and its answer
+is not. A push at one end is felt at the other, because each cell passes
+it on.</p>
+<a id="how-the-classical-solver-works"></a>
+<h3>How it is done without
+learning</h3>
+<p>The classical method is <strong>conjugate gradients</strong>. Guess a
+pressure, measure how much source is left over, improve the guess,
+repeat until the leftover is small enough. <a href="works-cited.html#source-q19">Q19</a>
+It needs no training, works for boxes of any shape, and can tell you how
+wrong it still is. It also takes many rounds, because each round passes
+the news only one cell further.</p>
+<p>A rough, cheap answer can point each round in a better direction.
+Such a helper is a <strong>preconditioner</strong>, and the method is
+then written <strong>PCG</strong>. Two common helpers are
+<strong>Jacobi</strong>, which divides each cell by its own number, and
+symmetric Gauss-Seidel, <strong>SGS</strong>, which sweeps through the
+cells in order and back.</p>
+<a id="a-network-that-cannot-see-far-enough"></a>
+<h2>First
+attempt: a network that cannot see far enough</h2>
+<p>The natural idea is a small convolutional network. The source goes in
+as a 3D picture, the pressure comes out as another. The lab began there,
+and so do we.</p>
+<pre class="bash"><code>python examples/fluid-solver/local_network.py --output runs/local</code></pre>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: A network that cannot see far enough.</strong>
+No. On new smooth sources the pressure is 0.57 off and leaves 2.67 times
+the source behind, where doing nothing leaves 1.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trained parameters</td>
+<td>7,809</td>
+<td></td>
+</tr>
+<tr>
+<td>Training loss, first update</td>
+<td>0.882</td>
+<td>train</td>
+</tr>
+<tr>
+<td>Training loss, last update</td>
+<td>0.233</td>
+<td>train</td>
+</tr>
+<tr>
+<td>Pressure error</td>
+<td>0.72</td>
+<td>new noise</td>
+</tr>
+<tr>
+<td>Leftover source</td>
+<td>0.84</td>
+<td>new noise</td>
+</tr>
+<tr>
+<td>Pressure error</td>
+<td>0.57</td>
+<td>smooth blobs</td>
+</tr>
+<tr>
+<td>Leftover source</td>
+<td>2.67</td>
+<td>smooth blobs</td>
+</tr>
+<tr>
+<td>Change predicted at the far corner after a push at the near one</td>
+<td>0.0</td>
+<td></td>
+</tr>
+<tr>
+<td>Pressure invented when nothing is pushed, share of a normal
+field</td>
+<td>0.179</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 2026-12-24 · x86_64 · 2.6 min. Command:
+<code>python examples/fluid-solver/local_network.py --output runs/local</code></p>
+<p><strong>What went wrong.</strong> The training loss fell, so the
+network was learning something. A push at one end changed its prediction
+in the far corner by exactly 0.0. With no push at all it still invented
+a pressure. Ask questions with known answers before you train
+longer.</p>
+<p><strong>Limits.</strong> One seed, one size of network, 600 updates.
+A network that sees the whole box was not tried. Other programs kept the
+computer busy, so read the time as an upper bound.</p>
+</blockquote>
+<p>The training loss falls, and the pressure is useless. The run
+contains two tests that explain why, and neither needs a test set.</p>
+<p><strong>Push at one end and look at the other.</strong> The true
+pressure in the far corner changes. The network's prediction there
+changes by 0.0. Not nearly zero: zero. Three layers of 3×3×3
+convolutions see three cells in each direction, and the box is 16 wide.
+The answer is outside the picture. Training longer cannot help, and
+neither can more data.</p>
+<p><strong>Push nowhere.</strong> With no source, the pressure must be
+flat. The network invents one, at 0.179 of the size of a normal field.
+It has not learned that nothing comes from nothing.</p>
+<p>Look also at the last pair of numbers, for smooth sources. The
+pressure error is 0.57, better than the 1 of predicting nothing. The
+leftover source is 2.67, <em>worse</em> than predicting nothing. The
+simulator never looks at the pressure itself. It feels the differences
+between neighbors, and small bumps in the pressure make large
+differences. Score what the rest of the program will use.</p>
+<p>The lab's own first network failed the same way, on 11 October 2026.
+On the one example it was fitted to, the training loss had fallen by a
+factor of about 10,000. The pressure error was 3.3%, which sounds nearly
+done. Yet the flow it produced broke the simulator's limit on created
+and destroyed fluid by a factor of 52,108. Trained on eight examples and
+tried on four new ones, a second network had an error of 4.4, where
+predicting no pressure at all scores 1. With no source it invented a
+pressure. At a distance it saw exactly nothing. <a href="works-cited.html#source-q14">Q14</a></p>
+<p>You <em>can</em> give a network a view of the whole box, with more
+layers, with coarser copies of the picture, or with global patterns.
+People have done all three. <a href="works-cited.html#source-q16">Q16</a> <a href="works-cited.html#source-q17">Q17</a> We take the last, because this box makes it
+easy.</p>
 <a id="physics-learn-global-pressure"></a>
-<h2>Learn the global pressure
-response</h2>
-<p>Pressure depends on the entire connected fluid domain. A tiny local
-convolution cannot generally infer the effect of distant flux from an
-insufficient receptive field. The first lab's local CNN failed its
-numerical checks. This example uses a global cosine basis tailored to
-the uniform sealed box.</p>
-<p>In one dimension, the orthonormal basis contains cosine values at
-cell centres:</p>
-<pre class="text"><code>Q[k, i] = sqrt(2 / n) * cos(pi * k * (i + 0.5) / n)
-Q[0, i] is additionally divided by sqrt(2)</code></pre>
-<p>Apply this basis along X, Y and Z. A basis coefficient describes the
-contribution of one global spatial pattern. Transforming the field does
-not supply a pressure solution: the model still has to learn how
-strongly each input mode should affect pressure.</p>
-<p>The model has a trainable gain for every nonconstant 3D mode.
-Transform the right-hand side, multiply each modal coefficient by its
-learned gain, transform back, and apply the gauge. The constant mode is
-omitted because it is the pressure nullspace. There are
-<code>n³ - 1</code> trainable gains.</p>
-<p>This is supervised linear regression. For training examples indexed
-by <code>t</code>, let <code>x[t,k]</code> be input mode <code>k</code>
-and <code>y[t,k]</code> its target pressure mode. The least-squares fit
-is:</p>
-<pre class="text"><code>gain[k] = sum_t(x[t,k] * y[t,k]) / sum_t(x[t,k] * x[t,k])</code></pre>
-<p>The denominator measures training excitation. A zero denominator
-means that mode was not learned; reject the training run. Nonfinite or
-nonpositive gains are also rejected in this fixed positive pressure
-operator. The calculation uses only training trajectories. It contains
-no analytic inverse eigenvalues, validation labels or test labels.</p>
-<p>Training does not require gradient descent when a closed-form optimum
-is available. <code>ModalPressure</code> is a PyTorch
-<code>nn.Module</code> with a real <code>nn.Parameter</code>, but its
-fit uses supervised sufficient statistics rather than Adam. There are
-zero optimizer steps and no optimizer-state memory. This is still a
-fitted model: without the learned coefficients, its predictions fail the
-physical acceptance gate. Report the method plainly rather than
-describing a least-squares fit as a deep-network training run.</p>
-<p>At inference, there is no Rheon pressure solve, analytic inverse,
-access to teacher pressure, or PCG correction of the learned result.
-Rheon still performs velocity advection, forcing, gradient correction,
-tracer transport and acceptance checks. The model therefore replaces a
-meaningful numerical stage while retaining the simulator's other
-operations.</p>
-<p>An analytic spectral inverse is available for this particular box.
-Learning it is useful as a controlled end-to-end example; it does not
-establish an advantage over that analytic method. If an analytic solver
-already meets a production task, use it. To extend the learned contract
-to obstacles or variable coefficients, the current fixed diagonal gains
-are insufficient: collect those conditions as inputs and labels, use an
-architecture with enough global context, and repeat the entire
-validation and rollout benchmark.</p>
+<h2>Second attempt:
+patterns that fill the box</h2>
+<p>Any field in the box can be written as a sum of patterns: waves with
+one bend across the box, two bends, three. For three cells in a row
+there are three patterns.</p>
+<pre class="text"><code>flat          1     1     1
+one bend      1     0    -1
+two bends     1    -2     1</code></pre>
+<p>You have met the second. As a source it needed a pressure of exactly
+the same shape, times 1. Try the third: the source (1, −2, 1) is
+balanced by the pressure (1, −2, 1) times one third. Do check it. Each
+pattern goes in and comes out as itself, only stretched. The stretching
+factor is its <strong>gain</strong>. The flat pattern has none. It is
+the constant that pushes nothing.</p>
+<p>In a cube, a pattern is a wave in one direction times a wave in the
+second times a wave in the third. A cube of 16 cells a side has 4,096 of
+them, and all but the flat one need a gain. That is the model: take the
+source apart into patterns, multiply each by its gain, put it together
+again. It sees the whole box by construction, and with no source it
+answers with no pressure.</p>
+<a id="physics-generate-real-trajectories"></a>
+<h3>Learn the gains from
+examples</h3>
+<p>We need examples with answers. Make random sources, and let conjugate
+gradients find each pressure. That solver is the teacher. For each
+pattern, the training data say how much source went in and how much
+pressure came out, once per example. The best gain for a pattern is a <a href="parameters-and-networks.html#some-models-can-be-solved-instead-of-trained">least-squares</a>
+slope:</p>
+<pre class="text"><code>gain = sum over examples (source amount × pressure amount) / sum over examples (source amount²)</code></pre>
+<p>There is no optimizer and no learning rate. It is still training: the
+numbers come from examples, and without examples there are none. If a
+pattern never appears in the training sources, the denominator is zero
+and its gain is unknown. The program refuses to go on.</p>
 <a id="physics-run-through-pumas"></a>
-<h2>Run through Pumas
-Library's managed PyTorch</h2>
-<p>Select the installed PyTorch <strong>v2.14.0</strong> runtime in
-Pumas Library. This project uses the Python environment managed by
-Pumas; it does not install packages into your system Python or treat the
-weights as a language model. In the measured environment, the actual
-package is <code>2.14.0+cu132</code>, Python is 3.14.7, and the device
-is an RTX 5090 Laptop GPU with 24,463 MiB VRAM.</p>
-<p>The launcher reads Pumas' <code>launcher-root.json</code>, verifies
-<code>.active-version-torch</code>, and probes the managed interpreter's
-actual PyTorch version. An explicit <code>--pumas-root</code> supports
-another installation location. It does not change the active runtime.
-This is an executable adapter to the managed interpreter, not a claim
-that Pumas' image-generation or chat interface natively serves fluid
-fields.</p>
-<p>Keep sibling checkouts named <code>Rheon</code> and
-<code>rheon-surrogate-lab</code>. The trajectory probe's path dependency
-refers to the sibling Rheon checkout. The v2 experiment used Rheon
-commit <code>2209012bc5f902693d0f695ec1c2d854126af317</code>; exact
-numerical-source hashes are recorded because unrelated local
-documentation changes existed in that checkout. Verify your current
-source against the receipt or make a clearly labelled replication with a
-new provenance record.</p>
-<p>Extract the physics companion into a new working directory. It
-creates <code>rheon-surrogate-lab</code>. In that same working
-directory, obtain the reference checkout:</p>
-<pre class="sh"><code>git clone https://github.com/MrScripty/Rheon.git Rheon
-git -C Rheon checkout 2209012bc5f902693d0f695ec1c2d854126af317
-cd rheon-surrogate-lab</code></pre>
-<p>The Rust prerequisite is the pinned 1.92.0 toolchain, which
-<code>rust-toolchain.toml</code> selects through rustup. Pumas supplies
-PyTorch 2.14 and NumPy. Keep the unpacked <code>scripts</code>,
-<code>probes</code>, <code>viewer</code> and toolchain file together;
-this is a complete small project, not a request to reconstruct source
-from printed fragments.</p>
-<p>The original timed driver is preserved with the historical receipts.
-The current companion fixes a process-cleanup race after rejected
-predictions; weights and numerical kernels are unchanged. Historical
-hashes identify the original bytes, while new runs record their current
-driver. A source hash mismatch must be explained and preserved, never
-silently rewritten to make a receipt appear current.</p>
-<p>From the lab root:</p>
-<pre class="sh"><code>export CARGO_TARGET_DIR="$PWD/target"
-cargo build --release --locked --manifest-path probes/trajectory/Cargo.toml
-python3 scripts/pumas_trajectory.py
-python3 scripts/pumas_trajectory.py train runs/my-fluid --device cuda
-python3 scripts/pumas_trajectory.py evaluate runs/my-fluid
-python3 scripts/package_trajectory_viewer.py runs/my-fluid/evaluation
-python3 -m http.server 8098 --bind 127.0.0.1</code></pre>
-<p>Open <code>http://127.0.0.1:8098/viewer/?run=my-fluid</code>. Output
-directories must be new; the scripts refuse to replace an experiment.
-The first Cargo build needs the pinned small Rust dependencies. The
-training and inference scripts use PyTorch and NumPy already available
-in the managed environment.</p>
-<p>If <code>torch.cuda.is_available()</code> is false, inspect device
-access as well as the installed build. The authoring Codex sandbox did
-not expose <code>/dev/nvidia*</code>; an approved host execution could
-access the same installed GPU and runtime. That is different from having
-no GPU or needing a driver reinstall. On your own machine, run the
-launcher from a terminal with normal GPU access.</p>
-<p>Use <code>model.eval()</code> and <code>torch.inference_mode()</code>
-for predictions. CUDA work is asynchronous, so a CPU clock around a
-launch alone is not a completed-inference measurement. This driver
-copies the prediction back to CPU before handing it to Rust; that
-transfer waits for the result. It explicitly synchronizes CUDA around
-standalone training and warmup measurements. <a href="https://docs.pytorch.org/docs/2.14/notes/cuda.html">PyTorch CUDA
-semantics</a>.</p>
-<a id="physics-check-accuracy-over-time"></a>
-<h2>Check
-accuracy over time, not just one predicted field</h2>
-<p>Each AI trajectory starts from the same zero state and receives the
-same prescribed forcing as its numerical reference. Every AI frame then
-uses its own previous accepted velocity and concentration. No teacher
-state is supplied between steps. This is an independent rollout, which
-exposes accumulated error that a sequence of teacher-forced single-step
-predictions would hide.</p>
-<p>Use several metrics with explicit definitions:</p>
-<ul>
-<li>Relative velocity L2 error:
-<code>||u_AI - u_reference||₂ / ||u_reference||₂</code>, concatenating
-all three full MAC face arrays.</li>
-<li>Relative tracer L2 error and tracer RMSE, measured on every
-cell.</li>
-<li>Mean-centred relative pressure L2 error.</li>
-<li>Full pressure residual, including the gauge cell, relative to the
-right-hand side.</li>
-<li>Maximum divergence computed from the corrected stored float32 faces,
-rather than inferred only from a float64 pressure residual.</li>
-</ul>
-<p>Both paths must pass a maximum stored-divergence gate of
-<code>1e-5 s⁻¹</code> and full relative-residual gate of
-<code>1e-5</code>. Native PCG is configured more strictly, with relative
-residual <code>1e-8</code>, absolute residual <code>1e-12</code>, and
-predicted divergence <code>1e-7 s⁻¹</code>. This extra native work must
-be stated in interpreting the timing. The model does not silently repair
-a failed prediction: it rejects the step. Concentration must remain
-finite and in [0,1], and the declared Courant measure must stay at most
-one.</p>
-<p>In the completed first benchmark, the AI's largest observed relative
-residual was <code>6.73e-9</code>, so every measured AI frame also met
-the reference's stricter relative-residual tolerance. Across all four
-independent test trajectories, maximum corrected AI divergence was
-<code>1.43e-6 s⁻¹</code>, and maximum relative tracer error was
-<code>5.89e-8</code>. The independent artifact audit recomputes errors
-using float64 norms; the original receipt used a float32 reference norm,
-causing only a small reduction-precision difference in the last reported
-digits.</p>
-<p>Do not convert an error to a generic “physics accuracy percentage.”
-Relative L2 agreement measures this discretized numerical reference, not
-experimental truth, turbulence fidelity or conservation of liquid mass.
-The passive tracer advection here is semi-Lagrangian and is not a
-conservative liquid-volume method.</p>
-<p>The 120-frame test contains two seconds of simulated time per seed.
-The initial test rollouts produced maximum relative velocity errors from
-<code>8.23e-8</code> to <code>8.89e-8</code> across the four seeds.
-These small errors are plausible because the fixed-box inverse is
-diagonal in the chosen basis; they do not imply the same accuracy on
-unmodelled physics. Full arrays and per-frame errors are saved so the
-comparison can be recomputed.</p>
+<h3>Run it</h3>
+<pre class="bash"><code>python examples/fluid-solver/modal_pressure.py --output runs/modal</code></pre>
+<p>You need Python with PyTorch, the same as everywhere in this book. If
+<a href="tools.html#tools">Pumas Library</a> manages a PyTorch for you, its
+interpreter works too.</p>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: A pressure solver that found the
+formula.</strong> The 4,095 fitted gains solve new boxes to 2.7e-11.
+They equal the known formula to 4.8e-10.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fitted gains</td>
+<td>4,095</td>
+<td></td>
+</tr>
+<tr>
+<td>Time to fit</td>
+<td>4.0 ms</td>
+<td></td>
+</tr>
+<tr>
+<td>Learned gains: pressure error</td>
+<td>5.3e-11</td>
+<td>new noise</td>
+</tr>
+<tr>
+<td>Formula: pressure error</td>
+<td>6.4e-13</td>
+<td>new noise</td>
+</tr>
+<tr>
+<td>Conjugate gradients, stopped at 1e-6: pressure error</td>
+<td>7.9e-07</td>
+<td>new noise</td>
+</tr>
+<tr>
+<td>Learned gains: pressure error</td>
+<td>2.7e-11</td>
+<td>smooth blobs, never seen in training</td>
+</tr>
+<tr>
+<td>Formula: pressure error</td>
+<td>4.0e-14</td>
+<td>smooth blobs, never seen in training</td>
+</tr>
+<tr>
+<td>Conjugate gradients, stopped at 1e-6: pressure error</td>
+<td>5.7e-08</td>
+<td>smooth blobs, never seen in training</td>
+</tr>
+<tr>
+<td>Conjugate gradient rounds to 1e-6</td>
+<td>78</td>
+<td>smooth blobs, never seen in training</td>
+</tr>
+<tr>
+<td>Learned gains: one solve, fastest of 60</td>
+<td>0.48 ms</td>
+<td>CPU</td>
+</tr>
+<tr>
+<td>Formula: one solve, fastest of 60</td>
+<td>0.20 ms</td>
+<td>CPU</td>
+</tr>
+<tr>
+<td>Conjugate gradients to 1e-6: one solve, fastest of 60</td>
+<td>8.47 ms</td>
+<td>CPU</td>
+</tr>
+<tr>
+<td>Largest relative gap between a learned gain and the formula</td>
+<td>4.8e-10</td>
+<td></td>
+</tr>
+<tr>
+<td>Median relative gap</td>
+<td>4.2e-11</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 2026-12-24 · x86_64 · 5.84 s. Command:
+<code>python examples/fluid-solver/modal_pressure.py --output runs/modal</code></p>
+<p><strong>What went wrong.</strong> The fitted model beat the classical
+solver on accuracy and time. The formula did the same calculation in the
+same time (0.20 ms against 0.48 ms), slightly more exactly, with no
+examples. Compare with the best method that needs no training, not only
+with the one you replaced.</p>
+<p><strong>Limits.</strong> An empty, sealed box of 16 cells a side with
+one fluid. Nothing here holds for obstacles. Conjugate gradients were
+run without a helper, in plain Python with PyTorch. A tuned solver would
+be faster. Other programs kept the computer busy, so read the time as an
+upper bound.</p>
+</blockquote>
+<p>The model trained on noise alone and never saw a smooth source. It
+gets smooth sources right to 2.7e-11. (The part after the <em>e</em>
+counts the zeros: 1e-3 is a thousandth, 1e-6 a millionth.) One solve
+takes 0.48 ms where conjugate gradients, stopped at a far looser
+accuracy, take 8.47 ms. If you stopped reading here, you would have a
+success to report.</p>
+<a id="what-the-model-learned"></a>
+<h2>Read what it learned</h2>
+<p>Most trained models cannot be read. This one can: every number has a
+meaning. Print the first few gains, and they look tidy. Here are the
+patterns with one, two, three and four bends along one side of the
+box:</p>
+<blockquote>
+<p>26.021717, 6.568536, 2.966824, 1.707107</p>
+</blockquote>
+<p>Go back to the three cells. One bend had gain 1, two bends had one
+third. Is there a rule? For a row of <em>n</em> cells, a wave with
+<em>k</em> bends has</p>
+<pre class="text"><code>gain = 1 / (2 − 2 cos(π k / n))</code></pre>
+<p>With n = 3 and k = 1: cos(60°) is one half, so the gain is 1 / (2 −
+1) = 1. With k = 2: cos(120°) is minus one half, and the gain is 1/3. In
+a cube, add up the three terms for the three directions before dividing.
+With n = 16 and k = 1, 2, 3, 4 along one side, the formula gives</p>
+<blockquote>
+<p>26.021717, 6.568536, 2.966824, 1.707107</p>
+</blockquote>
+<p>The largest gap between any of the 4,095 learned gains and the
+formula is 4.8e-10, relative. That is as exact as the teacher's own
+answers were.</p>
+<p>The model did not <em>approximate</em> the solution. It found the
+known one. Mathematicians have used these patterns, under the name of
+the discrete cosine transform, for exactly this kind of problem for
+decades. <a href="works-cited.html#source-q18">Q18</a> Now look at the table again. The
+formula and the learned model take the same time, because they are the
+same calculation. The formula needed no examples and no teacher, works
+for a box of any size, and is slightly more accurate.</p>
+<p>So <strong>if your box is empty and sealed, use the formula.</strong>
+Do not train this model for work.</p>
+<a id="the-october-gains"></a>
+<h3>The October model, read the
+same way</h3>
+<p>The large model of October 2026 had 32,767 gains, for a cube of 32
+cells a side, fitted to labels from a real fluid simulator. This book's
+first edition said that a formula "is available for this particular box"
+and moved on. It did not compare.</p>
+<p>The weights are in the archive, so we can.</p>
+<pre class="bash"><code>python examples/fluid-solver/read_october.py rheon-physics-companion.zip --output runs/october</code></pre>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: The October 2026 fluid model, read
+again.</strong> The saved gains are the known formula times 40.0000, to
+1.8e-07. Pressure was 77.4% of a frame, which allows 4.43 times at most;
+the simulation became 4.25 times faster.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Saved gains</td>
+<td>32,767</td>
+<td></td>
+</tr>
+<tr>
+<td>Common factor between saved gains and formula</td>
+<td>40.0000</td>
+<td></td>
+</tr>
+<tr>
+<td>Largest relative gap after that factor</td>
+<td>1.8e-07</td>
+<td></td>
+</tr>
+<tr>
+<td>Median relative gap</td>
+<td>2.0e-09</td>
+<td></td>
+</tr>
+<tr>
+<td>Classical frame (Jacobi), mean</td>
+<td>180.7 ms</td>
+<td>1 CPU thread</td>
+</tr>
+<tr>
+<td>of which pressure</td>
+<td>139.9 ms</td>
+<td>1 CPU thread</td>
+</tr>
+<tr>
+<td>Learned frame, mean</td>
+<td>42.3 ms</td>
+<td>1 CPU thread + GPU</td>
+</tr>
+<tr>
+<td>Pressure's share of the classical frame</td>
+<td>77.4%</td>
+<td>1 CPU thread</td>
+</tr>
+<tr>
+<td>Best possible speedup if pressure were free</td>
+<td>4.43 times</td>
+<td>arithmetic</td>
+</tr>
+<tr>
+<td>Measured speedup, 120 frames</td>
+<td>4.25 times</td>
+<td>1 CPU thread + GPU</td>
+</tr>
+<tr>
+<td>Measured speedup against the better classical solver (SGS)</td>
+<td>3.69 times</td>
+<td>1 CPU thread + GPU</td>
+</tr>
+<tr>
+<td>Model call with transfers, per frame</td>
+<td>0.53 ms</td>
+<td>several CPU threads + GPU</td>
+</tr>
+<tr>
+<td>Speedup over SGS</td>
+<td>5.50 times</td>
+<td>several CPU threads + GPU</td>
+</tr>
+<tr>
+<td>Model call with transfers, per frame</td>
+<td>0.76 ms</td>
+<td>8 CPU threads, no GPU</td>
+</tr>
+<tr>
+<td>Speedup over SGS</td>
+<td>5.06 times</td>
+<td>8 CPU threads, no GPU</td>
+</tr>
+<tr>
+<td>Largest relative velocity error over 120 frames, 4 test runs</td>
+<td>8.9e-08</td>
+<td>against the classical solver</td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 2026-12-24 · x86_64 · 0.322 s. Command:
+<code>python examples/fluid-solver/read_october.py rheon-physics-companion.zip --output runs/october</code></p>
+<p><strong>What went wrong.</strong> The first edition mentioned that a
+formula exists and did not compare the gains with it. The comparison
+takes four lines and shows a largest gap of 1.8e-07. Read what a small
+model learned before you explain why it works.</p>
+<p><strong>Limits.</strong> This receipt is computed from records saved
+on 12 October 2026, on an RTX 5090 Laptop GPU and its CPU. The
+simulation was not timed again. Speed errors are disagreement with the
+classical simulation, not with real fluid. The classical solver ran with
+1 thread in the first comparison. The later ones chose thread counts per
+method on validation runs.</p>
+</blockquote>
+<p><img alt="The 32,767 gains saved in October 2026, drawn against how strongly each pattern bends. On logarithmic scales every dot lies on the straight line of the formula." loading="lazy" src="../assets/figures/october-gains.svg"/></p>
+<p><em>Every dot is a trained number (overlapping dots are left out).
+The line is the formula.</em></p>
+<p>After one common factor, the largest gap is 1.8e-07. Even the factor
+is no mystery. It is 40.0000, and the experiment had a density of 1.25
+with 32 cells to the meter: 1.25 × 32 = 40. It only converts the
+units.</p>
+<p>The comparison takes four lines of code. Make it a habit. When a
+small model works suspiciously well, plot what it learned against what
+you already know.</p>
+<a id="where-the-formula-stops"></a>
+<h2>Now break it</h2>
+<p>The patterns work because every cell of the box is like every other.
+Put a solid block inside, or fill the lower half with something 100
+times denser, and a pattern that goes in no longer comes out as itself.
+It comes out as a mixture. One gain per pattern cannot say that, however
+good the gains are.</p>
+<pre class="bash"><code>python examples/fluid-solver/break_it.py --output runs/break</code></pre>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: Where one gain per pattern stops
+working.</strong> The error rises to 7.3% with a block and 74.3% with a
+layer, and four times the data hardly helps. As a helper inside
+conjugate gradients, the empty-box formula cuts 621 rounds to 26.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Empty box: pressure error, gains fitted to this scene</td>
+<td>5e-11</td>
+<td>new noise</td>
+</tr>
+<tr>
+<td>Empty box: leftover source, 1 is all of it</td>
+<td>6e-11</td>
+<td>new noise</td>
+</tr>
+<tr>
+<td>Empty box: conjugate gradient rounds</td>
+<td>80</td>
+<td>new noise</td>
+</tr>
+<tr>
+<td>Empty box: rounds with the empty-box formula helping</td>
+<td>1</td>
+<td>new noise</td>
+</tr>
+<tr>
+<td>Solid block inside: pressure error, gains fitted to this scene</td>
+<td>7.3%</td>
+<td>new noise</td>
+</tr>
+<tr>
+<td>Solid block inside: leftover source, 1 is all of it</td>
+<td>0.072</td>
+<td>new noise</td>
+</tr>
+<tr>
+<td>Solid block inside: pressure error with four times the data</td>
+<td>6.9%</td>
+<td>new noise</td>
+</tr>
+<tr>
+<td>Solid block inside: conjugate gradient rounds</td>
+<td>99</td>
+<td>new noise</td>
+</tr>
+<tr>
+<td>Solid block inside: rounds with the empty-box formula helping</td>
+<td>7</td>
+<td>new noise</td>
+</tr>
+<tr>
+<td>Lower half 100 times denser: pressure error, gains fitted to this
+scene</td>
+<td>74.3%</td>
+<td>new noise</td>
+</tr>
+<tr>
+<td>Lower half 100 times denser: leftover source, 1 is all of it</td>
+<td>34</td>
+<td>new noise</td>
+</tr>
+<tr>
+<td>Lower half 100 times denser: pressure error with four times the
+data</td>
+<td>71.1%</td>
+<td>new noise</td>
+</tr>
+<tr>
+<td>Lower half 100 times denser: conjugate gradient rounds</td>
+<td>621</td>
+<td>new noise</td>
+</tr>
+<tr>
+<td>Lower half 100 times denser: rounds with the empty-box formula
+helping</td>
+<td>26</td>
+<td>new noise</td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 2026-12-24 · x86_64 · 2.2 min. Command:
+<code>python examples/fluid-solver/break_it.py --output runs/break</code></p>
+<p><strong>Limits.</strong> One seed, one block, one layer, 16 cells a
+side. Rounds are counted, not time. A helped round costs more than a
+plain one.</p>
+</blockquote>
+<p>The gains were fitted afresh for each scene, on examples of that
+scene. In the empty box they are perfect. With the block, the error is
+7.3%. Four times as many examples leave it at 6.9%. That is how you
+recognize a model of the wrong shape: more data does not move the error.
+In the layered box the pressure looks poor, and what the simulator feels
+is much worse: the leftover source is 34 times the source it was meant
+to remove.</p>
+<p>Conjugate gradients solve all three scenes. They need 621 rounds for
+the layered one, but they get there, and they know when they have
+arrived.</p>
+<a id="guess-with-one-method-check-with-the-other"></a>
+<h3>Let one method guess
+and the other check</h3>
+<p>The run tried one more thing. The formula for the <em>empty</em> box
+is wrong for the other two. Used as the helper inside conjugate
+gradients, it cuts the rounds from 99 to 7 with the block, and from 621
+to 26 with the layers. The final answer is as accurate as ever, because
+the solver still checks the leftover and does not stop until it is
+small.</p>
+<p>That is a pattern worth stealing. A fast method that is roughly right
+proposes. A slow method that knows the rule corrects. A poor proposal
+costs time, and it cannot cost accuracy. (A helped round takes longer
+than a plain one, so time the whole solve before you decide.)</p>
+<p>It is also a natural place for learning: train the proposer. It must
+then beat proposers that nobody trained. The lab tried a small network
+inside such a solver. Over 7,200 steps it took 100,596 rounds, and the
+untrained version took 100,814. <a href="works-cited.html#source-q10">Q10</a></p>
+<p>So what would learning still be for? For boxes with obstacles that
+move, fluids that mix, surfaces that splash: places where nobody has a
+formula and the classical rounds are expensive. Every one of those needs
+new inputs, new examples and a model that can mix patterns. The formula
+has told you exactly where to begin.</p>
+<a id="the-october-case"></a>
+<h2>The October case: a whole
+simulation</h2>
+<p>This part is a report. The numbers come from the receipts of the
+first edition's experiment, made on 12 October 2026, and were read from
+the archive for this edition. <a href="works-cited.html#source-q13">Q13</a></p>
+<p><a id="physics-understand-the-fields"></a> <strong>The
+scene.</strong> A sealed cube, one meter wide, 32 cells a side, steps of
+1/60 second. A prescribed force stirs the fluid, and a dye shows where
+it goes. Dye and pressure live in the middle of each cell. Speeds live
+on the faces between cells, one direction per face, because flow through
+a face is what fills or empties a cell. There were no obstacles, no
+viscosity and no surface. Rheon, a fluid simulator written in Rust, did
+everything except the pressure. The dye was moved by the
+<strong>semi-Lagrangian</strong> method: look upstream from each cell,
+and copy what was there. Flow never crossed more than one cell in a
+step. That ratio is the <strong>Courant number</strong>, and here it had
+to stay below 1.</p>
+<p><strong>The data.</strong> 96 frames from 12 simulated runs, with the
+random stirring reaching even the finest patterns. Whole runs were kept
+together, so no test frame had a neighbor in training: other runs for
+validation, four more for the test.</p>
+<p><a id="physics-check-accuracy-over-time"></a> <strong>The
+accuracy.</strong> The model solved the pressure inside the simulation
+for 120 frames, with <a href="dynamics-and-rollouts.html#one-good-step-is-not-a-good-simulation">every frame built on the
+last</a>. The speeds never differed from those of the classical run by
+more than 8.9e-08, relative. The simulator checked every frame for
+created or destroyed fluid, and would have stopped at a bad one. It
+never had to. You now know why.</p>
 <a id="physics-benchmark-the-whole-simulation"></a>
-<h2>Benchmark
-the whole simulation and show its timeline</h2>
-<p>The relevant time begins before requesting a frame and ends after
-receiving its accepted result. Counting only matrix multiplications
-would omit advection, Python/Rust transfer, GPU transfer,
-pressure-gradient correction and error checks. This experiment times
-complete 120-frame rollouts with a resident model. Each rollout includes
-native process startup, all physics stages, inference, transfers,
-qualification, result parsing and native teardown. It excludes Python
-imports, model construction, explicit warmup, recording the full
-visualization arrays and rendering. Those are separate costs, not zero
-costs.</p>
-<p>Compare both Rheon Jacobi PCG and symmetric Gauss–Seidel PCG. Rotate
-method order across five repetitions and four seeds. Report medians and
-preserve every repetition, rather than selecting a favourable frame. The
-first native probe is single-threaded. The separate
-<code>trajectory-parallel</code> probe enables Rheon's real parallel
-kernels, tunes thread counts using validation seed 500 only, and records
-a separate frozen CPU-execution comparison. A single-thread timing
-should never be advertised as a comparison against every possible CPU
-configuration.</p>
-<p>The completed single-thread native benchmark recorded median complete
-120-frame times of 22.01 seconds for Jacobi, 19.08 seconds for SGS and
-5.18 seconds for the learned path. The learned path was therefore 4.25×
-faster than Jacobi and 3.69× faster than SGS in that declared setting.
-This is time to compute two seconds of simulated flow, not a claim to
-real-time 60 fps. The learned path performed zero PCG iterations;
-pressure accounted for about 77% of the Jacobi reference's native frame
-calculation time. Timing varies with hardware, OS scheduling and
-background activity. Full repetitions remain in
-<code>evaluation/result.json</code>.</p>
-<p>For the separate parallel comparison, build the second native probe
-and run the driver with the managed interpreter printed by the
-launcher:</p>
-<pre class="sh"><code>cargo build --release --locked --manifest-path probes/trajectory-parallel/Cargo.toml
-PATH_TO_PUMAS_PYTHON scripts/trajectory_parallel.py runs/my-fluid</code></pre>
-<p>It tunes thread counts 1, 2, 4, 8 and 16 on validation data, freezes
-those choices, then records three complete repetitions on the four
-declared test seeds. Its results belong to
-<code>parallel/result.json</code>, with a separate timing scope. They do
-not overwrite the first benchmark or change its checkpoint.</p>
-<p>On the measured machine, validation selected four native CPU threads
-for Jacobi and eight for SGS and the learned path's remaining Rheon
-stages. Median complete 120-frame wall times were 16.35 seconds, 9.67
-seconds and 1.76 seconds respectively. That is 9.30× faster than Jacobi
-and 5.50× faster than SGS. The comparison includes each solver's
-selected thread count; it does not force the numerical reference to
-remain single-threaded. There is no universal speed guarantee for other
-processors, scenes, resolutions or memory layouts.</p>
-<p>An independent full-field replay at those selected thread counts
-compared all four test seeds against both CPU implementations. Its worst
-relative velocity L2 error across both references was
-<code>9.00e-8</code>. All 4,320 timed parallel frames passed the
-stored-divergence gate and the strict observed <code>1e-8</code>
-relative-residual tolerance. This extends the accuracy evidence to the
-execution settings used in the parallel speed comparison.</p>
-<p>The comparisons above run model inference on the RTX GPU while Rheon
-runs on the CPU. Their speedups combine an algorithm change with
-hardware acceleration. To separate those effects, the unchanged
-checkpoint was also evaluated entirely on CPU, with every method using
-eight native CPU threads and the model using eight PyTorch CPU threads.
-CUDA devices were hidden before importing PyTorch, and every model
-parameter and buffer was checked to reside on CPU.</p>
-<p>Across three balanced repetitions and the same four 120-frame
-trajectories, median complete times were <strong>15.21 seconds for
-Jacobi, 9.39 seconds for SGS and 1.86 seconds for CPU model inference
-plus Rheon</strong>. The learned path was <strong>8.20× / 5.06×
-faster</strong> in this CPU-only comparison. All 4,320 timed frames met
-the observed strict relative-residual and stored-divergence gates.
-Separate full-field replay against both references found worst relative
-velocity L2 error <code>9.00e-8</code>. The timing includes CPU
-inference and process transfer; imports, model setup, warmup and
-rendering remain separate. These are previously exposed seeds used to
-compare execution backends; no weights were refitted.</p>
-<p>The CPU control supports acceleration over Rheon's iterative pressure
-solvers on the same hardware. The sealed box also admits an analytic
-spectral inverse. A comparison against that method would be needed to
-claim a benefit from learning over the best applicable nonlearned
-algorithm.</p>
-<p>Run the CPU-only comparison through the selected Pumas
-interpreter:</p>
-<pre class="sh"><code>python3 scripts/pumas_trajectory.py cpu-compare runs/my-fluid runs/my-fluid/cpu-only-8threads --threads 8
-PATH_TO_PUMAS_PYTHON scripts/trajectory_cpu_viewer.py runs/my-fluid runs/my-fluid/cpu-only-8threads</code></pre>
-<p>The comparison destination must be new. Its freeze and verified
-result record the CPU device, matching thread limits, hashes, per-frame
-gates, accuracy and timings. The viewer defaults to the CPU-only
-comparison; its Comparison selector also exposes the earlier GPU
-recording with an explicit device label.</p>
-<p>The viewport replays recorded accepted states; it does not perform
-fluid calculations in JavaScript. Orange and teal show the same passive
-concentration quantity from the CPU and learned rollouts. Orbit either
-camera to view the data from another angle; scrub or play the timeline
-to move through accepted frames. Calculation time, pressure-stage time
-and corrected divergence accompany each selected frame.</p>
-<p>The compact display export keeps voxel positions whose concentration
-exceeds 0.025 and rounds display opacity to five decimal places. It
-preserves the original full numeric artifacts, which are used for
-accuracy. Thresholded display pixels must never become training labels
-or numerical validation data.</p>
+<h3>Why four times faster,
+and not seventy</h3>
+<p>In the pressure step alone, the model brought 139.9 ms down to 2 ms,
+about seventy times faster. The whole simulation became 4.25 times
+faster.</p>
+<p><a href="memory-and-compute.html#speed-up-the-whole-not-the-part">Amdahl's law</a> explains
+it, and it could have been worked out before any training. Pressure took
+77.4% of a classical frame. The other 22.6% was moving speeds and dye,
+and the model does not touch it. With free pressure the best possible
+gain is 1 / 0.226, or 4.43 times. The run got 4.25 times. There was
+nothing left to win from the pressure.</p>
+<p>That also settles whether the GPU mattered. In a later comparison the
+model ran once on the GPU and once on the CPU. It took 0.53 ms per frame
+on one and 0.76 ms on the other, copying included, in a frame of about
+15 ms. A GPU makes the calculation fast. When the calculation is this
+small, nobody notices.</p>
+<p>The later comparison reports larger speedups, and they deserve a
+careful reader. With several CPU threads the learned version was 9.30
+times faster than the Jacobi solver and 5.50 times faster than SGS. How
+can that beat a ceiling of 4.43 times? The ceiling was for one thread.
+With eight, the rest of the frame shrank and pressure became a larger
+share. Always ask which version a speedup is measured against. The
+weaker rival gives the prettier number, and the strongest rival, the
+formula, was not in the race at all.</p>
+<p>A rival of that kind, exact and untrained, did race later. The lab
+went on to train 35 models that predict the complete next state of the
+fluid. <a href="evaluation.html#beat-the-best-simple-method">A fixed GPU version of the
+simulator's own arithmetic beat all 35</a>, in accuracy and in time,
+with a median time 7.6 to 31 times lower. The test used 64 cases from
+small boxes the models had already seen, one short prediction at a time.
+<a href="works-cited.html#source-q15">Q15</a> On boxes where nothing is in the way,
+there was nothing for learning to add.</p>
 <a id="physics-memory-and-quantization"></a>
-<h2>Measure
-memory and keep numerical precision deliberate</h2>
-<p>The measured CUDA fit allocated a peak of 261,103,616 bytes in
-PyTorch tensors and reserved 264,241,152 bytes in its CUDA allocator.
-The Python training process peaked at 1,495,904,256 bytes RSS. This is
-far below the requested 20 GB training budget, with a small 266 KB
-checkpoint. The receipt separately records inference peaks and the
-complete-rollout timing. Native buffers and browser display memory are
-separate from model tensors.</p>
-<p>The full inference/evaluation process, including saved-trajectory
-comparisons and visualization export, peaked at 1,995,051,008 bytes RSS.
-Its CUDA allocator peaked at 35,930,112 allocated bytes and 37,748,736
-reserved bytes, below the requested 8 GB inference budget. An observed
-GPU-process sample was 410 MiB including CUDA overhead; that sample is
-not claimed as a continuous peak. These measurements describe this fit
-and evaluation, not arbitrary larger grids or differently implemented
-models.</p>
-<p>PyTorch's allocated and reserved peaks do not include every CUDA
-context, driver or third-party allocation. Use a GPU process monitor
-alongside allocator measurements, and state the measurement scope. An
-observed host GPU-memory sample is a sample, not a proven continuous
-peak. <a href="https://docs.pytorch.org/docs/2.14/generated/torch.cuda.memory.max_memory_allocated.html">PyTorch
-peak allocation API</a>, <a href="https://docs.pytorch.org/docs/stable/torch_cuda_memory">PyTorch
-memory profiler scope</a>.</p>
-<p>This model uses float64 deliberately and already fits well below an 8
-GB inference budget. Four-bit quantization is therefore unnecessary.
-<code>Q4_K_M</code> is not a general PyTorch tensor dtype or an
-automatic export format for arbitrary physics networks. Do not promise
-that a GGUF language-model quantization recipe can quantize this module.
-If a different physics model needs reduced precision, export it through
-a supported backend and repeat residual, stored-divergence,
-rollout-accuracy and completed-inference timing checks. A smaller weight
-file is not sufficient evidence.</p>
+<h3>Precision and memory</h3>
+<p>This model keeps its numbers in 64 bits, because the simulator checks
+them to many digits. It is small enough that nobody cares: the file is
+272 KB, and the fit used about 250 MB of GPU memory. Making the weights
+smaller, as one does with <a href="shipping.html#export-quantize-and-verify-instead-of-assuming">language
+models</a>, would gain nothing and cost the digits. Ask what limits you
+before you compress.</p>
 <a id="physics-reproduction-acceptance"></a>
-<h2>Know when your
-reproduction has succeeded</h2>
-<p>Run the independent eight-cell-per-axis integration checks before the
-full experiment. They fit on actual Rheon labels, replay an unseen
-trajectory, verify zero response, linearity and pressure gauge, check a
-nonlocal response, and confirm that untrained coefficients are
-rejected:</p>
-<pre class="sh"><code>PATH_TO_PUMAS_PYTHON -m unittest discover -s scripts -p 'test_trajectory_model.py' -v
-PATH_TO_PUMAS_PYTHON scripts/verify_trajectory_results.py runs/my-fluid
-PATH_TO_PUMAS_PYTHON scripts/verify_parallel_results.py runs/my-fluid
-cargo fmt --manifest-path probes/trajectory/Cargo.toml --check
-cargo clippy --locked --manifest-path probes/trajectory/Cargo.toml -- -D warnings</code></pre>
-<p>Replace <code>PATH_TO_PUMAS_PYTHON</code> with the interpreter path
-printed by the launcher. Do not copy that author's machine-specific path
-into your own setup.</p>
-<p>The parallel verifier requires the completed optional parallel
-benchmark. It independently replays full fields at each selected thread
-count and compares both CPU pressure implementations against the AI
-trajectory; it does not refit the model.</p>
-<p>A completed run has a training dataset, a checkpoint, a freeze
-record, full test fields, a timing receipt, and a working 3D timeline.
-Check the hashes, inspect every rejected or incomplete run, confirm test
-seeds never entered fitting, and compute speedup from the declared
-complete timing scope. If the learned path is slower, the model failed
-the acceleration objective even if its pressure error is small. If it is
-fast but fails divergence or rollout gates, it failed the solver
-objective. Both findings are useful evidence for deciding what to change
-next.</p>
-<p>The broader lesson is to learn an explicitly defined physical
-operation, preserve units and field placement, and test the operation
-inside its real repeated use. To build a more general solver, widen the
-physical contract and collect corresponding data before widening the
-claims.</p>
-</article><nav class="pager" aria-label="Adjacent chapters"><a href="dynamics-and-rollouts.html"><small>← Previous</small>27  When a model must live with its own predictions</a><a href="scaling.html"><small>Next →</small>29  Scale one question at a time</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#physics-start-with-the-job">Start with the job
-the model will replace</a><a href="#physics-understand-the-fields">Understand
-what a three-dimensional field contains</a><a href="#physics-generate-real-trajectories">Generate
-the data from real simulation trajectories</a><a href="#physics-learn-global-pressure">Learn the global pressure
-response</a><a href="#physics-run-through-pumas">Run through Pumas
-Library&#x27;s managed PyTorch</a><a href="#physics-check-accuracy-over-time">Check
-accuracy over time, not just one predicted field</a><a href="#physics-benchmark-the-whole-simulation">Benchmark
-the whole simulation and show its timeline</a><a href="#physics-memory-and-quantization">Measure
-memory and keep numerical precision deliberate</a><a href="#physics-reproduction-acceptance">Know when your
-reproduction has succeeded</a></aside></div><footer class="footer"><div><strong>Training Your Own Models</strong><br>Vibe Authored by Dr.Puma · Second edition</div><div><a href="../chapters/glossary.html">Glossary</a><a href="../chapters/works-cited.html">References</a><a href="https://github.com/bc-ai-ecosystem/training-your-own-models">GitHub →</a></div></footer><script src="../assets/site.js" defer></script></body></html>
+<h3>If you want to repeat
+October</h3>
+<p>The first edition's <a href="../downloads/rheon-physics-companion.zip">physics companion</a> is
+kept as an archive. It needs Rust 1.92 and a copy of Rheon beside it.
+Its own launcher accepts exactly one version of PyTorch, 2.14.0 as
+installed by Pumas Library, and refuses all others. You do not need the
+launcher. Any Python with PyTorch and NumPy can run the script behind
+it:</p>
+<pre class="sh"><code>unzip rheon-physics-companion.zip
+git clone https://github.com/MrScripty/Rheon.git Rheon
+git -C Rheon checkout 2209012bc5f902693d0f695ec1c2d854126af317
+cd rheon-surrogate-lab
+CARGO_TARGET_DIR="$PWD/target" cargo build --release --locked --manifest-path probes/trajectory/Cargo.toml
+python scripts/trajectory_experiment.py train runs/my-fluid --device cpu
+python scripts/trajectory_experiment.py evaluate runs/my-fluid</code></pre>
+<p>For this edition the build and the training step were repeated this
+way, on a CPU, and gave the same gains. The evaluation, which runs sixty
+simulations of 120 frames to compare times, was not repeated.</p>
+<p>You have succeeded when every frame passes the simulator's own check,
+when the test runs never entered the fit, and when the speedup is
+computed from complete frames. A fast model that fails the check has
+failed. So has an accurate one that is slower.</p>
+<a id="try-it-fluid-solver"></a>
+<h2>Try it</h2>
+<blockquote class="box box-try-it">
+<p><strong>Try it.</strong> Predict first, then run.</p>
+<ol type="1">
+<li><strong>Too few examples.</strong> The model fits 4,095 gains. How
+many solved examples does it need? Try <code>--examples 1</code>. Why
+does it still work, when 1 is so much smaller than 4,095?</li>
+<li><strong>A deeper network.</strong> Give
+<code>local_network.py</code> eight layers with <code>--layers 8</code>.
+The box is 16 cells wide. Does the push at the near end now reach the
+far corner? What would you need?</li>
+<li><strong>A ceiling.</strong> With eight threads, pressure took 82.8%
+of a frame of the SGS version. What is the largest possible speedup?
+Compare it with the 5.50 times that was measured.</li>
+<li><strong>Not a fluid.</strong> Somebody trains a network on two years
+of invoices to predict the amount due from the net amount, the tax rate
+and the discount. It is accurate to a tenth of a cent. What would you
+check before putting it into use, and what would you put into use?</li>
+</ol>
+</blockquote>
+<a id="checkpoint-fluid-solver"></a>
+<h2>Checkpoint</h2>
+<blockquote class="box box-checkpoint">
+<p><strong>Checkpoint.</strong> You can name two tests that need no test
+set and expose a model of the wrong shape. You can compute the largest
+possible speedup before you train. And when a model works, you ask what
+it learned.</p>
+</blockquote>
+</article><aside class="callout"><span class="eyebrow">Run receipt</span><h2>A pressure solver that found the formula</h2><p>The 4,095 fitted gains solve new boxes to 2.7e-11. They equal the known formula to 4.8e-10.</p><a href="../runs/modal-pressure.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>The October 2026 fluid model, read again</h2><p>The saved gains are the known formula times 40.0000, to 1.8e-07. Pressure was 77.4% of a frame, which allows 4.43 times at most; the simulation became 4.25 times faster.</p><a href="../runs/october-fluid-solver.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>Where one gain per pattern stops working</h2><p>The error rises to 7.3% with a block and 74.3% with a layer, and four times the data hardly helps. As a helper inside conjugate gradients, the empty-box formula cuts 621 rounds to 26.</p><a href="../runs/pressure-broken-box.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>A network that cannot see far enough</h2><p>No. On new smooth sources the pressure is 0.57 off and leaves 2.67 times the source behind, where doing nothing leaves 1.</p><a href="../runs/pressure-local-network.html">See the curve and the full record →</a></aside><nav class="pager" aria-label="Adjacent chapters"><a href="dynamics-and-rollouts.html"><small>← Previous</small>27  When a model must live with its own predictions</a><a href="scaling.html"><small>Next →</small>29  Scale one question at a time</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#physics-start-with-the-job">The job: push the fluid back</a><a href="#a-network-that-cannot-see-far-enough">First
+attempt: a network that cannot see far enough</a><a href="#physics-learn-global-pressure">Second attempt:
+patterns that fill the box</a><a href="#what-the-model-learned">Read what it learned</a><a href="#where-the-formula-stops">Now break it</a><a href="#the-october-case">The October case: a whole
+simulation</a><a href="#try-it-fluid-solver">Try it</a><a href="#checkpoint-fluid-solver">Checkpoint</a></aside></div><footer class="footer"><div><strong>Training Your Own Models</strong><br>Vibe Authored by Dr.Puma · Second edition</div><div><a href="../chapters/glossary.html">Glossary</a><a href="../chapters/works-cited.html">References</a><a href="https://github.com/bc-ai-ecosystem/training-your-own-models">GitHub →</a></div></footer><script src="../assets/site.js" defer></script></body></html>

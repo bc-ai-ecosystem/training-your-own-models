@@ -1,251 +1,615 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>15  The real memory and compute budget · Training Your Own Models</title><link rel="canonical" href="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/memory-and-compute.html"><meta name="description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:type" content="website"><meta property="og:site_name" content="Training Your Own Models"><meta property="og:title" content="15  The real memory and compute budget · Training Your Own Models"><meta property="og:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:url" content="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/memory-and-compute.html"><meta property="og:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Training Your Own Models. On One 24 GB GPU. Vibe Authored by Dr.Puma."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="15  The real memory and compute budget · Training Your Own Models"><meta name="twitter:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta name="twitter:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">→</span><span>Training Your<br>Own Models</span></a><nav aria-label="Main navigation"><a href="../chapters/start.html">Read</a><a href="../labs.html">Labs</a><a href="../runs.html">Runs</a><a href="../search.html">Search</a><a href="../downloads.html">Downloads</a></nav></header><div class="reader"><aside class="sidebar"><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Project: predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html" aria-current="page"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></aside><main class="prose" id="main"><details class="mobile-toc"><summary>Browse the book</summary><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Project: predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html" aria-current="page"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></details><div class="chapter-meta"><span class="eyebrow">Language from scratch · Chapter 15 / 33</span><span>8 min read</span></div><article class="manuscript"><a id="the-real-memory-and-compute-budget"></a>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>15  The real memory and compute budget · Training Your Own Models</title><link rel="canonical" href="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/memory-and-compute.html"><meta name="description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:type" content="website"><meta property="og:site_name" content="Training Your Own Models"><meta property="og:title" content="15  The real memory and compute budget · Training Your Own Models"><meta property="og:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:url" content="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/memory-and-compute.html"><meta property="og:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Training Your Own Models. On One 24 GB GPU. Vibe Authored by Dr.Puma."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="15  The real memory and compute budget · Training Your Own Models"><meta name="twitter:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta name="twitter:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">→</span><span>Training Your<br>Own Models</span></a><nav aria-label="Main navigation"><a href="../chapters/start.html">Read</a><a href="../labs.html">Labs</a><a href="../runs.html">Runs</a><a href="../search.html">Search</a><a href="../downloads.html">Downloads</a></nav></header><div class="reader"><aside class="sidebar"><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html" aria-current="page"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></aside><main class="prose" id="main"><details class="mobile-toc"><summary>Browse the book</summary><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html" aria-current="page"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></details><div class="chapter-meta"><span class="eyebrow">Language from scratch · Chapter 15 / 33</span><span>16 min read</span></div><article class="manuscript"><a id="the-real-memory-and-compute-budget"></a>
 <h1>15 The real memory and
 compute budget</h1>
+<p>You have a model you can run, and you want to know whether you can
+train it. The size of the download will not tell you. A model that
+answers questions in 2 GB can need 16 GB before it trains on its first
+word, and then run out of memory because you made the sentences
+longer.</p>
+<p>Two piles of numbers grow for different reasons. Keep them apart, and
+you can predict the peak with a pencil, usually to within a tenth,
+before you start.</p>
+<blockquote class="box box-principle">
+<p><strong>Principle.</strong> Stored state follows the number of
+<em>trainable parameters</em>. Activations follow the <em>shape of the
+batch</em>: how many examples, how long, how wide, how deep. Fix the
+pile that is too big; shrinking the other one does nothing.</p>
+<p><strong>Use it when</strong> you choose a model, a batch or a context
+length, or when a run dies with "out of memory". <strong>It misleads
+when</strong> you forget the third pile: temporary buffers, which belong
+to the code you happen to be running. Count first, then measure.</p>
+</blockquote>
 <a id="begin-with-quantities-rather-than-model-names"></a>
-<h2>Begin with
-quantities rather than model names</h2>
-<p>A billion parameters means a billion stored values in the model, not
-a billion examples, operations, or tokens. The memory needed for those
-values depends on their representation. FP32 uses four bytes per value.
-FP16 and BF16 use two. An idealized eight-bit value uses one, and an
-idealized four-bit value uses half a byte. Actual quantized formats also
-require scales, metadata, and sometimes unquantized tensors.</p>
-<p>GB and GiB are different units. One GB is one billion bytes. One GiB
-is 1,073,741,824 bytes. GPU utilities and product descriptions may use
-labels inconsistently. The safest comparison begins with bytes reported
-by the actual device and converts using a stated divisor. Throughout
-worked calculations, GB means decimal bytes and GiB means binary
-bytes.</p>
-<p>For one billion parameters, FP32 weights alone occupy about 4 GB, or
-3.73 GiB. BF16 weights alone occupy about 2 GB, or 1.86 GiB. These are
-storage calculations, not complete training estimates. They omit
-gradients, optimizer state, activations, working buffers, allocator
-behavior, and framework overhead.</p>
+<h2>Begin with bytes</h2>
+<p>A parameter is one stored number. What it costs depends on the
+format:</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Format</th>
+<th style="text-align: right;">Bytes per number</th>
+<th style="text-align: right;">One billion parameters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FP32</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4 GB</td>
+</tr>
+<tr>
+<td>FP16 or BF16</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2 GB</td>
+</tr>
+<tr>
+<td>8-bit</td>
+<td style="text-align: right;">about 1</td>
+<td style="text-align: right;">about 1 GB</td>
+</tr>
+<tr>
+<td>4-bit</td>
+<td style="text-align: right;">about 0.5</td>
+<td style="text-align: right;">about 0.5 GB</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last two rows are "about" because quantized formats also store
+scales, and usually leave some layers in a larger format.</p>
+<p>Two units look alike. 1 GB is 1,000,000,000 bytes. 1 GiB is 2³⁰ =
+1,073,741,824 bytes. So 4 GB is 3.73 GiB. Tools mix the names. In this
+book GB, MB and GiB, MiB mean exactly what they say.</p>
 <a id="full-training-needs-more-than-weights"></a>
-<h2>Full training needs more
-than weights</h2>
-<p>A simple FP32 AdamW training budget includes four bytes for each
-parameter, four for its gradient, and eight for two FP32 optimizer-state
-values. That is sixteen bytes per trainable parameter before activations
-and other costs. The table is arithmetic under that exact
-assumption.</p>
+<a id="count-memory-before-you-spend-time"></a>
+<h2>What training stores
+for every parameter</h2>
+<p>Running a model needs its weights. Training it with AdamW needs, for
+each trainable parameter:</p>
+<ul>
+<li>the <strong>weight</strong> itself</li>
+<li>its <strong>gradient</strong></li>
+<li>two running averages that AdamW keeps, the <strong>optimizer
+state</strong></li>
+</ul>
+<p>In FP32 that is 4 + 4 + 8 = <strong>16 bytes per trainable
+parameter</strong>. One billion parameters: 16 GB, four times the size
+of the weights.</p>
 <div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th>Trainable parameters</th>
-<th>Weights only FP32</th>
-<th>Parameters gradients and Adam states</th>
-<th>Same persistent total in GiB</th>
+<th style="text-align: right;">Weights, FP32</th>
+<th style="text-align: right;">Weights, gradients and Adam state</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>10 million</td>
-<td>0.04 GB</td>
-<td>0.16 GB</td>
-<td>0.15 GiB</td>
+<td style="text-align: right;">0.04 GB</td>
+<td style="text-align: right;">0.16 GB</td>
 </tr>
 <tr>
 <td>100 million</td>
-<td>0.40 GB</td>
-<td>1.60 GB</td>
-<td>1.49 GiB</td>
+<td style="text-align: right;">0.4 GB</td>
+<td style="text-align: right;">1.6 GB</td>
 </tr>
 <tr>
 <td>500 million</td>
-<td>2.00 GB</td>
-<td>8.00 GB</td>
-<td>7.45 GiB</td>
+<td style="text-align: right;">2 GB</td>
+<td style="text-align: right;">8 GB</td>
 </tr>
 <tr>
 <td>1 billion</td>
-<td>4.00 GB</td>
-<td>16.00 GB</td>
-<td>14.90 GiB</td>
+<td style="text-align: right;">4 GB</td>
+<td style="text-align: right;">16 GB</td>
 </tr>
 <tr>
 <td>3 billion</td>
-<td>12.00 GB</td>
-<td>48.00 GB</td>
-<td>44.70 GiB</td>
+<td style="text-align: right;">12 GB</td>
+<td style="text-align: right;">48 GB</td>
 </tr>
 </tbody>
 </table></div>
-<p>This explains why a sub-billion-parameter full-training project can
-be a reasonable experiment on 24 GB while ordinary
-three-billion-parameter FP32 AdamW training is not. The one-billion row
-still has to leave room for everything else. A long context, large
-batch, large vocabulary logits, or inefficient implementation can
-exhaust the remaining memory.</p>
-<p>Mixed precision is not a single memory formula. One implementation
-keeps FP32 parameters and optimizer states while autocasting selected
-operations. Another retains low-precision weights plus FP32 master
-weights. Gradients and optimizer states may use different dtypes. A
-commonly cited mixed-precision estimate is eighteen bytes per parameter,
-but it describes a particular inventory of copies, not a law applying to
-every PyTorch configuration. Inspect the actual parameter, gradient, and
-optimizer-state dtypes. <a href="works-cited.html#source-f04">F04</a></p>
-<p>An eight-bit optimizer reduces the storage of some optimizer states,
-but does not automatically quantize the model, activations, or
-gradients. A four-bit frozen base with trainable adapters is different
-from full-parameter four-bit training. QLoRA ordinarily updates adapter
-parameters while the quantized base remains frozen. An inference
-quantization format is not automatically supported by a training
-optimizer.</p>
-<p><img alt="Persistent full training state under an explicit FP32 AdamW assumption" loading="lazy" src="../assets/memory-states.png"/></p>
-<p>Figure 5 The dashed line is a 24 GB reference, not a feasibility
-guarantee. Activations, temporary buffers and other overhead are
-excluded from the bars.</p>
+<p><img alt="Bars of weights, gradients and Adam state for models from 100 million to 3 billion parameters, with a dashed line at 24 GB. The 3 billion bar is far above the line." loading="lazy" src="../assets/memory-states.png"/></p>
+<p>This table explains most of the choices in this book. Half a billion
+parameters train comfortably on a 24 GB card. One billion is at the
+edge, because the batch still needs room. Three billion do not fit this
+way, and a shorter context cannot help: the 48 GB are there before the
+first token arrives.</p>
+<p>"Mixed precision" is not one number. Three common arrangements:</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>What is stored</th>
+<th style="text-align: right;">Bytes per trainable parameter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BF16 weights and gradients, FP32 Adam state</td>
+<td style="text-align: right;">2 + 2 + 8 = 12</td>
+</tr>
+<tr>
+<td>FP32 weights and gradients, FP32 Adam state; only the calculations
+use BF16</td>
+<td style="text-align: right;">4 + 4 + 8 = 16</td>
+</tr>
+<tr>
+<td>BF16 weights, FP32 gradients, an FP32 master copy, FP32 Adam
+state</td>
+<td style="text-align: right;">2 + 4 + 4 + 8 = 18</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 18 is often quoted as if it held for all mixed-precision
+training. It describes one recipe. <a href="works-cited.html#source-f04">F04</a> In
+PyTorch, autocast changes the format of calculations and leaves the
+stored weights alone, which is the 16-byte row. <a href="works-cited.html#source-l17">L17</a> To know your own number, print the
+<code>dtype</code> of one weight, its gradient, and its optimizer
+state.</p>
+<p><code>memory_budget.py</code> does the sums:</p>
+<pre class="bash"><code>python examples/shared/memory_budget.py --parameters 1000000000</code></pre>
 <a id="what-changes-when-most-parameters-are-frozen"></a>
-<h2>What changes when
-most parameters are frozen</h2>
-<p>Let P be the total base parameter count and A the trainable adapter
-parameter count. A rough adapter budget is base storage proportional to
-P plus gradient and optimizer state proportional to A, plus activations
-and temporary tensors. If A is much smaller than P, trainable-state
-memory can fall dramatically.</p>
-<p>Frozen does not mean absent. The forward pass still runs through the
-base model. Depending on the adapter placement and computation graph,
-backward may still need intermediate information to calculate adapter
-gradients. Therefore adapter training can run out of memory from
-activations even though its optimizer states are small.</p>
-<p>A head-only classifier is another case. A frozen backbone produces
-features; a small trainable head maps them to labels. You may be able to
-precompute features when the backbone and preprocessing are fixed. Doing
-so changes the pipeline and data-storage tradeoff. You cannot reuse
-those cached features after changing the backbone while pretending you
-are still training end to end.</p>
+<h3>Frozen weights cost less</h3>
+<p>A <strong>frozen</strong> weight is used and never changed. It needs
+no gradient and no optimizer state, only its own 4 bytes, or 2, or half
+a byte if it is quantized.</p>
+<p>Take one billion frozen BF16 weights and ten million trainable FP32
+ones: 2 GB + 0.16 GB. The state fell from 16 GB to about 2.2.</p>
+<p>The other pile hardly noticed. The batch still runs through the whole
+model, and to reach a trainable weight in an early layer, gradients
+still pass through the frozen layers above it. So a run that trains very
+little can still run out of memory, because of a long batch. <a href="adapters.html#teach-a-small-language-model-one-useful-behavior">Chapter 17</a>
+builds a method on this.</p>
+<p>If only the last layer trains, there is a bigger saving: run the
+frozen part once over your data, store its outputs, and train on those.
+That works for as long as the frozen part, and everything done to its
+input, stays exactly the same.</p>
 <a id="the-largest-memory-knobs-are-often-ordinary-ones"></a>
-<h2>The largest
-memory knobs are often ordinary ones</h2>
-<p>Microbatch size is the number of examples processed together in one
-forward/backward pass. Increasing it generally increases activation
-memory. Sequence length affects language models; image resolution
-affects vision models; waveform length and sample rate affect audio
-models. These are not cosmetic controls. They define how much work and
-intermediate state each example creates.</p>
-<p>For a 1024 by 1024 image, there are four times as many pixels as in a
-512 by 512 image. The actual memory multiplier depends on latent
-compression and architecture. For attention over flattened spatial
-tokens, some costs can grow faster than pixel count. For audio, doubling
-duration doubles the number of samples at fixed sample rate, and
-attention over those samples or latent frames can add further
-expense.</p>
-<p>Gradient accumulation combines gradients from several microbatches
-before an optimizer update. With one GPU, microbatch size 2 and
-accumulation 8 yield an effective batch of 16 examples, assuming every
-microbatch has two examples. It does not create the exact same execution
-as processing 16 examples simultaneously in every architecture.
-Batch-dependent operations and stochastic behavior can differ. It also
-does not reduce the memory required for a single example that is already
-too large.</p>
-<p>Activation checkpointing discards selected intermediate activations
-and recomputes them during backward. This exchanges extra computation
-for lower memory use. It is unrelated to saving a model checkpoint to
-disk, despite the shared word. Use the implementation documented by the
-framework, and make the selected checkpointing mode explicit. <a href="works-cited.html#source-f05">F05</a></p>
-<p>Efficient attention can reduce attention-specific memory
-substantially. Its availability depends on model structure, hardware,
-dtype, and supported masks. A custom mask or unsupported shape may cause
-a slower fallback. Do not claim the memory behavior of a fused kernel
-until the actual run uses it.</p>
+<a id="sequence-length-can-dominate-the-surprise"></a>
+<h2>What the batch stores</h2>
+<p>To calculate gradients, the backward pass needs many of the numbers
+the forward pass produced. PyTorch keeps them until they have been used.
+You can count them by reading the model's code.</p>
+<p>Take the transformer block from <a href="sequence-models.html#how-a-language-model-becomes-a-prediction-machine">chapter
+12</a>. Count in units of "one number per position per unit of
+width":</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Kept for the backward pass</th>
+<th style="text-align: right;">Units</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inputs of the two normalizations</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Inputs of the two layers that follow them</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Queries, keys, values</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Output of attention</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Inside the MLP, four times wider: before and after its curve</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td><strong>Total per block</strong></td>
+<td style="text-align: right;"><strong>16</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>With batch B, context T, width D and L blocks, the activations in
+FP32 take about</p>
+<pre class="text"><code>4 bytes × B × T × (16 × D × L + a little for the input and the scores)</code></pre>
+<p>Try it on a model of width 512 with 8 blocks. One position costs 4 ×
+16 × 512 × 8 = 262,144 bytes. One example of 1,024 positions costs 0.27
+GB. This model has 25.9 million parameters, so all its training state
+takes 0.41 GB. <strong>Two examples outweigh the model.</strong> That is
+the surprise people meet when they make the context longer.</p>
+<p>The count follows the shape for every kind of data. Doubling the side
+of an image makes four times as many positions. Doubling the length of a
+sound clip doubles its samples.</p>
+<p>Two parts can break the simple rule:</p>
+<ul>
+<li><strong>Attention scores.</strong> A plain implementation stores B ×
+heads × T² numbers per block. PyTorch's attention function avoids it on
+most hardware, and can fall back to the plain way when a mask or a
+format is not supported. <a href="works-cited.html#source-f11">F11</a></li>
+<li><strong>Scores over a large vocabulary.</strong> The head produces B
+× T × V numbers. One sequence of 2,048 tokens with a vocabulary of
+151,936 gives 311 million scores, 1.24 GB in FP32, for one tensor. A
+small model with a large vocabulary can spend more here than in its
+blocks.</li>
+</ul>
+<a id="the-peak-is-a-maximum-of-two-moments"></a>
+<h3>The peak is the larger of
+two moments</h3>
+<p>It is tempting to add the two piles. They do not reach their full
+height at the same time.</p>
+<ul>
+<li><strong>As the backward pass begins</strong>, all activations are
+there and no gradients yet: 12 bytes per parameter plus
+activations.</li>
+<li><strong>At the optimizer step</strong>, the activations are gone and
+the gradients are complete: 16 bytes per parameter.</li>
+</ul>
+<p>The backward pass moves from the first moment to the second, freeing
+activations while it fills in gradients. The peak is whichever end is
+higher. On paper, a small batch peaks at the step, and you can make it
+larger almost for free. A large batch peaks at the start of the backward
+pass, and every added example costs its full price.</p>
+<p>This holds when gradients are deleted between updates, which PyTorch
+does by default. If you accumulate gradients over several microbatches,
+they are still there when the next one arrives, and you do have to add
+them.</p>
+<a id="predict-then-measure"></a>
+<h2>Predict, then measure</h2>
+<pre class="bash"><code>python examples/shared/memory_budget.py --parameters 25859072 \
+  --batch 8 --context 1024 --width 512 --layers 8 --vocab 256
+
+python examples/tiny-transformer/measure_memory.py --output runs/memory</code></pre>
+<p>The first command predicts a peak of 2.336 GiB, which is 2,392 MiB.
+The second trains that model for a few updates at seven batch shapes and
+records the peak of each. It needs a CUDA card, and does everything
+twice: normally, and with <strong>activation checkpointing</strong>,
+which keeps only the input of each block and calculates the rest again
+during the backward pass.</p>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: Peak memory, predicted and measured.</strong>
+Counting came close at every shape and was always a little low;
+recomputing activations cut the largest peak to about a quarter.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Measured peak, batch 1, context 256</td>
+<td>433 MiB</td>
+<td></td>
+</tr>
+<tr>
+<td>Measured peak, batch 16, context 256</td>
+<td>1,405 MiB</td>
+<td></td>
+</tr>
+<tr>
+<td>Measured peak, batch 1, context 1024</td>
+<td>607 MiB</td>
+<td></td>
+</tr>
+<tr>
+<td>Measured peak, batch 16, context 1024</td>
+<td>4,628 MiB</td>
+<td></td>
+</tr>
+<tr>
+<td>Measured peak, batch 1, context 256, recomputing</td>
+<td>435 MiB</td>
+<td></td>
+</tr>
+<tr>
+<td>Measured peak, batch 16, context 256, recomputing</td>
+<td>596 MiB</td>
+<td></td>
+</tr>
+<tr>
+<td>Measured peak, batch 1, context 1024, recomputing</td>
+<td>469 MiB</td>
+<td></td>
+</tr>
+<tr>
+<td>Measured peak, batch 16, context 1024, recomputing</td>
+<td>1,236 MiB</td>
+<td></td>
+</tr>
+<tr>
+<td>Prediction too low by, best shape</td>
+<td>3.0%</td>
+<td></td>
+</tr>
+<tr>
+<td>Prediction too low by, worst shape</td>
+<td>15.8%</td>
+<td></td>
+</tr>
+<tr>
+<td>Parameters in the model</td>
+<td>25,859,072</td>
+<td></td>
+</tr>
+<tr>
+<td>Weights, gradients and Adam states</td>
+<td>395 MiB</td>
+<td></td>
+</tr>
+<tr>
+<td>Measured peak, batch 1, context 256, default AdamW loop</td>
+<td>497 MiB</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 2026-12-24 · NVIDIA GeForce RTX 5090 Laptop GPU · 16.5 s · peak
+4,628 MiB of GPU memory allocated. Command:
+<code>python examples/tiny-transformer/measure_memory.py --output runs/memory</code></p>
+<p><strong>What went wrong.</strong> The first version of the script had
+no warm-up and measured the smallest shape first. On an earlier PyTorch
+version it read 467 MiB. The same forward and backward pass later in
+that run peaked at 403 MiB, so 64 MiB came from being first and not from
+the shape. Throw away the first measurement, and repeat a shape before
+you explain its number.</p>
+<p><strong>Limits.</strong> One architecture, FP32 throughout, no
+dropout, vocabulary of 256. A separate allocation trace of the smallest
+shape found one 32 MiB buffer, made by a library during the backward
+pass, in the part the prediction missed. The larger shapes were not
+traced. Allocated tensor memory only: the CUDA runtime and memory
+reserved but unused come on top. Other programs were using the GPU and
+the CPU, so the time is not a benchmark.</p>
+</blockquote>
+<p><img alt="Peak memory against positions in the batch, on log scales. Measured points lie just above the predicted lines. Without recomputing the line climbs steeply after 4,000 positions; with recomputing it stays low much longer." loading="lazy" src="../assets/figures/memory-prediction.svg"/></p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Batch × context</th>
+<th style="text-align: right;">Predicted</th>
+<th style="text-align: right;">Measured</th>
+<th style="text-align: right;">Measured, recomputing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 × 256</td>
+<td style="text-align: right;">395 MiB</td>
+<td style="text-align: right;">433 MiB</td>
+<td style="text-align: right;">435 MiB</td>
+</tr>
+<tr>
+<td>4 × 1,024</td>
+<td style="text-align: right;">1,344 MiB</td>
+<td style="text-align: right;">1,399 MiB</td>
+<td style="text-align: right;">596 MiB</td>
+</tr>
+<tr>
+<td>8 × 1,024</td>
+<td style="text-align: right;">2,392 MiB</td>
+<td style="text-align: right;">2,472 MiB</td>
+<td style="text-align: right;">784 MiB</td>
+</tr>
+<tr>
+<td>16 × 1,024</td>
+<td style="text-align: right;">4,488 MiB</td>
+<td style="text-align: right;">4,628 MiB</td>
+<td style="text-align: right;">1,236 MiB</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Counting works.</strong> Every prediction came out low, by
+between 3.0% and 15.8%. The missing part is the third pile, temporary
+buffers. At the smallest shape it was mostly one 32 MiB work area,
+requested by a library during the backward pass. At the largest it is
+probably the gradients of activations, which exist only while the
+backward pass goes through a block. The larger the batch, the smaller
+the miss. Leave a margin of a fifth, and the pencil is good enough to
+plan with.</p>
+<p><strong>Shape is what counts, not batch size.</strong> Four examples
+of 256 positions and one example of 1,024 needed almost the same memory:
+605 MiB and 607 MiB.</p>
+<p><strong>The optimizer's code matters too.</strong> At the smallest
+batch, PyTorch's default AdamW loop peaked at 497 MiB, against 433 MiB
+for its <code>fused</code> version. The default works on all parameters
+at once and needs temporary copies to do it, which PyTorch documents. <a href="works-cited.html#source-l16">L16</a> At a large batch the difference disappears
+under the activations.</p>
+<a id="which-knob-moves-which-pile"></a>
+<h2>Which knob moves which pile</h2>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Stored state</th>
+<th>Activations</th>
+<th>What you pay</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Smaller microbatch</td>
+<td>same</td>
+<td>less</td>
+<td>slower, unless you accumulate</td>
+</tr>
+<tr>
+<td>Shorter context, smaller image</td>
+<td>same</td>
+<td>less</td>
+<td>the model sees less</td>
+</tr>
+<tr>
+<td>Gradient accumulation</td>
+<td>same</td>
+<td>less per microbatch</td>
+<td>gradients stay in memory between microbatches</td>
+</tr>
+<tr>
+<td>Activation checkpointing</td>
+<td>same</td>
+<td>much less</td>
+<td>more calculation</td>
+</tr>
+<tr>
+<td>Freeze parameters</td>
+<td>much less</td>
+<td>almost the same</td>
+<td>less can change</td>
+</tr>
+<tr>
+<td>Smaller model</td>
+<td>less</td>
+<td>less</td>
+<td>less capacity</td>
+</tr>
+<tr>
+<td>8-bit optimizer</td>
+<td>less</td>
+<td>same</td>
+<td>a different update rule; test it</td>
+</tr>
+<tr>
+<td>BF16 calculations</td>
+<td>same</td>
+<td>roughly half</td>
+<td>less precise arithmetic</td>
+</tr>
+<tr>
+<td>Lower learning rate</td>
+<td>same</td>
+<td>same</td>
+<td>nothing here: it is not a memory setting</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Gradient accumulation</strong> adds up the gradients of
+several microbatches before one update. Two examples at a time, eight
+times, gives an update based on 16. It cannot help when a single example
+is already too large, and the adding has a trap of its own: <a href="sequence-training.html#sequence-training">chapter 14</a>.</p>
+<p><strong>Activation checkpointing</strong> has nothing to do with
+saving a checkpoint file. In the run above it cut the largest shape from
+4,628 MiB to 1,236 MiB. The price is roughly one extra forward pass. <a href="works-cited.html#source-f05">F05</a> At the smallest shape it saved nothing,
+because there the state was the larger pile.</p>
 <a id="measure-the-full-update-and-the-worst-example"></a>
 <h2>Measure the full
 update and the worst example</h2>
-<p>The first forward pass is insufficient as a memory test. Optimizer
-states may be created on the first update. Evaluation may use a
-different batch size. Saving or merging can allocate temporary copies.
-Generation can create a growing cache. A valid feasibility check
-includes representative training updates, evaluation, checkpoint save,
-reload, and the intended export path.</p>
-<p>Measure an intentionally long example or the maximum permitted shape,
-not just an average batch. A dataset with mostly short examples and
-occasional very long examples can run for an hour before failing.
-Bucketing by length can improve efficiency, but the maximum still has to
-be bounded.</p>
-<p>PyTorch exposes peak tensor allocation with max_memory_allocated and
-allocator reservation with max_memory_reserved. Reset peak counters
-before the measured region and synchronize when measuring GPU elapsed
-time. These metrics describe the current process's allocator view, so
-also inspect device-level usage and other processes. <a href="works-cited.html#source-f06">F06</a></p>
+<p>A forward pass that fits proves little. The optimizer state does not
+exist until the first update. So test these, in this order: two full
+updates at the largest shape you allow, an evaluation, saving, loading,
+and the export you plan to use. A data set with short examples and one
+very long one runs for an hour and then dies on the long one.</p>
+<p>PyTorch reports two numbers. <strong>Allocated</strong> is memory in
+use by tensors. <strong>Reserved</strong> is what PyTorch has taken from
+the card, including blocks it holds for later. <a href="works-cited.html#source-f06">F06</a></p>
 <pre class="python"><code>torch.cuda.reset_peak_memory_stats()
-# Run several complete training updates here.
+# several complete updates here
 torch.cuda.synchronize()
-print(torch.cuda.max_memory_allocated() / (1024 ** 3))
-print(torch.cuda.max_memory_reserved() / (1024 ** 3))</code></pre>
-<p>Calling empty_cache does not free live tensors that your program
-still references. Repeatedly invoking it is not a general cure for a
-model that fundamentally needs too much memory. Find what is retained,
-reduce a real cost, or change the training method. PyTorch distinguishes
-live allocation from cached reservation in its CUDA memory
-documentation. <a href="works-cited.html#source-f07">F07</a></p>
+print(torch.cuda.max_memory_allocated() / 2**20, "MiB allocated at the peak")
+print(torch.cuda.max_memory_reserved() / 2**20, "MiB reserved at the peak")</code></pre>
+<p>Your card has to hold the reserved memory, plus the CUDA runtime,
+plus your desktop and whatever else is open. <code>nvidia-smi</code>
+shows the total.</p>
+<p><code>empty_cache()</code> returns reserved blocks that are not in
+use. It cannot free a tensor your program still points at. <a href="works-cited.html#source-f07">F07</a> A common culprit is a list of losses for a
+plot: each one keeps its whole calculation alive unless you store
+<code>loss.item()</code>.</p>
 <a id="compute-can-become-the-more-important-limit"></a>
-<h2>Compute can become
-the more important limit</h2>
-<p>Training time depends on measured throughput. If the run processes
-2,000 useful tokens per second and you plan to train on 100 million
-token presentations, raw training time is 50,000 seconds, about 13.9
-hours. Add evaluation, checkpointing, startup, data processing, and
-interruptions. The 2,000-token rate is an example input to the
-calculation, not a promised speed.</p>
-<p>Token presentations count repetitions. A dataset with 10 million
-tokens trained for three complete epochs presents roughly 30 million
-tokens, subject to packing, truncation, masking, and sampling. Ten
-million unique tokens and ten million repeated presentations have
-different implications for coverage and overfitting.</p>
-<p>A rough dense-transformer training-compute heuristic is about 6 times
-parameter count times training-token count in floating-point operations.
-It is useful for order-of-magnitude comparisons, not an exact profiler.
-Attention, vocabulary projection, checkpoint recomputation,
-architecture, and kernel efficiency alter the real cost. Scaling-law
-research shows why model size and data allocation must be considered
-together, but no single historical tokens-per-parameter ratio is a
-universal prescription for a small specialized model. <a href="works-cited.html#source-f08">F08</a></p>
-<p>A three-billion-parameter model trained on a tiny corpus may be badly
-undertrained even if a clever offload setup makes it run. Conversely, a
-ten-million-parameter model can be useful for a narrowly constrained
-task with good representations and representative data. Your job is to
-find evidence for the smallest adequate system, not to maximize the
-number printed in its name.</p>
+<h2>Then ask how long it takes</h2>
+<p>Fitting in memory is the first gate. Time is the second. Measure the
+speed of a short run, then multiply. At 2,000 tokens per second, 100
+million tokens take 50,000 seconds, almost 14 hours, before any
+evaluation, saving, or restart.</p>
+<p>Count <strong>presentations</strong>. Ten million tokens read three
+times are 30 million presentations. The clock charges for all of them.
+The model has still seen only ten million different tokens.</p>
+<p>For a transformer, a common estimate of the training work is 6 ×
+parameters × tokens, in floating-point operations. Use it to compare
+plans, not to predict minutes. How to divide a budget between a bigger
+model and more tokens is a research question with its own literature. <a href="works-cited.html#source-f08">F08</a> <a href="scaling.html#scale-a-working-experiment-toward-one-billion-parameters">Chapter
+29</a> returns to it.</p>
+<a id="speed-up-the-whole-not-the-part"></a>
+<h3>Speed up the whole, not the
+part</h3>
+<p>Suppose one update takes 100 ms: 60 ms preparing the batch, 40 ms in
+the model. You make the model twice as fast. The update now takes 60 +
+20 = 80 ms, which is 1.25 times faster, not 2. With an infinitely fast
+model it would still take 60 ms.</p>
+<p>In general, if a part takes a share <em>f</em> of the time and
+becomes <em>s</em> times faster, the whole becomes</p>
+<pre class="text"><code>1 / ((1 − f) + f / s)     times faster</code></pre>
+<p>This is <strong>Amdahl's law</strong>. Its message: measure the share
+before you optimize the part.</p>
+<p>A real case, from a laboratory that trains small models for fluid
+simulation. The step that moves a dissolved tracer had a learned version
+and a standard version, each written as a single GPU program. On its
+own, the learned one took 3.64 µs and the standard one 7.94 µs: more
+than twice as fast. The full simulation step took about 3.7 ms. In three
+repeats, the slow end of the step times (the 95th percentile) for the
+learned version was 99.2%, 97.1% and 102.0% of the standard one. <a href="works-cited.html#source-l61">L61</a> <a href="works-cited.html#source-l62">L62</a></p>
+<p>The formula says it had to be so. 7.94 µs is 0.2% of 3.7 ms. The best
+possible gain was 0.2%, and the repeats wobble by several percent. The
+other 99.8% was the place to look.</p>
+<a id="what-does-the-preparation-cost"></a>
+<h3>Does the preparation pay
+for itself?</h3>
+<p>Many speed-ups charge an entry fee: compiling the model, storing
+features in advance, calculating a clever starting point. You earn it
+back a little at every step. The <strong>break-even</strong> point
+is</p>
+<pre class="text"><code>extra set-up time / time saved per step</code></pre>
+<p>The same laboratory trained a tiny network, 109 parameters, to help
+an equation solver. On one flow problem the learned solver needed 581.7
+ms of set-up against 461.1 ms, and then 9.21 ms per step against 9.99
+ms. Break-even: 120.6 / 0.78, about 155 steps.</p>
+<p>They had measured 120 steps. The learned version lost, by 1.3%. In a
+separate run of 360 steps it won, by 4.8%. <a href="works-cited.html#source-l64">L64</a>
+In an earlier test on other shapes, with only 12 steps, it lost in all
+four cases. <a href="works-cited.html#source-l63">L63</a></p>
+<p>Same network, opposite verdicts. "Is it faster?" has no answer until
+you say how many steps you will run. Include the set-up in the time you
+report, and state the length of the run.</p>
 <a id="a-staged-budget-for-one-gpu"></a>
-<h2>A staged budget for one GPU</h2>
-<p>Reserve a first phase for correctness. Use dozens of examples, tiny
-shapes, and a few updates. You should learn whether the program and
-labels agree, whether gradients exist, and whether saving works. Reserve
-a second phase for feasibility. Use the intended shapes and a small but
-representative dataset to measure memory and throughput. Reserve a third
-phase for quality. Compare a baseline and one trained candidate under a
-fixed evaluation procedure.</p>
-<p>Only after those phases should you fund a longer run. Write an upper
-limit for training time, disk use, and checkpoint count. Define what
-result would cause you to stop early. If quality has not improved on the
-validation task after a justified trial, buying another ten hours of the
-same configuration is not automatically progress.</p>
-<p>For local electricity, multiply average system power in kilowatts by
-hours and your local price per kilowatt-hour. Do not use the GPU's
-advertised maximum power as if it were measured whole-system draw. For
-rented compute, include storage, idle time, transfers, and failed
-experiments. A plan with no allowance for debugging is not a realistic
-first-project budget.</p>
+<h2>Spend in stages</h2>
+<ol type="1">
+<li><strong>Correctness.</strong> A few dozen examples, tiny shapes,
+minutes. Do labels, gradients and saving work?</li>
+<li><strong>Feasibility.</strong> The real shapes, a few updates. What
+is the peak, and how fast is it?</li>
+<li><strong>Quality.</strong> A baseline and one trained candidate,
+scored in the same way.</li>
+</ol>
+<p>Pay for a long run only after the third. Before it starts, write down
+a limit for time and disk space, and the result that would make you stop
+early. Another ten hours of a setting that is not improving is not a
+plan.</p>
+<p>Electricity is average power in kilowatts × hours × your price.
+Measure the power at the socket if you can: the number on the card's box
+is a maximum for the card, and the rest of the computer draws power
+too.</p>
 <a id="exercises-9"></a>
-<h2>Exercises</h2>
-<p>Calculate persistent FP32 AdamW state for 250 million parameters
-under the sixteen-byte assumption. The answer is 4 GB, about 3.73 GiB,
-before activations. Explain why that result alone cannot establish that
-any 250-million-parameter job fits.</p>
-<p>A dataset has 40,000 examples averaging 500 supervised tokens. Two
-epochs present about 40 million supervised tokens. At a measured 1,250
-supervised tokens per second, pure processing time is about 8.9 hours.
-Explain why a logger counting all input tokens could produce a different
-throughput number.</p>
-<p>Write down three ways to reduce activation memory and three ways to
-reduce persistent training state. Do not list lowering the learning
-rate: it is usually a quality and stability control, not a major memory
-control.</p>
-</article><aside class="callout"><span class="eyebrow">Browser lab</span><h2>Make the memory visible</h2><p>Separate weights, gradients and optimizer state before planning a run.</p><a href="../labs.html#memory">Open the lab →</a></aside><nav class="pager" aria-label="Adjacent chapters"><a href="sequence-training.html"><small>← Previous</small>14  Control what a sequence model learns from</a><a href="reading-a-model.html"><small>Next →</small>16  Choose a model by its actual structure and files</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#begin-with-quantities-rather-than-model-names">Begin with
-quantities rather than model names</a><a href="#full-training-needs-more-than-weights">Full training needs more
-than weights</a><a href="#what-changes-when-most-parameters-are-frozen">What changes when
-most parameters are frozen</a><a href="#the-largest-memory-knobs-are-often-ordinary-ones">The largest
-memory knobs are often ordinary ones</a><a href="#measure-the-full-update-and-the-worst-example">Measure the full
-update and the worst example</a><a href="#compute-can-become-the-more-important-limit">Compute can become
-the more important limit</a><a href="#a-staged-budget-for-one-gpu">A staged budget for one GPU</a><a href="#exercises-9">Exercises</a></aside></div><footer class="footer"><div><strong>Training Your Own Models</strong><br>Vibe Authored by Dr.Puma · Second edition</div><div><a href="../chapters/glossary.html">Glossary</a><a href="../chapters/works-cited.html">References</a><a href="https://github.com/bc-ai-ecosystem/training-your-own-models">GitHub →</a></div></footer><script src="../assets/site.js" defer></script></body></html>
+<h2>Try it</h2>
+<ol type="1">
+<li>A model has 250 million trainable parameters in FP32. Predict its
+stored state. Then predict which moment is the peak for a batch whose
+activations take 0.5 GB, and for one that takes 6 GB.</li>
+<li>In the measured model, predict the peak for batch 2, context 512,
+and for batch 2, context 512 with checkpointing. Use
+<code>memory_budget.py</code>, then add the shape to <code>SHAPES</code>
+and measure. Which one of the two is not worth the extra work?</li>
+<li>An image model works on patches: each square of 16 × 16 pixels is
+one position. You go from 224 × 224 images to 448 × 448. What happens to
+the stored state, to the activations, and to the number of attention
+scores?</li>
+<li>Compiling a model takes 90 seconds and saves 15 ms per update. You
+plan 2,000 updates. Is it worth it? And if you restart the program five
+times while debugging?</li>
+</ol>
+<a id="memory-and-compute-checkpoint"></a>
+<h2>Checkpoint</h2>
+<p>Given a parameter count and a batch shape, you can write down both
+piles, say which moment is the peak, and name the setting that shrinks
+the larger pile. You ask what share of the whole a faster part has
+before you build it.</p>
+</article><section class="lab lab-inline" id="lab-memory"><p class="eyebrow">Browser lab</p><h2>Where the memory goes</h2><p>Weights, gradients and optimizer states for a model of your size, against a 24 GB card.</p><div class="lab-mount" data-lab="memory"><noscript>This lab needs JavaScript. The chapter explains the same idea in text.</noscript></div></section><section class="lab lab-inline" id="lab-speedup"><p class="eyebrow">Browser lab</p><h2>Twenty times faster, four times faster</h2><p>Speed up one part of a system. See the ceiling set by the rest, and when set-up pays for itself.</p><div class="lab-mount" data-lab="speedup"><noscript>This lab needs JavaScript. The chapter explains the same idea in text.</noscript></div></section><aside class="callout"><span class="eyebrow">Run receipt</span><h2>Peak memory, predicted and measured</h2><p>Counting came close at every shape and was always a little low; recomputing activations cut the largest peak to about a quarter.</p><a href="../runs/memory-prediction.html">See the curve and the full record →</a></aside><nav class="pager" aria-label="Adjacent chapters"><a href="sequence-training.html"><small>← Previous</small>14  Control what a sequence model learns from</a><a href="reading-a-model.html"><small>Next →</small>16  Choose a model by its actual structure and files</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#begin-with-quantities-rather-than-model-names">Begin with bytes</a><a href="#count-memory-before-you-spend-time">What training stores
+for every parameter</a><a href="#sequence-length-can-dominate-the-surprise">What the batch stores</a><a href="#predict-then-measure">Predict, then measure</a><a href="#which-knob-moves-which-pile">Which knob moves which pile</a><a href="#measure-the-full-update-and-the-worst-example">Measure the full
+update and the worst example</a><a href="#compute-can-become-the-more-important-limit">Then ask how long it takes</a><a href="#a-staged-budget-for-one-gpu">Spend in stages</a><a href="#exercises-9">Try it</a><a href="#memory-and-compute-checkpoint">Checkpoint</a></aside></div><footer class="footer"><div><strong>Training Your Own Models</strong><br>Vibe Authored by Dr.Puma · Second edition</div><div><a href="../chapters/glossary.html">Glossary</a><a href="../chapters/works-cited.html">References</a><a href="https://github.com/bc-ai-ecosystem/training-your-own-models">GitHub →</a></div></footer><script src="../assets/site.js" defer></script><script src="../assets/lab-math.js" defer></script><script src="../assets/labs.js" defer></script></body></html>
