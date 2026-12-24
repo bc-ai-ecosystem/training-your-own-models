@@ -1,4 +1,4 @@
-"""CPU tests use mathematical tones, never claim to contain transcribed speech."""
+"""CPU tests for data preparation, held-out splits and scoring. The sounds are tones, not speech."""
 import copy
 import json
 import tempfile
@@ -6,7 +6,8 @@ import unittest
 from pathlib import Path
 import numpy as np
 from scipy.io import wavfile
-from metrics import edits,normalize,score
+from make_workshop_speech import HELD_OUT, SENTENCES, TRAINED, plan
+from metrics import edits,normalize,score,term_recall
 from prepare_audio import load_audio,prepare,validate_rows
 
 
@@ -54,7 +55,22 @@ class DataTests(unittest.TestCase):
         self.assertTrue(Path(r['audio']).is_file());self.assertEqual(len(r['source_sha256']),64)
         with self.assertRaises(ValueError):prepare(m,self.root/'ready')
 
+class WorkshopSetTests(unittest.TestCase):
+    def test_plan_passes_the_split_rules(self):
+        validate_rows(plan())
+    def test_held_out_terms_and_sentences_never_reach_training(self):
+        train=[r['text'] for r in plan() if r['split']=='train']
+        self.assertFalse([t for t in train for h in HELD_OUT if h in t])
+        others=set(SENTENCES['validation'])|set(SENTENCES['test'])
+        self.assertFalse(others & set(SENTENCES['train']))
+        self.assertTrue(all(any(term in t for t in train) for term in TRAINED))
+    def test_every_clip_is_labelled_synthetic(self):
+        self.assertTrue(all(r['synthetic_voice'] and 'Synthetic voice' in r['rights'] for r in plan()))
+
 class MetricTests(unittest.TestCase):
+    def test_term_recall_needs_the_whole_term(self):
+        rows=[dict(domain='d',term='Tessip valve',hypothesis=h) for h in ('Fit the tessip valve.','Fit the Tessip valves.')]
+        self.assertEqual(term_recall(rows,'d'),.5)
     def test_sub_delete_insert(self):
         self.assertEqual(edits('a b c'.split(),'a x c'.split()),(1,0,0))
         self.assertEqual(edits('a b c'.split(),'a c'.split()),(0,1,0))

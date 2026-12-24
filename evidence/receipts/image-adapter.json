@@ -1,0 +1,396 @@
+{
+ "id": "image-adapter",
+ "title": "A house style for an image generator",
+ "page": "image-adapter",
+ "date": "2026-12-24",
+ "question": "Can a small adapter teach a public image generator our paper-card style, and what else does it learn from the cards?",
+ "command": "python examples/diffusion/evaluate_image_grid.py --base models/sd-turbo --loras runs/cards/step-1000 --out runs/cards-test --final-test",
+ "result": "The style arrived on every styled prompt, also on objects the cards never showed. The price was accuracy: new objects were drawn correctly about half as often as by the unchanged model, requests for other paper were ignored, and the frame began to appear on ordinary photos.",
+ "metrics": [
+  {
+   "key": "base_trained_object",
+   "label": "Asked-for object, trained objects: unchanged model",
+   "value": 13,
+   "split": "test",
+   "unit": "of 16"
+  },
+  {
+   "key": "adapter_trained_object",
+   "label": "Asked-for object, trained objects: adapter",
+   "value": 13,
+   "split": "test",
+   "unit": "of 16"
+  },
+  {
+   "key": "base_new_object",
+   "label": "Asked-for object, objects it never saw: unchanged model",
+   "value": 7,
+   "split": "test",
+   "unit": "of 8"
+  },
+  {
+   "key": "adapter_new_object",
+   "label": "Asked-for object, objects it never saw: adapter",
+   "value": 4,
+   "split": "test",
+   "unit": "of 8"
+  },
+  {
+   "key": "base_layout_object",
+   "label": "Asked-for object, new count and paper colour: unchanged model",
+   "value": 1,
+   "split": "test",
+   "unit": "of 2"
+  },
+  {
+   "key": "adapter_layout_object",
+   "label": "Asked-for object, new count and paper colour: adapter",
+   "value": 0,
+   "split": "test",
+   "unit": "of 2"
+  },
+  {
+   "key": "base_plain_object",
+   "label": "Asked-for object, ordinary prompts: unchanged model",
+   "value": 4,
+   "split": "test",
+   "unit": "of 4"
+  },
+  {
+   "key": "adapter_plain_object",
+   "label": "Asked-for object, ordinary prompts: adapter",
+   "value": 4,
+   "split": "test",
+   "unit": "of 4"
+  },
+  {
+   "key": "adapter_new_style",
+   "label": "Card style, objects it never saw: adapter",
+   "value": 8,
+   "split": "test",
+   "unit": "of 8"
+  },
+  {
+   "key": "adapter_plain_style",
+   "label": "Card style, ordinary prompts: adapter",
+   "value": 2,
+   "split": "test",
+   "unit": "of 4"
+  },
+  {
+   "key": "adapter_nearest",
+   "label": "Gap to the nearest training card: adapter",
+   "value": 0.11103125987574458,
+   "split": "test",
+   "digits": 3
+  },
+  {
+   "key": "held_out_card_gap",
+   "label": "Gap to the nearest training card: real held-out cards",
+   "value": 0.07857058414568503,
+   "split": "test",
+   "digits": 3
+  },
+  {
+   "key": "near_copies",
+   "label": "Pictures closer to a training card than a typical held-out card",
+   "value": 0,
+   "split": "test",
+   "unit": "of 16"
+  },
+  {
+   "key": "round_trip",
+   "label": "Error of compressing and decompressing a real card",
+   "value": 2.857646674285369,
+   "split": "test",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "base_paper_gap",
+   "label": "Distance to the card border: unchanged model",
+   "value": 0.30710372266670066,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "adapter_paper_gap",
+   "label": "Distance to the card border: adapter",
+   "value": 0.032984232840438686,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "val_500_trained_object",
+   "label": "Asked-for object, trained objects: 500 updates",
+   "value": 7,
+   "split": "validation",
+   "unit": "of 16",
+   "detail": true
+  },
+  {
+   "key": "val_500_trained_style",
+   "label": "Card style, trained objects: 500 updates",
+   "value": 16,
+   "split": "validation",
+   "unit": "of 16",
+   "detail": true
+  },
+  {
+   "key": "val_500_new_object",
+   "label": "Asked-for object, objects it never saw: 500 updates",
+   "value": 4,
+   "split": "validation",
+   "unit": "of 8",
+   "detail": true
+  },
+  {
+   "key": "val_500_new_style",
+   "label": "Card style, objects it never saw: 500 updates",
+   "value": 8,
+   "split": "validation",
+   "unit": "of 8",
+   "detail": true
+  },
+  {
+   "key": "val_500_layout_object",
+   "label": "Asked-for object, new count and paper colour: 500 updates",
+   "value": 0,
+   "split": "validation",
+   "unit": "of 2",
+   "detail": true
+  },
+  {
+   "key": "val_500_layout_style",
+   "label": "Card style, new count and paper colour: 500 updates",
+   "value": 2,
+   "split": "validation",
+   "unit": "of 2",
+   "detail": true
+  },
+  {
+   "key": "val_500_plain_object",
+   "label": "Asked-for object, ordinary prompts: 500 updates",
+   "value": 4,
+   "split": "validation",
+   "unit": "of 4",
+   "detail": true
+  },
+  {
+   "key": "val_500_plain_style",
+   "label": "Card style, ordinary prompts: 500 updates",
+   "value": 0,
+   "split": "validation",
+   "unit": "of 4",
+   "detail": true
+  },
+  {
+   "key": "val_1000_trained_object",
+   "label": "Asked-for object, trained objects: 1000 updates",
+   "value": 13,
+   "split": "validation",
+   "unit": "of 16",
+   "detail": true
+  },
+  {
+   "key": "val_1000_trained_style",
+   "label": "Card style, trained objects: 1000 updates",
+   "value": 16,
+   "split": "validation",
+   "unit": "of 16",
+   "detail": true
+  },
+  {
+   "key": "val_1000_new_object",
+   "label": "Asked-for object, objects it never saw: 1000 updates",
+   "value": 3,
+   "split": "validation",
+   "unit": "of 8",
+   "detail": true
+  },
+  {
+   "key": "val_1000_new_style",
+   "label": "Card style, objects it never saw: 1000 updates",
+   "value": 8,
+   "split": "validation",
+   "unit": "of 8",
+   "detail": true
+  },
+  {
+   "key": "val_1000_layout_object",
+   "label": "Asked-for object, new count and paper colour: 1000 updates",
+   "value": 0,
+   "split": "validation",
+   "unit": "of 2",
+   "detail": true
+  },
+  {
+   "key": "val_1000_layout_style",
+   "label": "Card style, new count and paper colour: 1000 updates",
+   "value": 2,
+   "split": "validation",
+   "unit": "of 2",
+   "detail": true
+  },
+  {
+   "key": "val_1000_plain_object",
+   "label": "Asked-for object, ordinary prompts: 1000 updates",
+   "value": 4,
+   "split": "validation",
+   "unit": "of 4",
+   "detail": true
+  },
+  {
+   "key": "val_1000_plain_style",
+   "label": "Card style, ordinary prompts: 1000 updates",
+   "value": 1,
+   "split": "validation",
+   "unit": "of 4",
+   "detail": true
+  },
+  {
+   "key": "val_1500_trained_object",
+   "label": "Asked-for object, trained objects: 1500 updates",
+   "value": 11,
+   "split": "validation",
+   "unit": "of 16",
+   "detail": true
+  },
+  {
+   "key": "val_1500_trained_style",
+   "label": "Card style, trained objects: 1500 updates",
+   "value": 16,
+   "split": "validation",
+   "unit": "of 16",
+   "detail": true
+  },
+  {
+   "key": "val_1500_new_object",
+   "label": "Asked-for object, objects it never saw: 1500 updates",
+   "value": 4,
+   "split": "validation",
+   "unit": "of 8",
+   "detail": true
+  },
+  {
+   "key": "val_1500_new_style",
+   "label": "Card style, objects it never saw: 1500 updates",
+   "value": 8,
+   "split": "validation",
+   "unit": "of 8",
+   "detail": true
+  },
+  {
+   "key": "val_1500_layout_object",
+   "label": "Asked-for object, new count and paper colour: 1500 updates",
+   "value": 0,
+   "split": "validation",
+   "unit": "of 2",
+   "detail": true
+  },
+  {
+   "key": "val_1500_layout_style",
+   "label": "Card style, new count and paper colour: 1500 updates",
+   "value": 2,
+   "split": "validation",
+   "unit": "of 2",
+   "detail": true
+  },
+  {
+   "key": "val_1500_plain_object",
+   "label": "Asked-for object, ordinary prompts: 1500 updates",
+   "value": 4,
+   "split": "validation",
+   "unit": "of 4",
+   "detail": true
+  },
+  {
+   "key": "val_1500_plain_style",
+   "label": "Card style, ordinary prompts: 1500 updates",
+   "value": 3,
+   "split": "validation",
+   "unit": "of 4",
+   "detail": true
+  },
+  {
+   "key": "loss_first",
+   "label": "Noise-guess error, first 50 updates",
+   "value": 0.050404925048351285,
+   "split": "train",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "loss_last",
+   "label": "Noise-guess error, last 50 updates",
+   "value": 0.043703075340017675,
+   "split": "train",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "trainable",
+   "label": "Trainable parameters",
+   "value": 1659904,
+   "detail": true
+  },
+  {
+   "key": "train_minutes",
+   "label": "Training time, 1,500 updates",
+   "value": 10.764033333333334,
+   "split": "train",
+   "unit": "min",
+   "digits": 1
+  },
+  {
+   "key": "train_peak",
+   "label": "Peak GPU memory in training, memory saving on",
+   "value": 2856.1,
+   "split": "train",
+   "unit": "MiB",
+   "digits": 0
+  }
+ ],
+ "hardware": {
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "platform": "Linux",
+  "vram_gib": 23.4
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "torchvision": "0.29.2+cu134",
+  "transformers": "5.22.2",
+  "peft": "0.21.2",
+  "diffusers": "0.43.0",
+  "bitsandbytes": "0.51.0",
+  "numpy": "2.5.4"
+ },
+ "budget": {
+  "wall_s": 38.604,
+  "peak_vram_mib": 2483.4,
+  "peak_reserved_mib": 2664.0
+ },
+ "seeds": [
+  17,
+  29
+ ],
+ "limits": [
+  "One training run with one seed. Two starting noises for each prompt.",
+  "The pictures were scored without model names by one judge, the AI assistant that ran the experiment. No person rated them, and the unchanged model is easy to recognize anyway.",
+  "The cards are simple drawings by one script. Real artwork varies far more.",
+  "The gap to the nearest card compares small copies of the pictures. It finds near copies and cannot prove originality.",
+  "A second way of weighting the training error was tried in a pilot on the validation prompts and dropped. It is not in the script.",
+  "The graphics card was shared with other jobs, so times are not benchmarks."
+ ],
+ "baseline": "The unchanged model, with the same prompts and the same starting noise.",
+ "failure": {
+  "what": "The adapter with the most training matched the paper and border of the cards best.",
+  "observed": "After 1,500 updates the card style also appeared on 3 of 4 validation pictures whose prompt never asked for it. A mountain lake got a paper frame. After 1,000 updates it was 1 of 4.",
+  "lesson": "Put prompts that should not change into the evaluation, and choose between saved adapters with them in view."
+ },
+ "curve": "image-adapter"
+}

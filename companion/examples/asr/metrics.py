@@ -14,6 +14,17 @@ def normalize(text, lexical=False):
     return ' '.join(text.split())
 
 
+def read_jsonl(path):
+    return [json.loads(line) for line in Path(path).read_text().splitlines() if line.strip()]
+
+
+def term_recall(rows, domain):
+    """Share of clips whose special term was written correctly, ignoring case and punctuation."""
+    rows = [r for r in rows if r['domain'] == domain]
+    hits = [f" {normalize(r['term'], True)} " in f" {normalize(r['hypothesis'], True)} " for r in rows]
+    return sum(hits) / len(hits) if hits else None
+
+
 def edits(reference, hypothesis):
     """Levenshtein substitution/deletion/insertion counts; deterministic tie handling."""
     grid = [[(0, 0, 0)] * (len(hypothesis) + 1) for _ in range(len(reference) + 1)]

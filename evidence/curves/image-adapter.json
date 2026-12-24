@@ -1,0 +1,49 @@
+{
+ "title": "How far the picture border is from a paper card",
+ "x_label": "Updates",
+ "y_label": "Distance (0 = card)",
+ "series": [
+  {
+   "name": "Prompts that ask for the style",
+   "points": [
+    [
+     0,
+     0.3066
+    ],
+    [
+     500,
+     0.1008
+    ],
+    [
+     1000,
+     0.0351
+    ],
+    [
+     1500,
+     0.0266
+    ]
+   ]
+  },
+  {
+   "name": "Ordinary prompts",
+   "points": [
+    [
+     0,
+     0.5242
+    ],
+    [
+     500,
+     0.4656
+    ],
+    [
+     1000,
+     0.4082
+    ],
+    [
+     1500,
+     0.3321
+    ]
+   ]
+  }
+ ]
+}

@@ -1,4 +1,7 @@
-"""Validate consent/splits, convert local WAVs to mono 16 kHz, preserve paired labels."""
+"""Check consent records and splits, then convert every clip to one channel at 16,000 samples a second.
+
+    python examples/asr/prepare_audio.py data/speech/raw/manifest.jsonl data/speech/prepared
+"""
 import argparse
 import hashlib
 import json
@@ -11,9 +14,13 @@ from scipy.signal import resample_poly
 
 
 def load_audio(path, target_rate=16000):
-    sr, a = wavfile.read(path)
+    if str(path).lower().endswith('.wav'):
+        sr, a = wavfile.read(path)
+    else:  # FLAC, Ogg and the like
+        import soundfile
+        a, sr = soundfile.read(path)
     original_channels = 1 if a.ndim == 1 else a.shape[1]
-    if a.ndim not in (1, 2) or sr <= 0 or not a.size: raise ValueError(f'Invalid WAV: {path}')
+    if a.ndim not in (1, 2) or sr <= 0 or not a.size: raise ValueError(f'Invalid audio: {path}')
     if a.dtype == np.uint8: a = (a.astype(np.float64)-128)/128
     elif np.issubdtype(a.dtype, np.signedinteger):
         a = a.astype(np.float64) / (2 ** (np.iinfo(a.dtype).bits-1))
@@ -66,7 +73,7 @@ def prepare(manifest, output, max_seconds=8):
     for r in rows:
         path = Path(r['audio']); path = path if path.is_absolute() else manifest.parent/path
         path = path.resolve(); raw_hash = hashlib.sha256(path.read_bytes()).hexdigest()
-        if raw_hash in hashes: raise ValueError('Duplicate WAV bytes: '+r['id'])
+        if raw_hash in hashes: raise ValueError('Duplicate audio bytes: '+r['id'])
         hashes[raw_hash] = r['id']
         a, stats = load_audio(path)
         if not .2 <= stats['duration_s'] <= max_seconds: raise ValueError('Clip must be 0.2 to max_seconds; align and segment first: '+r['id'])

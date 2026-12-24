@@ -1,37 +1,52 @@
-"""Standard-library identity tests; no neural-network runtime required."""
+"""Standard-library tests: python -m unittest test_image_run_manifest"""
 import json
-from pathlib import Path
 import tempfile
 import unittest
-from image_run_manifest import MODEL_REPO,MANIFEST,base_identity,dataset_identity,validate_adapter_base
+from pathlib import Path
 
-class ImageIdentityTests(unittest.TestCase):
-    def test_base_and_adapter_binding(self):
-        with tempfile.TemporaryDirectory() as d:
-            root=Path(d); revision='a'*40;base=root/revision;base.mkdir()
-            for name in ('model_index.json','transformer/config.json','text_encoder/config.json',
-                         'vae/config.json','scheduler/scheduler_config.json'):
-                path=base/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_text('{}')
-            info=root/'base_revision.json';info.write_text(json.dumps({'repo':MODEL_REPO,'revision':revision}))
-            identity=base_identity(base,info)
-            adapter=root/'adapter';adapter.mkdir()
-            (adapter/MANIFEST).write_text(json.dumps({'material':{'base':identity}}))
-            validate_adapter_base(adapter,identity)
-            checkpoint=adapter/'checkpoint-250';checkpoint.mkdir()
-            validate_adapter_base(checkpoint,identity)
-            (base/'transformer/config.json').write_text('{"changed":true}')
-            with self.assertRaisesRegex(ValueError,'mismatch'):
-                validate_adapter_base(adapter,base_identity(base,info))
-            info.write_text(json.dumps({'repo':MODEL_REPO,'revision':'b'*40}))
-            with self.assertRaisesRegex(ValueError,'snapshot'):base_identity(base,info)
+from image_run_manifest import WEIGHTS, base_identity, check_adapter, dataset_identity
 
-    def test_data_content_changes_identity(self):
-        with tempfile.TemporaryDirectory() as d:
-            root=Path(d);image=root/'x.png';image.write_bytes(b'fixture')
-            (root/'metadata.jsonl').write_text(json.dumps({'file_name':'x.png','text':'a test'})+'\n')
-            original=dataset_identity(root);image.write_bytes(b'changed')
-            self.assertNotEqual(original,dataset_identity(root))
-            (root/'metadata.jsonl').write_text(json.dumps({'file_name':'../escape','text':'test'})+'\n')
-            with self.assertRaisesRegex(ValueError,'escapes'):dataset_identity(root)
 
-if __name__=='__main__':unittest.main()
+class ManifestTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        for name in ("one", "two"):
+            path = self.root / name / WEIGHTS
+            path.parent.mkdir(parents=True)
+            path.write_bytes(name.encode() * 100)
+        self.adapter = self.root / "run" / "step-0100"
+        self.adapter.mkdir(parents=True)
+        (self.root / "run/run.json").write_text(json.dumps({"base": base_identity(self.root / "one")}))
+        self.data = self.root / "data"
+        self.data.mkdir()
+        (self.data / "a.png").write_bytes(b"picture")
+        self.caption("a red mug")
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def caption(self, text, file_name="a.png"):
+        (self.data / "metadata.jsonl").write_text(json.dumps({"file_name": file_name, "text": text}) + "\n")
+
+    def test_adapter_only_loads_on_its_own_base(self):
+        check_adapter(self.adapter, self.root / "one")
+        with self.assertRaises(ValueError):
+            check_adapter(self.adapter, self.root / "two")
+
+    def test_changed_caption_or_picture_changes_the_identity(self):
+        before = dataset_identity(self.data)
+        self.caption("a blue mug")
+        relabelled = dataset_identity(self.data)
+        self.assertNotEqual(before, relabelled)
+        (self.data / "a.png").write_bytes(b"other picture")
+        self.assertNotEqual(relabelled, dataset_identity(self.data))
+
+    def test_picture_outside_the_folder_is_refused(self):
+        self.caption("a red mug", "../one/" + WEIGHTS)
+        with self.assertRaises(ValueError):
+            dataset_identity(self.data)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,9 @@
+### Teach an image generator a small visual style
+
+**The sizes.** In go 1,024 × 1,024 × 3 = 3,145,728 numbers. The grid is 128 by 128 with 4 numbers per cell, so 65,536 reach the denoiser. That is 48 times fewer, the same ratio as before, and four times as many as for a 512 by 512 card. A denoiser that lets every cell look at every other does about sixteen times the work in those layers, because four times as many cells each look at four times as many.
+
+**No style word.** We have not run this one, so your result is the evidence. The style should spread further into ordinary prompts. With the word in the captions, the model has at least one thing to tie the paper and the stitches to. Without it, nothing in the caption explains them, so they become part of how every picture looks. In our run the style leaked even with the word, so compare the two adapters at the same number of updates.
+
+**One thing that varies.** Paper colour is the easiest to check. If half the cards are on other colours and the captions say which, the row that asks for dark blue or dark red paper should improve. The frame and stitches should stay, because they are still on every card. If you change the script but forget the captions, you teach the model that paper colour is random, and the prompt will not control it.
+
+**Friendly letters.** The adapter may have learned the customer's name, the word "delivery", an apology in the first line, and a certain length, all as part of "friendly". Test it with a friendly reply about something else ("thank a volunteer for painting the hall"), a friendly refusal, and a plain factual question that should not sound friendly at all. Compare each with the unchanged model. The last one shows whether the manner leaks into work that did not ask for it, like the frame around the mountain lake.

@@ -1,0 +1,670 @@
+{
+ "id": "speech-adaptation",
+ "title": "Sixteen new words for a speech model",
+ "page": "speech",
+ "date": "2026-12-24",
+ "question": "Does a small adapter teach a speech model our part names, and does it beat simply giving the model the word list?",
+ "command": "python examples/asr/evaluate_asr.py --model models/qwen3-asr-0.6b-hf --adapters runs/asr-seed7/best runs/asr-seed8/best runs/asr-seed9/best --out runs/asr-test --final-test",
+ "hardware": {
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "platform": "Linux",
+  "vram_gib": 23.4
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "torchvision": "0.29.2+cu134",
+  "transformers": "5.22.2",
+  "peft": "0.21.2",
+  "bitsandbytes": "0.51.0",
+  "numpy": "2.5.4"
+ },
+ "seeds": [
+  7,
+  8,
+  9
+ ],
+ "budget": {
+  "wall_s": 748.137,
+  "peak_vram_mib": 1729.7,
+  "peak_reserved_mib": 2106.0
+ },
+ "metrics": [
+  {
+   "key": "base_wer",
+   "label": "Word error rate, workshop clips: unchanged model",
+   "value": 11.28834355828221,
+   "split": "test",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "wordlist_wer",
+   "label": "Word error rate, workshop clips: word list in the prompt",
+   "value": 3.6809815950920246,
+   "split": "test",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "adapter_wer",
+   "label": "Word error rate, workshop clips: adapter, mean of 3",
+   "value": 2.94478527607362,
+   "split": "test",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "adapter_wer_lowest",
+   "label": "Word error rate, workshop clips: adapter, lowest",
+   "value": 2.8220858895705523,
+   "split": "test",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "adapter_wer_highest",
+   "label": "Word error rate, workshop clips: adapter, highest",
+   "value": 3.067484662576687,
+   "split": "test",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "base_terms_trained",
+   "label": "Trained terms written correctly: unchanged model",
+   "value": 38.75,
+   "split": "test",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "wordlist_terms_trained",
+   "label": "Trained terms written correctly: word list in the prompt",
+   "value": 91.25,
+   "split": "test",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "adapter_terms_trained",
+   "label": "Trained terms written correctly: adapter, mean of 3",
+   "value": 100.0,
+   "split": "test",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "adapter_terms_trained_lowest",
+   "label": "Trained terms written correctly: adapter, lowest",
+   "value": 100.0,
+   "split": "test",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "adapter_terms_trained_highest",
+   "label": "Trained terms written correctly: adapter, highest",
+   "value": 100.0,
+   "split": "test",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "base_terms_held_out",
+   "label": "Held-out terms written correctly: unchanged model",
+   "value": 57.49999999999999,
+   "split": "test",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "wordlist_terms_held_out",
+   "label": "Held-out terms written correctly: word list in the prompt",
+   "value": 75.0,
+   "split": "test",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "adapter_terms_held_out",
+   "label": "Held-out terms written correctly: adapter, mean of 3",
+   "value": 50.0,
+   "split": "test",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "adapter_terms_held_out_lowest",
+   "label": "Held-out terms written correctly: adapter, lowest",
+   "value": 47.5,
+   "split": "test",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "adapter_terms_held_out_highest",
+   "label": "Held-out terms written correctly: adapter, highest",
+   "value": 52.5,
+   "split": "test",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "base_held_out_words",
+   "label": "Held-out real words, all voices: unchanged model",
+   "value": 89.28571428571429,
+   "split": "test",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "wordlist_held_out_words",
+   "label": "Held-out real words, all voices: word list in the prompt",
+   "value": 100.0,
+   "split": "test",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "adapter_held_out_words",
+   "label": "Held-out real words, all voices: adapter, mean of 3",
+   "value": 59.52380952380952,
+   "split": "test",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "adapter_held_out_words_lowest",
+   "label": "Held-out real words, all voices: adapter, lowest",
+   "value": 57.14285714285714,
+   "split": "test",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "adapter_held_out_words_highest",
+   "label": "Held-out real words, all voices: adapter, highest",
+   "value": 60.71428571428571,
+   "split": "test",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "base_held_out_names",
+   "label": "Held-out invented names, all voices: unchanged model",
+   "value": 14.285714285714285,
+   "split": "test",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "wordlist_held_out_names",
+   "label": "Held-out invented names, all voices: word list in the prompt",
+   "value": 46.42857142857143,
+   "split": "test",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "adapter_held_out_names",
+   "label": "Held-out invented names, all voices: adapter, mean of 3",
+   "value": 22.61904761904762,
+   "split": "test",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "adapter_held_out_names_lowest",
+   "label": "Held-out invented names, all voices: adapter, lowest",
+   "value": 17.857142857142858,
+   "split": "test",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "adapter_held_out_names_highest",
+   "label": "Held-out invented names, all voices: adapter, highest",
+   "value": 25.0,
+   "split": "test",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "base_ordinary_wer",
+   "label": "Word error rate, ordinary speech: unchanged model",
+   "value": 4.191616766467066,
+   "split": "LibriSpeech clips",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "wordlist_ordinary_wer",
+   "label": "Word error rate, ordinary speech: word list in the prompt",
+   "value": 4.277159965782721,
+   "split": "LibriSpeech clips",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "adapter_ordinary_wer",
+   "label": "Word error rate, ordinary speech: adapter, mean of 3",
+   "value": 4.847447961220417,
+   "split": "LibriSpeech clips",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "adapter_ordinary_wer_lowest",
+   "label": "Word error rate, ordinary speech: adapter, lowest",
+   "value": 4.704875962360992,
+   "split": "LibriSpeech clips",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "adapter_ordinary_wer_highest",
+   "label": "Word error rate, ordinary speech: adapter, highest",
+   "value": 4.961505560307955,
+   "split": "LibriSpeech clips",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "base_terms_in_ordinary",
+   "label": "Workshop terms invented in ordinary speech: unchanged model",
+   "value": 0,
+   "split": "LibriSpeech clips",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "wordlist_terms_in_ordinary",
+   "label": "Workshop terms invented in ordinary speech: word list in the prompt",
+   "value": 0,
+   "split": "LibriSpeech clips",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "adapter_terms_in_ordinary",
+   "label": "Workshop terms invented in ordinary speech: adapter, mean of 3",
+   "value": 0.0,
+   "split": "LibriSpeech clips",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "adapter_terms_in_ordinary_lowest",
+   "label": "Workshop terms invented in ordinary speech: adapter, lowest",
+   "value": 0,
+   "split": "LibriSpeech clips",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "adapter_terms_in_ordinary_highest",
+   "label": "Workshop terms invented in ordinary speech: adapter, highest",
+   "value": 0,
+   "split": "LibriSpeech clips",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "base_nonspeech_words",
+   "label": "Words written for clips with no speech: unchanged model",
+   "value": 70,
+   "split": "non-speech clips",
+   "digits": 0
+  },
+  {
+   "key": "wordlist_nonspeech_words",
+   "label": "Words written for clips with no speech: word list in the prompt",
+   "value": 798,
+   "split": "non-speech clips",
+   "digits": 0
+  },
+  {
+   "key": "adapter_nonspeech_words",
+   "label": "Words written for clips with no speech: adapter, mean of 3",
+   "value": 77.33333333333333,
+   "split": "non-speech clips",
+   "digits": 1
+  },
+  {
+   "key": "adapter_nonspeech_words_lowest",
+   "label": "Words written for clips with no speech: adapter, lowest",
+   "value": 76,
+   "split": "non-speech clips",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "adapter_nonspeech_words_highest",
+   "label": "Words written for clips with no speech: adapter, highest",
+   "value": 80,
+   "split": "non-speech clips",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "base_other_engine_wer",
+   "label": "Word error rate, another speech program: unchanged model",
+   "value": 26.68711656441718,
+   "split": "MMS-TTS clips",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "wordlist_other_engine_wer",
+   "label": "Word error rate, another speech program: word list in the prompt",
+   "value": 13.190184049079754,
+   "split": "MMS-TTS clips",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "adapter_other_engine_wer",
+   "label": "Word error rate, another speech program: adapter, mean of 3",
+   "value": 20.449897750511244,
+   "split": "MMS-TTS clips",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "adapter_other_engine_wer_lowest",
+   "label": "Word error rate, another speech program: adapter, lowest",
+   "value": 19.938650306748464,
+   "split": "MMS-TTS clips",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "adapter_other_engine_wer_highest",
+   "label": "Word error rate, another speech program: adapter, highest",
+   "value": 20.858895705521473,
+   "split": "MMS-TTS clips",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "base_other_engine_terms_trained",
+   "label": "Trained terms, another speech program: unchanged model",
+   "value": 18.75,
+   "split": "MMS-TTS clips",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "wordlist_other_engine_terms_trained",
+   "label": "Trained terms, another speech program: word list in the prompt",
+   "value": 75.0,
+   "split": "MMS-TTS clips",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "adapter_other_engine_terms_trained",
+   "label": "Trained terms, another speech program: adapter, mean of 3",
+   "value": 57.291666666666664,
+   "split": "MMS-TTS clips",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "adapter_other_engine_terms_trained_lowest",
+   "label": "Trained terms, another speech program: adapter, lowest",
+   "value": 53.125,
+   "split": "MMS-TTS clips",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "adapter_other_engine_terms_trained_highest",
+   "label": "Trained terms, another speech program: adapter, highest",
+   "value": 62.5,
+   "split": "MMS-TTS clips",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "base_other_engine_terms_held_out",
+   "label": "Held-out terms, another speech program: unchanged model",
+   "value": 37.5,
+   "split": "MMS-TTS clips",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "wordlist_other_engine_terms_held_out",
+   "label": "Held-out terms, another speech program: word list in the prompt",
+   "value": 68.75,
+   "split": "MMS-TTS clips",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "adapter_other_engine_terms_held_out",
+   "label": "Held-out terms, another speech program: adapter, mean of 3",
+   "value": 18.75,
+   "split": "MMS-TTS clips",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "adapter_other_engine_terms_held_out_lowest",
+   "label": "Held-out terms, another speech program: adapter, lowest",
+   "value": 18.75,
+   "split": "MMS-TTS clips",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "adapter_other_engine_terms_held_out_highest",
+   "label": "Held-out terms, another speech program: adapter, highest",
+   "value": 18.75,
+   "split": "MMS-TTS clips",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "val_base_wer",
+   "label": "Word error rate, workshop clips: unchanged model",
+   "value": 9.124767225325884,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "val_wordlist_wer",
+   "label": "Word error rate, workshop clips: word list in the prompt",
+   "value": 2.793296089385475,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "val_adapter_wer",
+   "label": "Word error rate, workshop clips: adapter, mean of 3",
+   "value": 2.0484171322160147,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "val_base_terms_trained",
+   "label": "Trained terms written correctly: unchanged model",
+   "value": 35.41666666666667,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "val_wordlist_terms_trained",
+   "label": "Trained terms written correctly: word list in the prompt",
+   "value": 89.58333333333334,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "val_adapter_terms_trained",
+   "label": "Trained terms written correctly: adapter, mean of 3",
+   "value": 100.0,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "val_base_terms_held_out",
+   "label": "Held-out terms written correctly: unchanged model",
+   "value": 62.5,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "val_wordlist_terms_held_out",
+   "label": "Held-out terms written correctly: word list in the prompt",
+   "value": 70.83333333333334,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "val_adapter_terms_held_out",
+   "label": "Held-out terms written correctly: adapter, mean of 3",
+   "value": 54.166666666666664,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "val_base_held_out_words",
+   "label": "Held-out real words, all voices: unchanged model",
+   "value": 100.0,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "val_adapter_held_out_words",
+   "label": "Held-out real words, all voices: adapter, mean of 3",
+   "value": 80.55555555555556,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "train_minutes",
+   "label": "Training time per seed, with six validation passes",
+   "value": 7.521405555555556,
+   "split": "train",
+   "unit": "min",
+   "digits": 1
+  },
+  {
+   "key": "train_peak",
+   "label": "Peak GPU memory in training, highest of 3",
+   "value": 1834.4,
+   "split": "train",
+   "unit": "MiB",
+   "digits": 0
+  },
+  {
+   "key": "trainable",
+   "label": "Trainable parameters",
+   "value": 2293760,
+   "detail": true
+  },
+  {
+   "key": "total",
+   "label": "All parameters, adapter included",
+   "value": 784719872,
+   "detail": true
+  },
+  {
+   "key": "clips_workshop",
+   "label": "Clips: workshop",
+   "value": 120,
+   "detail": true
+  },
+  {
+   "key": "clips_ordinary",
+   "label": "Clips: ordinary",
+   "value": 73,
+   "detail": true
+  },
+  {
+   "key": "clips_nonspeech",
+   "label": "Clips: nonspeech",
+   "value": 25,
+   "detail": true
+  },
+  {
+   "key": "clips_other_engine",
+   "label": "Clips: other_engine",
+   "value": 48,
+   "detail": true
+  }
+ ],
+ "result": "The adapter wrote all sixteen trained terms correctly with new voices and new sentences. It got fewer of the eight untrained terms right than the unchanged model did. A word list in the prompt helped both kinds, but the model recited the list when nobody spoke.",
+ "baseline": "The unchanged model, and the unchanged model with the word list in its prompt.",
+ "failure": {
+  "what": "Validation loss and overall error rate both improved at the first check, which looks like plain success.",
+  "observed": "At the same check, correct spellings of the untrained terms had dropped. The model had begun to write ordinary words such as clevis and sprag as if they were brand names: Clavus, Spragg.",
+  "lesson": "Score something the training set does not contain. An average can improve while the part you did not train gets worse."
+ },
+ "limits": [
+  "Every workshop clip is a synthetic voice, clean and close. Real rooms, accents and mumbling were not tested.",
+  "Three training seeds on one data set. Eight untrained terms are few, so their percentages move in large steps.",
+  "The split of untrained terms into real words and invented names was made after reading the transcripts. Validation showed the same pattern.",
+  "Ordinary speech is 73 short clips of read books. A difference of about half a point there is a hint and not a finding.",
+  "The graphics card was shared with other jobs, so times are not benchmarks."
+ ],
+ "curve": "speech-adaptation"
+}

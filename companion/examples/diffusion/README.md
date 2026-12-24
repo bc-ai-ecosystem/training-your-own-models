@@ -1,38 +1,56 @@
-# Diffusion teaching examples
+# Learn to turn noise into data
 
-Read `../../training-your-own-models.md` in the book source for the ordered projects and parameter explanations. Run commands from this directory, or copy this directory as a unit to a fresh work directory.
+Three projects, from the smallest to the largest. All commands run from the companion folder.
 
-## Included files
+## Two crescents (CPU, under a minute)
 
-- `make_image_cards.py`: original native-1024 procedural PNG illustrations and JSONL captions
-- `check_image_data.py`: validates captions, groups, readable images, orientation and exact pixel duplicates
-- `requirements-image.txt`: pinned candidate image environment; install the torch/torchvision pair separately as in the chapter
-- `patch_image_trainer.py`: guarded Sana v0.36.0 correction that skips an unused final second-pipeline allocation
-- `image_run_manifest.py`: binds adapter to the pinned base/configuration, data hashes and trainer settings
-- `test_image_run_manifest.py`: standard-library base/data identity regression tests
-- `evaluate_image_grid.py`: fixed held-out caption/seed samples and an unscored human-review CSV
-- `train_image_lora.sh`: local Sana 1.6B BF16 LoRA recipe using Diffusers v0.36.0, with offload and no latent-position cache
-- `sample_image_lora.py`: trained Sana adapter inference on CUDA/BF16 with FP32 DC-AE and model offload, or all-FP32 CPU; also generates the unchanged baseline
-- `make_tiny_sfx.py`: original synthetic thumps, pings and hisses in PCM16 WAV format
-- `tiny_audio_ddpm.py`: full small class-conditioned waveform model; train, resume, evaluate and sample on CPU or CUDA
-- `audio_run_integrity.py`: validates file hashes, immutable resume settings and output ownership
-- `test_audio_run_integrity.py`: standard-library resume/data/output regression tests
-- `audit_audio.py`: signal-integrity and nearest-spectral-neighbor review aid
-
-## Verification status
-
-Generators, image data validation and audio diagnostic smoke tests were run. All Python files were syntax-checked; the shell script passed `bash -n`. PyTorch runtime, dependency installation, model downloads, neural-network training/inference and GPU memory were not executed or measured in the authoring environment. These are inspectable educational scripts with explicit smoke tests, not claimed benchmarked training results.
-
-Keep the image and audio environments separate. Scripts do not upload training data, model weights or telemetry to a hosted experiment tracker. Model/library downloads require internet access; inspect model licenses and access terms before downloading.
-
-For CPU-only tiny-audio experiments, the official CPU wheel can replace the CUDA wheel:
+Every part of a diffusion model on points in a plane, where you can see it work and see what happens when two parts disagree.
 
 ```bash
-python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+python examples/diffusion/diffusion_2d.py learn --out runs/learn
+python examples/diffusion/diffusion_2d.py contract --out runs/contract
 ```
 
-Training a useful model on CPU will usually be slow; a CPU smoke test is enough to validate file/shape/checkpoint mechanics before moving to the intended GPU.
+## A tiny sound generator (GPU)
 
-Resume retains the original run metadata and writes per-invocation settings separately. Material settings and verified audio bytes must remain unchanged; total steps and logging/saving cadence can change. Run the standard-library checks with `python -m unittest discover -s . -p test_audio_run_integrity.py -v`. They do not execute PyTorch.
+Half-second thumps, pings and hisses from a model that starts from random weights. The script makes the sounds, so there is nothing to download.
 
-The image manifest is required for adapter inference. Retain the pinned Hub snapshot directory name, base_revision.json and book_run_manifest.json. Base weight files are assumed immutable; model configs and training data are hashed. GPU inference checks BF16 support before loading.
+```bash
+python examples/diffusion/make_tiny_sfx.py --out data/tiny_sfx
+python examples/diffusion/tiny_audio_ddpm.py --help        # train, sample, evaluate
+python examples/diffusion/audit_audio.py --help            # compare generated clips with real ones
+```
+
+## A style adapter for an image generator (GPU, first run downloads about 2.5 GB)
+
+SD-Turbo learns the paper-card style from 192 drawn cards. Only a small LoRA adapter changes.
+
+```bash
+python examples/diffusion/make_image_cards.py --out data/papercards
+python examples/diffusion/check_image_data.py data/papercards
+python examples/diffusion/train_image_lora.py --data data/papercards/train --out runs/cards
+python examples/diffusion/evaluate_image_grid.py --loras runs/cards/step-* --out runs/cards-val
+python examples/diffusion/tally_scores.py runs/cards-val     # after you filled in blind.csv
+python examples/diffusion/evaluate_image_grid.py --loras runs/cards/step-1000 --out runs/cards-test --final-test   # once
+```
+
+Expected result: the paper, frame and stitches arrive, also on objects that are not in the training set. Train longer and they also turn up on prompts that never asked for them.
+
+The base model is under the Stability AI Community License: free for research, personal use and companies under its revenue limit, with registration for commercial use. An adapter trained on it falls under the same terms. The small autoencoder, TAESD, is MIT.
+
+| File | What it does |
+|---|---|
+| `make_image_cards.py`, `check_image_data.py` | Draw the cards; check captions, sizes and groups |
+| `train_image_lora.py` | The training loop |
+| `sample_image_lora.py` | One picture, with or without an adapter |
+| `evaluate_image_grid.py` | The same prompts and seeds for every model; contact sheet, nearest training cards, blind scoring sheet |
+| `tally_scores.py` | Joins your blind scores to the model names |
+| `image_run_manifest.py` | Refuses an adapter on the wrong base |
+
+## Tests
+
+```bash
+cd examples/diffusion && python -m unittest
+```
+
+They run on a CPU in seconds.
