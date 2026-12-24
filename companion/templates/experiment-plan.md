@@ -1,0 +1,23 @@
+# Experiment plan
+
+- Run identifier
+- Question or hypothesis
+- Baseline artifact and result
+- One deliberate change
+- Data version and split hashes
+- Model repository and immutable revision
+- Total and trainable parameter counts
+- Code revision and dependency lock
+- Input shape and supervised target count
+- Numeric policy and optimizer-state assumptions
+- Microbatch and accumulation
+- Learning rate and schedule
+- Planned steps and token or sample presentations
+- Measured complete-update memory
+- Measured useful throughput and its units
+- Time and storage budget
+- Checkpoint and recovery policy
+- Validation selection rule and final test protocol
+- Stop conditions
+- Result with counts and important failures
+- Next decision

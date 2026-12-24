@@ -1,0 +1,249 @@
+{
+ "title": "Training Your Own Models on One 24 GB GPU",
+ "edition": 2,
+ "pages": [
+  {
+   "slug": "start",
+   "kind": "front",
+   "anchor": "training-your-own-models-on-one-24-gb-gpu"
+  },
+  {
+   "slug": "workspace",
+   "kind": "front",
+   "anchor": "your-computer-and-the-training-workspace"
+  },
+  {
+   "slug": "first-model",
+   "kind": "chapter",
+   "part": "How learning works",
+   "anchor": "train-your-first-model-before-learning-the-whole-field"
+  },
+  {
+   "slug": "parameters-and-networks",
+   "kind": "chapter",
+   "part": "How learning works",
+   "anchor": "numbers-tensors-parameters-and-learning"
+  },
+  {
+   "slug": "task-design",
+   "kind": "chapter",
+   "part": "How learning works",
+   "anchor": "task-design"
+  },
+  {
+   "slug": "data",
+   "kind": "chapter",
+   "part": "How learning works",
+   "anchor": "build-a-dataset-that-teaches-the-job"
+  },
+  {
+   "slug": "evaluation",
+   "kind": "chapter",
+   "part": "How learning works",
+   "anchor": "decide-whether-the-model-actually-improved"
+  },
+  {
+   "slug": "sensor-project",
+   "kind": "chapter",
+   "part": "How learning works",
+   "anchor": "project-turn-four-sensor-readings-into-a-useful-prediction"
+  },
+  {
+   "slug": "training-loop",
+   "kind": "chapter",
+   "part": "How learning works",
+   "anchor": "read-and-control-the-training-loop"
+  },
+  {
+   "slug": "diagnosis",
+   "kind": "chapter",
+   "part": "How learning works",
+   "anchor": "diagnose-failures-before-making-the-model-larger"
+  },
+  {
+   "slug": "run-records",
+   "kind": "chapter",
+   "part": "How learning works",
+   "anchor": "make-a-run-reproducible-and-recoverable"
+  },
+  {
+   "slug": "image-classifier",
+   "kind": "chapter",
+   "part": "Vision",
+   "anchor": "project-classify-your-own-small-image-collection"
+  },
+  {
+   "slug": "spatial-outputs",
+   "kind": "chapter",
+   "part": "Vision",
+   "anchor": "project-locate-one-object-with-a-box"
+  },
+  {
+   "slug": "sequence-models",
+   "kind": "chapter",
+   "part": "Language from scratch",
+   "anchor": "how-a-language-model-becomes-a-prediction-machine"
+  },
+  {
+   "slug": "mini-language-model",
+   "kind": "chapter",
+   "part": "Language from scratch",
+   "anchor": "train-a-miniature-language-model-from-random-weights"
+  },
+  {
+   "slug": "sequence-training",
+   "kind": "chapter",
+   "part": "Language from scratch",
+   "anchor": "sequence-training"
+  },
+  {
+   "slug": "memory-and-compute",
+   "kind": "chapter",
+   "part": "Language from scratch",
+   "anchor": "the-real-memory-and-compute-budget"
+  },
+  {
+   "slug": "reading-a-model",
+   "kind": "chapter",
+   "part": "Adapting pretrained models",
+   "anchor": "choose-a-model-by-its-actual-structure-and-files"
+  },
+  {
+   "slug": "adapters",
+   "kind": "chapter",
+   "part": "Adapting pretrained models",
+   "anchor": "teach-a-small-language-model-one-useful-behavior"
+  },
+  {
+   "slug": "domain-knowledge",
+   "kind": "chapter",
+   "part": "Adapting pretrained models",
+   "anchor": "teach-domain-conventions-without-turning-weights-into-a-database"
+  },
+  {
+   "slug": "retrieval",
+   "kind": "chapter",
+   "part": "Adapting pretrained models",
+   "anchor": "project-make-related-text-easy-to-retrieve"
+  },
+  {
+   "slug": "tool-use",
+   "kind": "chapter",
+   "part": "Adapting pretrained models",
+   "anchor": "teach-a-tool-decision-and-a-complete-tool-interaction"
+  },
+  {
+   "slug": "decisions",
+   "kind": "chapter",
+   "part": "Adapting pretrained models",
+   "anchor": "from-a-language-model-to-a-decision-model"
+  },
+  {
+   "slug": "preferences-and-distillation",
+   "kind": "chapter",
+   "part": "Adapting pretrained models",
+   "anchor": "add-preferences-and-distillation-only-after-supervised-learning-works"
+  },
+  {
+   "slug": "speech",
+   "kind": "chapter",
+   "part": "Sound and images",
+   "anchor": "speech-recognition-train-a-small-model-to-hear-your-domain"
+  },
+  {
+   "slug": "diffusion-principles",
+   "kind": "chapter",
+   "part": "Sound and images",
+   "anchor": "diffusion-principles"
+  },
+  {
+   "slug": "sound-generator",
+   "kind": "chapter",
+   "part": "Sound and images",
+   "anchor": "project-build-a-tiny-sound-generator-from-random-weights"
+  },
+  {
+   "slug": "image-adapter",
+   "kind": "chapter",
+   "part": "Sound and images",
+   "anchor": "project-teach-an-image-generator-a-small-visual-style"
+  },
+  {
+   "slug": "dynamics-and-rollouts",
+   "kind": "chapter",
+   "part": "Learning dynamics",
+   "anchor": "dynamics-and-rollouts"
+  },
+  {
+   "slug": "fluid-solver",
+   "kind": "chapter",
+   "part": "Learning dynamics",
+   "anchor": "project-train-a-3d-fluid-pressure-solver"
+  },
+  {
+   "slug": "scaling",
+   "kind": "chapter",
+   "part": "Scale, ship and continue",
+   "anchor": "scale-a-working-experiment-toward-one-billion-parameters"
+  },
+  {
+   "slug": "shipping",
+   "kind": "chapter",
+   "part": "Scale, ship and continue",
+   "anchor": "turn-a-checkpoint-into-a-usable-application"
+  },
+  {
+   "slug": "architectures",
+   "kind": "chapter",
+   "part": "Scale, ship and continue",
+   "anchor": "understand-larger-models-using-the-parts-you-already-know"
+  },
+  {
+   "slug": "architecture-costs",
+   "kind": "chapter",
+   "part": "Scale, ship and continue",
+   "anchor": "connect-architecture-to-data-memory-and-deployment"
+  },
+  {
+   "slug": "independent-project",
+   "kind": "chapter",
+   "part": "Scale, ship and continue",
+   "anchor": "design-your-first-independent-model"
+  },
+  {
+   "slug": "model-table",
+   "kind": "appendix",
+   "anchor": "read-mimo-glm-and-other-architecture-families"
+  },
+  {
+   "slug": "public-projects",
+   "kind": "appendix",
+   "anchor": "learn-from-public-training-projects-without-copying-their-assumptions"
+  },
+  {
+   "slug": "answers",
+   "kind": "appendix",
+   "anchor": "exercise-checkpoints-and-worked-answers"
+  },
+  {
+   "slug": "verification",
+   "kind": "appendix",
+   "anchor": "companion-guide-and-verification-record"
+  },
+  {
+   "slug": "tools",
+   "kind": "appendix",
+   "anchor": "tools"
+  },
+  {
+   "slug": "glossary",
+   "kind": "reference",
+   "anchor": "glossary"
+  },
+  {
+   "slug": "works-cited",
+   "kind": "reference",
+   "anchor": "works-cited"
+  }
+ ]
+}

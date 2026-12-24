@@ -1,0 +1,24 @@
+{
+  "retrieval_metric_tests": "passed",
+  "retrieval_group_integrity": "passed",
+  "binary_mask_integrity": "passed",
+  "generated_mask_count": 16,
+  "syntax_checked_files": [
+    "examples/tiny-ml/make_shapes.py",
+    "examples/tiny-ml/predict_tabular.py",
+    "examples/tiny-ml/train_tabular.py",
+    "examples/tiny-ml/train_image_classifier.py",
+    "examples/tiny-ml/predict_image_classifier.py",
+    "examples/tiny-ml/mask_metrics.py",
+    "examples/tiny-ml/contours.py",
+    "examples/tiny-ml/train_segmenter.py",
+    "examples/tiny-ml/predict_segmenter.py",
+    "examples/embeddings/make_retrieval_data.py",
+    "examples/embeddings/retrieval_common.py",
+    "examples/embeddings/lexical_baseline.py",
+    "examples/embeddings/train_embeddings.py",
+    "examples/embeddings/search.py"
+  ],
+  "neural_runtime": "not tested",
+  "gpu": "not tested"
+}

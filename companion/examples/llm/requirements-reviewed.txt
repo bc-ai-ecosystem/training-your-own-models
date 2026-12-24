@@ -1,0 +1,9 @@
+# Reviewed release identifiers, not a GPU-tested lockfile.
+# Install the CUDA-enabled torch wheel separately as explained in README.md.
+transformers==5.18.0
+accelerate==1.15.0
+peft==0.21.2
+bitsandbytes==0.50.2
+# Optional higher-level preference/distillation examples in the chapter:
+trl==1.14.1
+datasets==5.0.1

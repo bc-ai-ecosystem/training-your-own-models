@@ -1,0 +1,542 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>11  Project: predict boxes, masks and outlines · Training Your Own Models</title><link rel="canonical" href="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/spatial-outputs.html"><meta name="description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:type" content="website"><meta property="og:site_name" content="Training Your Own Models"><meta property="og:title" content="11  Project: predict boxes, masks and outlines · Training Your Own Models"><meta property="og:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:url" content="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/spatial-outputs.html"><meta property="og:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Training Your Own Models. On One 24 GB GPU. Vibe Authored by Dr.Puma."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="11  Project: predict boxes, masks and outlines · Training Your Own Models"><meta name="twitter:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta name="twitter:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">→</span><span>Training Your<br>Own Models</span></a><nav aria-label="Main navigation"><a href="../chapters/start.html">Read</a><a href="../labs.html">Labs</a><a href="../runs.html">Runs</a><a href="../search.html">Search</a><a href="../downloads.html">Downloads</a></nav></header><div class="reader"><aside class="sidebar"><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html" aria-current="page"><span>11</span>Project: predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></aside><main class="prose" id="main"><details class="mobile-toc"><summary>Browse the book</summary><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html" aria-current="page"><span>11</span>Project: predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></details><div class="chapter-meta"><span class="eyebrow">Vision · Chapter 11 / 33</span><span>17 min read</span></div><article class="manuscript"><a id="project-locate-one-object-with-a-box"></a>
+<h1>11 Project: predict
+boxes, masks and outlines</h1>
+<a id="what-detection-adds-to-classification"></a>
+<h2>What detection adds to
+classification</h2>
+<p>An image classifier answers what kind of image it sees. A detector
+also answers where a target is. Common application patterns include
+locating a part before measurement, proposing a crop for another model,
+finding an object in a fixed inspection station, and reporting an empty
+scene without inventing a detection. A downstream application still
+decides what to do with the box.</p>
+<p>This project trains an original small CNN to detect at most one
+foreground object. It returns a probability that an object is present
+and one enclosing rectangle. It deliberately does not solve crowded
+multi-object scenes, identify individual overlapping instances, or
+generate a variable-length list of classes and boxes. Those require a
+more capable detector and appropriate annotations. This bounded project
+teaches the complete data-to-box path before you study those
+systems.</p>
+<p>The model is small and trained from scratch. Its usefulness comes
+from the tightly scoped synthetic task, not from a pretrained historical
+architecture. You can replace the synthetic examples with a similarly
+bounded real inspection task only after reviewing whether the
+representation, labels, and input variation match.</p>
+<a id="make-boxes-from-masks-without-changing-the-meaning"></a>
+<h2>Make boxes
+from masks without changing the meaning</h2>
+<p>Open a fresh terminal at the companion root, enter examples/tiny-ml,
+and activate the neural environment installed in the
+image-classification project. If you skipped that project, complete its
+explicit torch and torchvision installation block first.</p>
+<pre class="bash"><code>cd examples/tiny-ml
+source .venv-neural/bin/activate
+python make_shapes.py --out data/one-object --size 128 \
+  --train 256 --val 64 --test 64 --seed 51 \
+  --max-objects 1 --empty-probability 0.20
+python detector_common.py</code></pre>
+<p>The generator writes an RGB image and binary mask for each example. A
+binary mask is a same-sized image whose background pixels are 0 and
+foreground pixels are 255; it records where the target exists. About
+twenty percent are empty by the generator's sampling rule; the exact
+split counts vary. Every nonempty image contains at most one generated
+object. The training, validation, and test sets use separate seeds.
+Their simple distribution is a teaching fixture, not evidence of
+robustness to real photographs.</p>
+<p>A positive mask becomes a bounding box. Find the minimum and maximum
+foreground x and y coordinates. The maximum edge is one pixel beyond the
+largest included coordinate, making it exclusive. Divide x coordinates
+by image width and y coordinates by image height. A box [0.2, 0.2, 0.7,
+0.6] therefore spans those fractions of the original image
+dimensions.</p>
+<p>An empty mask has objectness target zero. Its placeholder box is
+ignored by the localization loss. Teaching the model that every image
+contains an object would produce a poor empty-scene behavior. The
+generator's max-objects setting is saved in the manifest, and the
+trainer refuses data not explicitly generated for this one-object
+contract.</p>
+<p>If you derive one box from a mask containing several disconnected
+objects, you obtain one box around their union. That is a region-extent
+task, not ordinary instance detection. Do not make that substitution
+silently. The supplied detector uses max-objects 1 precisely to keep the
+target meaning clear.</p>
+<a id="why-the-network-retains-a-spatial-grid"></a>
+<h2>Why the network retains
+a spatial grid</h2>
+<p>The input is an RGB tensor [3, 96, 96] after bilinear resizing and
+scaling pixel values to [0,1]. Three convolution/ReLU/pooling stages
+produce 16, 32, and 64 feature channels. A 4 by 4 pooled grid is
+retained and flattened before the output layer. Unlike a global average
+over the entire image, this retains coarse information about where
+features occur.</p>
+<p>Direct layer-shape arithmetic gives 28,709 trainable parameters; the
+program records the authoritative runtime count. This is intentionally
+tiny, so the first challenge is correct data and output semantics rather
+than filling GPU memory.</p>
+<p>The head emits five values. One is an objectness logit. Four are
+transformed to values between zero and one and arranged as ordered lower
+and upper x/y corners. Ordering ensures the decoded rectangle has
+nonnegative width and height. It does not guarantee that the rectangle
+is correct.</p>
+<p>This architecture needs varied object locations, sizes, backgrounds,
+and empty scenes. If every target were centered, the network could learn
+a constant box rather than localization. If every positive had one
+background color and every negative another, it could detect the
+background. The synthetic generator varies nuisance conditions while
+preserving a learnable foreground cue.</p>
+<p>For a real task, collect separate acquisition sessions and keep
+images of the same physical object together when splitting. Include the
+sizes, viewpoints, and absences that deployment will encounter. A
+one-object architecture is appropriate only when the application's field
+of view genuinely enforces that constraint.</p>
+<a id="two-losses-teach-two-outputs"></a>
+<h2>Two losses teach two outputs</h2>
+<p>Objectness uses binary cross-entropy on the raw logit. Localization
+uses smooth L1 loss between predicted and target normalized box
+coordinates, only on positive examples. The total is objectness loss
+plus five times localization loss. Five is an explicit balancing choice
+for this teaching problem, not a universal detection constant.</p>
+<p>This differs from classification's one class label per image and
+segmentation's one class label per pixel. The desired output
+representation determines what supervision is needed and where the loss
+applies. A box label is cheaper than a pixel mask for many real tasks,
+but it does not teach the precise outline inside the rectangle.</p>
+<p>The optimizer is AdamW with learning rate 0.001, weight decay 0.0001,
+and the usual beta defaults of 0.9 and 0.999. Gradient norm is clipped
+at 1.0. The reference runs in FP32 on both CPU and CUDA. The seed is 42.
+These choices make the small experiment inspectable; tune on validation
+only if you replace its data.</p>
+<a id="train-save-and-evaluate"></a>
+<h2>Train save and evaluate</h2>
+<pre class="bash"><code>python train_detector.py --data data/one-object \
+  --out runs/one-object-cpu --epochs 2 --batch-size 8 \
+  --lr 0.001 --device cpu
+
+# After the smoke test, a separate GPU experiment
+python train_detector.py --data data/one-object \
+  --out runs/one-object-gpu --epochs 15 --batch-size 16 \
+  --lr 0.001 --device cuda</code></pre>
+<p>The CPU run is a short correctness pilot. A compatible CUDA setup can
+run the same computation on the GPU. The trainer refuses unavailable
+CUDA rather than silently falling back. It refuses a nonempty output
+directory so an old artifact cannot be overwritten by a different
+experiment.</p>
+<p>--epochs controls complete passes over training images. --batch-size
+controls concurrent images per update. --lr controls update scale.
+--data locates the immutable split directories and manifest. --out
+identifies a fresh run. --device chooses the execution target. Input
+size, feature widths, box-loss weight, class mapping, threshold, data
+hashes, and numeric policy are saved explicitly.</p>
+<p>The checkpoint with the lowest validation objective becomes best.pt.
+config.json contains the architecture identity, foreground class name,
+preprocessing, box convention, and threshold. metrics.json contains the
+epoch history and final held-out test results. These files form one
+inference artifact and must stay together. This small trainer
+intentionally does not implement optimizer resume; use a new run for a
+new experiment.</p>
+<p>Evaluation reports mean IoU over all positive images, detection
+precision and recall requiring IoU at least 0.5, and false-alarm rate on
+empty images. A positive image with a high objectness score but the
+wrong box is an incorrect detection. The IoU threshold and objectness
+threshold are different: one measures geometric agreement; the other
+decides whether to emit a box. The default objectness threshold is a
+teaching choice of 0.5, not a calibrated production threshold.</p>
+<a id="load-on-cpu-and-gpu-with-a-fresh-image"></a>
+<h2>Load on CPU and GPU with
+a fresh image</h2>
+<p>Generate a separate small set that is not used for fitting or model
+selection:</p>
+<pre class="bash"><code>python make_shapes.py --out data/one-object-fresh --size 128 \
+  --train 1 --val 1 --test 1 --seed 999 \
+  --max-objects 1 --empty-probability 0
+
+python predict_detector.py runs/one-object-gpu \
+  data/one-object-fresh/test/images/00000.png \
+  --device cpu --overlay outputs/detection-cpu.png
+
+python predict_detector.py runs/one-object-gpu \
+  data/one-object-fresh/test/images/00000.png \
+  --device cuda --overlay outputs/detection-gpu.png</code></pre>
+<p>The inference script loads config.json and the trusted tensor state,
+reconstructs the network, applies the saved RGB/96-pixel preprocessing,
+enters evaluation mode, and moves the model and input to the selected
+device. It returns objectness probability and, when the threshold is
+met, the class name and box in original-image pixel coordinates. The
+optional overlay draws that box on the original image.</p>
+<p>Both CPU and GPU use FP32 here. Small numerical differences are
+possible, so compare probabilities, boxes, and threshold crossings
+before claiming equivalence. A tiny single-image workload may not run
+faster on the GPU once transfer and launch overhead are included.
+Measure your actual latency and batching pattern.</p>
+<a id="check-what-succeeded-and-what-remains-untested"></a>
+<h2>Check what
+succeeded and what remains untested</h2>
+<p>During book preparation, the one-object dataset generator was
+executed, mask-to-box and empty-mask conversions were tested, and
+numerical IoU/detection-metric assertions passed. All new Python files
+compiled. PyTorch training and inference were not executed in the
+authoring environment, so no detection quality, GPU speed, or memory
+measurement is claimed.</p>
+<p>Before a larger run, inspect several images and their derived boxes.
+Overfit a handful of clean examples, save and reload, then test an empty
+image and a fresh positive. If the model always emits a central box,
+inspect positional variation and the retained spatial grid. If it finds
+objects but returns poor boxes, inspect coordinate order, normalization,
+image resizing, and localization-loss weight.</p>
+<p>The next segmentation project predicts a detailed mask rather than a
+rectangle. Keep that distinction concrete: a good enclosing box can
+contain much background, and a good class prediction says nothing about
+boundaries.</p>
+<a id="project-predict-a-mask-then-extract-an-outline"></a>
+<h2>Project predict
+a mask then extract an outline</h2>
+<p>Now the input is still an image, but “what kind of image is this?” is
+no longer enough. You want the foreground's shape. The output must
+retain spatial information.</p>
+<p>The synthetic exercise draws irregular foreground regions, occasional
+holes, varying illumination, and noise. It deliberately supplies a
+learnable color cue. Open a fresh terminal at the companion root, run
+<code>cd examples/tiny-ml</code>, and activate the neural environment
+you checked in the image-classification project. If you skipped that
+project, complete its explicit installation block first. Then run:</p>
+<pre class="bash"><code>python make_shapes.py --out data/shapes --size 128 \
+  --train 256 --val 64 --test 64 --seed 42
+python mask_metrics.py
+python train_segmenter.py --data data/shapes --out runs/segmenter-smoke \
+  --epochs 1 --batch-size 2 --width 16 --device cpu
+# After checking save and reload, use a new longer run:
+python train_segmenter.py --data data/shapes --out runs/segmenter \
+  --epochs 15 --batch-size 8 --width 16 --device cpu</code></pre>
+<p>For an installed compatible GPU environment, replace the last
+command's device with <code>--device cuda --amp</code>. Begin with a
+one-epoch smoke run and inspect the saved images before spending time on
+a longer run. The generator and mask-metric unit checks were executed on
+CPU; the neural training command was not executed in the authoring
+environment.</p>
+<a id="classification-detection-semantic-segmentation-and-instances"></a>
+<h2>Classification
+detection semantic segmentation and instances</h2>
+<p>These outputs are not interchangeable:</p>
+<ul>
+<li><strong>Classification:</strong> one label or set of labels for the
+whole image</li>
+<li><strong>Object detection:</strong> an object class and a bounding
+box for each detected object; it localizes objects approximately</li>
+<li><strong>Semantic segmentation:</strong> a class at each pixel; two
+touching objects of the same class may form one region</li>
+<li><strong>Instance segmentation:</strong> a separate mask and identity
+for each object, even when neighboring objects share a class</li>
+<li><strong>Contour extraction:</strong> convert an existing region
+boundary into a curve or polygon; this is often postprocessing of a
+mask</li>
+</ul>
+<p>A box says where an object lies, not which pixels belong to it. It
+cannot recover an exact silhouette by itself. Semantic segmentation also
+cannot guarantee separate identities for touching foreground objects. If
+you need to count overlapping identical parts, label instances and
+choose an instance-capable model or a justified separation
+procedure.</p>
+<p>The exercise is binary semantic segmentation: target values are
+background 0 and foreground 1. Files encode them as 0 and 255, but the
+dataset loader converts them back to floating-point 0 and 1. Each
+batch's target shape is <code>[batch, 1, height, width]</code>. The
+one-channel model output has the same shape, containing logits rather
+than binary masks.</p>
+<a id="a-tiny-encoder-decoder-with-skip-connections"></a>
+<h2>A tiny encoder
+decoder with skip connections</h2>
+<p><code>TinyUNet</code> downsamples twice to learn broader context,
+then upsamples twice to return to the original resolution. At each
+upsampling stage, a <strong>skip connection</strong> concatenates
+higher-resolution features from the encoder. These features help retain
+location information lost during downsampling. This is a deliberately
+smaller U-Net-like teaching network, not a reimplementation of the
+original paper's exact architecture. <a href="works-cited.html#source-m07">M07</a></p>
+<p>At width 16, the channel progression is 16, 32, and 64.
+<code>--width</code> scales that capacity. Doubling width roughly
+quadruples many convolution weight and compute costs because both input
+and output channel counts grow. Increasing image width and height
+together increases pixel count quadratically. Training memory also
+stores intermediate activations and gradients; a small parameter count
+does not imply small high-resolution activation memory.</p>
+<p>Bilinear upsampling uses <code>align_corners=False</code>, and its
+target size comes from the corresponding skip tensor. This makes tensor
+sizes match rather than relying on a fragile assumption about division
+rounding. The final 1 × 1 convolution maps features to one foreground
+logit per pixel.</p>
+<a id="what-a-segmentation-architecture-needs-from-its-labels"></a>
+<h2>What a
+segmentation architecture needs from its labels</h2>
+<p>The scratch network needs aligned pixel labels, not only image-level
+class names or bounding boxes. A box-supervised task requires a
+different method; pretending every pixel inside a box is foreground
+teaches a different target. A pretrained encoder can reduce the amount
+of visual feature learning, but it does not supply your target's
+boundary convention. Fine structures, touching objects, holes, and
+difficult backgrounds must appear in labeled examples if they matter in
+deployment.</p>
+<p>More layers may enlarge the receptive field but cannot recover
+omitted labels or distinguish instances when all instance identities
+were collapsed into one semantic mask. Higher resolution is often a more
+appropriate experiment than a much deeper network when the failure is a
+narrow edge. Estimate data needs through learning curves and labeled
+error slices, with independent scenes as the counting unit.</p>
+<a id="choose-a-pixel-loss-that-does-not-reward-empty-predictions"></a>
+<h2>Choose a
+pixel loss that does not reward empty predictions</h2>
+<p>The example adds two terms:</p>
+<pre class="text"><code>loss = binary_cross_entropy_with_logits(logits, target)
+       + mean_per_image_soft_dice_loss</code></pre>
+<p>Binary cross entropy penalizes incorrect pixel-level probability
+assignments. Its logits variant combines the sigmoid and logarithmic
+calculation stably. <strong>Soft Dice</strong> uses probabilities to
+measure foreground overlap before thresholding. In the script:</p>
+<pre class="text"><code>Dice = (2 × sum(probability × target) + 1)
+       / (sum(probability) + sum(target) + 1)
+Dice loss = 1 − Dice</code></pre>
+<p>The sums are per image, then averaged. The smoothing constant 1 keeps
+empty and tiny regions numerically manageable. It influences the loss
+more strongly for tiny objects; it is not a physical constant. Equal
+weighting of BCE and Dice is a starting choice. If foreground is
+extremely rare, compare suitable class weighting or focal-style
+objectives, but judge the result on actual foreground and boundary
+errors rather than the loss value alone. <a href="works-cited.html#source-m05">M05</a></p>
+<p>An all-background prediction can have excellent pixel accuracy when
+only 1% of pixels are foreground. Always include foreground overlap,
+empty-image behavior, and small-object errors. Include genuinely empty
+images in training and evaluation if the deployed camera will encounter
+them.</p>
+<p>For K mutually exclusive semantic classes, use K logits per pixel and
+integer target maps with values from zero to K−1. For overlapping
+labels, use independent binary channels instead. If some pixels are
+unlabeled, mask them out of the loss; do not silently relabel them as
+background.</p>
+<a id="keep-image-transformations-and-targets-aligned"></a>
+<h2>Keep image
+transformations and targets aligned</h2>
+<p>The dataset applies the same random horizontal flip and 90-degree
+rotation to image and mask. A transform applied to only one of them
+creates supervision for the wrong pixels. If you resize a categorical
+mask, nearest-neighbor interpolation preserves class IDs; bilinear
+interpolation invents fractional labels unless that soft-label behavior
+is explicitly intended. For an image, continuous interpolation is
+usually appropriate.</p>
+<p>Real segmentation datasets require a labeling convention: does an
+outline include anti-aliased edge pixels, shadows, transparent regions,
+holes, and occluded sections? Are you labeling visible extent or
+inferred complete shape? Two annotators may disagree even when both are
+careful. Measure disagreement on a small independently labeled subset
+before demanding one-pixel model accuracy.</p>
+<p>Split by original scene, video, subject, or acquisition session
+before making patches. Crops from the same original image should not
+leak across train and test. A giant image cut into thousands of adjacent
+tiles is not thousands of independent scenes.</p>
+<a id="high-iou-is-not-exact-outline-accuracy"></a>
+<h2>High IoU is not exact
+outline accuracy</h2>
+<p><strong>Intersection over union</strong>, or IoU, is overlapping
+foreground area divided by foreground area covered by either prediction
+or target. It is useful, but it is area-based. A one-pixel displacement
+of a 96 × 96 square gives IoU about 0.979. In an executed metric check,
+its exact-pixel boundary F1 was only 0.50. An application that needs a
+precise cutting outline should not call that “98% correct boundary.”</p>
+<p>The supplied <code>mask_metrics.py</code> reports both IoU and a
+symmetric boundary F1. It extracts boundary pixels, measures how many
+predicted boundary pixels fall within a tolerance of a true boundary,
+measures the reverse fraction, and combines the two. Tolerance 2 means a
+two-pixel neighborhood under a square, Chebyshev-distance structuring
+element. This is not Euclidean distance and is not the paper's
+separately defined Boundary IoU metric. Both-empty masks score one;
+exactly one empty mask scores zero. Report that convention because
+datasets with many empty images can inflate mean scores. The Boundary
+IoU paper explains why boundary-sensitive evaluation complements
+regional overlap. <a href="works-cited.html#source-m08">M08</a></p>
+<p>For a real outline product, report error in the coordinate system
+that matters: original-image pixels, millimeters after calibration, or
+another physical unit. Add boundary distance summaries, small-object
+stratification, and checks for disconnected fragments and holes when
+relevant. A large region can dominate an aggregate metric while a narrow
+critical feature is missing.</p>
+<a id="from-probability-map-to-polygon"></a>
+<h2>From probability map to
+polygon</h2>
+<p>After training:</p>
+<pre class="bash"><code>python predict_segmenter.py runs/segmenter/best.pt my_image.png \
+  --out prediction --threshold 0.5
+python contours.py prediction/mask.png --epsilon-px 1 \
+  --out prediction/contours.json</code></pre>
+<p>Add <code>--device cuda</code> to <code>predict_segmenter.py</code>
+for GPU inference; the default is CPU. Both load the same state
+dictionary and saved width, convert the image to RGB float32 divided by
+255, run evaluation/inference mode, sigmoid the output, and apply the
+requested threshold. The CUDA path moves inputs and weights to CUDA and
+returns the mask to CPU for PNG writing. Both inference paths remain
+FP32; the training <code>--amp</code> setting does not force inference
+precision.</p>
+<p>The first script writes a probability visualization and binary mask
+at original input resolution. It does not resize the image. Very large
+images can therefore need substantial RAM; use a validated tiled
+strategy if required. The contour script requires OpenCV and was
+syntax-checked only; it is an optional downstream recipe, not a
+dependency of training.</p>
+<p>Contour extraction uses <code>RETR_TREE</code> so the hierarchy can
+preserve holes, and <code>CHAIN_APPROX_NONE</code> before optional
+polygon simplification. Each output contour stores x/y points plus
+parent/child hierarchy. <code>epsilon-px=1</code> is the polygon
+approximation tolerance in mask pixels. It controls geometric
+simplification, not the neural model's uncertainty. Raising it removes
+vertices and can erase important details. <code>RETR_EXTERNAL</code>
+would discard interior holes. <a href="works-cited.html#source-m09">M09</a></p>
+<p>A practical pipeline is probability map → threshold → optional
+validated cleanup → contour extraction → optional simplification →
+coordinate mapping. Threshold, minimum component size, hole filling, and
+smoothing are model-selection choices: tune them on validation, then
+freeze them before final testing. Blind hole filling is wrong for
+objects that genuinely have holes. Keeping only the largest component is
+wrong when multiple objects are legitimate.</p>
+<p>If you resized, padded, or cropped an image, undo that geometry when
+returning the contour to the caller. A perfect mask in the wrong
+coordinate system is still a wrong result. A segmentation network also
+cannot restore subpixel detail that was destroyed by a low-resolution
+input.</p>
+<a id="understand-the-segmentation-controls-and-artifacts"></a>
+<h2>Understand
+the segmentation controls and artifacts</h2>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th style="text-align: right;">Default</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>generator <code>--size</code></td>
+<td style="text-align: right;">128</td>
+<td>Image side length; at least 32, divisible by four</td>
+</tr>
+<tr>
+<td>generator <code>--train/--val/--test</code></td>
+<td style="text-align: right;">256/64/64</td>
+<td>Independently generated examples in each split</td>
+</tr>
+<tr>
+<td><code>--seed</code></td>
+<td style="text-align: right;">42</td>
+<td>Reproducible generator or training random state</td>
+</tr>
+<tr>
+<td>training <code>--epochs</code></td>
+<td style="text-align: right;">15</td>
+<td>Maximum passes through training images</td>
+</tr>
+<tr>
+<td><code>--batch-size</code></td>
+<td style="text-align: right;">8</td>
+<td>Images contributing to each update; lower first if out of
+memory</td>
+</tr>
+<tr>
+<td><code>--width</code></td>
+<td style="text-align: right;">16</td>
+<td>Base number of feature channels</td>
+</tr>
+<tr>
+<td><code>--lr</code></td>
+<td style="text-align: right;">0.001</td>
+<td>AdamW learning rate</td>
+</tr>
+<tr>
+<td><code>--weight-decay</code></td>
+<td style="text-align: right;">0.0001</td>
+<td>Decoupled weight regularization</td>
+</tr>
+<tr>
+<td><code>--device</code></td>
+<td style="text-align: right;">cpu</td>
+<td>CPU or CUDA execution</td>
+</tr>
+<tr>
+<td><code>--amp</code></td>
+<td style="text-align: right;">off</td>
+<td>CUDA FP16 autocast plus gradient scaling; supported only with CUDA
+here</td>
+</tr>
+<tr>
+<td>inference <code>--threshold</code></td>
+<td style="text-align: right;">0.5</td>
+<td>Probability cutoff for foreground</td>
+</tr>
+<tr>
+<td>contour <code>--epsilon-px</code></td>
+<td style="text-align: right;">1</td>
+<td>Polygon simplification tolerance</td>
+</tr>
+</tbody>
+</table></div>
+<p>The loop zeroes gradients, runs the forward pass, computes the loss,
+backpropagates, clips the gradient norm to 1, and updates with AdamW. In
+AMP mode, it unscales gradients before clipping. PyTorch's current
+namespace for the pinned API is <code>torch.amp.GradScaler</code>; the
+example avoids older deprecated <code>torch.cuda.amp</code> calls. <a href="works-cited.html#source-m12">M12</a></p>
+<p><code>best.pt</code> holds the lowest-validation-loss state
+dictionary and network width. <code>metrics.json</code> contains
+configuration, parameter count, training history, test metrics, elapsed
+time, and peak allocated CUDA memory if applicable. Eight
+input/probability/prediction/target groups support visual inspection.
+Allocated CUDA memory is not the complete device footprint; compare it
+with system-level observations before claiming a fit.</p>
+<p>Training examples are procedural and much simpler than real camera
+data. Their purpose is to expose tensor shapes, paired transforms,
+output decoding, and evaluation. A strong synthetic score does not
+establish robustness to new lenses, reflections, clutter, textures,
+occlusion, or unknown classes.</p>
+<a id="when-a-detector-or-pretrained-segmenter-is-the-right-next-step"></a>
+<h2>When
+a detector or pretrained segmenter is the right next step</h2>
+<p>If your requested output is a class and rectangle for each object,
+use a detector. If it is a separate mask for each object, use an
+instance segmenter. The official torchvision detection tutorial
+demonstrates the dataset contract and fine-tuning a Mask R-CNN model;
+its example dataset is educational, not an automatic commercial data
+license. <a href="works-cited.html#source-m10">M10</a></p>
+<p>A custom detection sample returns an image and a target dictionary
+containing boxes in <code>[x_min, y_min, x_max, y_max]</code> format,
+labels, and, for instance segmentation, per-instance masks. Preserve the
+model's conventions: torchvision detectors reserve label zero for
+background. Empty scenes need valid empty tensors, not invented
+background boxes. Detection training usually returns a dictionary of
+losses; sum the intended components and inspect each rather than
+assuming it behaves like image classification.</p>
+<p><code>fasterrcnn_mobilenet_v3_large_320_fpn</code> is an official
+compact-backbone option for a box-detection experiment. The API is
+versioned and the detection module's stability warnings should be read
+before production use. Start with a very small batch and representative
+resolutions on a 24 GB GPU; proposal counts and image content affect
+memory. Review pretrained-weight terms independently of the permissive
+torchvision source-code license. <a href="works-cited.html#source-m25">M25</a> <a href="works-cited.html#source-m11">M11</a></p>
+<p>Detection average precision depends on class, confidence ranking, and
+matching at specified IoU thresholds. AP at IoU 0.5 is not equivalent to
+COCO-style AP averaged over multiple thresholds, and neither proves
+exact edges. For segmentation transfer learning, a small pretrained
+encoder can be useful; retaining its normalization and adapting its
+output head is essential. Compare a frozen encoder, partial fine-tuning,
+and the scratch baseline before increasing model size.</p>
+</article><nav class="pager" aria-label="Adjacent chapters"><a href="image-classifier.html"><small>← Previous</small>10  Project: classify your own small image collection</a><a href="sequence-models.html"><small>Next →</small>12  How a sequence model becomes a prediction machine</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#what-detection-adds-to-classification">What detection adds to
+classification</a><a href="#make-boxes-from-masks-without-changing-the-meaning">Make boxes
+from masks without changing the meaning</a><a href="#why-the-network-retains-a-spatial-grid">Why the network retains
+a spatial grid</a><a href="#two-losses-teach-two-outputs">Two losses teach two outputs</a><a href="#train-save-and-evaluate">Train save and evaluate</a><a href="#load-on-cpu-and-gpu-with-a-fresh-image">Load on CPU and GPU with
+a fresh image</a><a href="#check-what-succeeded-and-what-remains-untested">Check what
+succeeded and what remains untested</a><a href="#project-predict-a-mask-then-extract-an-outline">Project predict
+a mask then extract an outline</a><a href="#classification-detection-semantic-segmentation-and-instances">Classification
+detection semantic segmentation and instances</a><a href="#a-tiny-encoder-decoder-with-skip-connections">A tiny encoder
+decoder with skip connections</a><a href="#what-a-segmentation-architecture-needs-from-its-labels">What a
+segmentation architecture needs from its labels</a><a href="#choose-a-pixel-loss-that-does-not-reward-empty-predictions">Choose a
+pixel loss that does not reward empty predictions</a><a href="#keep-image-transformations-and-targets-aligned">Keep image
+transformations and targets aligned</a><a href="#high-iou-is-not-exact-outline-accuracy">High IoU is not exact
+outline accuracy</a><a href="#from-probability-map-to-polygon">From probability map to
+polygon</a><a href="#understand-the-segmentation-controls-and-artifacts">Understand
+the segmentation controls and artifacts</a><a href="#when-a-detector-or-pretrained-segmenter-is-the-right-next-step">When
+a detector or pretrained segmenter is the right next step</a></aside></div><footer class="footer"><div><strong>Training Your Own Models</strong><br>Vibe Authored by Dr.Puma · Second edition</div><div><a href="../chapters/glossary.html">Glossary</a><a href="../chapters/works-cited.html">References</a><a href="https://github.com/bc-ai-ecosystem/training-your-own-models">GitHub →</a></div></footer><script src="../assets/site.js" defer></script></body></html>

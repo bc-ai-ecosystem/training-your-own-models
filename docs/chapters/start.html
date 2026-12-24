@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>Training Your Own Models on One 24 GB GPU · Training Your Own Models</title><meta name="description" content="A project-first handbook by Dr.Puma: 41 chapters, 243 glossary terms, interactive learning tools, and a 57-script companion. Start small. Understand every training step."><link rel="canonical" href="https://mrscripty.github.io/training-your-own-models/chapters/start.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Training Your Own Models"><meta property="og:title" content="Training Your Own Models on One 24 GB GPU · Training Your Own Models"><meta property="og:description" content="A project-first handbook by Dr.Puma: 41 chapters, 243 glossary terms, interactive learning tools, and a 57-script companion. Start small. Understand every training step."><meta property="og:url" content="https://mrscripty.github.io/training-your-own-models/chapters/start.html"><meta property="og:image" content="https://mrscripty.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:secure_url" content="https://mrscripty.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Training Your Own Models. On One 24 GB GPU. Vibe Authored by Dr.Puma. Cream, blue and orange scientific cover artwork."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Training Your Own Models on One 24 GB GPU · Training Your Own Models"><meta name="twitter:description" content="A project-first handbook by Dr.Puma: 41 chapters, 243 glossary terms, interactive learning tools, and a 57-script companion. Start small. Understand every training step."><meta name="twitter:image" content="https://mrscripty.github.io/training-your-own-models/assets/social-preview.jpg"><meta name="twitter:image:alt" content="Training Your Own Models, Vibe Authored by Dr.Puma"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">→</span><span>Training Your<br>Own Models</span></a><nav aria-label="Main navigation"><a href="../chapters/start.html">Read the book</a><a href="../labs.html">Explore</a><a href="../search.html" aria-label="Search the book">Search</a><a href="../downloads.html">Downloads</a></nav></header><div class="reader"><aside class="sidebar"><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><a class="chapter-link" href="../chapters/start.html" aria-current="page"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="../chapters/01.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="../chapters/02.html"><span>2</span>Your computer and the training workspace</a><a class="chapter-link" href="../chapters/03.html"><span>3</span>Numbers tensors parameters and learning</a><a class="chapter-link" href="../chapters/04.html"><span>4</span>Project turn four sensor readings into a useful prediction</a><a class="chapter-link" href="../chapters/05.html"><span>5</span>Build a dataset that teaches the job</a><a class="chapter-link" href="../chapters/06.html"><span>6</span>Decide whether the model actually improved</a><a class="chapter-link" href="../chapters/07.html"><span>7</span>Move from feature columns to neural representations</a><a class="chapter-link" href="../chapters/08.html"><span>8</span>Project classify your own small image collection</a><a class="chapter-link" href="../chapters/09.html"><span>9</span>Project locate one object with a box</a><a class="chapter-link" href="../chapters/10.html"><span>10</span>Project predict a mask then extract an outline</a><a class="chapter-link" href="../chapters/11.html"><span>11</span>Train a miniature language model from random weights</a><a class="chapter-link" href="../chapters/12.html"><span>12</span>How a language model becomes a prediction machine</a><a class="chapter-link" href="../chapters/13.html"><span>13</span>Read and control the training loop</a><a class="chapter-link" href="../chapters/14.html"><span>14</span>Make a run reproducible and recoverable</a><a class="chapter-link" href="../chapters/15.html"><span>15</span>The real memory and compute budget</a><a class="chapter-link" href="../chapters/16.html"><span>16</span>Project make related text easy to retrieve</a><a class="chapter-link" href="../chapters/17.html"><span>17</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="../chapters/18.html"><span>18</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="../chapters/19.html"><span>19</span>Repeat the project with every weight trainable</a><a class="chapter-link" href="../chapters/20.html"><span>20</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="../chapters/21.html"><span>21</span>Make a writing style reproducible without changing the facts</a><a class="chapter-link" href="../chapters/22.html"><span>22</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="../chapters/23.html"><span>23</span>Study a small typed decision service</a><a class="chapter-link" href="../chapters/24.html"><span>24</span>From a language model to a decision model</a><a class="chapter-link" href="../chapters/25.html"><span>25</span>Add preferences and distillation only after supervised learning works</a><a class="chapter-link" href="../chapters/26.html"><span>26</span>Project teach an image generator a small visual style</a><a class="chapter-link" href="../chapters/27.html"><span>27</span>Speech recognition train a small model to hear your domain</a><a class="chapter-link" href="../chapters/28.html"><span>28</span>Project build a tiny sound generator from random weights</a><a class="chapter-link" href="../chapters/29.html"><span>29</span>Scale a working experiment toward one billion parameters</a><a class="chapter-link" href="../chapters/30.html"><span>30</span>Understand what a public training process really demonstrates</a><a class="chapter-link" href="../chapters/31.html"><span>31</span>Diagnose failures before making the model larger</a><a class="chapter-link" href="../chapters/32.html"><span>32</span>From small model to small device product</a><a class="chapter-link" href="../chapters/33.html"><span>33</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="../chapters/34.html"><span>34</span>Design your first independent model</a><a class="chapter-link" href="../chapters/35.html"><span>35</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="../chapters/36.html"><span>36</span>Read MiMo GLM and other architecture families</a><a class="chapter-link" href="../chapters/37.html"><span>37</span>Connect architecture to data memory and deployment</a><a class="chapter-link" href="../chapters/38.html"><span>38</span>Learn from public training projects without copying their assumptions</a><a class="chapter-link" href="../chapters/39.html"><span>39</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="../chapters/40.html"><span>40</span>Companion guide and verification record</a><a class="chapter-link" href="../chapters/41.html"><span>41</span>Project train a 3D fluid pressure solver</a><a class="chapter-link" href="../chapters/glossary.html"><span>A–Z</span>Glossary with links to explanations</a><a class="chapter-link" href="../chapters/references.html"><span>Ref</span>Works cited</a></nav></aside><main class="prose" id="main"><details class="mobile-toc"><summary>Browse the book</summary><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><a class="chapter-link" href="../chapters/start.html" aria-current="page"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="../chapters/01.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="../chapters/02.html"><span>2</span>Your computer and the training workspace</a><a class="chapter-link" href="../chapters/03.html"><span>3</span>Numbers tensors parameters and learning</a><a class="chapter-link" href="../chapters/04.html"><span>4</span>Project turn four sensor readings into a useful prediction</a><a class="chapter-link" href="../chapters/05.html"><span>5</span>Build a dataset that teaches the job</a><a class="chapter-link" href="../chapters/06.html"><span>6</span>Decide whether the model actually improved</a><a class="chapter-link" href="../chapters/07.html"><span>7</span>Move from feature columns to neural representations</a><a class="chapter-link" href="../chapters/08.html"><span>8</span>Project classify your own small image collection</a><a class="chapter-link" href="../chapters/09.html"><span>9</span>Project locate one object with a box</a><a class="chapter-link" href="../chapters/10.html"><span>10</span>Project predict a mask then extract an outline</a><a class="chapter-link" href="../chapters/11.html"><span>11</span>Train a miniature language model from random weights</a><a class="chapter-link" href="../chapters/12.html"><span>12</span>How a language model becomes a prediction machine</a><a class="chapter-link" href="../chapters/13.html"><span>13</span>Read and control the training loop</a><a class="chapter-link" href="../chapters/14.html"><span>14</span>Make a run reproducible and recoverable</a><a class="chapter-link" href="../chapters/15.html"><span>15</span>The real memory and compute budget</a><a class="chapter-link" href="../chapters/16.html"><span>16</span>Project make related text easy to retrieve</a><a class="chapter-link" href="../chapters/17.html"><span>17</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="../chapters/18.html"><span>18</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="../chapters/19.html"><span>19</span>Repeat the project with every weight trainable</a><a class="chapter-link" href="../chapters/20.html"><span>20</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="../chapters/21.html"><span>21</span>Make a writing style reproducible without changing the facts</a><a class="chapter-link" href="../chapters/22.html"><span>22</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="../chapters/23.html"><span>23</span>Study a small typed decision service</a><a class="chapter-link" href="../chapters/24.html"><span>24</span>From a language model to a decision model</a><a class="chapter-link" href="../chapters/25.html"><span>25</span>Add preferences and distillation only after supervised learning works</a><a class="chapter-link" href="../chapters/26.html"><span>26</span>Project teach an image generator a small visual style</a><a class="chapter-link" href="../chapters/27.html"><span>27</span>Speech recognition train a small model to hear your domain</a><a class="chapter-link" href="../chapters/28.html"><span>28</span>Project build a tiny sound generator from random weights</a><a class="chapter-link" href="../chapters/29.html"><span>29</span>Scale a working experiment toward one billion parameters</a><a class="chapter-link" href="../chapters/30.html"><span>30</span>Understand what a public training process really demonstrates</a><a class="chapter-link" href="../chapters/31.html"><span>31</span>Diagnose failures before making the model larger</a><a class="chapter-link" href="../chapters/32.html"><span>32</span>From small model to small device product</a><a class="chapter-link" href="../chapters/33.html"><span>33</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="../chapters/34.html"><span>34</span>Design your first independent model</a><a class="chapter-link" href="../chapters/35.html"><span>35</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="../chapters/36.html"><span>36</span>Read MiMo GLM and other architecture families</a><a class="chapter-link" href="../chapters/37.html"><span>37</span>Connect architecture to data memory and deployment</a><a class="chapter-link" href="../chapters/38.html"><span>38</span>Learn from public training projects without copying their assumptions</a><a class="chapter-link" href="../chapters/39.html"><span>39</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="../chapters/40.html"><span>40</span>Companion guide and verification record</a><a class="chapter-link" href="../chapters/41.html"><span>41</span>Project train a 3D fluid pressure solver</a><a class="chapter-link" href="../chapters/glossary.html"><span>A–Z</span>Glossary with links to explanations</a><a class="chapter-link" href="../chapters/references.html"><span>Ref</span>Works cited</a></nav></details><div class="chapter-meta"><span class="eyebrow">Reading guide</span><span>7 min read</span></div><article class="manuscript"><a id="training-your-own-models-on-one-24-gb-gpu"></a>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>Training Your Own Models on One 24 GB GPU · Training Your Own Models</title><link rel="canonical" href="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/start.html"><meta name="description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:type" content="website"><meta property="og:site_name" content="Training Your Own Models"><meta property="og:title" content="Training Your Own Models on One 24 GB GPU · Training Your Own Models"><meta property="og:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:url" content="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/start.html"><meta property="og:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Training Your Own Models. On One 24 GB GPU. Vibe Authored by Dr.Puma."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Training Your Own Models on One 24 GB GPU · Training Your Own Models"><meta name="twitter:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta name="twitter:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">→</span><span>Training Your<br>Own Models</span></a><nav aria-label="Main navigation"><a href="../chapters/start.html">Read</a><a href="../labs.html">Labs</a><a href="../runs.html">Runs</a><a href="../search.html">Search</a><a href="../downloads.html">Downloads</a></nav></header><div class="reader"><aside class="sidebar"><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html" aria-current="page"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Project: predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></aside><main class="prose" id="main"><details class="mobile-toc"><summary>Browse the book</summary><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html" aria-current="page"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Project: predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></details><div class="chapter-meta"><span class="eyebrow">Before you begin</span><span>7 min read</span></div><article class="manuscript"><a id="training-your-own-models-on-one-24-gb-gpu"></a>
 <h1>Training Your Own
 Models on One 24 GB GPU</h1>
 <p>Vibe Authored by Dr.Puma</p>
@@ -6,9 +6,10 @@ Models on One 24 GB GPU</h1>
 <h2>A
 project first handbook for practical local training and
 architecture</h2>
-<p>Original edition dated 2 October 2026; chapter 41 added 12 October
-2026. The first 40 chapters retain their original verification scope.
-Chapter 41 records a separate measured CUDA fluid-model experiment.</p>
+<p>Original edition dated 2 October 2026; the fluid project added 12
+October 2026. The first 40 chapters retain their original verification
+scope. The fluid project records a separate measured CUDA fluid-model
+experiment.</p>
 <a id="what-this-book-will-help-you-do"></a>
 <h2>What this book will help you
 do</h2>
@@ -110,8 +111,8 @@ not a benchmark. A measured result is explicitly tied to the environment
 where it was observed.</p>
 <p>Dependency-free companion examples are executable without a GPU. The
 validation appendix records which checks were actually run. The GPU
-recipes in chapters 1–40 were not trained on the reader's RTX card while
-preparing the original edition, and no wall-clock or peak-memory
+recipes in the first edition were not trained on the reader's RTX card
+while preparing the original edition, and no wall-clock or peak-memory
 estimate should be read as a measurement from that card. Exact GPU
 model, display use, driver, package build, attention implementation,
 sequence lengths, and optimizer behavior can change the outcome.</p>
@@ -131,98 +132,121 @@ answer those questions, you have a foundation on which better models can
 be built.</p>
 <a id="book-contents"></a>
 <h2>Book contents</h2>
+<p><strong>Start</strong></p>
 <ul>
-<li><a href="../chapters/01.html#train-your-first-model-before-learning-the-whole-field">1
+<li><a href="#training-your-own-models-on-one-24-gb-gpu">Training Your
+Own Models on One 24 GB GPU</a></li>
+<li><a href="workspace.html#your-computer-and-the-training-workspace">Set up a
+workspace you can trust</a></li>
+</ul>
+<p><strong>How learning works</strong></p>
+<ul>
+<li><a href="first-model.html#train-your-first-model-before-learning-the-whole-field">1
 Train your first model before learning the whole field</a></li>
-<li><a href="../chapters/02.html#your-computer-and-the-training-workspace">2 Your computer
-and the training workspace</a></li>
-<li><a href="../chapters/03.html#numbers-tensors-parameters-and-learning">3 Numbers tensors
-parameters and learning</a></li>
-<li><a href="../chapters/04.html#project-turn-four-sensor-readings-into-a-useful-prediction">4
-Project turn four sensor readings into a useful prediction</a></li>
-<li><a href="../chapters/05.html#build-a-dataset-that-teaches-the-job">5 Build a dataset
+<li><a href="parameters-and-networks.html#numbers-tensors-parameters-and-learning">2 Parameters,
+tensors, networks and learning</a></li>
+<li><a href="task-design.html#task-design">3 Turn a wish into a prediction task</a></li>
+<li><a href="data.html#build-a-dataset-that-teaches-the-job">4 Build a dataset
 that teaches the job</a></li>
-<li><a href="../chapters/06.html#decide-whether-the-model-actually-improved">6 Decide
+<li><a href="evaluation.html#decide-whether-the-model-actually-improved">5 Decide
 whether the model actually improved</a></li>
-<li><a href="../chapters/07.html#move-from-feature-columns-to-neural-representations">7
-Move from feature columns to neural representations</a></li>
-<li><a href="../chapters/08.html#project-classify-your-own-small-image-collection">8
-Project classify your own small image collection</a></li>
-<li><a href="../chapters/09.html#project-locate-one-object-with-a-box">9 Project locate one
-object with a box</a></li>
-<li><a href="../chapters/10.html#project-predict-a-mask-then-extract-an-outline">10 Project
-predict a mask then extract an outline</a></li>
-<li><a href="../chapters/11.html#train-a-miniature-language-model-from-random-weights">11
-Train a miniature language model from random weights</a></li>
-<li><a href="../chapters/12.html#how-a-language-model-becomes-a-prediction-machine">12 How
-a language model becomes a prediction machine</a></li>
-<li><a href="../chapters/13.html#read-and-control-the-training-loop">13 Read and control
-the training loop</a></li>
-<li><a href="../chapters/14.html#make-a-run-reproducible-and-recoverable">14 Make a run
-reproducible and recoverable</a></li>
-<li><a href="../chapters/15.html#the-real-memory-and-compute-budget">15 The real memory and
+<li><a href="sensor-project.html#project-turn-four-sensor-readings-into-a-useful-prediction">6
+Project: turn four sensor readings into a useful prediction</a></li>
+<li><a href="training-loop.html#read-and-control-the-training-loop">7 Read and control the
+training loop</a></li>
+<li><a href="diagnosis.html#diagnose-failures-before-making-the-model-larger">8 Find
+the first wrong boundary</a></li>
+<li><a href="run-records.html#make-a-run-reproducible-and-recoverable">9 Leave evidence
+you can check later</a></li>
+</ul>
+<p><strong>Vision</strong></p>
+<ul>
+<li><a href="image-classifier.html#project-classify-your-own-small-image-collection">10
+Project: classify your own small image collection</a></li>
+<li><a href="spatial-outputs.html#project-locate-one-object-with-a-box">11 Project: predict
+boxes, masks and outlines</a></li>
+</ul>
+<p><strong>Language from scratch</strong></p>
+<ul>
+<li><a href="sequence-models.html#how-a-language-model-becomes-a-prediction-machine">12 How
+a sequence model becomes a prediction machine</a></li>
+<li><a href="mini-language-model.html#train-a-miniature-language-model-from-random-weights">13
+Project: train a miniature language model from random weights</a></li>
+<li><a href="sequence-training.html#sequence-training">14 Control what a sequence model learns
+from</a></li>
+<li><a href="memory-and-compute.html#the-real-memory-and-compute-budget">15 The real memory and
 compute budget</a></li>
-<li><a href="../chapters/16.html#project-make-related-text-easy-to-retrieve">16 Project
-make related text easy to retrieve</a></li>
-<li><a href="../chapters/17.html#choose-a-model-by-its-actual-structure-and-files">17
+</ul>
+<p><strong>Adapting pretrained models</strong></p>
+<ul>
+<li><a href="reading-a-model.html#choose-a-model-by-its-actual-structure-and-files">16
 Choose a model by its actual structure and files</a></li>
-<li><a href="../chapters/18.html#teach-a-small-language-model-one-useful-behavior">18 Teach
+<li><a href="adapters.html#teach-a-small-language-model-one-useful-behavior">17 Teach
 a small language model one useful behavior</a></li>
-<li><a href="../chapters/19.html#repeat-the-project-with-every-weight-trainable">19 Repeat
-the project with every weight trainable</a></li>
-<li><a href="../chapters/20.html#teach-domain-conventions-without-turning-weights-into-a-database">20
+<li><a href="domain-knowledge.html#teach-domain-conventions-without-turning-weights-into-a-database">18
 Teach domain conventions without turning weights into a
 database</a></li>
-<li><a href="../chapters/21.html#make-a-writing-style-reproducible-without-changing-the-facts">21
-Make a writing style reproducible without changing the facts</a></li>
-<li><a href="../chapters/22.html#teach-a-tool-decision-and-a-complete-tool-interaction">22
+<li><a href="retrieval.html#project-make-related-text-easy-to-retrieve">19 Project:
+make related text easy to retrieve</a></li>
+<li><a href="tool-use.html#teach-a-tool-decision-and-a-complete-tool-interaction">20
 Teach a tool decision and a complete tool interaction</a></li>
-<li><a href="../chapters/23.html#study-a-small-typed-decision-service">23 Study a small
-typed decision service</a></li>
-<li><a href="../chapters/24.html#from-a-language-model-to-a-decision-model">24 From a
-language model to a decision model</a></li>
-<li><a href="../chapters/25.html#add-preferences-and-distillation-only-after-supervised-learning-works">25
-Add preferences and distillation only after supervised learning
-works</a></li>
-<li><a href="../chapters/26.html#project-teach-an-image-generator-a-small-visual-style">26
-Project teach an image generator a small visual style</a></li>
-<li><a href="../chapters/27.html#speech-recognition-train-a-small-model-to-hear-your-domain">27
-Speech recognition train a small model to hear your domain</a></li>
-<li><a href="../chapters/28.html#project-build-a-tiny-sound-generator-from-random-weights">28
-Project build a tiny sound generator from random weights</a></li>
-<li><a href="../chapters/29.html#scale-a-working-experiment-toward-one-billion-parameters">29
-Scale a working experiment toward one billion parameters</a></li>
-<li><a href="../chapters/30.html#understand-what-a-public-training-process-really-demonstrates">30
-Understand what a public training process really demonstrates</a></li>
-<li><a href="../chapters/31.html#diagnose-failures-before-making-the-model-larger">31
-Diagnose failures before making the model larger</a></li>
-<li><a href="../chapters/32.html#from-small-model-to-small-device-product">32 From small
-model to small device product</a></li>
-<li><a href="../chapters/33.html#turn-a-checkpoint-into-a-usable-application">33 Turn a
-checkpoint into a usable application</a></li>
-<li><a href="../chapters/34.html#design-your-first-independent-model">34 Design your first
-independent model</a></li>
-<li><a href="../chapters/35.html#understand-larger-models-using-the-parts-you-already-know">35
-Understand larger models using the parts you already know</a></li>
-<li><a href="../chapters/36.html#read-mimo-glm-and-other-architecture-families">36 Read
-MiMo GLM and other architecture families</a></li>
-<li><a href="../chapters/37.html#connect-architecture-to-data-memory-and-deployment">37
-Connect architecture to data memory and deployment</a></li>
-<li><a href="../chapters/38.html#learn-from-public-training-projects-without-copying-their-assumptions">38
-Learn from public training projects without copying their
-assumptions</a></li>
-<li><a href="../chapters/39.html#exercise-checkpoints-and-worked-answers">39 Exercise
-checkpoints and worked answers</a></li>
-<li><a href="../chapters/40.html#companion-guide-and-verification-record">40 Companion
-guide and verification record</a></li>
-<li><a href="../chapters/41.html#project-train-a-3d-fluid-pressure-solver">41 Project train
-a 3D fluid pressure solver</a></li>
-<li><a href="../chapters/glossary.html#glossary">Glossary with links to explanations</a></li>
-<li><a href="../chapters/references.html#works-cited">Works cited</a></li>
+<li><a href="decisions.html#from-a-language-model-to-a-decision-model">21 Project:
+turn a language model into a decision model</a></li>
+<li><a href="preferences-and-distillation.html#add-preferences-and-distillation-only-after-supervised-learning-works">22
+Learn from preferences and from other models</a></li>
 </ul>
-</article><nav class="pager" aria-label="Adjacent chapters"><a href="../index.html"><small>← Home</small>Back to the cover</a><a href="01.html"><small>Next →</small>1  Train your first model before learning the whole field</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#a-project-first-handbook-for-practical-local-training-and-architecture">A
+<p><strong>Sound and images</strong></p>
+<ul>
+<li><a href="speech.html#speech-recognition-train-a-small-model-to-hear-your-domain">23
+Project: teach a small model to hear your domain</a></li>
+<li><a href="diffusion-principles.html#diffusion-principles">24 Learn to turn noise into
+data</a></li>
+<li><a href="sound-generator.html#project-build-a-tiny-sound-generator-from-random-weights">25
+Project: build a tiny sound generator from random weights</a></li>
+<li><a href="image-adapter.html#project-teach-an-image-generator-a-small-visual-style">26
+Project: teach an image generator a small visual style</a></li>
+</ul>
+<p><strong>Learning dynamics</strong></p>
+<ul>
+<li><a href="dynamics-and-rollouts.html#dynamics-and-rollouts">27 When a model must live with its
+own predictions</a></li>
+<li><a href="fluid-solver.html#project-train-a-3d-fluid-pressure-solver">28 Project:
+train a 3D fluid pressure solver</a></li>
+</ul>
+<p><strong>Scale, ship and continue</strong></p>
+<ul>
+<li><a href="scaling.html#scale-a-working-experiment-toward-one-billion-parameters">29
+Scale one question at a time</a></li>
+<li><a href="shipping.html#turn-a-checkpoint-into-a-usable-application">30 Turn a
+checkpoint into a usable application</a></li>
+<li><a href="architectures.html#understand-larger-models-using-the-parts-you-already-know">31
+Understand larger models using the parts you already know</a></li>
+<li><a href="architecture-costs.html#connect-architecture-to-data-memory-and-deployment">32
+Connect architecture to data, memory and deployment</a></li>
+<li><a href="independent-project.html#design-your-first-independent-model">33 Design your first
+independent model</a></li>
+</ul>
+<p><strong>Appendices</strong></p>
+<ul>
+<li><a href="model-table.html#read-mimo-glm-and-other-architecture-families">Appendix A
+Models and versions, checked on a date</a></li>
+<li><a href="public-projects.html#learn-from-public-training-projects-without-copying-their-assumptions">Appendix
+B Learn from public training projects</a></li>
+<li><a href="answers.html#exercise-checkpoints-and-worked-answers">Appendix C
+Exercise checkpoints and worked answers</a></li>
+<li><a href="verification.html#companion-guide-and-verification-record">Appendix D What
+was run, and what was not</a></li>
+<li><a href="tools.html#tools">Appendix E Pumas Library, Tuldok and Rheon as
+optional tools</a></li>
+</ul>
+<p><strong>Reference</strong></p>
+<ul>
+<li><a href="glossary.html#glossary">Glossary with links to explanations</a></li>
+<li><a href="works-cited.html#works-cited">Works cited</a></li>
+</ul>
+</article><nav class="pager" aria-label="Adjacent chapters"><a href="../index.html"><small>← Home</small>Back to the cover</a><a href="workspace.html"><small>Next →</small>Set up a workspace you can trust</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#a-project-first-handbook-for-practical-local-training-and-architecture">A
 project first handbook for practical local training and
 architecture</a><a href="#what-this-book-will-help-you-do">What this book will help you
 do</a><a href="#the-most-important-distinction">The most important
 distinction</a><a href="#how-to-read-the-book">How to read the book</a><a href="#evidence-and-execution-labels">Evidence and execution
-labels</a><a href="#your-first-success-criterion">Your first success criterion</a><a href="#book-contents">Book contents</a></aside></div><footer class="footer"><div><strong>Training Your Own Models</strong><br>Vibe Authored by Dr.Puma · 2 October 2026</div><div><a href="../chapters/glossary.html">Glossary</a><a href="../chapters/references.html">References</a><a href="https://github.com/MrScripty/training-your-own-models">GitHub →</a></div></footer><script src="../assets/site.js" defer></script></body></html>
+labels</a><a href="#your-first-success-criterion">Your first success criterion</a><a href="#book-contents">Book contents</a></aside></div><footer class="footer"><div><strong>Training Your Own Models</strong><br>Vibe Authored by Dr.Puma · Second edition</div><div><a href="../chapters/glossary.html">Glossary</a><a href="../chapters/works-cited.html">References</a><a href="https://github.com/bc-ai-ecosystem/training-your-own-models">GitHub →</a></div></footer><script src="../assets/site.js" defer></script></body></html>
