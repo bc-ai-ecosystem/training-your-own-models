@@ -1,0 +1,323 @@
+{
+ "id": "facts-in-weights",
+ "title": "Learning a rule, learning facts, and the price",
+ "page": "domain-knowledge",
+ "date": "2026-12-24",
+ "question": "What does continued pretraining on 400 warehouse pages teach, and what happens when the facts change?",
+ "command": "python examples/llm/facts_in_weights.py --seeds 1 --out runs/facts-pilot2",
+ "result": "Gentle training taught the letter rule and almost no bins. Training hard enough to memorize the bins made the model ignore the record: it read the new bin correctly for 12% of the moved parts, against 100% for the untouched model.",
+ "metrics": [
+  {
+   "key": "untouched_rule",
+   "label": "Letter rule right in a new wording; untouched model",
+   "value": 0.0,
+   "split": "6 letters",
+   "unit": "%",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "untouched_memory",
+   "label": "Bin right from memory, before the move; untouched model",
+   "value": 0.0,
+   "split": "60 parts, unseen wording",
+   "unit": "%",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "untouched_record",
+   "label": "Bin right with the new record in the prompt; untouched model",
+   "value": 100.0,
+   "split": "25 parts that changed room",
+   "unit": "%",
+   "digits": 0
+  },
+  {
+   "key": "untouched_ppl",
+   "label": "Perplexity on ordinary sentences; untouched model",
+   "value": 18.32,
+   "split": "10 sentences",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "untouched_record_stale",
+   "label": "Old bin given although the new record is in the prompt; untouched model",
+   "value": 0.0,
+   "split": "25 parts that changed room",
+   "unit": "%",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "untouched_stale",
+   "label": "Old bin given from memory after the move; untouched model",
+   "value": 0.0,
+   "split": "25 parts that changed room",
+   "unit": "%",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "untouched_record_before",
+   "label": "Bin right with the old record in the prompt, before the move; untouched model",
+   "value": 100.0,
+   "split": "60 parts, unseen wording",
+   "unit": "%",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "untouched_room",
+   "label": "Room of a part right with the record in the prompt; untouched model",
+   "value": 0.0,
+   "split": "60 parts, unseen wording",
+   "unit": "%",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "gentle_rule",
+   "label": "Letter rule right in a new wording; trained at 5e-6",
+   "value": 100.0,
+   "split": "6 letters",
+   "unit": "%",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "gentle_memory",
+   "label": "Bin right from memory, before the move; trained at 5e-6",
+   "value": 5.0,
+   "split": "60 parts, unseen wording",
+   "unit": "%",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "gentle_record",
+   "label": "Bin right with the new record in the prompt; trained at 5e-6",
+   "value": 92.0,
+   "split": "25 parts that changed room",
+   "unit": "%",
+   "digits": 0
+  },
+  {
+   "key": "gentle_ppl",
+   "label": "Perplexity on ordinary sentences; trained at 5e-6",
+   "value": 26.59,
+   "split": "10 sentences",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "gentle_record_stale",
+   "label": "Old bin given although the new record is in the prompt; trained at 5e-6",
+   "value": 0.0,
+   "split": "25 parts that changed room",
+   "unit": "%",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "gentle_stale",
+   "label": "Old bin given from memory after the move; trained at 5e-6",
+   "value": 8.0,
+   "split": "25 parts that changed room",
+   "unit": "%",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "gentle_record_before",
+   "label": "Bin right with the old record in the prompt, before the move; trained at 5e-6",
+   "value": 96.667,
+   "split": "60 parts, unseen wording",
+   "unit": "%",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "gentle_room",
+   "label": "Room of a part right with the record in the prompt; trained at 5e-6",
+   "value": 0.0,
+   "split": "60 parts, unseen wording",
+   "unit": "%",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "medium_rule",
+   "label": "Letter rule right in a new wording; trained at 1e-5",
+   "value": 100.0,
+   "split": "6 letters",
+   "unit": "%",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "medium_memory",
+   "label": "Bin right from memory, before the move; trained at 1e-5",
+   "value": 60.0,
+   "split": "60 parts, unseen wording",
+   "unit": "%",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "medium_record",
+   "label": "Bin right with the new record in the prompt; trained at 1e-5",
+   "value": 40.0,
+   "split": "25 parts that changed room",
+   "unit": "%",
+   "digits": 0
+  },
+  {
+   "key": "medium_ppl",
+   "label": "Perplexity on ordinary sentences; trained at 1e-5",
+   "value": 51.43,
+   "split": "10 sentences",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "medium_record_stale",
+   "label": "Old bin given although the new record is in the prompt; trained at 1e-5",
+   "value": 16.0,
+   "split": "25 parts that changed room",
+   "unit": "%",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "medium_stale",
+   "label": "Old bin given from memory after the move; trained at 1e-5",
+   "value": 56.0,
+   "split": "25 parts that changed room",
+   "unit": "%",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "medium_record_before",
+   "label": "Bin right with the old record in the prompt, before the move; trained at 1e-5",
+   "value": 90.0,
+   "split": "60 parts, unseen wording",
+   "unit": "%",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "medium_room",
+   "label": "Room of a part right with the record in the prompt; trained at 1e-5",
+   "value": 0.0,
+   "split": "60 parts, unseen wording",
+   "unit": "%",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "strong_rule",
+   "label": "Letter rule right in a new wording; trained at 2e-5",
+   "value": 100.0,
+   "split": "6 letters",
+   "unit": "%",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "strong_memory",
+   "label": "Bin right from memory, before the move; trained at 2e-5",
+   "value": 98.333,
+   "split": "60 parts, unseen wording",
+   "unit": "%",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "strong_record",
+   "label": "Bin right with the new record in the prompt; trained at 2e-5",
+   "value": 12.0,
+   "split": "25 parts that changed room",
+   "unit": "%",
+   "digits": 0
+  },
+  {
+   "key": "strong_ppl",
+   "label": "Perplexity on ordinary sentences; trained at 2e-5",
+   "value": 140.97,
+   "split": "10 sentences",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "strong_record_stale",
+   "label": "Old bin given although the new record is in the prompt; trained at 2e-5",
+   "value": 40.0,
+   "split": "25 parts that changed room",
+   "unit": "%",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "strong_stale",
+   "label": "Old bin given from memory after the move; trained at 2e-5",
+   "value": 100.0,
+   "split": "25 parts that changed room",
+   "unit": "%",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "strong_record_before",
+   "label": "Bin right with the old record in the prompt, before the move; trained at 2e-5",
+   "value": 98.333,
+   "split": "60 parts, unseen wording",
+   "unit": "%",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "strong_room",
+   "label": "Room of a part right with the record in the prompt; trained at 2e-5",
+   "value": 0.0,
+   "split": "60 parts, unseen wording",
+   "unit": "%",
+   "digits": 0,
+   "detail": true
+  }
+ ],
+ "hardware": {
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "platform": "Linux",
+  "vram_gib": 23.4
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "torchvision": "0.29.2+cu134",
+  "transformers": "5.22.2",
+  "numpy": "2.5.4"
+ },
+ "budget": {
+  "wall_s": 664.293,
+  "peak_vram_mib": 14053.0,
+  "peak_reserved_mib": 15508.0
+ },
+ "seeds": [
+  0
+ ],
+ "baseline": "The untouched base model, with and without the current record in the prompt.",
+ "failure": {
+  "what": "Asking for the room of a part did not work with any model.",
+  "observed": "The trained models answered with a bin code, even with the record in the prompt and the rule learned.",
+  "lesson": "Being able to state a rule and being able to state a fact does not mean the model combines them in one step."
+ },
+ "limits": [
+  "One seed and one fictional warehouse. The differences are large, their exact sizes are not settled.",
+  "Each letter rule appears about ten times as often in the pages as any one bin, so frequency is part of why it was learned first.",
+  "Perplexity comes from ten ordinary sentences: enough to see damage, not to measure ability.",
+  "Trained on warehouse pages only. Mixing in ordinary text would probably reduce the damage; it was not tried."
+ ]
+}

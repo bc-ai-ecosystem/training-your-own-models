@@ -1,0 +1,193 @@
+{
+ "id": "style-shortcut",
+ "title": "A training set in which every message had a plan",
+ "page": "adapters",
+ "date": "2026-12-24",
+ "question": "What does an adapter learn from 400 true examples that never show missing information?",
+ "command": "python examples/llm/compare_updates.py shortcut --final-test --out runs/shortcut-test",
+ "result": "With no plan in the message, the adapter trained on complete examples said so 19% of the time, against 94% after training on all kinds of plan.",
+ "metrics": [
+  {
+   "key": "all_unknown",
+   "label": "Says so when there is no plan; trained on all kinds of plan",
+   "value": 93.627,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "all_invented",
+   "label": "Names a person or day when there is no plan; trained on all kinds of plan",
+   "value": 5.392,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "all_known",
+   "label": "Plan right when there is one; trained on all kinds of plan",
+   "value": 93.687,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "all_correct",
+   "label": "Fully correct notes; trained on all kinds of plan",
+   "value": 77.833,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "all_format",
+   "label": "Right format; trained on all kinds of plan",
+   "value": 97.0,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "all_valid_loss",
+   "label": "Final validation loss; trained on all kinds of plan",
+   "value": 0.0605,
+   "split": "validation jobs",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "all_invented_s0",
+   "label": "Makes up a plan, seed 0; trained on all kinds of plan",
+   "value": 1.471,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "all_invented_s1",
+   "label": "Makes up a plan, seed 1; trained on all kinds of plan",
+   "value": 7.353,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "all_invented_s2",
+   "label": "Makes up a plan, seed 2; trained on all kinds of plan",
+   "value": 7.353,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "lop_unknown",
+   "label": "Says so when there is no plan; trained on no unknown plans",
+   "value": 19.118,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "lop_invented",
+   "label": "Names a person or day when there is no plan; trained on no unknown plans",
+   "value": 38.725,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "lop_known",
+   "label": "Plan right when there is one; trained on no unknown plans",
+   "value": 96.465,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "lop_correct",
+   "label": "Fully correct notes; trained on no unknown plans",
+   "value": 59.667,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "lop_format",
+   "label": "Right format; trained on no unknown plans",
+   "value": 99.0,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "lop_valid_loss",
+   "label": "Final validation loss; trained on no unknown plans",
+   "value": 0.2272,
+   "split": "validation jobs",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "lop_invented_s0",
+   "label": "Makes up a plan, seed 0; trained on no unknown plans",
+   "value": 38.235,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "lop_invented_s1",
+   "label": "Makes up a plan, seed 1; trained on no unknown plans",
+   "value": 42.647,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "lop_invented_s2",
+   "label": "Makes up a plan, seed 2; trained on no unknown plans",
+   "value": 35.294,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  }
+ ],
+ "hardware": {
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "platform": "Linux",
+  "vram_gib": 23.4
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "torchvision": "0.29.2+cu134",
+  "transformers": "5.22.2",
+  "peft": "0.21.2",
+  "bitsandbytes": "0.51.0",
+  "numpy": "2.5.4"
+ },
+ "budget": {
+  "wall_s": 540.016,
+  "peak_vram_mib": 6976.0,
+  "peak_reserved_mib": 7392.0
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "baseline": "The untouched model with the same rules named a person or a day in 13% of the messages without a plan, though almost none of its notes had the right format.",
+ "limits": [
+  "Three seeds; the ranges are 1% to 7% and 35% to 43%.",
+  "The count of named persons and days misses inventions such as 'the team will file on the next day', so it is a lower bound.",
+  "One generator wrote the training and the test messages; real gaps are less tidy."
+ ]
+}

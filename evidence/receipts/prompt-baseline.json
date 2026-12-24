@@ -1,0 +1,105 @@
+{
+ "id": "prompt-baseline",
+ "title": "What prompting alone achieves",
+ "page": "adapters",
+ "date": "2026-12-24",
+ "question": "Can the untouched model write house-style notes from the rules, or from the rules and four worked examples?",
+ "command": "python examples/llm/compare_updates.py prompt --final-test --out runs/prompt-test",
+ "result": "With the rules alone no note was fully right. Four worked examples raised that to 21.5%, mostly by fixing the format.",
+ "metrics": [
+  {
+   "key": "rules_correct",
+   "label": "Fully correct, rules only",
+   "value": 0.0,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "shots_correct",
+   "label": "Fully correct, rules and 4 examples",
+   "value": 21.5,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "rules_format",
+   "label": "Right format, rules only",
+   "value": 1.0,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "shots_format",
+   "label": "Right format, rules and 4 examples",
+   "value": 80.0,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "shots_corrected",
+   "label": "Last corrected number used, 4 examples",
+   "value": 30.435,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "shots_status",
+   "label": "Right status word, 4 examples",
+   "value": 53.5,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "shots_unsupported",
+   "label": "Contains an unsupported number, name or day, 4 examples",
+   "value": 45.0,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "retained",
+   "label": "General questions right, untouched model",
+   "value": 86.667,
+   "split": "60 questions",
+   "unit": "%",
+   "digits": 1
+  }
+ ],
+ "hardware": {
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "platform": "Linux",
+  "vram_gib": 23.4
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "torchvision": "0.29.2+cu134",
+  "transformers": "5.22.2",
+  "numpy": "2.5.4"
+ },
+ "budget": {
+  "wall_s": 44.549,
+  "peak_vram_mib": 3448.9,
+  "peak_reserved_mib": 5536.0
+ },
+ "seeds": [
+  0
+ ],
+ "failure": {
+  "what": "The zero in the first row is partly the prompt's fault.",
+  "observed": "The rules describe the format with placeholders such as <Job>, and the model copied the angle brackets into its notes.",
+  "lesson": "Read the outputs before you quote a baseline. A few examples fixed the brackets; they did not fix the facts."
+ },
+ "limits": [
+  "One prompt wording and one set of four examples. A better prompt may exist.",
+  "200 notes about 6 jobs, all from one generator.",
+  "Greedy decoding, with the model's hidden reasoning switched off."
+ ]
+}

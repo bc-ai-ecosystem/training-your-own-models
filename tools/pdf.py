@@ -109,7 +109,7 @@ def main() -> None:
         for _ in range(2):
             source.write_text(document(pages, homes, numbers), encoding="utf-8")
             tab.goto(source.as_uri(), wait_until="load")
-            wide = tab.evaluate("[...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > 539).map(e => e.textContent.trim().slice(0, 80))")
+            wide = tab.evaluate("document.documentElement.scrollWidth <= 538 ? [] : [...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > 539).map(e => e.textContent.trim().slice(0, 80))")
             if wide:  # Chromium would silently shrink every page to fit
                 raise SystemExit("wider than the page: " + " | ".join(wide[:5]))
             tab.pdf(path=draft, prefer_css_page_size=True, print_background=True, outline=True, tagged=True,

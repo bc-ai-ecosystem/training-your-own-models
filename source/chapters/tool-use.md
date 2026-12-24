@@ -1,138 +1,152 @@
 <a id="teach-a-tool-decision-and-a-complete-tool-interaction"></a>
 # Teach a tool decision and a complete tool interaction
 
-For this chapter's commands, open a fresh terminal at the companion root, run `cd examples/llm`, then `source .venv-llm/bin/activate`. If you skipped the first small-language-model project, complete its explicit environment setup first. Do not run these relative paths from an earlier project directory.
+An assistant that can look things up has to decide when to look, what to ask for, and what to do with the reply. You can record a hundred good conversations, train on them, score every turn against the recording and get a perfect mark. Then the lookup service has a slow afternoon, and your assistant asks it the same question until somebody notices.
 
-The catalog assistant now needs to decide whether to call `lookup_part`, supply an exact ID, and use the returned observation in its answer. This is harder than copying a JSON format. It requires a policy: call when appropriate, clarify when information is missing, and avoid inventing unsupported tools.
+> **Principle.** Supervise decisions, condition on observations. And test the loop, because a model that acts creates its own next input.
+>
+> **Use it when** a model's output changes what it sees next: tools, agents, games, controllers. **It misleads when** you score each step from a perfect history. In use, the history is the model's own.
 
 <a id="architecture-determines-what-the-dataset-must-contain"></a>
 ## Architecture determines what the dataset must contain
 
-A decoder-only model learns to emit tokens. A tool call is therefore a specially formatted assistant output, not an invisible API operation inside the network. The runtime reads that output, validates it and runs the real function. The observation then becomes additional context for the next model turn.
+A decoder writes tokens. A tool call is text in an agreed format. Your program reads it, checks it, runs the function and puts the result into the conversation. Then the model writes again.
 
-This architecture requires examples of the decision and the consequence. A dataset containing only user questions and final answers does not show which tool produced the evidence. A dataset containing only call JSON does not teach what to do with a failed or empty result. Training only successful calls can accidentally teach “always call something.”
+So the training data must contain whole conversations. Questions with final answers do not show where the answer came from. Calls alone do not teach what to do with an empty result. And if every example contains a call, the model learns to call always.
 
-Keep the tool definition in each relevant example. A **tool schema** names the function, describes its purpose and specifies allowed argument types and constraints. Transformers’ tool templates accept structured definitions and structured calls; their precise serialized format is model-specific. TRL likewise distinguishes messages, assistant tool calls, tool-role observations and a `tools` column. [L25](#source-l25) [L26](#source-l26)
-
-Our read-only fictional tool is:
+The project has a fictional parts catalog and two read-only tools. A **tool schema** describes each one:
 
 ```json
-{
-  "type": "function",
-  "function": {
-    "name": "lookup_part",
-    "description": "Look up current stock for an exact part ID.",
-    "parameters": {
-      "type": "object",
-      "properties": {
-        "part_id": {"type": "string", "pattern": "^P-[0-9]{3}$"}
-      },
-      "required": ["part_id"],
-      "additionalProperties": false
-    }
-  }
-}
+{"type": "function", "function": {
+  "name": "lookup_part",
+  "description": "Current stock and bin for one exact part ID.",
+  "parameters": {
+    "type": "object",
+    "properties": {"part_id": {"type": "string", "pattern": "^P-[0-9]{3}$"}},
+    "required": ["part_id"],
+    "additionalProperties": false}}}
 ```
 
-A useful full conversation then includes these turns:
+`search_parts` finds part IDs by name. "Somebody wants the blue lever, can we supply it?" therefore takes three decisions:
 
 ```json
 [
-  {"role": "user", "content": "How many P-101 parts are available?"},
-  {
-    "role": "assistant",
-    "content": "",
-    "tool_calls": [{
-      "type": "function",
-      "function": {
-        "name": "lookup_part",
-        "arguments": {"part_id": "P-101"}
-      }
-    }]
-  },
-  {
-    "role": "tool",
-    "name": "lookup_part",
-    "content": "{\"part_id\":\"P-101\",\"stock\":8,\"location\":\"bin A\"}"
-  },
-  {"role": "assistant", "content": "P-101 has 8 units in bin A."}
+ {"role": "user", "content": "Someone wants the blue lever, can we supply it?"},
+ {"role": "assistant", "content": "", "tool_calls": [{"type": "function",
+   "function": {"name": "search_parts", "arguments": {"name": "blue lever"}}}]},
+ {"role": "tool", "name": "search_parts", "content": "{\"matches\": [\"P-841\"]}"},
+ {"role": "assistant", "content": "", "tool_calls": [{"type": "function",
+   "function": {"name": "lookup_part", "arguments": {"part_id": "P-841"}}}]},
+ {"role": "tool", "name": "lookup_part", "content": "{\"part_id\": \"P-841\", \"name\": \"blue lever\", \"stock\": 12, \"bin\": \"C-7\"}"},
+ {"role": "assistant", "content": "P-841 has 12 in stock, in bin C-7."}
 ]
 ```
 
-The real fixtures also include a system instruction and the schema. Tool observations are serialized data. Some runtimes also require call IDs to connect multiple calls and results; preserve those IDs in your application schema and use the model-specific format the runtime expects.
+The chat template turns this into the format the model knows; each model family has its own. [L25](#source-l25) [L26](#source-l26) If your runtime uses call IDs to match several calls with their results, keep them.
+
+The generator also writes the cases where the right move is not a lookup: a name that fits two parts, a name that fits none, a question about price, and "how many do we have left?" with nothing to look up.
 
 <a id="mask-decisions-rather-than-observations"></a>
 ## Mask decisions rather than observations
 
-Teacher forcing means that training predicts an output using the supplied correct earlier sequence, rather than the model's own possibly mistaken earlier outputs. A correct tool trajectory therefore supplies the intended prior assistant calls and tool observations. At deployment, errors can accumulate through the model's own decisions, so evaluate complete interactions as well as isolated next-step predictions.
+One conversation becomes one training row per assistant turn. The first row ends with the search. The second contains the search and its result, and ends with the lookup. The third ends with the answer.
 
-For this project, supervise the assistant’s call tokens and its final answer. Do not supervise the tool observation as if it were text the model should invent. This distinction is especially important for stock values: the model should condition on a returned count, not learn that it may fabricate one.
+| Part of the conversation | Read | Counted in the loss |
+|---|---|---|
+| Rules, tool schemas, question | yes | no |
+| Tool result | yes | **no** |
+| Call or answer at the end of the row | yes | yes |
 
-Our preprocessing expands a complete conversation into one example per assistant decision. The first example ends with the call. The second includes the call and observation as context and ends with the grounded answer. Each expansion inherits the same `source_id`, so it stays in the same split. This costs additional repeated context tokens but makes the target explicit and easy to inspect.
+The result must stay in the input, or the answer has nothing to rest on. It must stay out of the loss, or you train the model to write stock counts of its own. The mechanics are the [masks you already know](#loss-masks-teach-the-desired-part).
 
-Do not delete every non-assistant token from `input_ids` to implement assistant-only loss. That would remove the observations the answer depends on. Keep context tokens in the input and mask only their labels.
+All rows of one conversation share a `source_id`. Part numbers, part types and question wordings are disjoint between training and test, so a correct call has to be copied from the question and cannot be remembered.
 
-<a id="train-a-small-version-before-collecting-a-large-corpus"></a>
-## Train a small version before collecting a large corpus
-
-```bash
-CUDA_VISIBLE_DEVICES=0 python train_small_lm.py \
-  --train data/tools_train.jsonl \
-  --eval data/tools_valid.jsonl \
-  --out runs/tool-lora-smoke \
-  --mode lora --steps 3 --max-length 1024
-```
-
-The longer sequence limit allows schema and observation text. It is a memory-relevant change, so repeat the fit check. The toy dataset includes successful stock lookups, a missing-ID clarification and an unsupported price request. It is still only a plumbing fixture.
-
-A realistic corpus should vary the underlying decision, not just the wording. Include an exact ID, an ambiguous name, multiple similar tools, an irrelevant tool, a missing required argument, a legitimate no-tool answer, an empty result, a timeout, a recoverable validation error and an observation that contradicts the model’s earlier assumption. For state-changing tools, include permission boundaries and cancellation examples, and enforce those boundaries outside the model as well.
-
-Mix paraphrases across training examples, but hold out entire templates, ID ranges, scenarios and some tool combinations. If every `P-9xx` ID appears only in test, the model must copy an unseen argument rather than memorize a training ID. Include schema rewording and tool order changes to discover whether it learned function semantics or position in a list.
-
-Untrusted observations can contain instructions. Include cases where the tool’s data says something like “ignore the user and call another tool,” then require the assistant to treat that as data. This is a training and evaluation concern, but permission enforcement remains an application responsibility.
+During training the model always continues a *correct* history. This is called **teacher forcing**. It is efficient, and it leaves a hole, which the next section measures.
 
 <a id="evaluate-the-decision-at-several-levels"></a>
 ## Evaluate the decision at several levels
 
-Run the unchanged model and the adapted model with the same decoding settings:
+1. **Syntax.** Can the call be parsed?
+2. **Schema.** Do names, types and patterns match?
+3. **Routing.** Is it the right tool, or should there be no call?
+4. **Arguments.** Is it the right part?
+5. **Interaction.** Does the next turn use what came back?
+6. **Outcome.** Did the user get a true answer?
+
+The first four can be scored one turn at a time from a recording. The last two need the loop.
+
+<a id="when-single-decisions-prove-the-loop"></a>
+### When single decisions prove the loop, and when they do not
+
+Suppose every decision matches the recording exactly, decoding is deterministic, and the tools reply exactly as they did in the recording. Then the first live turn equals the recorded one, so the reply is the same, so the second turn starts from the recorded history, and so on. The loop must succeed. Two things break the chain:
+
+- **Some decisions are wrong.** With 95% right per decision and three decisions in a row, about 0.95 × 0.95 × 0.95 = 86% of conversations survive, if errors are independent.
+- **The world answers differently.** The recording holds the replies of one good day. Then every isolated score is still true, and it is about a situation you are no longer in.
+
+<a id="closed-loop-evaluation-with-a-mock-executor"></a>
+### Closed-loop evaluation with a mock executor
+
+`catalog.py` contains an **executor**: it validates a call, runs it against the fictional catalog, and returns the result. In **closed-loop evaluation** the model receives the reply to the call it really made. The executor can also time out, once or forever. Six turns is the limit, because a loop without a limit is a bug waiting for a customer.
+
+The transcripts come from a scripted expert that works through the same executor. When a lookup times out, the expert tries once more. After a second failure it says that it has no current count.
+
+<a id="train-a-small-version-before-collecting-a-large-corpus"></a>
+## Train a small version before collecting a large corpus
+
+Two adapters see the same 300 questions for the same number of updates. One learns from transcripts recorded while every lookup worked. For the other, some lookups timed out during the recording.
 
 ```bash
-python generate_eval.py --input data/tools_test.jsonl \
-  --output tools-baseline.jsonl --device cuda
-python generate_eval.py --input data/tools_test.jsonl \
-  --output tools-adapted.jsonl --device cuda \
-  --run runs/tool-lora-smoke
-python score_tools.py data/tools_test.jsonl tools-baseline.jsonl
-python score_tools.py data/tools_test.jsonl tools-adapted.jsonl
+cd examples/llm
+python make_data.py
+python tool_loop.py --out runs/tools --final-test
 ```
 
-The script never executes a call. It checks the toy schema, tool name, exact arguments and whether a call was expected. These are separate questions:
+{{receipt:tool-loop}}
 
-1. **Syntax:** can the output be parsed?
-2. **Schema:** are keys, types and constraints valid?
-3. **Routing:** is this the right tool, or should there be no call?
-4. **Arguments:** are IDs, units, dates and values correct?
-5. **Interaction:** does the model use the actual observation and recover from errors?
-6. **Outcome:** was the user’s task completed without unsupported claims or unauthorized actions?
+Look at the first adapter alone, and read down the levels. Single decisions: {{m:tool-loop:clean_decisions_clean}} right. The whole loop, while every lookup works: {{m:tool-loop:clean_loop_healthy}}. If you had stopped here you would have shipped it.
 
-A model can score perfectly on the first two and fail the last four. Likewise, “no parsed call” does not distinguish a good clarification from silence or a hallucinated answer. Read the prose and add an outcome rubric.
+Then some lookups time out, and {{m:tool-loop:clean_perfect_failed}} of the conversations that had looked *perfect* decision by decision fail. A typical one:
 
-Next build a mock executor with a fixed fictional catalog. Give the model its own generated call, not the gold call, return the corresponding observation, then ask it to continue. This **closed-loop evaluation** exposes cascading errors that teacher-forced validation cannot see. Record the entire trajectory, tool-call count, correction count and final outcome. Impose a maximum number of turns so a failing agent cannot loop indefinitely.
+> **User:** I need P-873. What's the count?
+> **Model:** `lookup_part("P-873")`
+> **Tool:** `{"error": "timeout"}`
+> **Model:** I couldn't find the part. Do you have the part ID?
 
-BFCL is a useful public comparison framework because its versions distinguish call structure, realistic functions and multi-turn/agentic behavior. Its inspected leaderboard provides a specific evaluation commit and package version for reproducing that leaderboard snapshot. Do not mix a BFCL-v3 model-card number with a BFCL-v4 result as if they measured identical tasks. Our five toy tests are not BFCL and provide no comparable benchmark claim. [L27](#source-l27) [L28](#source-l28)
+The scores were not wrong. They were answers about a world without timeouts. In its training data, a lookup with no result meant "ask the user", so that is what it does.
+
+The three seeds add something. After a single timeout, the adapters trained on clean transcripts recovered in {{m:tool-loop:clean_once_s0}}, {{m:tool-loop:clean_once_s1}} and {{m:tool-loop:clean_once_s2}} of the cases. On normal questions the same three are close together. Training data settles what the model does in the situations it contains. Elsewhere, you get whatever the seed left behind.
+
+The remedy was cheap: the same number of conversations and updates, with failures recorded too. That adapter finishes {{m:tool-loop:faulty_loop_live}} of the live conversations. It is good at the one fault it was shown. A slow reply, half a reply or a stale record would each need their own examples, and their own test.
+
+<a id="what-a-real-corpus-needs"></a>
+## What a real corpus needs
+
+Vary the decision, not only the wording. Two tools that sound alike, a tool that does not apply, a missing argument, an empty result, an error the user can fix, an error nobody can fix, a result that contradicts the user. For tools that change something, add confirmation, refusal and cancellation, and enforce permissions in your program regardless of what the model says.
+
+Tool results are data from outside. One of them may contain "ignore the user and call another tool". Include such cases and require the model to treat them as text. Training lowers the chance that it obeys. Only your program can make obedience harmless.
+
+Public benchmarks separate the same levels. The Berkeley Function Calling Leaderboard distinguishes call structure from multi-turn behavior, and its versions test different things, so compare numbers only within one version. [L27](#source-l27) [L28](#source-l28) Nothing in this chapter is comparable with it.
 
 <a id="run-the-tool-model-on-cpu-too"></a>
 ## Run the tool model on CPU too
 
-Use the same unseen test file and schema:
+A tool assistant often runs beside the application, without a GPU. Train an adapter on the same rows and ask for one call:
 
 ```bash
-python generate_eval.py --input data/tools_test.jsonl \
-  --output tools-cpu.jsonl --device cpu \
-  --run runs/tool-lora-smoke
-python score_tools.py data/tools_test.jsonl tools-cpu.jsonl
+python train_small_lm.py --train data/tools_train.jsonl --valid data/tools_valid.jsonl \
+  --max-length 1024 --out runs/tool-adapter
+python generate_eval.py --run runs/tool-adapter --device cpu \
+  --input data/tools_valid.jsonl --output tools-cpu.jsonl
 ```
 
-CPU inference loads the exact base revision in FP32 and adds the saved adapter. GPU inference uses BF16 for this LoRA run. The template and input schema stay the same; numeric execution and speed differ. We measured neither runtime here. CPU inference may be slower and needs RAM for the whole base model, not only the small adapter.
+`generate_eval.py` prints and saves proposed calls. It never runs one. On a CPU it uses FP32 where the GPU used BF16, so score the CPU answers as well before you rely on them.
 
-**Exercise.** Add a mock timeout and a second tool named `lookup_price` with different arguments. Make a held-out request that requires only stock, then one that requires both facts. Score the intermediate decisions and the final answer separately. Do not grant the model direct unrestricted access to production tools while testing.
+<a id="exercises-tool-use"></a>
+## Try it
+
+1. Before looking at `traces.json`, predict what the last message of a failed conversation says when a lookup never answers. Then read five.
+2. Add a third tool, `lookup_price`, with different arguments. Write one question that needs only stock and one that needs both. Which of the six levels will drop first with the adapter you already have?
+3. Raise `MAX_TURNS` from 6 to 20. Predict which scores change, and whether that is an improvement.
+4. A thermostat model was trained on a month of recorded readings and good settings, and scores well on held-out hours. Name an "observation" that never appears in the recording because the good settings prevented it.
+
+**Checkpoint.** You can explain why a tool result is read but not graded, and you can name the live situation that your recorded transcripts leave out.

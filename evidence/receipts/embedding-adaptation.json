@@ -1,6 +1,6 @@
 {
  "id": "embedding-adaptation",
- "title": "adapting an embedder to nicknames",
+ "title": "Teaching an embedder nicknames",
  "page": "retrieval",
  "date": "2026-12-24",
  "question": "What do 768 pairs teach a pretrained embedder, and what do they cost it?",

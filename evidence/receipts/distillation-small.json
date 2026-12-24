@@ -1,0 +1,281 @@
+{
+ "id": "distillation-small",
+ "title": "A 610-parameter student and its teachers",
+ "page": "preferences-and-distillation",
+ "date": "2026-12-24",
+ "question": "What does a small student gain from a teacher's answers, from its full probabilities, and from a bad teacher?",
+ "command": "python examples/llm/distill_digits.py --out runs/distill-test --seeds 20 --temperature 2 --final-test",
+ "result": "A teacher's answers on 700 unlabeled images lifted the student from 68.0% to 91.1%. Full probabilities added 1.2 points on average and won 13 of 20 seeds.",
+ "metrics": [
+  {
+   "key": "student_parameters",
+   "label": "Student parameters",
+   "value": 610,
+   "detail": true
+  },
+  {
+   "key": "teacher_parameters",
+   "label": "Teacher parameters",
+   "value": 19210,
+   "detail": true
+  },
+  {
+   "key": "teacher",
+   "label": "Teacher",
+   "value": 95.575,
+   "split": "test",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "teacher_low",
+   "label": "teacher, worst seed",
+   "value": 92.75,
+   "split": "test",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "teacher_high",
+   "label": "teacher, best seed",
+   "value": 97.25,
+   "split": "test",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "bad_teacher",
+   "label": "Bad teacher, trained on 40 labels",
+   "value": 78.025,
+   "split": "test",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "bad_teacher_low",
+   "label": "bad teacher, worst seed",
+   "value": 70.75,
+   "split": "test",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "bad_teacher_high",
+   "label": "bad teacher, best seed",
+   "value": 86.0,
+   "split": "test",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "40_labels",
+   "label": "Student: 40 labels only",
+   "value": 68.05,
+   "split": "test",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "40_labels_low",
+   "label": "40 labels, worst seed",
+   "value": 38.5,
+   "split": "test",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "40_labels_high",
+   "label": "40 labels, best seed",
+   "value": 77.25,
+   "split": "test",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "teachers_answers",
+   "label": "Student: plus the teacher's answers on 700 images",
+   "value": 91.138,
+   "split": "test",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "teachers_answers_low",
+   "label": "teacher's answers, worst seed",
+   "value": 65.75,
+   "split": "test",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "teachers_answers_high",
+   "label": "teacher's answers, best seed",
+   "value": 96.25,
+   "split": "test",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "teachers_odds_T2",
+   "label": "Student: plus the teacher's odds on 700 images, T = 2",
+   "value": 92.363,
+   "split": "test",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "teachers_odds_T2_low",
+   "label": "teacher's odds, T=2, worst seed",
+   "value": 82.25,
+   "split": "test",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "teachers_odds_T2_high",
+   "label": "teacher's odds, T=2, best seed",
+   "value": 95.25,
+   "split": "test",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "bad_teachers_odds_T2",
+   "label": "Student: plus a bad teacher's odds",
+   "value": 75.6,
+   "split": "test",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "bad_teachers_odds_T2_low",
+   "label": "bad teacher's odds, T=2, worst seed",
+   "value": 49.25,
+   "split": "test",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "bad_teachers_odds_T2_high",
+   "label": "bad teacher's odds, T=2, best seed",
+   "value": 84.25,
+   "split": "test",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "700_true_labels",
+   "label": "Student: plus 700 true labels",
+   "value": 91.812,
+   "split": "test",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "700_true_labels_low",
+   "label": "700 true labels, worst seed",
+   "value": 68.75,
+   "split": "test",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "700_true_labels_high",
+   "label": "700 true labels, best seed",
+   "value": 96.25,
+   "split": "test",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "odds_wins_T2",
+   "label": "Seeds where odds beat answers, of 20",
+   "value": 13,
+   "split": "test"
+  },
+  {
+   "key": "odds_losses_T2",
+   "label": "Seeds where odds lost to answers",
+   "value": 5,
+   "split": "test"
+  },
+  {
+   "key": "median_answers",
+   "label": "Median student, teacher's answers",
+   "value": 93.0,
+   "split": "test",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "median_odds",
+   "label": "Median student, teacher's odds, T=2",
+   "value": 93.375,
+   "split": "test",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  }
+ ],
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "scikit-learn": "1.10.0",
+  "numpy": "2.5.4"
+ },
+ "budget": {
+  "wall_s": 270.729
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19
+ ],
+ "baseline": "The same student trained on the 40 labeled images alone, for the same number of updates.",
+ "failure": {
+  "what": "One student start in the validation runs got stuck.",
+  "observed": "With 8 hidden units, seed 2 stayed below 77% with answers, with odds at T = 1 and with true labels, while most seeds passed 90%.",
+  "lesson": "One seed would have told a story about the method that was really about the starting weights."
+ },
+ "limits": [
+  "Small 8 × 8 digits. The data set does not say who wrote which digit, so the same writer can appear in training and test.",
+  "The temperature was chosen on validation images with 10 of these 20 seeds; temperatures 2, 4 and 8 were almost equal there.",
+  "All seeds share one set of 400 test images."
+ ]
+}

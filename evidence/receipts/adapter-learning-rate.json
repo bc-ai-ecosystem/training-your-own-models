@@ -1,0 +1,238 @@
+{
+ "id": "adapter-learning-rate",
+ "title": "Each method needs its own learning rate",
+ "page": "adapters",
+ "date": "2026-12-24",
+ "question": "Which learning rate suits LoRA, and which suits training every weight?",
+ "command": "python examples/llm/compare_updates.py lr --lora-lr 3e-5 --full-lr 3e-6 --out runs/lr-low",
+ "result": "LoRA did best at 0.0001 and full training at 3e-06. Full training at LoRA's rate lost every one of the general questions.",
+ "metrics": [
+  {
+   "key": "lora_3em05_correct",
+   "label": "Fully correct, LoRA at 3e-05",
+   "value": 59.0,
+   "split": "validation jobs",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "lora_3em05_retained",
+   "label": "General questions right, LoRA at 3e-05",
+   "value": 91.667,
+   "split": "60 general questions",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "lora_3em05_loss",
+   "label": "Validation loss, LoRA at 3e-05",
+   "value": 0.0852,
+   "split": "validation jobs",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "lora_0p0001_correct",
+   "label": "Fully correct, LoRA at 0.0001",
+   "value": 87.5,
+   "split": "validation jobs",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "lora_0p0001_retained",
+   "label": "General questions right, LoRA at 0.0001",
+   "value": 88.333,
+   "split": "60 general questions",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "lora_0p0001_loss",
+   "label": "Validation loss, LoRA at 0.0001",
+   "value": 0.0356,
+   "split": "validation jobs",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "lora_0p0005_correct",
+   "label": "Fully correct, LoRA at 0.0005",
+   "value": 79.5,
+   "split": "validation jobs",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "lora_0p0005_retained",
+   "label": "General questions right, LoRA at 0.0005",
+   "value": 85.0,
+   "split": "60 general questions",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "lora_0p0005_loss",
+   "label": "Validation loss, LoRA at 0.0005",
+   "value": 0.0467,
+   "split": "validation jobs",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "lora_0p002_correct",
+   "label": "Fully correct, LoRA at 0.002",
+   "value": 72.0,
+   "split": "validation jobs",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "lora_0p002_retained",
+   "label": "General questions right, LoRA at 0.002",
+   "value": 61.667,
+   "split": "60 general questions",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "lora_0p002_loss",
+   "label": "Validation loss, LoRA at 0.002",
+   "value": 0.1036,
+   "split": "validation jobs",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "full_3em06_correct",
+   "label": "Fully correct, every weight at 3e-06",
+   "value": 87.0,
+   "split": "validation jobs",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "full_3em06_retained",
+   "label": "General questions right, every weight at 3e-06",
+   "value": 90.0,
+   "split": "60 general questions",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "full_3em06_loss",
+   "label": "Validation loss, every weight at 3e-06",
+   "value": 0.0349,
+   "split": "validation jobs",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "full_1em05_correct",
+   "label": "Fully correct, every weight at 1e-05",
+   "value": 85.0,
+   "split": "validation jobs",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "full_1em05_retained",
+   "label": "General questions right, every weight at 1e-05",
+   "value": 91.667,
+   "split": "60 general questions",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "full_1em05_loss",
+   "label": "Validation loss, every weight at 1e-05",
+   "value": 0.043,
+   "split": "validation jobs",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "full_3em05_correct",
+   "label": "Fully correct, every weight at 3e-05",
+   "value": 74.0,
+   "split": "validation jobs",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "full_3em05_retained",
+   "label": "General questions right, every weight at 3e-05",
+   "value": 76.667,
+   "split": "60 general questions",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "full_3em05_loss",
+   "label": "Validation loss, every weight at 3e-05",
+   "value": 0.0941,
+   "split": "validation jobs",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "full_0p0001_correct",
+   "label": "Fully correct, every weight at 0.0001",
+   "value": 40.5,
+   "split": "validation jobs",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "full_0p0001_retained",
+   "label": "General questions right, every weight at 0.0001",
+   "value": 0.0,
+   "split": "60 general questions",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "full_0p0001_loss",
+   "label": "Validation loss, every weight at 0.0001",
+   "value": 0.3835,
+   "split": "validation jobs",
+   "digits": 3,
+   "detail": true
+  }
+ ],
+ "hardware": {
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "platform": "Linux",
+  "vram_gib": 23.4
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "torchvision": "0.29.2+cu134",
+  "transformers": "5.22.2",
+  "peft": "0.21.2",
+  "bitsandbytes": "0.51.0",
+  "numpy": "2.5.4"
+ },
+ "budget": {
+  "wall_s": 287.369,
+  "peak_vram_mib": 14504.7,
+  "peak_reserved_mib": 18280.0
+ },
+ "seeds": [
+  0
+ ],
+ "limits": [
+  "One seed per rate, scored on validation jobs, used only to choose.",
+  "The best rate for full training is the lowest one tried, so a lower one might do as well.",
+  "The rates were run in two batches; the command shows the first batch."
+ ]
+}

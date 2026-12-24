@@ -1,6 +1,6 @@
 {
  "id": "contrastive-batch",
- "title": "batch size, accumulation and false negatives",
+ "title": "Batch size, accumulation and false negatives",
  "page": "retrieval",
  "date": "2026-12-24",
  "question": "Is accumulating eight batches of 16 the same as one batch of 128 when batch members are the negatives?",

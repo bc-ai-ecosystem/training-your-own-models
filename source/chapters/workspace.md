@@ -15,7 +15,7 @@ Disk fills faster than people expect. One project can hold a downloaded model, a
 <a id="a-terminal-is-a-way-to-give-explicit-instructions"></a>
 ## Run commands from the companion folder
 
-Download the companion from this book's site, unpack it, and open a terminal in its top folder. Every command in the book is written to run from there:
+Download the companion from this book's site, unpack it, and open a terminal in its top folder. Commands in the book are written to run from there. Where a chapter works inside one project folder instead, its first command is a `cd`, and the commands after it stay in that folder:
 
 ```bash
 python examples/first-model/train.py --output runs/first

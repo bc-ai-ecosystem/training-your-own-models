@@ -1,0 +1,96 @@
+{
+ "id": "distillation-wider-student",
+ "title": "The same lesson for a student eight times wider",
+ "page": "preferences-and-distillation",
+ "date": "2026-12-24",
+ "question": "Which gap closes when the student gets 64 hidden units instead of 8?",
+ "command": "python examples/llm/distill_digits.py --out runs/distill-64 --seeds 8 --temperature 2 --hidden 64",
+ "result": "The student taught with a good teacher's odds reached 96.1%, next to 96.2% for the teacher. The bad teacher's student stayed at 79.0%.",
+ "metrics": [
+  {
+   "key": "teacher",
+   "label": "Teacher",
+   "value": 96.193,
+   "split": "valid",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "bad_teacher",
+   "label": "Bad teacher",
+   "value": 79.569,
+   "split": "valid",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "teachers_answers",
+   "label": "Student: teacher's answers",
+   "value": 94.924,
+   "split": "valid",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "teachers_odds_T2",
+   "label": "Student: teacher's odds, T = 2",
+   "value": 96.129,
+   "split": "valid",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "bad_teachers_odds_T2",
+   "label": "Student: bad teacher's odds",
+   "value": 78.997,
+   "split": "valid",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "700_true_labels",
+   "label": "Student: 700 true labels",
+   "value": 95.749,
+   "split": "valid",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "student_parameters",
+   "label": "Student parameters",
+   "value": 4810
+  },
+  {
+   "key": "odds_wins_T2",
+   "label": "Seeds where odds beat answers, of 8",
+   "value": 7,
+   "split": "valid"
+  }
+ ],
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "scikit-learn": "1.10.0",
+  "numpy": "2.5.4"
+ },
+ "budget": {
+  "wall_s": 116.353
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "limits": [
+  "Eight seeds, scored on validation images only."
+ ]
+}

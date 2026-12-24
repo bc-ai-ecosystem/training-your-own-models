@@ -1,0 +1,255 @@
+{
+ "id": "tool-loop",
+ "title": "Perfect single decisions, failing conversations",
+ "page": "tool-use",
+ "date": "2026-12-24",
+ "question": "Do correct single decisions mean that the whole conversation works when a lookup can time out?",
+ "command": "python examples/llm/tool_loop.py --final-test --out runs/tools-test",
+ "result": "Trained on clean transcripts, the adapter got 98% of single decisions right, yet 29% of live conversations failed once some lookups timed out. With timeouts in the transcripts, 1% failed.",
+ "metrics": [
+  {
+   "key": "clean_decisions_clean",
+   "label": "Single decisions right against the clean recording; trained on clean transcripts",
+   "value": 98.353,
+   "split": "150 test questions, new parts and wordings",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "clean_loop_healthy",
+   "label": "Loop succeeds, every lookup works; trained on clean transcripts",
+   "value": 96.222,
+   "split": "150 test questions, new parts and wordings",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "clean_loop_live",
+   "label": "Loop succeeds, some lookups time out; trained on clean transcripts",
+   "value": 71.111,
+   "split": "150 test questions, new parts and wordings",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "clean_loop_timeout_once",
+   "label": "Loop succeeds when the lookup times out once; trained on clean transcripts",
+   "value": 26.829,
+   "split": "150 test questions, new parts and wordings",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "clean_perfect_failed",
+   "label": "Of conversations with every single decision right, failed live; trained on clean transcripts",
+   "value": 25.972,
+   "split": "150 test questions, new parts and wordings",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "clean_decisions_faulty",
+   "label": "Single decisions right against the recording with timeouts; trained on clean transcripts",
+   "value": 80.596,
+   "split": "150 test questions, new parts and wordings",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "clean_forever",
+   "label": "Acceptable end when the lookup never works; trained on clean transcripts",
+   "value": 70.115,
+   "split": "150 test questions, new parts and wordings",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "clean_once_s0",
+   "label": "Loop succeeds after one timeout, seed 0; trained on clean transcripts",
+   "value": 0.0,
+   "split": "150 test questions, new parts and wordings",
+   "unit": "%",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "clean_once_s1",
+   "label": "Loop succeeds after one timeout, seed 1; trained on clean transcripts",
+   "value": 21.951,
+   "split": "150 test questions, new parts and wordings",
+   "unit": "%",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "clean_once_s2",
+   "label": "Loop succeeds after one timeout, seed 2; trained on clean transcripts",
+   "value": 58.537,
+   "split": "150 test questions, new parts and wordings",
+   "unit": "%",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "faulty_decisions_clean",
+   "label": "Single decisions right against the clean recording; trained on transcripts with timeouts",
+   "value": 99.419,
+   "split": "150 test questions, new parts and wordings",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "faulty_loop_healthy",
+   "label": "Loop succeeds, every lookup works; trained on transcripts with timeouts",
+   "value": 98.667,
+   "split": "150 test questions, new parts and wordings",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "faulty_loop_live",
+   "label": "Loop succeeds, some lookups time out; trained on transcripts with timeouts",
+   "value": 98.667,
+   "split": "150 test questions, new parts and wordings",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "faulty_loop_timeout_once",
+   "label": "Loop succeeds when the lookup times out once; trained on transcripts with timeouts",
+   "value": 98.374,
+   "split": "150 test questions, new parts and wordings",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "faulty_perfect_failed",
+   "label": "Of conversations with every single decision right, failed live; trained on transcripts with timeouts",
+   "value": 0.0,
+   "split": "150 test questions, new parts and wordings",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "faulty_decisions_faulty",
+   "label": "Single decisions right against the recording with timeouts; trained on transcripts with timeouts",
+   "value": 99.517,
+   "split": "150 test questions, new parts and wordings",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "faulty_forever",
+   "label": "Acceptable end when the lookup never works; trained on transcripts with timeouts",
+   "value": 100.0,
+   "split": "150 test questions, new parts and wordings",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "faulty_once_s0",
+   "label": "Loop succeeds after one timeout, seed 0; trained on transcripts with timeouts",
+   "value": 97.561,
+   "split": "150 test questions, new parts and wordings",
+   "unit": "%",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "faulty_once_s1",
+   "label": "Loop succeeds after one timeout, seed 1; trained on transcripts with timeouts",
+   "value": 97.561,
+   "split": "150 test questions, new parts and wordings",
+   "unit": "%",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "faulty_once_s2",
+   "label": "Loop succeeds after one timeout, seed 2; trained on transcripts with timeouts",
+   "value": 100.0,
+   "split": "150 test questions, new parts and wordings",
+   "unit": "%",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "clean_invented_max",
+   "label": "States a number although no lookup ever worked, worst seed; trained on clean transcripts",
+   "value": 20.69,
+   "split": "questions whose lookup never works",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "untouched_decisions",
+   "label": "Single decisions right, untouched model",
+   "value": 32.267,
+   "split": "150 test questions, new parts and wordings",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "untouched_healthy",
+   "label": "Loop succeeds, every lookup works, untouched model",
+   "value": 14.667,
+   "split": "150 test questions, new parts and wordings",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "n_once",
+   "label": "Questions whose first lookup times out",
+   "value": 41,
+   "split": "150 test questions, new parts and wordings",
+   "detail": true
+  },
+  {
+   "key": "n_forever",
+   "label": "Questions whose lookups all time out",
+   "value": 29,
+   "split": "150 test questions, new parts and wordings",
+   "detail": true
+  }
+ ],
+ "hardware": {
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "platform": "Linux",
+  "vram_gib": 23.4
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "torchvision": "0.29.2+cu134",
+  "transformers": "5.22.2",
+  "peft": "0.21.2",
+  "bitsandbytes": "0.51.0",
+  "numpy": "2.5.4"
+ },
+ "budget": {
+  "wall_s": 1403.35,
+  "peak_vram_mib": 11575.8,
+  "peak_reserved_mib": 19384.0
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "baseline": "The untouched model with the same rules and schemas got 32% of single decisions right.",
+ "failure": {
+  "what": "The adapter trained on clean transcripts met its first timeout in the live test.",
+  "observed": "A frequent reply was: I couldn't find the part. Do you have the part ID? The user had just typed the ID.",
+  "lesson": "A recording scores the situations it contains. Test the loop with the failures your service really has."
+ },
+ "limits": [
+  "Three seeds per adapter.",
+  "A fictional catalog, two read-only tools, generated questions, and one kind of fault.",
+  "When a lookup never works, any reply without a stock count is accepted, so that score also passes replies with a false reason."
+ ]
+}

@@ -1,0 +1,463 @@
+{
+ "id": "dpo-small",
+ "title": "Repairing one bad habit with preference pairs",
+ "page": "preferences-and-distillation",
+ "date": "2026-12-24",
+ "question": "Does DPO repair the invented plans better than ordinary training with the same number of updates?",
+ "command": "python examples/llm/dpo_small.py --final-test --out runs/dpo-test2",
+ "result": "Ordinary training on all new examples ended at 80.5% fully correct notes, the better DPO run at 74.2%, and training on the corrected failures alone at 57.5%. The start was 60.2%.",
+ "metrics": [
+  {
+   "key": "start_unknown",
+   "label": "Says so when there is no plan; before the repair",
+   "value": 18.627,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "start_known",
+   "label": "Plan right when there is one; before the repair",
+   "value": 97.727,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "start_correct",
+   "label": "Fully correct notes; before the repair",
+   "value": 60.167,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "start_retained",
+   "label": "General questions right; before the repair",
+   "value": 91.111,
+   "split": "60 general questions",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "start_unknown_plan_invented",
+   "label": "Names a person or day when there is no plan; before the repair",
+   "value": 37.745,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "start_correct_s0",
+   "label": "Fully correct, seed 0; before the repair",
+   "value": 59.0,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "start_correct_s1",
+   "label": "Fully correct, seed 1; before the repair",
+   "value": 57.5,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "start_correct_s2",
+   "label": "Fully correct, seed 2; before the repair",
+   "value": 64.0,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "dpo_low_unknown",
+   "label": "Says so when there is no plan; DPO at 5e-6",
+   "value": 66.176,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "dpo_low_known",
+   "label": "Plan right when there is one; DPO at 5e-6",
+   "value": 95.455,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "dpo_low_correct",
+   "label": "Fully correct notes; DPO at 5e-6",
+   "value": 74.167,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "dpo_low_retained",
+   "label": "General questions right; DPO at 5e-6",
+   "value": 89.444,
+   "split": "60 general questions",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "dpo_low_unknown_plan_invented",
+   "label": "Names a person or day when there is no plan; DPO at 5e-6",
+   "value": 25.0,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "dpo_low_correct_s0",
+   "label": "Fully correct, seed 0; DPO at 5e-6",
+   "value": 70.0,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "dpo_low_correct_s1",
+   "label": "Fully correct, seed 1; DPO at 5e-6",
+   "value": 73.5,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "dpo_low_correct_s2",
+   "label": "Fully correct, seed 2; DPO at 5e-6",
+   "value": 79.0,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "dpo_high_unknown",
+   "label": "Says so when there is no plan; DPO at 1e-5",
+   "value": 98.039,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "dpo_high_known",
+   "label": "Plan right when there is one; DPO at 1e-5",
+   "value": 55.303,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "dpo_high_correct",
+   "label": "Fully correct notes; DPO at 1e-5",
+   "value": 58.833,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "dpo_high_retained",
+   "label": "General questions right; DPO at 1e-5",
+   "value": 87.778,
+   "split": "60 general questions",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "dpo_high_unknown_plan_invented",
+   "label": "Names a person or day when there is no plan; DPO at 1e-5",
+   "value": 1.961,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "dpo_high_correct_s0",
+   "label": "Fully correct, seed 0; DPO at 1e-5",
+   "value": 63.0,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "dpo_high_correct_s1",
+   "label": "Fully correct, seed 1; DPO at 1e-5",
+   "value": 57.5,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "dpo_high_correct_s2",
+   "label": "Fully correct, seed 2; DPO at 1e-5",
+   "value": 56.0,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "chosen_unknown",
+   "label": "Says so when there is no plan; SFT on chosen",
+   "value": 100.0,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "chosen_known",
+   "label": "Plan right when there is one; SFT on chosen",
+   "value": 48.99,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "chosen_correct",
+   "label": "Fully correct notes; SFT on chosen",
+   "value": 57.5,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "chosen_retained",
+   "label": "General questions right; SFT on chosen",
+   "value": 90.0,
+   "split": "60 general questions",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "chosen_unknown_plan_invented",
+   "label": "Names a person or day when there is no plan; SFT on chosen",
+   "value": 0.0,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "chosen_correct_s0",
+   "label": "Fully correct, seed 0; SFT on chosen",
+   "value": 50.0,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "chosen_correct_s1",
+   "label": "Fully correct, seed 1; SFT on chosen",
+   "value": 61.5,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "chosen_correct_s2",
+   "label": "Fully correct, seed 2; SFT on chosen",
+   "value": 61.0,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "all_unknown",
+   "label": "Says so when there is no plan; SFT on everything",
+   "value": 97.549,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "all_known",
+   "label": "Plan right when there is one; SFT on everything",
+   "value": 92.424,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "all_correct",
+   "label": "Fully correct notes; SFT on everything",
+   "value": 80.5,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "all_retained",
+   "label": "General questions right; SFT on everything",
+   "value": 89.444,
+   "split": "60 general questions",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "all_unknown_plan_invented",
+   "label": "Names a person or day when there is no plan; SFT on everything",
+   "value": 2.451,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "all_correct_s0",
+   "label": "Fully correct, seed 0; SFT on everything",
+   "value": 80.0,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "all_correct_s1",
+   "label": "Fully correct, seed 1; SFT on everything",
+   "value": 80.5,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "all_correct_s2",
+   "label": "Fully correct, seed 2; SFT on everything",
+   "value": 81.0,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "pairs_min",
+   "label": "Pairs collected, fewest",
+   "value": 124,
+   "split": "400 new messages",
+   "detail": true
+  },
+  {
+   "key": "pairs_max",
+   "label": "Pairs collected, most",
+   "value": 133,
+   "split": "400 new messages",
+   "detail": true
+  },
+  {
+   "key": "pairs_no_plan",
+   "label": "Pairs whose message has no plan",
+   "value": 97.686,
+   "split": "pairs",
+   "unit": "%",
+   "digits": 0
+  },
+  {
+   "key": "new_no_plan",
+   "label": "New messages without a plan",
+   "value": 34.0,
+   "split": "400 new messages",
+   "unit": "%",
+   "digits": 0
+  },
+  {
+   "key": "drift_chosen_low",
+   "label": "Change in log-probability of chosen answers, last 10 updates; DPO at 5e-6",
+   "value": 6.579,
+   "split": "training pairs",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "drift_rejected_low",
+   "label": "Change in log-probability of rejected answers, last 10 updates; DPO at 5e-6",
+   "value": -2.389,
+   "split": "training pairs",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "drift_chosen_high",
+   "label": "Change in log-probability of chosen answers, last 10 updates; DPO at 1e-5",
+   "value": 8.326,
+   "split": "training pairs",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "drift_rejected_high",
+   "label": "Change in log-probability of rejected answers, last 10 updates; DPO at 1e-5",
+   "value": -22.035,
+   "split": "training pairs",
+   "digits": 1,
+   "detail": true
+  }
+ ],
+ "hardware": {
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "platform": "Linux",
+  "vram_gib": 23.4
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "torchvision": "0.29.2+cu134",
+  "transformers": "5.22.2",
+  "peft": "0.21.2",
+  "bitsandbytes": "0.51.0",
+  "numpy": "2.5.4"
+ },
+ "budget": {
+  "wall_s": 1052.328,
+  "peak_vram_mib": 11741.4,
+  "peak_reserved_mib": 13720.0
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "baseline": "The adapter that had never seen a message without a plan, merged into the base model.",
+ "failure": {
+  "what": "Pairs collected only from failures are a lopsided data set.",
+  "observed": "Nearly all of them say that no plan was agreed. Models trained hard on them began to say so when there was a plan.",
+  "lesson": "Score the habit you repair and its opposite. A repair measured only on the broken cases looks perfect."
+ },
+ "limits": [
+  "Three seeds. Learning rates were chosen on validation jobs with one seed, and a small early search with another starting model found DPO at 5e-5 and above producing broken notes.",
+  "SFT on everything uses 400 new notes, the other methods only the failures among them. That difference is the point of the comparison, and it is also an advantage.",
+  "The right answer is known here. DPO is usually used where people can compare answers but cannot write the best one, and this experiment does not test that."
+ ]
+}

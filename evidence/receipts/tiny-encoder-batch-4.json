@@ -1,6 +1,6 @@
 {
  "id": "tiny-encoder-batch-4",
- "title": "tiny encoder in batches of 4",
+ "title": "The tiny encoder in batches of four",
  "page": "retrieval",
  "date": "2026-12-24",
  "question": "Can many small batches replace one large batch, if both show the same 38,400 pairs?",

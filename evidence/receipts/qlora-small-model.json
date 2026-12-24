@@ -1,0 +1,147 @@
+{
+ "id": "qlora-small-model",
+ "title": "What four bits save on a small model, and what they cost",
+ "page": "adapters",
+ "date": "2026-12-24",
+ "question": "Is QLoRA worth it for a 0.6B model on a 24 GB GPU?",
+ "command": "python examples/llm/compare_updates.py fourbit --final-test --out runs/fourbit",
+ "result": "QLoRA wrote notes about as well as LoRA (76% fully correct) with 5.7 instead of 6.9 GiB of peak memory. General questions fell from 87% to 75% through four-bit storage alone, and to 59% after training.",
+ "metrics": [
+  {
+   "key": "untouched_retained",
+   "label": "General questions right, untouched model",
+   "value": 86.667,
+   "split": "60 general questions",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "fourbit_retained",
+   "label": "General questions right, untouched model in four bits",
+   "value": 75.0,
+   "split": "60 general questions",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "qlora_retained",
+   "label": "General questions right after QLoRA",
+   "value": 59.444,
+   "split": "60 general questions",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "qlora_correct",
+   "label": "Fully correct notes after QLoRA",
+   "value": 76.167,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "qlora_peak",
+   "label": "Peak memory while training with QLoRA",
+   "value": 5.702,
+   "unit": "GiB",
+   "digits": 1
+  },
+  {
+   "key": "lora_peak",
+   "label": "Peak memory while training with LoRA",
+   "value": 6.939,
+   "unit": "GiB",
+   "digits": 1
+  },
+  {
+   "key": "qlora_time",
+   "label": "Training time with QLoRA",
+   "value": 61.6,
+   "unit": "s",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "qlora_correct_s0",
+   "label": "Fully correct notes after QLoRA, seed 0",
+   "value": 78.0,
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "qlora_retained_s0",
+   "label": "General questions right after QLoRA, seed 0",
+   "value": 60.0,
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "qlora_correct_s1",
+   "label": "Fully correct notes after QLoRA, seed 1",
+   "value": 72.5,
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "qlora_retained_s1",
+   "label": "General questions right after QLoRA, seed 1",
+   "value": 61.667,
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "qlora_correct_s2",
+   "label": "Fully correct notes after QLoRA, seed 2",
+   "value": 78.0,
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "qlora_retained_s2",
+   "label": "General questions right after QLoRA, seed 2",
+   "value": 56.667,
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  }
+ ],
+ "hardware": {
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "platform": "Linux",
+  "vram_gib": 23.4
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "torchvision": "0.29.2+cu134",
+  "transformers": "5.22.2",
+  "peft": "0.21.2",
+  "bitsandbytes": "0.51.0",
+  "numpy": "2.5.4"
+ },
+ "budget": {
+  "wall_s": 335.934,
+  "peak_vram_mib": 5802.2,
+  "peak_reserved_mib": 6020.0
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "failure": {
+  "what": "The task score hid the damage.",
+  "observed": "The notes scored about the same as LoRA's while nearly a third of the general questions the model used to answer were lost.",
+  "lesson": "Quantize first and measure the untouched quantized model. It is the real starting point of a QLoRA run."
+ },
+ "limits": [
+  "Three training seeds; the untouched four-bit model was measured once.",
+  "QLoRA used LoRA's learning rate and got no search of its own. One model of 0.6B parameters and one four-bit format. Larger models were not tested.",
+  "Other programs shared the GPU, so times are not benchmarks."
+ ]
+}

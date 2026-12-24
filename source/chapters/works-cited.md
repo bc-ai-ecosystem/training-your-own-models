@@ -615,7 +615,7 @@ Checked 2 October 2026 unless a source entry states otherwise. A cited implement
 - **S20.** Official Qwen inference wrapper and audio utilities. URLs: https://github.com/QwenLM/Qwen3-ASR/blob/7c6daf77a2421100f5fb066495372c00129d39ff/qwen_asr/inference/qwen3_asr.py ; https://github.com/QwenLM/Qwen3-ASR/blob/7c6daf77a2421100f5fb066495372c00129d39ff/qwen_asr/inference/utils.py Inspected: from_pretrained kwargs; local paths; CPU device fallback; transcribe(language=..., return_time_stamps=False); 16 kHz normalization; optional separate forced aligner. CPU/GPU examples remain source-reviewed, not runtime-tested.
 
 <a id="source-s21"></a>
-- **S21.** Qwen package metadata and repository commit. URLs: https://github.com/QwenLM/Qwen3-ASR/blob/7c6daf77a2421100f5fb066495372c00129d39ff/pyproject.toml ; https://api.github.com/repos/QwenLM/Qwen3-ASR/commits/main Inspected via public HTTPS: commit `7c6daf77a2421100f5fb066495372c00129d39ff`, dated 2026-06-26; package version 0.0.6; exact Transformers 4.57.6, Accelerate 1.12.0 dependencies. Unpinned transitive dependencies remain the reason requirements-qwen.txt is labeled a candidate API target, not a solved lockfile.
+- **S21.** Qwen package metadata and repository commit. URLs: https://github.com/QwenLM/Qwen3-ASR/blob/7c6daf77a2421100f5fb066495372c00129d39ff/pyproject.toml ; https://api.github.com/repos/QwenLM/Qwen3-ASR/commits/main Inspected via public HTTPS: commit `7c6daf77a2421100f5fb066495372c00129d39ff`, dated 2026-06-26; package version 0.0.6; exact Transformers 4.57.6, Accelerate 1.12.0 dependencies.
 
 <a id="source-s22"></a>
 - **S22.** PyTorch 2.10 automatic mixed precision. URL: https://docs.pytorch.org/docs/2.10/amp.html Inspected: autocast context and dtype behavior. The original loop explicitly uses FP32 model/optimizer storage and BF16 CUDA autocast. No GradScaler is used for that BF16 path; no claim of FP16 compatibility is made.
@@ -934,3 +934,8 @@ Checked 2 October 2026 unless a source entry states otherwise. A cited implement
 
 <a id="source-v01"></a>
 - **V01.** Makerere AI Lab, [Bean disease dataset](https://github.com/AI-Lab-Makerere/ibean/), 2020. Photographs of bean leaves in three classes, MIT license. The book uses a fixed revision of the [Hugging Face copy](https://huggingface.co/datasets/AI-Lab-Makerere/beans)
+
+## Second edition: adapting language models
+
+<a id="source-p01"></a>
+- **P01.** [Rheon Surrogate Lab](https://github.com/MrScripty/rheon-surrogate-lab), water and air results, `projects/surrogate-lab/notes/water-air/results.md` and `training.md`. Read in the author's copy, 24 December 2026: summary, per-run scores and training notes.

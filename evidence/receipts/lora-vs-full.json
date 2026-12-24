@@ -1,0 +1,241 @@
+{
+ "id": "lora-vs-full",
+ "title": "LoRA against training every weight",
+ "page": "adapters",
+ "date": "2026-12-24",
+ "question": "With the same data and the same number of updates, what does training every weight buy?",
+ "command": "python examples/llm/compare_updates.py methods --final-test --out runs/methods-test",
+ "result": "Full training wrote 84% fully correct notes and LoRA 77%, and full training was ahead in all three seeds. It needed about twice the memory.",
+ "metrics": [
+  {
+   "key": "lora_correct",
+   "label": "Fully correct notes; LoRA, rank 8",
+   "value": 76.667,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "full_correct",
+   "label": "Fully correct notes; every weight",
+   "value": 83.667,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "lora_unsupported",
+   "label": "Contains something the right note does not; LoRA, rank 8",
+   "value": 12.833,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "full_unsupported",
+   "label": "Contains something the right note does not; every weight",
+   "value": 7.667,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "lora_corrected_number_right",
+   "label": "Last corrected number used; LoRA, rank 8",
+   "value": 77.536,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "full_corrected_number_right",
+   "label": "Last corrected number used; every weight",
+   "value": 86.232,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "lora_retained",
+   "label": "General questions still right; LoRA, rank 8",
+   "value": 88.889,
+   "split": "60 general questions",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "full_retained",
+   "label": "General questions still right; every weight",
+   "value": 90.0,
+   "split": "60 general questions",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "untouched_retained",
+   "label": "General questions right, untouched model",
+   "value": 86.667,
+   "split": "60 general questions",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "lora_correct_s0",
+   "label": "Fully correct, seed 0; LoRA, rank 8",
+   "value": 81.5,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "lora_correct_s1",
+   "label": "Fully correct, seed 1; LoRA, rank 8",
+   "value": 76.0,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "lora_correct_s2",
+   "label": "Fully correct, seed 2; LoRA, rank 8",
+   "value": 72.5,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "lora_same_words",
+   "label": "General answers with exactly the same words as before training; LoRA, rank 8",
+   "value": 55.556,
+   "split": "60 general questions",
+   "unit": "%",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "full_correct_s0",
+   "label": "Fully correct, seed 0; every weight",
+   "value": 87.0,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "full_correct_s1",
+   "label": "Fully correct, seed 1; every weight",
+   "value": 81.5,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "full_correct_s2",
+   "label": "Fully correct, seed 2; every weight",
+   "value": 82.5,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "full_same_words",
+   "label": "General answers with exactly the same words as before training; every weight",
+   "value": 50.0,
+   "split": "60 general questions",
+   "unit": "%",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "lora_peak",
+   "label": "Peak memory while training; LoRA, rank 8",
+   "value": 6.939,
+   "unit": "GiB",
+   "digits": 1
+  },
+  {
+   "key": "lora_time",
+   "label": "Training time; LoRA, rank 8",
+   "value": 72.5,
+   "unit": "s",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "lora_trainable",
+   "label": "Trainable numbers; LoRA, rank 8",
+   "value": 5046272,
+   "detail": true
+  },
+  {
+   "key": "full_peak",
+   "label": "Peak memory while training; every weight",
+   "value": 14.208,
+   "unit": "GiB",
+   "digits": 1
+  },
+  {
+   "key": "full_time",
+   "label": "Training time; every weight",
+   "value": 97.5,
+   "unit": "s",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "full_trainable",
+   "label": "Trainable numbers; every weight",
+   "value": 596049920,
+   "detail": true
+  },
+  {
+   "key": "lora_rerun_s0",
+   "label": "Fully correct, seed 0 run a second time with the same settings; LoRA, rank 8",
+   "value": 85.0,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  }
+ ],
+ "hardware": {
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "platform": "Linux",
+  "vram_gib": 23.4
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "torchvision": "0.29.2+cu134",
+  "transformers": "5.22.2",
+  "peft": "0.21.2",
+  "bitsandbytes": "0.51.0",
+  "numpy": "2.5.4"
+ },
+ "budget": {
+  "wall_s": 783.46,
+  "peak_vram_mib": 14502.1,
+  "peak_reserved_mib": 18466.0
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "curve": "lora-vs-full",
+ "baseline": "The untouched model with the same rules wrote no fully correct note.",
+ "limits": [
+  "Three seeds, one small model, one task. On the validation jobs, with one seed, the two were equal.",
+  "Each method used the best learning rate from its own small search.",
+  "One LoRA run repeated with the same seed gave a different score, so a gap of a few notes is noise.",
+  "Sixty general questions can show large damage and no more than that.",
+  "Other programs shared the GPU, so times are not benchmarks."
+ ]
+}

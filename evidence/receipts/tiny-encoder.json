@@ -1,6 +1,6 @@
 {
  "id": "tiny-encoder",
- "title": "tiny encoder",
+ "title": "A tiny encoder from nothing",
  "page": "retrieval",
  "date": "2026-12-24",
  "question": "Can a small encoder with random weights learn which words mean the same from pairs alone?",

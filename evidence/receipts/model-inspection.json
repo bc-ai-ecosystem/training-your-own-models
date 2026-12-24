@@ -1,0 +1,72 @@
+{
+ "id": "model-inspection",
+ "title": "What a name like 0.6B contains",
+ "page": "reading-a-model",
+ "date": "2026-12-24",
+ "question": "How many numbers does Qwen3-0.6B hold, and where are they?",
+ "command": "python examples/llm/inspect_model.py --out runs/inspect",
+ "result": "The model has 596,049,920 unique parameters; listing the tied embedding table twice gives the 751,632,384 entries its page reports.",
+ "metrics": [
+  {
+   "key": "embeddings",
+   "label": "Embeddings and output head",
+   "value": 155582464
+  },
+  {
+   "key": "attention",
+   "label": "Attention",
+   "value": 176167936
+  },
+  {
+   "key": "feed_forward",
+   "label": "Feed-forward",
+   "value": 264241152
+  },
+  {
+   "key": "normalization",
+   "label": "Normalization",
+   "value": 58368
+  },
+  {
+   "key": "unique",
+   "label": "Unique parameters",
+   "value": 596049920
+  },
+  {
+   "key": "stored",
+   "label": "Entries when every name is stored",
+   "value": 751632384
+  },
+  {
+   "key": "adapter",
+   "label": "LoRA rank 8 parameters",
+   "value": 5046272
+  },
+  {
+   "key": "embedding_share",
+   "label": "Share in embeddings",
+   "value": 26.102,
+   "unit": "%",
+   "digits": 1
+  }
+ ],
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "torchvision": "0.29.2+cu134",
+  "transformers": "5.22.2",
+  "peft": "0.21.2",
+  "numpy": "2.5.4"
+ },
+ "budget": {
+  "wall_s": 4.441
+ },
+ "seeds": [],
+ "limits": [
+  "This is arithmetic on a configuration file. No weights were loaded and nothing was measured on a GPU."
+ ]
+}

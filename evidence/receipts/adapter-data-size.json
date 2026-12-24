@@ -1,0 +1,254 @@
+{
+ "id": "adapter-data-size",
+ "title": "The same number of updates on 25, 100 or 400 examples",
+ "page": "adapters",
+ "date": "2026-12-24",
+ "question": "How much does more data help when the training budget stays the same?",
+ "command": "python examples/llm/compare_updates.py size --sizes 25 100 --final-test --out runs/size-test2",
+ "result": "Fully correct notes: 60% with 25 examples, 75% with 100 and 78% with 400, averaged over three seeds.",
+ "metrics": [
+  {
+   "key": "n25_correct",
+   "label": "Fully correct notes, 25 examples",
+   "value": 59.667,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "n25_format",
+   "label": "Right format, 25 examples",
+   "value": 96.5,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "n25_corrected",
+   "label": "Last corrected number used, 25 examples",
+   "value": 59.42,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "n25_unknown",
+   "label": "Says so when there is no plan, 25 examples",
+   "value": 78.431,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "n25_retained",
+   "label": "General questions right, 25 examples",
+   "value": 90.556,
+   "split": "60 general questions",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "n25_correct_s0",
+   "label": "Fully correct, 25 examples, seed 0",
+   "value": 63.0,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "n25_correct_s1",
+   "label": "Fully correct, 25 examples, seed 1",
+   "value": 55.0,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "n25_correct_s2",
+   "label": "Fully correct, 25 examples, seed 2",
+   "value": 61.0,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "n100_correct",
+   "label": "Fully correct notes, 100 examples",
+   "value": 75.167,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "n100_format",
+   "label": "Right format, 100 examples",
+   "value": 96.833,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "n100_corrected",
+   "label": "Last corrected number used, 100 examples",
+   "value": 75.362,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "n100_unknown",
+   "label": "Says so when there is no plan, 100 examples",
+   "value": 87.255,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "n100_retained",
+   "label": "General questions right, 100 examples",
+   "value": 88.333,
+   "split": "60 general questions",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "n100_correct_s0",
+   "label": "Fully correct, 100 examples, seed 0",
+   "value": 72.0,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "n100_correct_s1",
+   "label": "Fully correct, 100 examples, seed 1",
+   "value": 76.5,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "n100_correct_s2",
+   "label": "Fully correct, 100 examples, seed 2",
+   "value": 77.0,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "n400_correct",
+   "label": "Fully correct notes, 400 examples",
+   "value": 77.833,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "n400_format",
+   "label": "Right format, 400 examples",
+   "value": 97.0,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "n400_corrected",
+   "label": "Last corrected number used, 400 examples",
+   "value": 78.986,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "n400_unknown",
+   "label": "Says so when there is no plan, 400 examples",
+   "value": 93.627,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "n400_retained",
+   "label": "General questions right, 400 examples",
+   "value": 89.444,
+   "split": "60 general questions",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "n400_correct_s0",
+   "label": "Fully correct, 400 examples, seed 0",
+   "value": 85.0,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "n400_correct_s1",
+   "label": "Fully correct, 400 examples, seed 1",
+   "value": 76.0,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "n400_correct_s2",
+   "label": "Fully correct, 400 examples, seed 2",
+   "value": 72.5,
+   "split": "test jobs",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  }
+ ],
+ "hardware": {
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "platform": "Linux",
+  "vram_gib": 23.4
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "torchvision": "0.29.2+cu134",
+  "transformers": "5.22.2",
+  "peft": "0.21.2",
+  "bitsandbytes": "0.51.0",
+  "numpy": "2.5.4"
+ },
+ "budget": {
+  "wall_s": 640.951,
+  "peak_vram_mib": 7092.8,
+  "peak_reserved_mib": 7720.0
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "limits": [
+  "Three seeds per size.",
+  "Every size got 150 updates, so the 25 examples were each repeated 48 times and the 400 three times.",
+  "The 400-example rows come from the runs of the lopsided-data experiment, which used the same settings and test messages.",
+  "All examples come from one generator. Real data varies more, and usually needs more of it."
+ ]
+}

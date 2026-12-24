@@ -1,96 +1,107 @@
 <a id="teach-domain-conventions-without-turning-weights-into-a-database"></a>
 # Teach domain conventions without turning weights into a database
 
-For this chapter's commands, open a fresh terminal at the companion root, run `cd examples/llm`, then `source .venv-llm/bin/activate`. If you skipped the first small-language-model project, complete its explicit environment setup first. Do not run these relative paths from an earlier project directory.
+"Teach the model our business" hides two requests. One is to understand how your world works: what the words mean, how the codes are built, which step follows which. The other is to answer questions about today: how many are left, where it is stored, which version of the policy applies. Training can help with the first. For the second, it produces a model that is right until Tuesday and does not know which Tuesday.
 
-The next project separates two goals often compressed into “teach it our business.” One goal is to recognize terminology and perform a workflow. The other is to answer exact questions about changing facts. They may need different solutions.
-
-Use a fictional parts catalog so the experiment carries no confidential data. Part IDs look like `P-101`. A bin is a storage location. A stock count changes over time. You want the model to understand those conventions and to consult a lookup tool for the current count.
+> **Principle.** Volatile facts belong outside the weights. Put in the weights what stays true, and give the model what changes at the moment it answers.
+>
+> **Use it when** you hear "fine-tune it on our documents". **It misleads when** a fact never changes and is needed in every answer; then the weights are a reasonable place for it.
 
 <a id="start-with-the-questions-the-model-must-answer"></a>
 ## Start with the questions the model must answer
 
-Build a held-out question set before choosing a training method. Include:
+Write the test questions before you choose a method, and sort them by kind:
 
-- Terminology: “What does a bin identify?”
-- Document-grounded reasoning: “Using this paragraph, which field is missing?”
-- Current facts: “How many P-101 units are available now?”
-- Missing evidence: “What does P-101 cost?” when no price source exists
-- Conflicting versions: two manuals with different effective dates
-- Scope: a question about an unrelated catalog
+| Kind | Example | Where the answer should come from |
+|---|---|---|
+| Terms and conventions | "What does the letter in a bin code mean?" | Weights, or one fixed page of instructions |
+| A changing fact | "Which bin holds P-508 now?" | A lookup, at the moment of asking |
+| Reasoning over a document | "Which field is missing on this form?" | The document in the prompt, a skill in the weights |
+| No evidence | "What does P-508 cost?" with no price source | Saying so |
+| Two versions | Two manuals with different dates | Both documents, dates included |
+| Outside the domain | "What is the capital of Peru?" | Whatever the model could do before |
 
-A model may improve terminology while still hallucinating current counts. A single average score would hide that distinction. Track grounded correctness, unsupported assertions and abstention quality separately.
+Score them separately. A single average would let a gain on terms hide invented stock counts.
 
-**Retrieval-augmented generation**, or RAG, retrieves relevant documents and supplies them as context at inference time. It can expose provenance and refresh information without changing model weights. The original RAG work combines learned generation with a non-parametric retrieval memory. Your implementation still needs retrieval evaluation, access controls and checks that the answer actually follows the retrieved text. [L21](#source-l21)
-
-For exact inventory, prices, policy versions and permission-sensitive records, begin with retrieval or a database/tool lookup. For a consistent output format or specialist workflow, begin with SFT. For unfamiliar domain language throughout a substantial corpus, investigate continued pretraining. Combining these is often sensible: adapt how the model uses evidence while keeping evidence outside its weights.
+**Retrieval-augmented generation**, RAG, finds relevant documents and places them in the prompt when the question arrives. [L21](#source-l21) You can update a document without training, and you can show which one was used. It brings its own work: {{ch:retrieval}} builds and tests the search, and access rules must apply before a passage reaches the prompt.
 
 <a id="continued-pretraining-changes-the-text-distribution"></a>
 ## Continued pretraining changes the text distribution
 
-**Continued pretraining**, sometimes called domain-adaptive pretraining, starts from pretrained weights and continues the original language-modeling objective on new text. It does not require a question-answer pair for every paragraph. Research on domain/task-adaptive pretraining found benefits in the settings it studied; that does not guarantee improvement for every current decoder model or every corpus. [L22](#source-l22)
+**Continued pretraining** takes pretrained weights and carries on with the original objective, predict the next token, on your own text. Every token is a target. Nobody has to write questions and answers. Studies of domain-adaptive pretraining found gains in the settings they tried; that is not a promise about your corpus. [L22](#source-l22)
 
-The provided `cpt_train.jsonl` uses records like:
+Start from a **base model**, one that has not yet been turned into an assistant. Plain prose is what it was trained on. Train an instruction model on raw prose and it can drift back toward continuing text instead of answering.
+
+A record is a document:
 
 ```json
-{
-  "source_id": "manual-train-01",
-  "text": "Fictional Northstar catalog. Part IDs begin with P-. Stock counts are live data and must be looked up."
-}
+{"source_id": "page-0-0", "text": "Harbour Street warehouse guide. Every bin whose code starts with C is in the paint store. P-960 lives in bin E-09. ..."}
 ```
 
-The code’s `--task cpt` option applies next-token loss to the text and an ending marker. It keeps documents separate to avoid hiding document-boundary questions inside a packing implementation. Use the proper base checkpoint for a real experiment, with its own verified revision, rather than casually treating an instruction checkpoint as interchangeable.
+Documents stay whole and separate, and the split is by document, or better by author or year. Two neighboring paragraphs in different splits are a leak.
 
-For a concrete smoke test with the base checkpoint, resolve its immutable revision first and record it:
+<a id="facts-in-the-weights-then-the-facts-change"></a>
+## Facts in the weights, then the facts change
+
+A fictional warehouse has 60 parts. Each part sits in a bin, and the bin's letter says which room it is in. The letter rule is a **convention**: it is printed on the walls. The bin of a part is a **fact**: people move things.
+
+The experiment trains `Qwen/Qwen3-0.6B-Base` on 400 short pages about the old warehouse. Then about half of the parts move. Each question is a sentence to finish, in wording the pages never use:
+
+- the rule: `If a bin code begins with D, look for that bin in`
+- the fact: `The bin that currently stores part P-508 is bin`
+- the fact, with the current record in front: `Record for part P-508: bin D-22. The bin that currently stores part P-508 is bin`
+
+One copy of the model is left alone. Three others are trained with a gentle, a medium and a strong learning rate, for the same number of updates. Predict before you read on: what does each copy know, and what will it say about a part that has moved when the new record is right in front of it?
 
 ```bash
-BASE_REV="$(python -c 'from huggingface_hub import HfApi; print(HfApi().model_info("Qwen/Qwen3-0.6B-Base").sha)')"
-python train_small_lm.py \
-  --model Qwen/Qwen3-0.6B-Base --revision "$BASE_REV" \
-  --task cpt --mode full --steps 3 --lr 5e-6 \
-  --train data/cpt_train.jsonl --eval data/cpt_valid.jsonl \
-  --out runs/domain-full-smoke
+cd examples/llm
+python facts_in_weights.py --out runs/facts --seeds 1
 ```
 
-The architecture is still a causal decoder, but all document tokens are targets rather than only assistant answers. The saved full checkpoint is loaded directly for continuation. Give it a fresh prefix, without a chat template:
+| Model | Knows the letter rule | Recites the bin, before the move | Reads the new record correctly, moved parts | Perplexity on ordinary sentences |
+|---|---:|---:|---:|---:|
+| Untouched | {{m:facts-in-weights:untouched_rule}} | {{m:facts-in-weights:untouched_memory}} | {{m:facts-in-weights:untouched_record}} | {{m:facts-in-weights:untouched_ppl}} |
+| Gentle, `5e-6` | {{m:facts-in-weights:gentle_rule}} | {{m:facts-in-weights:gentle_memory}} | {{m:facts-in-weights:gentle_record}} | {{m:facts-in-weights:gentle_ppl}} |
+| Medium, `1e-5` | {{m:facts-in-weights:medium_rule}} | {{m:facts-in-weights:medium_memory}} | {{m:facts-in-weights:medium_record}} | {{m:facts-in-weights:medium_ppl}} |
+| Strong, `2e-5` | {{m:facts-in-weights:strong_rule}} | {{m:facts-in-weights:strong_memory}} | {{m:facts-in-weights:strong_record}} | {{m:facts-in-weights:strong_ppl}} |
 
-```bash
-python generate_eval.py --run runs/domain-full-smoke \
-  --device cuda --raw --max-new-tokens 64 \
-  --prompt "Fictional Northstar manual. A bin identifies" \
-  --output fresh-domain-gpu.jsonl
-python generate_eval.py --run runs/domain-full-smoke \
-  --device cpu --raw --max-new-tokens 64 \
-  --prompt "Fictional Northstar manual. A bin identifies" \
-  --output fresh-domain-cpu.jsonl
-```
+Go down the columns.
 
-For an untouched base continuation, omit `--run` and supply `--base-model Qwen/Qwen3-0.6B-Base --base-revision "$BASE_REV"`. CUDA uses BF16 inference and CPU FP32. The model, tokenizer, raw prefix and decode limit should otherwise match. A base continuation is not a reliable assistant response; converting it into an assistant requires appropriate instruction examples and a validated template.
+**The rule came first.** Gentle training was enough. The rule is on almost every page, so it is repeated far more often than any single bin. That is typical of conventions, and it is why continued pretraining can teach them.
 
-A staged domain project might be:
+**The facts came last, and at a price.** To recite nearly all the bins, the model had to be trained so hard that ordinary English suffered. **Perplexity** is `e` to the power of the loss, and roughly the number of equally likely tokens the model hesitates between. Lower is better. On sentences about soup, rain and railways it went from {{m:facts-in-weights:untouched_ppl}} to {{m:facts-in-weights:strong_ppl}}.
 
-1. Clean and deduplicate licensed domain documents, preserving document and version metadata
-2. Hold out entire documents or organizations, not random adjacent chunks
-3. Measure domain and general-language baselines with the same tokenizer
-4. Run a short continued-pretraining experiment on the base model
-5. Add task-oriented SFT examples showing how to use the domain knowledge
-6. Compare against the original instruction model with retrieval
+**Then the parts moved.** From memory, the strong model gives the old bin for {{m:facts-in-weights:strong_stale}} of the moved parts. You probably expected that. The third column is the one to remember. Put the new record in the prompt, and the untouched model simply reads it. The strong model still names the *old* bin {{m:facts-in-weights:strong_record_stale}} of the time, and often a bin that belongs to neither version. Training the facts in did more than let them go stale. It spoiled the cure.
 
-A useful experiment isolates effects. Compare base plus SFT against continued-pretraining plus the same SFT. Otherwise an improvement may come from the instruction data rather than the raw-text phase.
+{{receipt:facts-in-weights}}
 
-Watch **catastrophic forgetting**: gains on your narrow distribution can accompany regressions in general instruction following or other previously useful behaviors. Keep a small, fixed retention test set. A replay mixture of general examples is an experiment you can try, not a guarantee. Tune the mixture and learning rate using both target and retention metrics.
+This is a small model, trained on one kind of page, with one seed. Mixing in ordinary text would probably soften the damage. The order of events is what to take with you: conventions first, facts late, and reading a record is an ability you can lose.
 
-For a continued-pretraining run, an initial full-update rate such as `5e-6` on a sub-billion checkpoint is a cautious experiment, not a universal recommendation. A raw-text corpus with many tokens needs a token budget, held-out perplexity, checkpoints and a stop rule. Do not select an epoch count before estimating how many tokens an epoch contains.
+<a id="a-staged-domain-project"></a>
+## A staged domain project
+
+1. Collect licensed documents. Remove duplicates. Keep version and date with each one.
+2. Hold out whole documents.
+3. Measure the untouched model, bare and with retrieval, on every kind of question. Often you can stop here.
+4. If terms and conventions are the gap, try a short continued-pretraining run on the base model. Count tokens before you choose a number of passes.
+5. Add supervised examples that show how to *use* a record, with {{ch:adapters}}.
+6. Compare fairly: base + supervised examples against continued pretraining + the same supervised examples. Without that pair you cannot tell which phase helped.
+
+At every stage, re-measure something you did not train. **Catastrophic forgetting** is the usual name for losing an old ability while gaining a new one. Mixing ordinary text back into the training data is a common remedy to test, and its proportion is one more setting to choose on validation.
 
 <a id="knowledge-editing-has-a-different-promise"></a>
 ## Knowledge editing has a different promise
 
-Ordinary fine-tuning can change factual behavior, but it is not a database update operation. The model does not expose a reliable row called “P-101 stock.” A repeated answer can become easier to generate while related questions remain wrong, old behavior persists under paraphrase, or unrelated answers drift.
+Could you change just the one fact inside the weights? Methods such as ROME and MEMIT do targeted edits in the models they studied. [L23](#source-l23) [L24](#source-l24) They show that some associations can be changed more precisely than by retraining. They do not turn a network into a table with rows. Test any edit in four ways: does the answer change, does it change under a different wording, do other facts stay, and do the consequences follow? If P-508 moves to the attic, "which parts are in the attic?" has a new answer too.
 
-Methods such as ROME and MEMIT study targeted changes to factual associations in particular model architectures and evaluation settings. Their existence demonstrates that factual behavior can sometimes be edited more selectively than with broad fine-tuning. It does not mean every fact has one isolated storage location or that edits are guaranteed to compose safely. [L23](#source-l23) [L24](#source-l24)
+For stock, prices, policies and permissions, use the store that already holds them. You also get a record of who changed what.
 
-Evaluate a proposed edit along four axes: does the requested answer change, does it generalize across relevant paraphrases, do unrelated facts remain stable, and do consequences of the edited fact stay consistent? Then test repeated edits and reversals. A success on one memorized prompt is weak evidence.
+<a id="exercises-domain-knowledge"></a>
+## Try it
 
-For this catalog, live stock belongs in an external store. Train the behavior “look it up and report the result.” Do not train tomorrow’s stock count into weights today. This choice also gives you a clearer audit trail and a straightforward way to correct errors.
+1. Put the *old* record in the prompt of the trained model after the move. Then put both records in, each with a date. Predict which one it follows. Change `RECORD` in `facts.py` and look.
+2. Train the model that already learned the old warehouse on `documents(new, ...)` as well. Predict whether the old bins disappear, and check the ordinary-text loss.
+3. List ten facts from your own work. Mark each one "true in five years" or "may change this month". Which of them would you accept a wrong answer about?
+4. The rule is not about language. A model predicts delivery times from address features and was trained when one bridge was closed. Which knowledge is a convention here, which is a fact, and how would you feed the fact in?
 
-**Exercise.** Put a changed stock count in the retrieved context while leaving training examples unchanged. Test whether the model follows the new evidence or repeats the old answer. Add a conflicting, older record with an explicit date and observe whether your evaluation catches version confusion.
+**Checkpoint.** For any sentence you would like the model to "know", you can say whether it belongs in the weights, in the prompt or in a database, and what goes wrong if you choose otherwise.

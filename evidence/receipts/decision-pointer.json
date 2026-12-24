@@ -1,6 +1,6 @@
 {
  "id": "decision-pointer",
- "title": "option pointer",
+ "title": "Choosing among options with a pointer",
  "page": "decisions",
  "date": "2026-12-24",
  "question": "Does a language model trained to point at an option beat the same model asked in words, and a keyword classifier?",

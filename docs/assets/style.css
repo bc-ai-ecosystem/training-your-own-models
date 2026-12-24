@@ -20,3 +20,5 @@
 @media print{.topbar,.sidebar,.on-page,.mobile-toc,.pager,.lab-inline,.footer{display:none!important}.reader{display:block;padding:0}}
 .curve{margin:14px 0}.curve-narrow{display:none}.curve-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.curve-grid h3{font-size:15px;margin:0 0 6px}
 @media(max-width:760px){.curve-wide{display:none}.curve-narrow{display:block}.curve-grid{grid-template-columns:1fr}}
+.run pre{overflow-x:auto;max-width:100%}.run pre code{white-space:pre-wrap;overflow-wrap:anywhere}
+.manuscript audio{max-width:100%}
