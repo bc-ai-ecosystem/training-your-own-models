@@ -1,4 +1,4 @@
-"""CPU/stdlib-only tests; does not claim PyTorch runtime validation."""
+"""Standard library only: python -m unittest test_audio_run_integrity"""
 import argparse
 import copy
 import csv

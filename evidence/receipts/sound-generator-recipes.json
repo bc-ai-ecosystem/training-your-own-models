@@ -1,0 +1,471 @@
+{
+ "id": "sound-generator-recipes",
+ "title": "Three repairs to a sound recipe",
+ "page": "sound-generator",
+ "date": "2026-12-24",
+ "question": "Which change repaired the first edition's recipe: a longer reach, the velocity target, or scaling the clips?",
+ "command": "python examples/diffusion/tiny_audio_ddpm.py train --data data/tiny_sfx --out runs/first --target noise --gain 1 --dilations 1 2 4 8 --batch 4 --steps 10000",
+ "result": "With all three changes every generated ping was recognised, in three seeds; with the first recipe few were. Taking the gain out again hurt most, then the velocity target. The longer reach hardly mattered to recognition.",
+ "metrics": [
+  {
+   "key": "first_ping",
+   "label": "First recipe: pings recognised",
+   "value": 17.1875,
+   "split": "mean of 3 seeds",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "firstgain_ping",
+   "label": "First recipe plus gain: pings recognised",
+   "value": 34.375,
+   "split": "1 seed",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "short_ping",
+   "label": "New recipe, short reach: pings recognised",
+   "value": 96.875,
+   "split": "1 seed",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "nogain_ping",
+   "label": "New recipe, no gain: pings recognised",
+   "value": 62.5,
+   "split": "1 seed",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "noise_ping",
+   "label": "New recipe, noise target: pings recognised",
+   "value": 89.0625,
+   "split": "1 seed",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "new_ping",
+   "label": "New recipe: pings recognised",
+   "value": 100.0,
+   "split": "mean of 3 seeds",
+   "unit": "%",
+   "digits": 1
+  },
+  {
+   "key": "first_offset",
+   "label": "First recipe: median offset, share of the peak",
+   "value": 13.2391,
+   "split": "mean of 3 seeds",
+   "unit": "%",
+   "digits": 2
+  },
+  {
+   "key": "firstgain_offset",
+   "label": "First recipe plus gain: median offset, share of the peak",
+   "value": 38.6905,
+   "split": "1 seed",
+   "unit": "%",
+   "digits": 2
+  },
+  {
+   "key": "short_offset",
+   "label": "New recipe, short reach: median offset, share of the peak",
+   "value": 0.12171499999999999,
+   "split": "1 seed",
+   "unit": "%",
+   "digits": 2
+  },
+  {
+   "key": "nogain_offset",
+   "label": "New recipe, no gain: median offset, share of the peak",
+   "value": 0.40388999999999997,
+   "split": "1 seed",
+   "unit": "%",
+   "digits": 2
+  },
+  {
+   "key": "noise_offset",
+   "label": "New recipe, noise target: median offset, share of the peak",
+   "value": 1.13785,
+   "split": "1 seed",
+   "unit": "%",
+   "digits": 2
+  },
+  {
+   "key": "new_offset",
+   "label": "New recipe: median offset, share of the peak",
+   "value": 0.11427666666666668,
+   "split": "mean of 3 seeds",
+   "unit": "%",
+   "digits": 2
+  },
+  {
+   "key": "first_background",
+   "label": "First recipe: median background before the sound",
+   "value": -35.592333333333336,
+   "split": "mean of 3 seeds",
+   "unit": "dB",
+   "digits": 1
+  },
+  {
+   "key": "firstgain_background",
+   "label": "First recipe plus gain: median background before the sound",
+   "value": -21.613500000000002,
+   "split": "1 seed",
+   "unit": "dB",
+   "digits": 1
+  },
+  {
+   "key": "short_background",
+   "label": "New recipe, short reach: median background before the sound",
+   "value": -48.7235,
+   "split": "1 seed",
+   "unit": "dB",
+   "digits": 1
+  },
+  {
+   "key": "nogain_background",
+   "label": "New recipe, no gain: median background before the sound",
+   "value": -37.665,
+   "split": "1 seed",
+   "unit": "dB",
+   "digits": 1
+  },
+  {
+   "key": "noise_background",
+   "label": "New recipe, noise target: median background before the sound",
+   "value": -45.724999999999994,
+   "split": "1 seed",
+   "unit": "dB",
+   "digits": 1
+  },
+  {
+   "key": "new_background",
+   "label": "New recipe: median background before the sound",
+   "value": -48.341,
+   "split": "mean of 3 seeds",
+   "unit": "dB",
+   "digits": 1
+  },
+  {
+   "key": "first_thump",
+   "label": "First recipe: thumps recognised",
+   "value": 69.27083333333333,
+   "split": "mean of 3 seeds",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "first_thump_lowest",
+   "label": "First recipe: thumps recognised, lowest seed",
+   "value": 51.5625,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "first_thump_highest",
+   "label": "First recipe: thumps recognised, highest seed",
+   "value": 84.375,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "first_ping_lowest",
+   "label": "First recipe: pings recognised, lowest seed",
+   "value": 10.9375,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "first_ping_highest",
+   "label": "First recipe: pings recognised, highest seed",
+   "value": 26.5625,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "first_hiss",
+   "label": "First recipe: hisses recognised",
+   "value": 100.0,
+   "split": "mean of 3 seeds",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "first_hiss_lowest",
+   "label": "First recipe: hisses recognised, lowest seed",
+   "value": 100.0,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "first_hiss_highest",
+   "label": "First recipe: hisses recognised, highest seed",
+   "value": 100.0,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "first_offset_lowest",
+   "label": "First recipe: median offset, share of the peak, lowest seed",
+   "value": 6.2177999999999995,
+   "split": "validation",
+   "unit": "%",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "first_offset_highest",
+   "label": "First recipe: median offset, share of the peak, highest seed",
+   "value": 17.832,
+   "split": "validation",
+   "unit": "%",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "first_background_lowest",
+   "label": "First recipe: median background before the sound, lowest seed",
+   "value": -36.9245,
+   "split": "validation",
+   "unit": "dB",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "first_background_highest",
+   "label": "First recipe: median background before the sound, highest seed",
+   "value": -34.866,
+   "split": "validation",
+   "unit": "dB",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "firstgain_thump",
+   "label": "First recipe plus gain: thumps recognised",
+   "value": 57.8125,
+   "split": "1 seed",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "firstgain_hiss",
+   "label": "First recipe plus gain: hisses recognised",
+   "value": 100.0,
+   "split": "1 seed",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "short_thump",
+   "label": "New recipe, short reach: thumps recognised",
+   "value": 100.0,
+   "split": "1 seed",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "short_hiss",
+   "label": "New recipe, short reach: hisses recognised",
+   "value": 100.0,
+   "split": "1 seed",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "nogain_thump",
+   "label": "New recipe, no gain: thumps recognised",
+   "value": 79.6875,
+   "split": "1 seed",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "nogain_hiss",
+   "label": "New recipe, no gain: hisses recognised",
+   "value": 100.0,
+   "split": "1 seed",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "noise_thump",
+   "label": "New recipe, noise target: thumps recognised",
+   "value": 95.3125,
+   "split": "1 seed",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "noise_hiss",
+   "label": "New recipe, noise target: hisses recognised",
+   "value": 100.0,
+   "split": "1 seed",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "new_thump",
+   "label": "New recipe: thumps recognised",
+   "value": 99.47916666666667,
+   "split": "mean of 3 seeds",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "new_thump_lowest",
+   "label": "New recipe: thumps recognised, lowest seed",
+   "value": 98.4375,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "new_thump_highest",
+   "label": "New recipe: thumps recognised, highest seed",
+   "value": 100.0,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "new_ping_lowest",
+   "label": "New recipe: pings recognised, lowest seed",
+   "value": 100.0,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "new_ping_highest",
+   "label": "New recipe: pings recognised, highest seed",
+   "value": 100.0,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "new_hiss",
+   "label": "New recipe: hisses recognised",
+   "value": 100.0,
+   "split": "mean of 3 seeds",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "new_hiss_lowest",
+   "label": "New recipe: hisses recognised, lowest seed",
+   "value": 100.0,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "new_hiss_highest",
+   "label": "New recipe: hisses recognised, highest seed",
+   "value": 100.0,
+   "split": "validation",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "new_offset_lowest",
+   "label": "New recipe: median offset, share of the peak, lowest seed",
+   "value": 0.10487,
+   "split": "validation",
+   "unit": "%",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "new_offset_highest",
+   "label": "New recipe: median offset, share of the peak, highest seed",
+   "value": 0.129,
+   "split": "validation",
+   "unit": "%",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "new_background_lowest",
+   "label": "New recipe: median background before the sound, lowest seed",
+   "value": -50.7115,
+   "split": "validation",
+   "unit": "dB",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "new_background_highest",
+   "label": "New recipe: median background before the sound, highest seed",
+   "value": -45.0245,
+   "split": "validation",
+   "unit": "dB",
+   "digits": 1,
+   "detail": true
+  }
+ ],
+ "hardware": {
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "platform": "Linux",
+  "vram_gib": 23.4
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "numpy": "2.5.4"
+ },
+ "budget": {
+  "wall_s": 376.15,
+  "peak_vram_mib": 1071.3,
+  "peak_reserved_mib": 2046.0
+ },
+ "seeds": [
+  123,
+  124,
+  125
+ ],
+ "limits": [
+  "The recipes with one part removed, and the first recipe plus gain, have one seed each. Read them as single observations.",
+  "The first edition's recipe also used batch 4 and 10,000 updates. The others used batch 32 and 6,000. We did not test that difference alone.",
+  "All values are for 64 generated clips per class, judged by a classifier fitted on training clips.",
+  "The command, time and memory are those of one run of the first recipe.",
+  "The GPU was shared with other jobs, so the time is not a benchmark."
+ ],
+ "baseline": "The recipe of the first edition."
+}

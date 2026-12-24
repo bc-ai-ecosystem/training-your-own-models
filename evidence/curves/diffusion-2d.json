@@ -1,0 +1,96 @@
+{
+ "title": "Distance to real points falls with sampling steps",
+ "x_label": "sampling steps",
+ "y_label": "distance to held-out points",
+ "x_log": true,
+ "y_log": true,
+ "series": [
+  {
+   "name": "velocity target",
+   "points": [
+    [
+     1,
+     0.26308
+    ],
+    [
+     2,
+     0.05908
+    ],
+    [
+     4,
+     0.01081
+    ],
+    [
+     8,
+     0.00364
+    ],
+    [
+     16,
+     0.00171
+    ],
+    [
+     32,
+     0.00134
+    ],
+    [
+     64,
+     0.00119
+    ],
+    [
+     128,
+     0.00113
+    ]
+   ]
+  },
+  {
+   "name": "noise target",
+   "points": [
+    [
+     1,
+     1.36059
+    ],
+    [
+     2,
+     0.23308
+    ],
+    [
+     4,
+     0.16057
+    ],
+    [
+     8,
+     0.02525
+    ],
+    [
+     16,
+     0.00436
+    ],
+    [
+     32,
+     0.00133
+    ],
+    [
+     64,
+     0.00075
+    ],
+    [
+     128,
+     0.00065
+    ]
+   ]
+  },
+  {
+   "name": "real points",
+   "points": [
+    [
+     1,
+     0.00172
+    ],
+    [
+     128,
+     0.00172
+    ]
+   ]
+  }
+ ]
+}

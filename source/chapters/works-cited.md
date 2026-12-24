@@ -558,7 +558,7 @@ Checked 2 October 2026 unless a source entry states otherwise. A cited implement
 - **S01.** Qwen3-ASR-0.6B official card. URL: https://huggingface.co/Qwen/Qwen3-ASR-0.6B Inspected: 2026 release identity, Apache-2.0, language identification and 30-language/22-dialect coverage, separate forced aligner, inference wrapper, submodel versus whole-model size distinction. No vendor throughput result is adopted as a consumer-GPU measurement.
 
 <a id="source-s02"></a>
-- **S02.** Qwen model metadata and immutable revision. URL: https://huggingface.co/api/models/Qwen/Qwen3-ASR-0.6B Inspected through authorized HTTPS fetch: revision `5eb144179a02acc5e5ba31e748d22b0cf3e303b0`; safetensors metadata lists 938,008,576 BF16 parameters. Snapshot contains one model.safetensors plus config/processor/tokenizer files. Serialized count may differ from a deduplicated runtime parameter count; training prints the latter. Immutable card: https://huggingface.co/Qwen/Qwen3-ASR-0.6B/blob/5eb144179a02acc5e5ba31e748d22b0cf3e303b0/README.md
+- **S02.** Qwen model metadata and immutable revision. URL: https://huggingface.co/api/models/Qwen/Qwen3-ASR-0.6B Inspected through authorized HTTPS fetch: revision `5eb144179a02acc5e5ba31e748d22b0cf3e303b0`; safetensors metadata lists 938,008,576 BF16 parameters. Snapshot contains one model.safetensors plus config/processor/tokenizer files. Serialized count may differ from a deduplicated runtime parameter count; training prints the latter. This edition counted 782,426,112 at runtime, because one tied table is stored twice. Immutable card: https://huggingface.co/Qwen/Qwen3-ASR-0.6B/blob/5eb144179a02acc5e5ba31e748d22b0cf3e303b0/README.md
 
 <a id="source-s03"></a>
 - **S03.** Qwen3-ASR technical report. URL: https://arxiv.org/abs/2601.21337 Inspected: official report abstract and model-family scope; no replication of the training corpus or benchmarks is claimed.
@@ -779,3 +779,158 @@ Checked 2 October 2026 unless a source entry states otherwise. A cited implement
 
 <a id="source-t25"></a>
 - **T25.** current checkpoint state and dependency separation. nanochat [checkpoint manager](https://github.com/karpathy/nanochat/blob/92d63d4e8bb4df75c3b71618f31ddde2378b2bcd/nanochat/checkpoint_manager.py), [base training script](https://github.com/karpathy/nanochat/blob/92d63d4e8bb4df75c3b71618f31ddde2378b2bcd/scripts/base_train.py), and [pyproject.toml](https://github.com/karpathy/nanochat/blob/92d63d4e8bb4df75c3b71618f31ddde2378b2bcd/pyproject.toml), revision above. Read checkpoint serialization/loading, resume and data-loader-state plumbing, loop metadata, tokenizer compatibility check, and dependency declarations. Model and optimizer artifacts are separated; optimizer state is rank-specific for distributed runs. The inspected project pins Torch 2.9.1 and selects CPU or CUDA 12.8 wheels through mutually exclusive extras. This is its own environment, not a reason to mix its dependencies into the book’s other projects. No deterministic cross-device resume or RTX fit claim is inferred.
+
+## Second edition: training loop
+
+<a id="source-g01"></a>
+- **G01.** Bergstra and Bengio (2012). [Random Search for Hyper-Parameter Optimization](https://jmlr.org/papers/v13/bergstra12a.html). JMLR 13. Why random trials beat a grid when few settings matter
+
+<a id="source-g02"></a>
+- **G02.** He, Zhang, Ren and Sun (2015). [Deep Residual Learning for Image Recognition](https://arxiv.org/abs/1512.03385). Residual connections, and plain networks whose training error rises with depth
+
+## Second edition: tasks, data and evaluation
+
+<a id="source-h01"></a>
+- **H01.** Rheon Surrogate Lab, "Viscosity and wavenumber transfer in native shear decay", `docs/v2-shear-material-results.md`. Read in the author's copy, 24 December 2026; not yet on the public main branch. https://github.com/MrScripty/rheon-surrogate-lab
+
+<a id="source-h02"></a>
+- **H02.** Same lab, `docs/v2-data-diversity-and-viscosity.md`. The 91.8% bound and the comparison with corrections disabled. Not yet public, as H01.
+
+<a id="source-h03"></a>
+- **H03.** Same lab, `projects/surrogate-lab/notes/water-air/results.md`. Eight shared generators; 15 of 24 final cases with one solid box. Not yet public, as H01.
+
+<a id="source-h04"></a>
+- **H04.** Same lab, `projects/surrogate-lab/notes/water-air/interface-check.md`. The moving slab. Not yet public, as H01.
+
+<a id="source-h05"></a>
+- **H05.** Same lab, [Rheon model portfolio](https://github.com/MrScripty/rheon-surrogate-lab/blob/main/projects/surrogate-lab/notes/portfolio-overview.md). 35 generators against the fixed GPU solver on 64 cases.
+
+<a id="source-h06"></a>
+- **H06.** Same lab, [model card water-band-lowband](https://github.com/MrScripty/rheon-surrogate-lab/blob/main/projects/surrogate-lab/notes/fits/water-band-lowband-cuda--83953976d98b4196.md).
+
+<a id="source-h07"></a>
+- **H07.** [Tuldok](https://github.com/MrScripty/Tuldok), README and `docs/contracts/project-folder.md`, read 24 December 2026.
+
+<a id="source-h08"></a>
+- **H08.** [Pumas Library v0.9.0 release notes](https://github.com/MrScripty/Pumas-Library/releases/tag/v0.9.0), 24 December 2026.
+
+<a id="source-h09"></a>
+- **H09.** [Rheon](https://github.com/MrScripty/Rheon), README, read 24 December 2026.
+
+<a id="source-h10"></a>
+- **H10.** B. Efron, "Bootstrap Methods: Another Look at the Jackknife", Annals of Statistics 7(1), 1979, 1–26. https://doi.org/10.1214/aos/1176344552
+
+<a id="source-h11"></a>
+- **H11.** Cameron, Gelbach and Miller, "Bootstrap-Based Improvements for Inference with Clustered Errors", Review of Economics and Statistics 90(3), 2008, 414–427. Bibliographic record checked; article not read. https://doi.org/10.1162/rest.90.3.414
+
+## Second edition: sequence models and memory
+
+<a id="source-l61"></a>
+- **L61.** Rheon Surrogate Lab. Tracer resolution results, version 2. Isolated tracer-stage time against complete-step time, three repeats. Read 24 December 2026. File `docs/v2-tracer-resolution-results.md` at revision 5203eaa, in https://github.com/MrScripty/rheon-surrogate-lab
+
+<a id="source-l62"></a>
+- **L62.** Rheon Surrogate Lab. Single-kernel tracer transport on dev-north. Timing method and the complete-step times in milliseconds. Read 24 December 2026. File `docs/v2-fused-tracer-development.md` at revision 5203eaa, in https://github.com/MrScripty/rheon-surrogate-lab
+
+<a id="source-l63"></a>
+- **L63.** Rheon Surrogate Lab. Learned multigrid interpolation for obstacle pressure. The 109-parameter model over twelve steps, set-up included: 1.6% to 10.4% slower on four cases. Read 24 December 2026. File `probes/learned-multigrid-v2/README.md` at revision 5203eaa, in https://github.com/MrScripty/rheon-surrogate-lab
+
+<a id="source-l64"></a>
+- **L64.** Rheon Surrogate Lab. Pressure preconditioning on an unseen overhanging shelf. Set-up and per-step times at 120 and 360 steps on the 64-cubed grid. Read 24 December 2026. File `probes/large-obstacle-pressure-v2/README.md` at revision 5203eaa, in https://github.com/MrScripty/rheon-surrogate-lab
+
+## Second edition: dynamics and fluids
+
+<a id="source-q01"></a>
+- **Q01.** mixing a sequence model's own guesses into training. Samy Bengio and others, [Scheduled Sampling for Sequence Prediction with Recurrent Neural Networks](https://arxiv.org/abs/1506.03099), 2015.
+
+<a id="source-q02"></a>
+- **Q02.** collect corrections from the current model, train, and repeat. Stéphane Ross, Geoffrey Gordon and Drew Bagnell, [A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning](https://arxiv.org/abs/1011.0686) (the DAgger method), 2011.
+
+<a id="source-q03"></a>
+- **Q03.** training a learned simulator on inputs from its own rollouts. Johannes Brandstetter, Daniel Worrall and Max Welling, [Message Passing Neural PDE Solvers](https://arxiv.org/abs/2202.03376), 2022.
+
+<a id="source-q04"></a>
+- **Q04.** adding noise to true inputs so that a learned simulator recovers from its own errors. Alvaro Sanchez-Gonzalez and others, [Learning to Simulate Complex Physics with Graph Networks](https://arxiv.org/abs/2002.09405), 2020.
+
+<a id="source-q05"></a>
+- **Q05.** small one-step error, useless free run; rollout training that nearly stops the fluid. Rheon Surrogate Lab, "Sealed-box v2 U-Net training pilot", 7 December 2026, `projects/surrogate-lab/notes/v2-training.md`. Lab commit `571565da1`, not yet on the public main branch when read on 24 December 2026. Development runs, two scenes, three seeds.
+
+<a id="source-q06"></a>
+- **Q06.** the same weights scored from true history and from their own. Rheon Surrogate Lab, "Four-frame prediction after equal-budget training on different motions", `docs/v2-four-frame-curriculum-results.md`, same commit. Eight trajectories: four sites at two grid sizes.
+
+<a id="source-q07"></a>
+- **Q07.** what more varied motions bought, and the control with learned corrections disabled. Rheon Surrogate Lab, "Training data, rollout error and viscosity on Rheon v2", `docs/v2-data-diversity-and-viscosity.md`, same commit.
+
+<a id="source-q08"></a>
+- **Q08.** two ways to carry dye, one conserving, both blurring. Rheon Surrogate Lab, "From passive dye to coupled materials", `docs/v2-conservation-and-materials.md`, same commit. The 64% errors are the quarter turn on a 32-cell grid.
+
+<a id="source-q09"></a>
+- **Q09.** a flux limiter that conserves and blurs less, with nothing learned. Rheon Surrogate Lab, `probes/limited-dye-v2/README.md`, same commit. The 37 to 52% is against the donor-cell rule on four checkpoints with an exact answer.
+
+<a id="source-q10"></a>
+- **Q10.** a better formula in place of a fitted correction; a learned part inside a pressure solver that saved 0.22% of the rounds. Rheon Surrogate Lab, "Dye transport and the two new fluid architectures", `docs/v2-tracer-and-architecture-results.md`, same commit.
+
+<a id="source-q11"></a>
+- **Q11.** two short moves against one long one. Rheon Surrogate Lab, "Which dye remap reproduces Rheon?", `docs/v2-remap-ablation-results.md`, same commit. Agreement with the simulator, not with an exact flow.
+
+<a id="source-q12"></a>
+- **Q12.** corrections collected once from a frozen model. Rheon Surrogate Lab, "Longer training coverage did not prevent early failure", `projects/surrogate-lab/notes/water-air/results.md`, same branch. The page warns that its reference smears, so its scores measure imitation of a solver only.
+
+<a id="source-q13"></a>
+- **Q13.** the October 2026 pressure experiment: weights, per-frame timings and accuracy records. Archived in the first edition's [physics companion](../downloads/rheon-physics-companion.zip), folders `experiments/trajectory-v2` and `experiments/trajectory-cpu-v1`, 12 October 2026.
+
+<a id="source-q14"></a>
+- **Q14.** why the first convolutional network failed. Rheon Surrogate Lab, "Why the first CNN predictions fail qualification", 11 October 2026, [`qualification-diagnosis.md`](https://github.com/MrScripty/rheon-surrogate-lab/blob/f80a7e871852cebfce9d22459e9a75ac511a7176/docs/plans/pressure-data/reports/qualification-diagnosis.md) at commit `f80a7e871`.
+
+<a id="source-q15"></a>
+- **Q15.** a fixed GPU calculation against 35 learned full-state models. Rheon Surrogate Lab, [Rheon model portfolio](https://github.com/MrScripty/rheon-surrogate-lab/blob/113ad75b13d2742e0b615acfaf82b028fc16c5b8/projects/surrogate-lab/notes/portfolio-overview.md). 64 cases drawn from fitting scenes, grids up to 32 cells a side, no long rollouts.
+
+<a id="source-q16"></a>
+- **Q16.** a convolutional network for the pressure step, with several resolutions. Jonathan Tompson and others, [Accelerating Eulerian Fluid Simulation With Convolutional Networks](https://proceedings.mlr.press/v70/tompson17a.html), 2017.
+
+<a id="source-q17"></a>
+- **Q17.** global patterns inside a neural network. Zongyi Li and others, [Fourier Neural Operator for Parametric Partial Differential Equations](https://arxiv.org/abs/2010.08895), 2021.
+
+<a id="source-q18"></a>
+- **Q18.** cosine patterns as the natural patterns of a difference equation with closed ends. Gilbert Strang, [The Discrete Cosine Transform](https://doi.org/10.1137/S0036144598336745), SIAM Review 41(1), 1999.
+
+<a id="source-q19"></a>
+- **Q19.** conjugate gradients and preconditioning, explained with pictures. Jonathan Richard Shewchuk, [An Introduction to the Conjugate Gradient Method Without the Agonizing Pain](https://www.cs.cmu.edu/~quake-papers/painless-conjugate-gradient.pdf), 1994.
+
+## Second edition: diffusion and sound
+
+<a id="source-n01"></a>
+- **N01.** Carlini et al., [Extracting Training Data from Diffusion Models](https://arxiv.org/abs/2301.13188), 2023. Training images recovered from public image generators.
+
+<a id="source-n02"></a>
+- **N02.** Kadkhodaie, Guth, Simoncelli and Mallat, [Generalization in diffusion models arises from geometry-adaptive harmonic representations](https://arxiv.org/abs/2310.02557), 2023. Memorization with few training images, generalization with many.
+
+<a id="source-n03"></a>
+- **N03.** Karras, Aittala, Aila and Laine, [Elucidating the Design Space of Diffusion-Based Generative Models](https://arxiv.org/abs/2206.00364), 2022. Separates the design choices; scales network inputs by the spread of the data.
+
+## Second edition: speech and image adapters
+
+<a id="source-s25"></a>
+- **S25.** Qwen3-ASR-0.6B-hf official card. URL: https://huggingface.co/Qwen/Qwen3-ASR-0.6B-hf Inspected: Apache-2.0, native Transformers classes, `prompt` for context and vocabulary, training section. Used for the speech project's model.
+
+<a id="source-s26"></a>
+- **S26.** Kokoro-82M card. URL: https://huggingface.co/hexgrad/Kokoro-82M Inspected: Apache-2.0 and the built-in voice list. Used to make the synthetic workshop clips.
+
+<a id="source-s27"></a>
+- **S27.** MMS-TTS English card. URL: https://huggingface.co/facebook/mms-tts-eng Inspected: CC-BY-NC-4.0, no commercial use. Used only for an optional test set, never for training.
+
+<a id="source-s28"></a>
+- **S28.** LibriSpeech ASR corpus. URL: https://www.openslr.org/12 Inspected: read English audiobooks, CC BY 4.0. The project uses the 73-clip sample `hf-internal-testing/librispeech_asr_dummy`, revision `5be91486e11a2d616f4ec5db8d3fd248585ac07a`.
+
+<a id="source-s29"></a>
+- **S29.** SD-Turbo card. URL: https://huggingface.co/stabilityai/sd-turbo Inspected: distilled from Stable Diffusion 2.1, one to four steps, no guidance. File hashes of the denoiser and text encoder were compared with the local copy.
+
+<a id="source-s30"></a>
+- **S30.** Stability AI Community License. URL: https://stability.ai/license Inspected: research and non-commercial use, commercial use below the revenue limit with registration, derivative works.
+
+<a id="source-s31"></a>
+- **S31.** TAESD, Tiny AutoEncoder for Stable Diffusion. URL: https://huggingface.co/madebyollin/taesd Inspected: MIT license, small replacement for the Stable Diffusion autoencoder.
+
+## Second edition: vision
+
+<a id="source-v01"></a>
+- **V01.** Makerere AI Lab, [Bean disease dataset](https://github.com/AI-Lab-Makerere/ibean/), 2020. Photographs of bean leaves in three classes, MIT license. The book uses a fixed revision of the [Hugging Face copy](https://huggingface.co/datasets/AI-Lab-Makerere/beans)

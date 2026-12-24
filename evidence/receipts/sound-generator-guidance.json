@@ -1,0 +1,2404 @@
+{
+ "id": "sound-generator-guidance",
+ "title": "Guidance on the sound generator",
+ "page": "sound-generator",
+ "date": "2026-12-24",
+ "question": "What does stronger guidance change when every class is already recognised?",
+ "command": "python examples/diffusion/tiny_audio_ddpm.py sample --checkpoint runs/audio/step-6000.pt --n 64 --guidance 3 --out samples/audio-g3",
+ "result": "Pings came closer to real ones in length and loudness. Hisses came out too loud.",
+ "metrics": [
+  {
+   "key": "g1_ping_length_ms_gap",
+   "label": "Guidance 1: ping length_ms: distribution gap",
+   "value": 0.51875,
+   "split": "generated",
+   "digits": 2
+  },
+  {
+   "key": "g3_ping_length_ms_gap",
+   "label": "Guidance 3: ping length_ms: distribution gap",
+   "value": 0.22968750000000004,
+   "split": "generated",
+   "digits": 2
+  },
+  {
+   "key": "g1_ping_peak_level_gap",
+   "label": "Guidance 1: ping peak_level: distribution gap",
+   "value": 0.43125,
+   "split": "generated",
+   "digits": 2
+  },
+  {
+   "key": "g3_ping_peak_level_gap",
+   "label": "Guidance 3: ping peak_level: distribution gap",
+   "value": 0.12812500000000004,
+   "split": "generated",
+   "digits": 2
+  },
+  {
+   "key": "g1_ping_peak_hz_gap",
+   "label": "Guidance 1: ping peak_hz: distribution gap",
+   "value": 0.1609375,
+   "split": "generated",
+   "digits": 2
+  },
+  {
+   "key": "g3_ping_peak_hz_gap",
+   "label": "Guidance 3: ping peak_hz: distribution gap",
+   "value": 0.19374999999999998,
+   "split": "generated",
+   "digits": 2
+  },
+  {
+   "key": "g1_hiss_length_ms_gap",
+   "label": "Guidance 1: hiss length_ms: distribution gap",
+   "value": 0.16249999999999998,
+   "split": "generated",
+   "digits": 2
+  },
+  {
+   "key": "g3_hiss_length_ms_gap",
+   "label": "Guidance 3: hiss length_ms: distribution gap",
+   "value": 0.15937500000000004,
+   "split": "generated",
+   "digits": 2
+  },
+  {
+   "key": "g1_hiss_peak_level_gap",
+   "label": "Guidance 1: hiss peak_level: distribution gap",
+   "value": 0.19374999999999998,
+   "split": "generated",
+   "digits": 2
+  },
+  {
+   "key": "g3_hiss_peak_level_gap",
+   "label": "Guidance 3: hiss peak_level: distribution gap",
+   "value": 0.4078125,
+   "split": "generated",
+   "digits": 2
+  },
+  {
+   "key": "g1_hiss_peak_hz_gap",
+   "label": "Guidance 1: hiss peak_hz: distribution gap",
+   "value": 0.08281250000000001,
+   "split": "generated",
+   "digits": 2
+  },
+  {
+   "key": "g3_hiss_peak_hz_gap",
+   "label": "Guidance 3: hiss peak_hz: distribution gap",
+   "value": 0.19062500000000004,
+   "split": "generated",
+   "digits": 2
+  },
+  {
+   "key": "g1_thump_right",
+   "label": "Guidance 1: Generated thump classified as thump",
+   "value": 100.0,
+   "split": "generated",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "g1_thump_real_right",
+   "label": "Guidance 1: Real thump classified as thump",
+   "value": 100.0,
+   "split": "val",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "g1_thump_centroid_hz_gap",
+   "label": "Guidance 1: thump centroid_hz: distribution gap",
+   "value": 0.171875,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g1_thump_centroid_hz_real_gap",
+   "label": "Guidance 1: thump centroid_hz: distribution gap of real clips",
+   "value": 0.10312500000000002,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g1_thump_centroid_hz",
+   "label": "Guidance 1: thump centroid_hz: median",
+   "value": 133.63582652458388,
+   "split": "generated",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_thump_centroid_hz_real",
+   "label": "Guidance 1: thump centroid_hz: median of real clips",
+   "value": 115.52710396872672,
+   "split": "val",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_thump_peak_hz_gap",
+   "label": "Guidance 1: thump peak_hz: distribution gap",
+   "value": 0.15937500000000004,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g1_thump_peak_hz_real_gap",
+   "label": "Guidance 1: thump peak_hz: distribution gap of real clips",
+   "value": 0.11093750000000002,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g1_thump_peak_hz",
+   "label": "Guidance 1: thump peak_hz: median",
+   "value": 128.90625,
+   "split": "generated",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_thump_peak_hz_real",
+   "label": "Guidance 1: thump peak_hz: median of real clips",
+   "value": 109.375,
+   "split": "val",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_thump_flatness_gap",
+   "label": "Guidance 1: thump flatness: distribution gap",
+   "value": 1.0,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g1_thump_flatness_real_gap",
+   "label": "Guidance 1: thump flatness: distribution gap of real clips",
+   "value": 0.1328125,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g1_thump_flatness",
+   "label": "Guidance 1: thump flatness: median",
+   "value": 1.7334568489161602e-05,
+   "split": "generated",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_thump_flatness_real",
+   "label": "Guidance 1: thump flatness: median of real clips",
+   "value": 4.3670736591528e-07,
+   "split": "val",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_thump_length_ms_gap",
+   "label": "Guidance 1: thump length_ms: distribution gap",
+   "value": 0.3078125,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g1_thump_length_ms_real_gap",
+   "label": "Guidance 1: thump length_ms: distribution gap of real clips",
+   "value": 0.09062500000000001,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g1_thump_length_ms",
+   "label": "Guidance 1: thump length_ms: median",
+   "value": 77.59375,
+   "split": "generated",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_thump_length_ms_real",
+   "label": "Guidance 1: thump length_ms: median of real clips",
+   "value": 86.9375,
+   "split": "val",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_thump_peak_level_gap",
+   "label": "Guidance 1: thump peak_level: distribution gap",
+   "value": 0.3125,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g1_thump_peak_level_real_gap",
+   "label": "Guidance 1: thump peak_level: distribution gap of real clips",
+   "value": 0.07656249999999998,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g1_thump_peak_level",
+   "label": "Guidance 1: thump peak_level: median",
+   "value": 0.498046200722456,
+   "split": "generated",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_thump_peak_level_real",
+   "label": "Guidance 1: thump peak_level: median of real clips",
+   "value": 0.5636442862451077,
+   "split": "val",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_thump_lead_in_db_gap",
+   "label": "Guidance 1: thump lead_in_db: distribution gap",
+   "value": 0.7796875,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g1_thump_lead_in_db_real_gap",
+   "label": "Guidance 1: thump lead_in_db: distribution gap of real clips",
+   "value": 0.14999999999999997,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g1_thump_lead_in_db",
+   "label": "Guidance 1: thump lead_in_db: median",
+   "value": -49.60029824943366,
+   "split": "generated",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_thump_lead_in_db_real",
+   "label": "Guidance 1: thump lead_in_db: median of real clips",
+   "value": -63.01173271385895,
+   "split": "val",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_thump_offset_gap",
+   "label": "Guidance 1: thump offset: distribution gap",
+   "value": 1.0,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g1_thump_offset_real_gap",
+   "label": "Guidance 1: thump offset: distribution gap of real clips",
+   "value": 0.1015625,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g1_thump_offset",
+   "label": "Guidance 1: thump offset: median",
+   "value": 0.0010630301502915988,
+   "split": "generated",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_thump_offset_real",
+   "label": "Guidance 1: thump offset: median of real clips",
+   "value": 6.326689383210048e-07,
+   "split": "val",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_thump_near",
+   "label": "Guidance 1: Generated thump: similarity to nearest training clip, median",
+   "value": 0.9911683528733346,
+   "split": "generated",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_thump_near_max",
+   "label": "Guidance 1: Generated thump: similarity to nearest training clip, highest",
+   "value": 0.9975797865141071,
+   "split": "generated",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_thump_near_real",
+   "label": "Guidance 1: Real thump: similarity to nearest training clip, median",
+   "value": 0.9943604149270155,
+   "split": "val",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_thump_near_real_max",
+   "label": "Guidance 1: Real thump: similarity to nearest training clip, highest",
+   "value": 0.9993463656824779,
+   "split": "val",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_ping_right",
+   "label": "Guidance 1: Generated ping classified as ping",
+   "value": 100.0,
+   "split": "generated",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "g1_ping_real_right",
+   "label": "Guidance 1: Real ping classified as ping",
+   "value": 100.0,
+   "split": "val",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "g1_ping_centroid_hz_gap",
+   "label": "Guidance 1: ping centroid_hz: distribution gap",
+   "value": 0.15468749999999998,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g1_ping_centroid_hz_real_gap",
+   "label": "Guidance 1: ping centroid_hz: distribution gap of real clips",
+   "value": 0.08125000000000004,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g1_ping_centroid_hz",
+   "label": "Guidance 1: ping centroid_hz: median",
+   "value": 888.3027203034275,
+   "split": "generated",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_ping_centroid_hz_real",
+   "label": "Guidance 1: ping centroid_hz: median of real clips",
+   "value": 845.1914715460819,
+   "split": "val",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_ping_peak_hz_real_gap",
+   "label": "Guidance 1: ping peak_hz: distribution gap of real clips",
+   "value": 0.078125,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g1_ping_peak_hz",
+   "label": "Guidance 1: ping peak_hz: median",
+   "value": 848.6328125,
+   "split": "generated",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_ping_peak_hz_real",
+   "label": "Guidance 1: ping peak_hz: median of real clips",
+   "value": 796.875,
+   "split": "val",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_ping_flatness_gap",
+   "label": "Guidance 1: ping flatness: distribution gap",
+   "value": 1.0,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g1_ping_flatness_real_gap",
+   "label": "Guidance 1: ping flatness: distribution gap of real clips",
+   "value": 0.09687500000000004,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g1_ping_flatness",
+   "label": "Guidance 1: ping flatness: median",
+   "value": 0.00026312333011276854,
+   "split": "generated",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_ping_flatness_real",
+   "label": "Guidance 1: ping flatness: median of real clips",
+   "value": 1.444672594096395e-06,
+   "split": "val",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_ping_length_ms_real_gap",
+   "label": "Guidance 1: ping length_ms: distribution gap of real clips",
+   "value": 0.10000000000000003,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g1_ping_length_ms",
+   "label": "Guidance 1: ping length_ms: median",
+   "value": 129.59375,
+   "split": "generated",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_ping_length_ms_real",
+   "label": "Guidance 1: ping length_ms: median of real clips",
+   "value": 176.40625,
+   "split": "val",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_ping_peak_level_real_gap",
+   "label": "Guidance 1: ping peak_level: distribution gap of real clips",
+   "value": 0.09687499999999999,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g1_ping_peak_level",
+   "label": "Guidance 1: ping peak_level: median",
+   "value": 0.4353851303458214,
+   "split": "generated",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_ping_peak_level_real",
+   "label": "Guidance 1: ping peak_level: median of real clips",
+   "value": 0.5915830712765455,
+   "split": "val",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_ping_lead_in_db_gap",
+   "label": "Guidance 1: ping lead_in_db: distribution gap",
+   "value": 1.0,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g1_ping_lead_in_db_real_gap",
+   "label": "Guidance 1: ping lead_in_db: distribution gap of real clips",
+   "value": 0.07187500000000002,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g1_ping_lead_in_db",
+   "label": "Guidance 1: ping lead_in_db: median",
+   "value": -46.19357714594675,
+   "split": "generated",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_ping_lead_in_db_real",
+   "label": "Guidance 1: ping lead_in_db: median of real clips",
+   "value": -99.42935980399525,
+   "split": "val",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_ping_offset_gap",
+   "label": "Guidance 1: ping offset: distribution gap",
+   "value": 1.0,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g1_ping_offset_real_gap",
+   "label": "Guidance 1: ping offset: distribution gap of real clips",
+   "value": 0.06875,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g1_ping_offset",
+   "label": "Guidance 1: ping offset: median",
+   "value": 0.0018919633769170345,
+   "split": "generated",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_ping_offset_real",
+   "label": "Guidance 1: ping offset: median of real clips",
+   "value": 4.4064186668270813e-07,
+   "split": "val",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_ping_near",
+   "label": "Guidance 1: Generated ping: similarity to nearest training clip, median",
+   "value": 0.9222983467552661,
+   "split": "generated",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_ping_near_max",
+   "label": "Guidance 1: Generated ping: similarity to nearest training clip, highest",
+   "value": 0.9594650254816208,
+   "split": "generated",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_ping_near_real",
+   "label": "Guidance 1: Real ping: similarity to nearest training clip, median",
+   "value": 0.9924872840080051,
+   "split": "val",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_ping_near_real_max",
+   "label": "Guidance 1: Real ping: similarity to nearest training clip, highest",
+   "value": 0.9992817821736341,
+   "split": "val",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_hiss_right",
+   "label": "Guidance 1: Generated hiss classified as hiss",
+   "value": 100.0,
+   "split": "generated",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "g1_hiss_real_right",
+   "label": "Guidance 1: Real hiss classified as hiss",
+   "value": 100.0,
+   "split": "val",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "g1_hiss_centroid_hz_gap",
+   "label": "Guidance 1: hiss centroid_hz: distribution gap",
+   "value": 0.17656249999999996,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g1_hiss_centroid_hz_real_gap",
+   "label": "Guidance 1: hiss centroid_hz: distribution gap of real clips",
+   "value": 0.09375,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g1_hiss_centroid_hz",
+   "label": "Guidance 1: hiss centroid_hz: median",
+   "value": 5637.7463164766505,
+   "split": "generated",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_hiss_centroid_hz_real",
+   "label": "Guidance 1: hiss centroid_hz: median of real clips",
+   "value": 5612.384899588822,
+   "split": "val",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_hiss_peak_hz_real_gap",
+   "label": "Guidance 1: hiss peak_hz: distribution gap of real clips",
+   "value": 0.09375,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g1_hiss_peak_hz",
+   "label": "Guidance 1: hiss peak_hz: median",
+   "value": 6975.5859375,
+   "split": "generated",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_hiss_peak_hz_real",
+   "label": "Guidance 1: hiss peak_hz: median of real clips",
+   "value": 6909.1796875,
+   "split": "val",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_hiss_flatness_gap",
+   "label": "Guidance 1: hiss flatness: distribution gap",
+   "value": 0.5484375,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g1_hiss_flatness_real_gap",
+   "label": "Guidance 1: hiss flatness: distribution gap of real clips",
+   "value": 0.0703125,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g1_hiss_flatness",
+   "label": "Guidance 1: hiss flatness: median",
+   "value": 0.2939651978727173,
+   "split": "generated",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_hiss_flatness_real",
+   "label": "Guidance 1: hiss flatness: median of real clips",
+   "value": 0.28115270724308916,
+   "split": "val",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_hiss_length_ms_real_gap",
+   "label": "Guidance 1: hiss length_ms: distribution gap of real clips",
+   "value": 0.08437500000000009,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g1_hiss_length_ms",
+   "label": "Guidance 1: hiss length_ms: median",
+   "value": 139.84375,
+   "split": "generated",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_hiss_length_ms_real",
+   "label": "Guidance 1: hiss length_ms: median of real clips",
+   "value": 135.8125,
+   "split": "val",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_hiss_peak_level_real_gap",
+   "label": "Guidance 1: hiss peak_level: distribution gap of real clips",
+   "value": 0.09843749999999996,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g1_hiss_peak_level",
+   "label": "Guidance 1: hiss peak_level: median",
+   "value": 0.5499603543430567,
+   "split": "generated",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_hiss_peak_level_real",
+   "label": "Guidance 1: hiss peak_level: median of real clips",
+   "value": 0.5671233460307121,
+   "split": "val",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_hiss_lead_in_db_gap",
+   "label": "Guidance 1: hiss lead_in_db: distribution gap",
+   "value": 1.0,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g1_hiss_lead_in_db_real_gap",
+   "label": "Guidance 1: hiss lead_in_db: distribution gap of real clips",
+   "value": 0.0640625,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g1_hiss_lead_in_db",
+   "label": "Guidance 1: hiss lead_in_db: median",
+   "value": -51.25497990951098,
+   "split": "generated",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_hiss_lead_in_db_real",
+   "label": "Guidance 1: hiss lead_in_db: median of real clips",
+   "value": -99.87740071112805,
+   "split": "val",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_hiss_offset_gap",
+   "label": "Guidance 1: hiss offset: distribution gap",
+   "value": 1.0,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g1_hiss_offset_real_gap",
+   "label": "Guidance 1: hiss offset: distribution gap of real clips",
+   "value": 0.0640625,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g1_hiss_offset",
+   "label": "Guidance 1: hiss offset: median",
+   "value": 0.0006730305151380254,
+   "split": "generated",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_hiss_offset_real",
+   "label": "Guidance 1: hiss offset: median of real clips",
+   "value": 1.421485462707452e-07,
+   "split": "val",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_hiss_near",
+   "label": "Guidance 1: Generated hiss: similarity to nearest training clip, median",
+   "value": 0.8464907697560073,
+   "split": "generated",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_hiss_near_max",
+   "label": "Guidance 1: Generated hiss: similarity to nearest training clip, highest",
+   "value": 0.8562462403097874,
+   "split": "generated",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_hiss_near_real",
+   "label": "Guidance 1: Real hiss: similarity to nearest training clip, median",
+   "value": 0.8461525543521295,
+   "split": "val",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g1_hiss_near_real_max",
+   "label": "Guidance 1: Real hiss: similarity to nearest training clip, highest",
+   "value": 0.858833008170048,
+   "split": "val",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_right",
+   "label": "Guidance 3: Generated thump classified as thump",
+   "value": 100.0,
+   "split": "generated",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_real_right",
+   "label": "Guidance 3: Real thump classified as thump",
+   "value": 100.0,
+   "split": "val",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_centroid_hz_gap",
+   "label": "Guidance 3: thump centroid_hz: distribution gap",
+   "value": 0.1296875,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_centroid_hz_real_gap",
+   "label": "Guidance 3: thump centroid_hz: distribution gap of real clips",
+   "value": 0.10312500000000002,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_centroid_hz",
+   "label": "Guidance 3: Generated thump centroid_hz: median",
+   "value": 124.85197370526541,
+   "split": "generated",
+   "unit": "Hz",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_centroid_hz_p5",
+   "label": "Guidance 3: Generated thump centroid_hz: 5th percentile",
+   "value": 93.43923597010716,
+   "split": "generated",
+   "unit": "Hz",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_centroid_hz_p95",
+   "label": "Guidance 3: Generated thump centroid_hz: 95th percentile",
+   "value": 159.69515398995074,
+   "split": "generated",
+   "unit": "Hz",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_centroid_hz_real",
+   "label": "Guidance 3: Real thump centroid_hz: median",
+   "value": 115.52710396872672,
+   "split": "val",
+   "unit": "Hz",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_centroid_hz_real_p5",
+   "label": "Guidance 3: Real thump centroid_hz: 5th percentile",
+   "value": 82.77453920330021,
+   "split": "val",
+   "unit": "Hz",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_centroid_hz_real_p95",
+   "label": "Guidance 3: Real thump centroid_hz: 95th percentile",
+   "value": 159.6838591429531,
+   "split": "val",
+   "unit": "Hz",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_peak_hz_gap",
+   "label": "Guidance 3: thump peak_hz: distribution gap",
+   "value": 0.13906249999999998,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_peak_hz_real_gap",
+   "label": "Guidance 3: thump peak_hz: distribution gap of real clips",
+   "value": 0.11093750000000002,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_peak_hz",
+   "label": "Guidance 3: Generated thump peak_hz: median",
+   "value": 120.1171875,
+   "split": "generated",
+   "unit": "Hz",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_peak_hz_p5",
+   "label": "Guidance 3: Generated thump peak_hz: 5th percentile",
+   "value": 85.15625,
+   "split": "generated",
+   "unit": "Hz",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_peak_hz_p95",
+   "label": "Guidance 3: Generated thump peak_hz: 95th percentile",
+   "value": 156.25,
+   "split": "generated",
+   "unit": "Hz",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_peak_hz_real",
+   "label": "Guidance 3: Real thump peak_hz: median",
+   "value": 109.375,
+   "split": "val",
+   "unit": "Hz",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_peak_hz_real_p5",
+   "label": "Guidance 3: Real thump peak_hz: 5th percentile",
+   "value": 78.02734375,
+   "split": "val",
+   "unit": "Hz",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_peak_hz_real_p95",
+   "label": "Guidance 3: Real thump peak_hz: 95th percentile",
+   "value": 154.296875,
+   "split": "val",
+   "unit": "Hz",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_flatness_gap",
+   "label": "Guidance 3: thump flatness: distribution gap",
+   "value": 1.0,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_flatness_real_gap",
+   "label": "Guidance 3: thump flatness: distribution gap of real clips",
+   "value": 0.1328125,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_flatness",
+   "label": "Guidance 3: Generated thump flatness: median",
+   "value": 1.6128749617620173e-05,
+   "split": "generated",
+   "digits": 5,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_flatness_p5",
+   "label": "Guidance 3: Generated thump flatness: 5th percentile",
+   "value": 9.868204846690532e-06,
+   "split": "generated",
+   "digits": 5,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_flatness_p95",
+   "label": "Guidance 3: Generated thump flatness: 95th percentile",
+   "value": 3.575873434904019e-05,
+   "split": "generated",
+   "digits": 5,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_flatness_real",
+   "label": "Guidance 3: Real thump flatness: median",
+   "value": 4.3670736591528e-07,
+   "split": "val",
+   "digits": 5,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_flatness_real_p5",
+   "label": "Guidance 3: Real thump flatness: 5th percentile",
+   "value": 6.1571847869792e-08,
+   "split": "val",
+   "digits": 5,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_flatness_real_p95",
+   "label": "Guidance 3: Real thump flatness: 95th percentile",
+   "value": 1.3277530343131357e-06,
+   "split": "val",
+   "digits": 5,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_length_ms_gap",
+   "label": "Guidance 3: thump length_ms: distribution gap",
+   "value": 0.26249999999999996,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_length_ms_real_gap",
+   "label": "Guidance 3: thump length_ms: distribution gap of real clips",
+   "value": 0.09062500000000001,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_length_ms",
+   "label": "Guidance 3: Generated thump length_ms: median",
+   "value": 106.3125,
+   "split": "generated",
+   "unit": "ms",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_length_ms_p5",
+   "label": "Guidance 3: Generated thump length_ms: 5th percentile",
+   "value": 59.709375,
+   "split": "generated",
+   "unit": "ms",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_length_ms_p95",
+   "label": "Guidance 3: Generated thump length_ms: 95th percentile",
+   "value": 133.828125,
+   "split": "generated",
+   "unit": "ms",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_length_ms_real",
+   "label": "Guidance 3: Real thump length_ms: median",
+   "value": 86.9375,
+   "split": "val",
+   "unit": "ms",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_length_ms_real_p5",
+   "label": "Guidance 3: Real thump length_ms: 5th percentile",
+   "value": 55.34375,
+   "split": "val",
+   "unit": "ms",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_length_ms_real_p95",
+   "label": "Guidance 3: Real thump length_ms: 95th percentile",
+   "value": 127.3875,
+   "split": "val",
+   "unit": "ms",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_peak_level_gap",
+   "label": "Guidance 3: thump peak_level: distribution gap",
+   "value": 0.2421875,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_peak_level_real_gap",
+   "label": "Guidance 3: thump peak_level: distribution gap of real clips",
+   "value": 0.07656249999999998,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_peak_level",
+   "label": "Guidance 3: Generated thump peak_level: median",
+   "value": 0.6229164153337479,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_peak_level_p5",
+   "label": "Guidance 3: Generated thump peak_level: 5th percentile",
+   "value": 0.42575435135513545,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_peak_level_p95",
+   "label": "Guidance 3: Generated thump peak_level: 95th percentile",
+   "value": 0.8331780625507235,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_peak_level_real",
+   "label": "Guidance 3: Real thump peak_level: median",
+   "value": 0.5636442862451077,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_peak_level_real_p5",
+   "label": "Guidance 3: Real thump peak_level: 5th percentile",
+   "value": 0.38190322555601597,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_peak_level_real_p95",
+   "label": "Guidance 3: Real thump peak_level: 95th percentile",
+   "value": 0.7825610814616084,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_lead_in_db_gap",
+   "label": "Guidance 3: thump lead_in_db: distribution gap",
+   "value": 0.796875,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_lead_in_db_real_gap",
+   "label": "Guidance 3: thump lead_in_db: distribution gap of real clips",
+   "value": 0.14999999999999997,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_lead_in_db",
+   "label": "Guidance 3: Generated thump lead_in_db: median",
+   "value": -50.90025327806737,
+   "split": "generated",
+   "unit": "dB",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_lead_in_db_p5",
+   "label": "Guidance 3: Generated thump lead_in_db: 5th percentile",
+   "value": -59.36239367539022,
+   "split": "generated",
+   "unit": "dB",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_lead_in_db_p95",
+   "label": "Guidance 3: Generated thump lead_in_db: 95th percentile",
+   "value": -43.736341570672,
+   "split": "generated",
+   "unit": "dB",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_lead_in_db_real",
+   "label": "Guidance 3: Real thump lead_in_db: median",
+   "value": -63.01173271385895,
+   "split": "val",
+   "unit": "dB",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_lead_in_db_real_p5",
+   "label": "Guidance 3: Real thump lead_in_db: 5th percentile",
+   "value": -98.76140369438542,
+   "split": "val",
+   "unit": "dB",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_lead_in_db_real_p95",
+   "label": "Guidance 3: Real thump lead_in_db: 95th percentile",
+   "value": -54.557533998339004,
+   "split": "val",
+   "unit": "dB",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_offset_gap",
+   "label": "Guidance 3: thump offset: distribution gap",
+   "value": 1.0,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_offset_real_gap",
+   "label": "Guidance 3: thump offset: distribution gap of real clips",
+   "value": 0.1015625,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_offset",
+   "label": "Guidance 3: Generated thump offset: median",
+   "value": 0.0011426633091857184,
+   "split": "generated",
+   "digits": 5,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_offset_p5",
+   "label": "Guidance 3: Generated thump offset: 5th percentile",
+   "value": 0.0001135728275625462,
+   "split": "generated",
+   "digits": 5,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_offset_p95",
+   "label": "Guidance 3: Generated thump offset: 95th percentile",
+   "value": 0.003446328651889632,
+   "split": "generated",
+   "digits": 5,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_offset_real",
+   "label": "Guidance 3: Real thump offset: median",
+   "value": 6.326689383210048e-07,
+   "split": "val",
+   "digits": 5,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_offset_real_p5",
+   "label": "Guidance 3: Real thump offset: 5th percentile",
+   "value": 2.8778994166978286e-08,
+   "split": "val",
+   "digits": 5,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_offset_real_p95",
+   "label": "Guidance 3: Real thump offset: 95th percentile",
+   "value": 2.0207607997364397e-06,
+   "split": "val",
+   "digits": 5,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_near",
+   "label": "Guidance 3: Generated thump: similarity to nearest training clip, median",
+   "value": 0.9912467284515308,
+   "split": "generated",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_near_max",
+   "label": "Guidance 3: Generated thump: similarity to nearest training clip, highest",
+   "value": 0.9971983648462628,
+   "split": "generated",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_near_real",
+   "label": "Guidance 3: Real thump: similarity to nearest training clip, median",
+   "value": 0.9943604149270155,
+   "split": "val",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g3_thump_near_real_max",
+   "label": "Guidance 3: Real thump: similarity to nearest training clip, highest",
+   "value": 0.9993463656824779,
+   "split": "val",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_right",
+   "label": "Guidance 3: Generated ping classified as ping",
+   "value": 100.0,
+   "split": "generated",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_real_right",
+   "label": "Guidance 3: Real ping classified as ping",
+   "value": 100.0,
+   "split": "val",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_centroid_hz_gap",
+   "label": "Guidance 3: ping centroid_hz: distribution gap",
+   "value": 0.21562499999999996,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_centroid_hz_real_gap",
+   "label": "Guidance 3: ping centroid_hz: distribution gap of real clips",
+   "value": 0.08125000000000004,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_centroid_hz",
+   "label": "Guidance 3: Generated ping centroid_hz: median",
+   "value": 827.223343263905,
+   "split": "generated",
+   "unit": "Hz",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_centroid_hz_p5",
+   "label": "Guidance 3: Generated ping centroid_hz: 5th percentile",
+   "value": 510.4395511795729,
+   "split": "generated",
+   "unit": "Hz",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_centroid_hz_p95",
+   "label": "Guidance 3: Generated ping centroid_hz: 95th percentile",
+   "value": 1171.5756779040562,
+   "split": "generated",
+   "unit": "Hz",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_centroid_hz_real",
+   "label": "Guidance 3: Real ping centroid_hz: median",
+   "value": 845.1914715460819,
+   "split": "val",
+   "unit": "Hz",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_centroid_hz_real_p5",
+   "label": "Guidance 3: Real ping centroid_hz: 5th percentile",
+   "value": 459.395069714635,
+   "split": "val",
+   "unit": "Hz",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_centroid_hz_real_p95",
+   "label": "Guidance 3: Real ping centroid_hz: 95th percentile",
+   "value": 1232.7851525045742,
+   "split": "val",
+   "unit": "Hz",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_peak_hz_real_gap",
+   "label": "Guidance 3: ping peak_hz: distribution gap of real clips",
+   "value": 0.078125,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_peak_hz",
+   "label": "Guidance 3: Generated ping peak_hz: median",
+   "value": 788.0859375,
+   "split": "generated",
+   "unit": "Hz",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_peak_hz_p5",
+   "label": "Guidance 3: Generated ping peak_hz: 5th percentile",
+   "value": 491.11328125,
+   "split": "generated",
+   "unit": "Hz",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_peak_hz_p95",
+   "label": "Guidance 3: Generated ping peak_hz: 95th percentile",
+   "value": 1121.2890625,
+   "split": "generated",
+   "unit": "Hz",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_peak_hz_real",
+   "label": "Guidance 3: Real ping peak_hz: median",
+   "value": 796.875,
+   "split": "val",
+   "unit": "Hz",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_peak_hz_real_p5",
+   "label": "Guidance 3: Real ping peak_hz: 5th percentile",
+   "value": 432.91015625,
+   "split": "val",
+   "unit": "Hz",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_peak_hz_real_p95",
+   "label": "Guidance 3: Real ping peak_hz: 95th percentile",
+   "value": 1162.98828125,
+   "split": "val",
+   "unit": "Hz",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_flatness_gap",
+   "label": "Guidance 3: ping flatness: distribution gap",
+   "value": 1.0,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_flatness_real_gap",
+   "label": "Guidance 3: ping flatness: distribution gap of real clips",
+   "value": 0.09687500000000004,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_flatness",
+   "label": "Guidance 3: Generated ping flatness: median",
+   "value": 0.00024822847171225245,
+   "split": "generated",
+   "digits": 5,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_flatness_p5",
+   "label": "Guidance 3: Generated ping flatness: 5th percentile",
+   "value": 7.441665635728446e-05,
+   "split": "generated",
+   "digits": 5,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_flatness_p95",
+   "label": "Guidance 3: Generated ping flatness: 95th percentile",
+   "value": 0.0005782480923574104,
+   "split": "generated",
+   "digits": 5,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_flatness_real",
+   "label": "Guidance 3: Real ping flatness: median",
+   "value": 1.444672594096395e-06,
+   "split": "val",
+   "digits": 5,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_flatness_real_p5",
+   "label": "Guidance 3: Real ping flatness: 5th percentile",
+   "value": 4.336009223046154e-07,
+   "split": "val",
+   "digits": 5,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_flatness_real_p95",
+   "label": "Guidance 3: Real ping flatness: 95th percentile",
+   "value": 3.4086672648302108e-06,
+   "split": "val",
+   "digits": 5,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_length_ms_real_gap",
+   "label": "Guidance 3: ping length_ms: distribution gap of real clips",
+   "value": 0.10000000000000003,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_length_ms",
+   "label": "Guidance 3: Generated ping length_ms: median",
+   "value": 165.4375,
+   "split": "generated",
+   "unit": "ms",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_length_ms_p5",
+   "label": "Guidance 3: Generated ping length_ms: 5th percentile",
+   "value": 106.228125,
+   "split": "generated",
+   "unit": "ms",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_length_ms_p95",
+   "label": "Guidance 3: Generated ping length_ms: 95th percentile",
+   "value": 231.6375,
+   "split": "generated",
+   "unit": "ms",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_length_ms_real",
+   "label": "Guidance 3: Real ping length_ms: median",
+   "value": 176.40625,
+   "split": "val",
+   "unit": "ms",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_length_ms_real_p5",
+   "label": "Guidance 3: Real ping length_ms: 5th percentile",
+   "value": 107.240625,
+   "split": "val",
+   "unit": "ms",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_length_ms_real_p95",
+   "label": "Guidance 3: Real ping length_ms: 95th percentile",
+   "value": 241.928125,
+   "split": "val",
+   "unit": "ms",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_peak_level_real_gap",
+   "label": "Guidance 3: ping peak_level: distribution gap of real clips",
+   "value": 0.09687499999999999,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_peak_level",
+   "label": "Guidance 3: Generated ping peak_level: median",
+   "value": 0.5936468914151192,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_peak_level_p5",
+   "label": "Guidance 3: Generated ping peak_level: 5th percentile",
+   "value": 0.38892038483172653,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_peak_level_p95",
+   "label": "Guidance 3: Generated ping peak_level: 95th percentile",
+   "value": 0.741033299639821,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_peak_level_real",
+   "label": "Guidance 3: Real ping peak_level: median",
+   "value": 0.5915830712765455,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_peak_level_real_p5",
+   "label": "Guidance 3: Real ping peak_level: 5th percentile",
+   "value": 0.3610477663576603,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_peak_level_real_p95",
+   "label": "Guidance 3: Real ping peak_level: 95th percentile",
+   "value": 0.7641446212306618,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_lead_in_db_gap",
+   "label": "Guidance 3: ping lead_in_db: distribution gap",
+   "value": 1.0,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_lead_in_db_real_gap",
+   "label": "Guidance 3: ping lead_in_db: distribution gap of real clips",
+   "value": 0.07187500000000002,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_lead_in_db",
+   "label": "Guidance 3: Generated ping lead_in_db: median",
+   "value": -46.678197616127804,
+   "split": "generated",
+   "unit": "dB",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_lead_in_db_p5",
+   "label": "Guidance 3: Generated ping lead_in_db: 5th percentile",
+   "value": -51.67971747827474,
+   "split": "generated",
+   "unit": "dB",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_lead_in_db_p95",
+   "label": "Guidance 3: Generated ping lead_in_db: 95th percentile",
+   "value": -38.17997651592006,
+   "split": "generated",
+   "unit": "dB",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_lead_in_db_real",
+   "label": "Guidance 3: Real ping lead_in_db: median",
+   "value": -99.42935980399525,
+   "split": "val",
+   "unit": "dB",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_lead_in_db_real_p5",
+   "label": "Guidance 3: Real ping lead_in_db: 5th percentile",
+   "value": -99.93957056138025,
+   "split": "val",
+   "unit": "dB",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_lead_in_db_real_p95",
+   "label": "Guidance 3: Real ping lead_in_db: 95th percentile",
+   "value": -80.35708028253464,
+   "split": "val",
+   "unit": "dB",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_offset_gap",
+   "label": "Guidance 3: ping offset: distribution gap",
+   "value": 1.0,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_offset_real_gap",
+   "label": "Guidance 3: ping offset: distribution gap of real clips",
+   "value": 0.06875,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_offset",
+   "label": "Guidance 3: Generated ping offset: median",
+   "value": 0.0014971755637314913,
+   "split": "generated",
+   "digits": 5,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_offset_p5",
+   "label": "Guidance 3: Generated ping offset: 5th percentile",
+   "value": 0.00017762088541634392,
+   "split": "generated",
+   "digits": 5,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_offset_p95",
+   "label": "Guidance 3: Generated ping offset: 95th percentile",
+   "value": 0.004330781829280354,
+   "split": "generated",
+   "digits": 5,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_offset_real",
+   "label": "Guidance 3: Real ping offset: median",
+   "value": 4.4064186668270813e-07,
+   "split": "val",
+   "digits": 5,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_offset_real_p5",
+   "label": "Guidance 3: Real ping offset: 5th percentile",
+   "value": 6.294790243744967e-08,
+   "split": "val",
+   "digits": 5,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_offset_real_p95",
+   "label": "Guidance 3: Real ping offset: 95th percentile",
+   "value": 1.2087618088307825e-06,
+   "split": "val",
+   "digits": 5,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_near",
+   "label": "Guidance 3: Generated ping: similarity to nearest training clip, median",
+   "value": 0.9280530514549086,
+   "split": "generated",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_near_max",
+   "label": "Guidance 3: Generated ping: similarity to nearest training clip, highest",
+   "value": 0.9541160862938836,
+   "split": "generated",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_near_real",
+   "label": "Guidance 3: Real ping: similarity to nearest training clip, median",
+   "value": 0.9924872840080051,
+   "split": "val",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g3_ping_near_real_max",
+   "label": "Guidance 3: Real ping: similarity to nearest training clip, highest",
+   "value": 0.9992817821736341,
+   "split": "val",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_right",
+   "label": "Guidance 3: Generated hiss classified as hiss",
+   "value": 100.0,
+   "split": "generated",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_real_right",
+   "label": "Guidance 3: Real hiss classified as hiss",
+   "value": 100.0,
+   "split": "val",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_centroid_hz_gap",
+   "label": "Guidance 3: hiss centroid_hz: distribution gap",
+   "value": 0.140625,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_centroid_hz_real_gap",
+   "label": "Guidance 3: hiss centroid_hz: distribution gap of real clips",
+   "value": 0.09375,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_centroid_hz",
+   "label": "Guidance 3: Generated hiss centroid_hz: median",
+   "value": 5631.725256839347,
+   "split": "generated",
+   "unit": "Hz",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_centroid_hz_p5",
+   "label": "Guidance 3: Generated hiss centroid_hz: 5th percentile",
+   "value": 5509.839230342489,
+   "split": "generated",
+   "unit": "Hz",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_centroid_hz_p95",
+   "label": "Guidance 3: Generated hiss centroid_hz: 95th percentile",
+   "value": 5713.188281198975,
+   "split": "generated",
+   "unit": "Hz",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_centroid_hz_real",
+   "label": "Guidance 3: Real hiss centroid_hz: median",
+   "value": 5612.384899588822,
+   "split": "val",
+   "unit": "Hz",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_centroid_hz_real_p5",
+   "label": "Guidance 3: Real hiss centroid_hz: 5th percentile",
+   "value": 5511.976421814953,
+   "split": "val",
+   "unit": "Hz",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_centroid_hz_real_p95",
+   "label": "Guidance 3: Real hiss centroid_hz: 95th percentile",
+   "value": 5702.245180769719,
+   "split": "val",
+   "unit": "Hz",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_peak_hz_real_gap",
+   "label": "Guidance 3: hiss peak_hz: distribution gap of real clips",
+   "value": 0.09375,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_peak_hz",
+   "label": "Guidance 3: Generated hiss peak_hz: median",
+   "value": 7197.265625,
+   "split": "generated",
+   "unit": "Hz",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_peak_hz_p5",
+   "label": "Guidance 3: Generated hiss peak_hz: 5th percentile",
+   "value": 5902.5390625,
+   "split": "generated",
+   "unit": "Hz",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_peak_hz_p95",
+   "label": "Guidance 3: Generated hiss peak_hz: 95th percentile",
+   "value": 7960.83984375,
+   "split": "generated",
+   "unit": "Hz",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_peak_hz_real",
+   "label": "Guidance 3: Real hiss peak_hz: median",
+   "value": 6909.1796875,
+   "split": "val",
+   "unit": "Hz",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_peak_hz_real_p5",
+   "label": "Guidance 3: Real hiss peak_hz: 5th percentile",
+   "value": 5217.3828125,
+   "split": "val",
+   "unit": "Hz",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_peak_hz_real_p95",
+   "label": "Guidance 3: Real hiss peak_hz: 95th percentile",
+   "value": 7972.65625,
+   "split": "val",
+   "unit": "Hz",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_flatness_gap",
+   "label": "Guidance 3: hiss flatness: distribution gap",
+   "value": 0.7796875,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_flatness_real_gap",
+   "label": "Guidance 3: hiss flatness: distribution gap of real clips",
+   "value": 0.0703125,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_flatness",
+   "label": "Guidance 3: Generated hiss flatness: median",
+   "value": 0.30500841137918816,
+   "split": "generated",
+   "digits": 5,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_flatness_p5",
+   "label": "Guidance 3: Generated hiss flatness: 5th percentile",
+   "value": 0.2895049235085763,
+   "split": "generated",
+   "digits": 5,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_flatness_p95",
+   "label": "Guidance 3: Generated hiss flatness: 95th percentile",
+   "value": 0.3184577819256977,
+   "split": "generated",
+   "digits": 5,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_flatness_real",
+   "label": "Guidance 3: Real hiss flatness: median",
+   "value": 0.28115270724308916,
+   "split": "val",
+   "digits": 5,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_flatness_real_p5",
+   "label": "Guidance 3: Real hiss flatness: 5th percentile",
+   "value": 0.2698801285008898,
+   "split": "val",
+   "digits": 5,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_flatness_real_p95",
+   "label": "Guidance 3: Real hiss flatness: 95th percentile",
+   "value": 0.2945977269028079,
+   "split": "val",
+   "digits": 5,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_length_ms_real_gap",
+   "label": "Guidance 3: hiss length_ms: distribution gap of real clips",
+   "value": 0.08437500000000009,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_length_ms",
+   "label": "Guidance 3: Generated hiss length_ms: median",
+   "value": 167.375,
+   "split": "generated",
+   "unit": "ms",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_length_ms_p5",
+   "label": "Guidance 3: Generated hiss length_ms: 5th percentile",
+   "value": 78.20625,
+   "split": "generated",
+   "unit": "ms",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_length_ms_p95",
+   "label": "Guidance 3: Generated hiss length_ms: 95th percentile",
+   "value": 223.44062499999995,
+   "split": "generated",
+   "unit": "ms",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_length_ms_real",
+   "label": "Guidance 3: Real hiss length_ms: median",
+   "value": 135.8125,
+   "split": "val",
+   "unit": "ms",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_length_ms_real_p5",
+   "label": "Guidance 3: Real hiss length_ms: 5th percentile",
+   "value": 84.996875,
+   "split": "val",
+   "unit": "ms",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_length_ms_real_p95",
+   "label": "Guidance 3: Real hiss length_ms: 95th percentile",
+   "value": 209.878125,
+   "split": "val",
+   "unit": "ms",
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_peak_level_real_gap",
+   "label": "Guidance 3: hiss peak_level: distribution gap of real clips",
+   "value": 0.09843749999999996,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_peak_level",
+   "label": "Guidance 3: Generated hiss peak_level: median",
+   "value": 0.7424071170389652,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_peak_level_p5",
+   "label": "Guidance 3: Generated hiss peak_level: 5th percentile",
+   "value": 0.4074968734756112,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_peak_level_p95",
+   "label": "Guidance 3: Generated hiss peak_level: 95th percentile",
+   "value": 0.9744371857494115,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_peak_level_real",
+   "label": "Guidance 3: Real hiss peak_level: median",
+   "value": 0.5671233460307121,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_peak_level_real_p5",
+   "label": "Guidance 3: Real hiss peak_level: 5th percentile",
+   "value": 0.36690353564918043,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_peak_level_real_p95",
+   "label": "Guidance 3: Real hiss peak_level: 95th percentile",
+   "value": 0.7774322770535946,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_lead_in_db_gap",
+   "label": "Guidance 3: hiss lead_in_db: distribution gap",
+   "value": 1.0,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_lead_in_db_real_gap",
+   "label": "Guidance 3: hiss lead_in_db: distribution gap of real clips",
+   "value": 0.0640625,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_lead_in_db",
+   "label": "Guidance 3: Generated hiss lead_in_db: median",
+   "value": -52.60524609415318,
+   "split": "generated",
+   "unit": "dB",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_lead_in_db_p5",
+   "label": "Guidance 3: Generated hiss lead_in_db: 5th percentile",
+   "value": -57.476646561158255,
+   "split": "generated",
+   "unit": "dB",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_lead_in_db_p95",
+   "label": "Guidance 3: Generated hiss lead_in_db: 95th percentile",
+   "value": -44.38979500163615,
+   "split": "generated",
+   "unit": "dB",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_lead_in_db_real",
+   "label": "Guidance 3: Real hiss lead_in_db: median",
+   "value": -99.87740071112805,
+   "split": "val",
+   "unit": "dB",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_lead_in_db_real_p5",
+   "label": "Guidance 3: Real hiss lead_in_db: 5th percentile",
+   "value": -99.98966439716246,
+   "split": "val",
+   "unit": "dB",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_lead_in_db_real_p95",
+   "label": "Guidance 3: Real hiss lead_in_db: 95th percentile",
+   "value": -99.51029246243186,
+   "split": "val",
+   "unit": "dB",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_offset_gap",
+   "label": "Guidance 3: hiss offset: distribution gap",
+   "value": 1.0,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_offset_real_gap",
+   "label": "Guidance 3: hiss offset: distribution gap of real clips",
+   "value": 0.0640625,
+   "split": "val",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_offset",
+   "label": "Guidance 3: Generated hiss offset: median",
+   "value": 0.001660994325266584,
+   "split": "generated",
+   "digits": 5,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_offset_p5",
+   "label": "Guidance 3: Generated hiss offset: 5th percentile",
+   "value": 0.0004427515846558506,
+   "split": "generated",
+   "digits": 5,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_offset_p95",
+   "label": "Guidance 3: Generated hiss offset: 95th percentile",
+   "value": 0.0033276286238196865,
+   "split": "generated",
+   "digits": 5,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_offset_real",
+   "label": "Guidance 3: Real hiss offset: median",
+   "value": 1.421485462707452e-07,
+   "split": "val",
+   "digits": 5,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_offset_real_p5",
+   "label": "Guidance 3: Real hiss offset: 5th percentile",
+   "value": 1.1906399811406888e-08,
+   "split": "val",
+   "digits": 5,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_offset_real_p95",
+   "label": "Guidance 3: Real hiss offset: 95th percentile",
+   "value": 5.799932131062399e-07,
+   "split": "val",
+   "digits": 5,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_near",
+   "label": "Guidance 3: Generated hiss: similarity to nearest training clip, median",
+   "value": 0.8485238638268816,
+   "split": "generated",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_near_max",
+   "label": "Guidance 3: Generated hiss: similarity to nearest training clip, highest",
+   "value": 0.8591456757750127,
+   "split": "generated",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_near_real",
+   "label": "Guidance 3: Real hiss: similarity to nearest training clip, median",
+   "value": 0.8461525543521295,
+   "split": "val",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "g3_hiss_near_real_max",
+   "label": "Guidance 3: Real hiss: similarity to nearest training clip, highest",
+   "value": 0.858833008170048,
+   "split": "val",
+   "digits": 3,
+   "detail": true
+  }
+ ],
+ "hardware": {
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "platform": "Linux",
+  "vram_gib": 23.4
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "numpy": "2.5.4"
+ },
+ "budget": {},
+ "seeds": [
+  17
+ ],
+ "limits": [
+  "One model, one sampling seed, 64 clips per class, compared with training clips. Real validation clips give gaps near 0.1."
+ ]
+}

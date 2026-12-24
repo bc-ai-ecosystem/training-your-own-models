@@ -120,6 +120,8 @@ def render_article(page: book.Page, homes: dict[str, str]) -> BeautifulSoup:
             link["href"] = ("" if homes[target] == page.slug else homes[target] + ".html") + "#" + target
     for image in soup.find_all("img"):
         image["src"], image["loading"] = "../" + image["src"], "lazy"
+    for media in soup.find_all(["audio", "source"], src=True):
+        media["src"] = "../" + media["src"]
     for table in soup.find_all("table"):
         table.wrap(soup.new_tag("div", attrs={"class": "table-scroll", "tabindex": "0", "role": "region", "aria-label": "Scrollable table"}))
     for quote in soup.find_all("blockquote"):

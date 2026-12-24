@@ -1,0 +1,476 @@
+{
+ "id": "diffusion-2d-noise",
+ "title": "The same task with the noise target",
+ "page": "diffusion-principles",
+ "date": "2026-12-24",
+ "question": "Does predicting noise instead of velocity change how many sampling steps are needed?",
+ "command": "python examples/diffusion/diffusion_2d.py learn --target noise --out runs/noise",
+ "result": "At 64 steps the two targets were equally good. At one step the noise target was far worse.",
+ "metrics": [
+  {
+   "key": "distance_1",
+   "label": "1 sampling steps: distance",
+   "value": 1.3605886697769165,
+   "split": "generated",
+   "digits": 4
+  },
+  {
+   "key": "distance_4",
+   "label": "4 sampling steps: distance",
+   "value": 0.16056513786315918,
+   "split": "generated",
+   "digits": 4
+  },
+  {
+   "key": "distance_8",
+   "label": "8 sampling steps: distance",
+   "value": 0.025249242782592773,
+   "split": "generated",
+   "digits": 4
+  },
+  {
+   "key": "distance_64",
+   "label": "64 sampling steps: distance",
+   "value": 0.0007535219192504883,
+   "split": "generated",
+   "digits": 4
+  },
+  {
+   "key": "spread_1",
+   "label": "1 sampling steps: spread",
+   "value": 3.7712130546569824,
+   "split": "generated",
+   "digits": 2
+  },
+  {
+   "key": "net_error_0.1",
+   "label": "Network error at t=0.1",
+   "value": 0.14580686390399933,
+   "split": "held out",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "best_error_0.1",
+   "label": "Best possible error at t=0.1",
+   "value": 0.12803879380226135,
+   "split": "held out",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "net_error_0.3",
+   "label": "Network error at t=0.3",
+   "value": 0.4966675341129303,
+   "split": "held out",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "best_error_0.3",
+   "label": "Best possible error at t=0.3",
+   "value": 0.48812055587768555,
+   "split": "held out",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "net_error_0.5",
+   "label": "Network error at t=0.5",
+   "value": 0.9357046484947205,
+   "split": "held out",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "best_error_0.5",
+   "label": "Best possible error at t=0.5",
+   "value": 0.9349949359893799,
+   "split": "held out",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "net_error_0.7",
+   "label": "Network error at t=0.7",
+   "value": 1.2812647819519043,
+   "split": "held out",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "best_error_0.7",
+   "label": "Best possible error at t=0.7",
+   "value": 1.2778958082199097,
+   "split": "held out",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "net_error_0.9",
+   "label": "Network error at t=0.9",
+   "value": 1.4584611654281616,
+   "split": "held out",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "best_error_0.9",
+   "label": "Best possible error at t=0.9",
+   "value": 1.3962384462356567,
+   "split": "held out",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "real_distance",
+   "label": "Real points: distance to held-out points",
+   "value": 0.00171661376953125,
+   "split": "fresh",
+   "digits": 4,
+   "detail": true
+  },
+  {
+   "key": "real_off",
+   "label": "Real points off the moons",
+   "value": 0.050000002374872565,
+   "split": "fresh",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "blob_distance",
+   "label": "Gaussian blob: distance to held-out points",
+   "value": 0.023036718368530273,
+   "split": "generated",
+   "digits": 4,
+   "detail": true
+  },
+  {
+   "key": "blob_off",
+   "label": "Gaussian blob off the moons",
+   "value": 48.60000014305115,
+   "split": "generated",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "off_1",
+   "label": "1 sampling steps: off the moons",
+   "value": 93.55000257492065,
+   "split": "generated",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "distance_2",
+   "label": "2 sampling steps: distance",
+   "value": 0.2330836057662964,
+   "split": "generated",
+   "digits": 4,
+   "detail": true
+  },
+  {
+   "key": "off_2",
+   "label": "2 sampling steps: off the moons",
+   "value": 18.700000643730164,
+   "split": "generated",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "spread_2",
+   "label": "2 sampling steps: spread",
+   "value": 1.261195182800293,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "off_4",
+   "label": "4 sampling steps: off the moons",
+   "value": 0.20000000949949026,
+   "split": "generated",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "spread_4",
+   "label": "4 sampling steps: spread",
+   "value": 1.1319924592971802,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "off_8",
+   "label": "8 sampling steps: off the moons",
+   "value": 0.20000000949949026,
+   "split": "generated",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "spread_8",
+   "label": "8 sampling steps: spread",
+   "value": 1.0289665460586548,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "distance_16",
+   "label": "16 sampling steps: distance",
+   "value": 0.004360675811767578,
+   "split": "generated",
+   "digits": 4,
+   "detail": true
+  },
+  {
+   "key": "off_16",
+   "label": "16 sampling steps: off the moons",
+   "value": 0.3000000026077032,
+   "split": "generated",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "spread_16",
+   "label": "16 sampling steps: spread",
+   "value": 0.9870555400848389,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "distance_32",
+   "label": "32 sampling steps: distance",
+   "value": 0.0013288259506225586,
+   "split": "generated",
+   "digits": 4,
+   "detail": true
+  },
+  {
+   "key": "off_32",
+   "label": "32 sampling steps: off the moons",
+   "value": 0.4999999888241291,
+   "split": "generated",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "spread_32",
+   "label": "32 sampling steps: spread",
+   "value": 0.9752907752990723,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "off_64",
+   "label": "64 sampling steps: off the moons",
+   "value": 0.4999999888241291,
+   "split": "generated",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "spread_64",
+   "label": "64 sampling steps: spread",
+   "value": 0.9709423184394836,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "distance_128",
+   "label": "128 sampling steps: distance",
+   "value": 0.0006453990936279297,
+   "split": "generated",
+   "digits": 4,
+   "detail": true
+  },
+  {
+   "key": "off_128",
+   "label": "128 sampling steps: off the moons",
+   "value": 0.4999999888241291,
+   "split": "generated",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "spread_128",
+   "label": "128 sampling steps: spread",
+   "value": 0.9693987369537354,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "off_no_label",
+   "label": "64 sampling steps, no label given: off the moons",
+   "value": 16.500000655651093,
+   "split": "generated",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "guided_right_1",
+   "label": "Guidance 1: nearer the asked-for moon",
+   "value": 99.94999766349792,
+   "split": "generated",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "guided_off_1",
+   "label": "Guidance 1: off the moons",
+   "value": 0.35000001080334187,
+   "split": "generated",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "guided_spread_1",
+   "label": "Guidance 1: spread",
+   "value": 0.7198198437690735,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "guided_right_2",
+   "label": "Guidance 2: nearer the asked-for moon",
+   "value": 100.0,
+   "split": "generated",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "guided_off_2",
+   "label": "Guidance 2: off the moons",
+   "value": 0.1500000013038516,
+   "split": "generated",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "guided_spread_2",
+   "label": "Guidance 2: spread",
+   "value": 0.6097657680511475,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "guided_right_4",
+   "label": "Guidance 4: nearer the asked-for moon",
+   "value": 100.0,
+   "split": "generated",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "guided_off_4",
+   "label": "Guidance 4: off the moons",
+   "value": 1.9999999552965164,
+   "split": "generated",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "guided_spread_4",
+   "label": "Guidance 4: spread",
+   "value": 0.45280230045318604,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "guided_right_8",
+   "label": "Guidance 8: nearer the asked-for moon",
+   "value": 100.0,
+   "split": "generated",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "guided_off_8",
+   "label": "Guidance 8: off the moons",
+   "value": 5.750000104308128,
+   "split": "generated",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "guided_spread_8",
+   "label": "Guidance 8: spread",
+   "value": 0.34661781787872314,
+   "split": "generated",
+   "digits": 2,
+   "detail": true
+  },
+  {
+   "key": "copy_exact",
+   "label": "Exact averages: distance to nearest training point",
+   "value": 0.001091830083169043,
+   "split": "generated",
+   "digits": 4,
+   "detail": true
+  },
+  {
+   "key": "copy_net",
+   "label": "Network: distance to nearest training point",
+   "value": 0.012097900733351707,
+   "split": "generated",
+   "digits": 4,
+   "detail": true
+  },
+  {
+   "key": "copy_real",
+   "label": "Real points: distance to nearest training point",
+   "value": 0.012099132873117924,
+   "split": "fresh",
+   "digits": 4,
+   "detail": true
+  }
+ ],
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "numpy": "2.5.4"
+ },
+ "budget": {
+  "wall_s": 60.266
+ },
+ "seeds": [
+  7
+ ],
+ "limits": [
+  "One seed.",
+  "Times come from a busy computer and are not benchmarks."
+ ]
+}

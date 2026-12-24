@@ -1,0 +1,454 @@
+{
+ "id": "diffusion-contract-mismatch",
+ "title": "Breaking the contract",
+ "page": "diffusion-principles",
+ "date": "2026-12-24",
+ "question": "What do samples look like when the sampler reads the network's output as the wrong thing, or uses another schedule?",
+ "command": "python examples/diffusion/diffusion_2d.py contract --out runs/contract",
+ "result": "All six wrong readings gave samples far from real points. On another schedule the noise and clean-data networks were clearly worse, while the velocity network was unharmed.",
+ "metrics": [
+  {
+   "key": "real_distance",
+   "label": "Real points: distance to held-out points",
+   "value": 0.00171661376953125,
+   "split": "fresh",
+   "digits": 4
+  },
+  {
+   "key": "noise_as_noise",
+   "label": "Trained on noise, read as noise: distance",
+   "value": 0.001091758410135905,
+   "split": "mean of 3 seeds",
+   "digits": 4
+  },
+  {
+   "key": "noise_as_data",
+   "label": "Trained on noise, read as data: distance",
+   "value": 31.819419860839844,
+   "split": "mean of 3 seeds",
+   "digits": 4
+  },
+  {
+   "key": "noise_as_velocity",
+   "label": "Trained on noise, read as velocity: distance",
+   "value": 0.16945219039916992,
+   "split": "mean of 3 seeds",
+   "digits": 4
+  },
+  {
+   "key": "noise_other_schedule",
+   "label": "Trained on noise, sampled on the cosine schedule: distance",
+   "value": 0.032022317250569664,
+   "split": "mean of 3 seeds",
+   "digits": 4
+  },
+  {
+   "key": "data_as_data",
+   "label": "Trained on data, read as data: distance",
+   "value": 0.0023050705591837564,
+   "split": "mean of 3 seeds",
+   "digits": 4
+  },
+  {
+   "key": "data_as_noise",
+   "label": "Trained on data, read as noise: distance",
+   "value": 23.12486394246419,
+   "split": "mean of 3 seeds",
+   "digits": 4
+  },
+  {
+   "key": "data_as_velocity",
+   "label": "Trained on data, read as velocity: distance",
+   "value": 0.1645918289820353,
+   "split": "mean of 3 seeds",
+   "digits": 4
+  },
+  {
+   "key": "data_other_schedule",
+   "label": "Trained on data, sampled on the cosine schedule: distance",
+   "value": 0.012882272402445475,
+   "split": "mean of 3 seeds",
+   "digits": 4
+  },
+  {
+   "key": "velocity_as_velocity",
+   "label": "Trained on velocity, read as velocity: distance",
+   "value": 0.0011804501215616863,
+   "split": "mean of 3 seeds",
+   "digits": 4
+  },
+  {
+   "key": "velocity_as_noise",
+   "label": "Trained on velocity, read as noise: distance",
+   "value": 2.1546192169189453,
+   "split": "mean of 3 seeds",
+   "digits": 4
+  },
+  {
+   "key": "velocity_as_data",
+   "label": "Trained on velocity, read as data: distance",
+   "value": 7.457461675008138,
+   "split": "mean of 3 seeds",
+   "digits": 4
+  },
+  {
+   "key": "velocity_other_schedule",
+   "label": "Trained on velocity, sampled on the cosine schedule: distance",
+   "value": 0.0013677676518758137,
+   "split": "mean of 3 seeds",
+   "digits": 4
+  },
+  {
+   "key": "loss_noise",
+   "label": "Final training loss, trained on noise",
+   "value": 0.33520561243096986,
+   "split": "train",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "noise_as_noise_worst",
+   "label": "Trained on noise, read as noise: distance, worst seed",
+   "value": 0.0013304948806762695,
+   "split": "generated",
+   "digits": 4,
+   "detail": true
+  },
+  {
+   "key": "noise_as_noise_best",
+   "label": "Trained on noise, read as noise: distance, best seed",
+   "value": 0.0007535219192504883,
+   "split": "generated",
+   "digits": 4,
+   "detail": true
+  },
+  {
+   "key": "noise_as_noise_off",
+   "label": "Trained on noise, read as noise: off the moons",
+   "value": 0.4499999961505334,
+   "split": "mean of 3 seeds",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "noise_as_data_worst",
+   "label": "Trained on noise, read as data: distance, worst seed",
+   "value": 37.67254638671875,
+   "split": "generated",
+   "digits": 4,
+   "detail": true
+  },
+  {
+   "key": "noise_as_data_best",
+   "label": "Trained on noise, read as data: distance, best seed",
+   "value": 25.924835205078125,
+   "split": "generated",
+   "digits": 4,
+   "detail": true
+  },
+  {
+   "key": "noise_as_data_off",
+   "label": "Trained on noise, read as data: off the moons",
+   "value": 100.0,
+   "split": "mean of 3 seeds",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "noise_as_velocity_worst",
+   "label": "Trained on noise, read as velocity: distance, worst seed",
+   "value": 0.17097008228302002,
+   "split": "generated",
+   "digits": 4,
+   "detail": true
+  },
+  {
+   "key": "noise_as_velocity_best",
+   "label": "Trained on noise, read as velocity: distance, best seed",
+   "value": 0.16797995567321777,
+   "split": "generated",
+   "digits": 4,
+   "detail": true
+  },
+  {
+   "key": "noise_as_velocity_off",
+   "label": "Trained on noise, read as velocity: off the moons",
+   "value": 16.049999992052715,
+   "split": "mean of 3 seeds",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "noise_other_schedule_worst",
+   "label": "Trained on noise, sampled on the cosine schedule: distance, worst seed",
+   "value": 0.033869385719299316,
+   "split": "generated",
+   "digits": 4,
+   "detail": true
+  },
+  {
+   "key": "noise_other_schedule_best",
+   "label": "Trained on noise, sampled on the cosine schedule: distance, best seed",
+   "value": 0.029723048210144043,
+   "split": "generated",
+   "digits": 4,
+   "detail": true
+  },
+  {
+   "key": "noise_other_schedule_off",
+   "label": "Trained on noise, sampled on the cosine schedule: off the moons",
+   "value": 0.06666666789290805,
+   "split": "mean of 3 seeds",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "loss_data",
+   "label": "Final training loss, trained on data",
+   "value": 0.31716727346181867,
+   "split": "train",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "data_as_noise_worst",
+   "label": "Trained on data, read as noise: distance, worst seed",
+   "value": 24.486629486083984,
+   "split": "generated",
+   "digits": 4,
+   "detail": true
+  },
+  {
+   "key": "data_as_noise_best",
+   "label": "Trained on data, read as noise: distance, best seed",
+   "value": 22.070064544677734,
+   "split": "generated",
+   "digits": 4,
+   "detail": true
+  },
+  {
+   "key": "data_as_noise_off",
+   "label": "Trained on data, read as noise: off the moons",
+   "value": 99.80000257492065,
+   "split": "mean of 3 seeds",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "data_as_data_worst",
+   "label": "Trained on data, read as data: distance, worst seed",
+   "value": 0.0024971961975097656,
+   "split": "generated",
+   "digits": 4,
+   "detail": true
+  },
+  {
+   "key": "data_as_data_best",
+   "label": "Trained on data, read as data: distance, best seed",
+   "value": 0.0021899938583374023,
+   "split": "generated",
+   "digits": 4,
+   "detail": true
+  },
+  {
+   "key": "data_as_data_off",
+   "label": "Trained on data, read as data: off the moons",
+   "value": 0.0,
+   "split": "mean of 3 seeds",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "data_as_velocity_worst",
+   "label": "Trained on data, read as velocity: distance, worst seed",
+   "value": 0.16638731956481934,
+   "split": "generated",
+   "digits": 4,
+   "detail": true
+  },
+  {
+   "key": "data_as_velocity_best",
+   "label": "Trained on data, read as velocity: distance, best seed",
+   "value": 0.16267025470733643,
+   "split": "generated",
+   "digits": 4,
+   "detail": true
+  },
+  {
+   "key": "data_as_velocity_off",
+   "label": "Trained on data, read as velocity: off the moons",
+   "value": 43.06666652361552,
+   "split": "mean of 3 seeds",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "data_other_schedule_worst",
+   "label": "Trained on data, sampled on the cosine schedule: distance, worst seed",
+   "value": 0.013190388679504395,
+   "split": "generated",
+   "digits": 4,
+   "detail": true
+  },
+  {
+   "key": "data_other_schedule_best",
+   "label": "Trained on data, sampled on the cosine schedule: distance, best seed",
+   "value": 0.012722611427307129,
+   "split": "generated",
+   "digits": 4,
+   "detail": true
+  },
+  {
+   "key": "data_other_schedule_off",
+   "label": "Trained on data, sampled on the cosine schedule: off the moons",
+   "value": 0.26666666381061077,
+   "split": "mean of 3 seeds",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "loss_velocity",
+   "label": "Final training loss, trained on velocity",
+   "value": 1.0178736577431362,
+   "split": "train",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "velocity_as_noise_worst",
+   "label": "Trained on velocity, read as noise: distance, worst seed",
+   "value": 2.3075718879699707,
+   "split": "generated",
+   "digits": 4,
+   "detail": true
+  },
+  {
+   "key": "velocity_as_noise_best",
+   "label": "Trained on velocity, read as noise: distance, best seed",
+   "value": 2.0289554595947266,
+   "split": "generated",
+   "digits": 4,
+   "detail": true
+  },
+  {
+   "key": "velocity_as_noise_off",
+   "label": "Trained on velocity, read as noise: off the moons",
+   "value": 99.94999965031941,
+   "split": "mean of 3 seeds",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "velocity_as_data_worst",
+   "label": "Trained on velocity, read as data: distance, worst seed",
+   "value": 8.33894157409668,
+   "split": "generated",
+   "digits": 4,
+   "detail": true
+  },
+  {
+   "key": "velocity_as_data_best",
+   "label": "Trained on velocity, read as data: distance, best seed",
+   "value": 6.313528537750244,
+   "split": "generated",
+   "digits": 4,
+   "detail": true
+  },
+  {
+   "key": "velocity_as_data_off",
+   "label": "Trained on velocity, read as data: off the moons",
+   "value": 99.41666722297668,
+   "split": "mean of 3 seeds",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "velocity_as_velocity_worst",
+   "label": "Trained on velocity, read as velocity: distance, worst seed",
+   "value": 0.0012531280517578125,
+   "split": "generated",
+   "digits": 4,
+   "detail": true
+  },
+  {
+   "key": "velocity_as_velocity_best",
+   "label": "Trained on velocity, read as velocity: distance, best seed",
+   "value": 0.0011022090911865234,
+   "split": "generated",
+   "digits": 4,
+   "detail": true
+  },
+  {
+   "key": "velocity_as_velocity_off",
+   "label": "Trained on velocity, read as velocity: off the moons",
+   "value": 0.7000000060846409,
+   "split": "mean of 3 seeds",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  },
+  {
+   "key": "velocity_other_schedule_worst",
+   "label": "Trained on velocity, sampled on the cosine schedule: distance, worst seed",
+   "value": 0.0014433860778808594,
+   "split": "generated",
+   "digits": 4,
+   "detail": true
+  },
+  {
+   "key": "velocity_other_schedule_best",
+   "label": "Trained on velocity, sampled on the cosine schedule: distance, best seed",
+   "value": 0.0012896060943603516,
+   "split": "generated",
+   "digits": 4,
+   "detail": true
+  },
+  {
+   "key": "velocity_other_schedule_off",
+   "label": "Trained on velocity, sampled on the cosine schedule: off the moons",
+   "value": 0.6666666828095913,
+   "split": "mean of 3 seeds",
+   "unit": "%",
+   "digits": 1,
+   "detail": true
+  }
+ ],
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "numpy": "2.5.4"
+ },
+ "budget": {
+  "wall_s": 223.929
+ },
+ "seeds": [
+  7,
+  8,
+  9
+ ],
+ "limits": [
+  "Three seeds per target; the figure shows the first.",
+  "Two dimensions, 64 sampling steps, and two schedules that share their start and end.",
+  "Times come from a busy computer and are not benchmarks."
+ ],
+ "baseline": "Each network sampled as it was trained, and fresh real points.",
+ "failure": {
+  "what": "We expected every mismatch to do damage.",
+  "observed": "The velocity network worked on both schedules. The noise network on the wrong schedule scored better than the correct sampler on points off the moons, while its crescents were too small.",
+  "lesson": "A mismatch can pass a check that looks at samples one at a time."
+ }
+}

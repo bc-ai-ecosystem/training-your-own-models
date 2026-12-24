@@ -1,275 +1,256 @@
 <a id="project-build-a-tiny-sound-generator-from-random-weights"></a>
 # Project: build a tiny sound generator from random weights
 
-Audio diffusion generates a waveform, an acoustic representation or a compressed audio latent by iterative refinement. Depending on its training and conditioning, it can create effects, ambience, music, or components of a speech system. A model trained on short sound effects should not be treated as a text-to-speech engine. If the task is transcription, classification, speaker verification or onset detection, choose a model trained for that discriminative or recognition task instead.
+You want a hundred different pings for a game, not one ping a hundred times. In {{ch:diffusion-principles}} a network turned noise into points in a plane. Here the same method makes half-second sounds, and every part of it is trained by you, from random weights, in minutes.
 
-Useful application patterns include:
+The hard part is not getting a loss to fall. It is finding out whether the sounds are any good, and whether they are new.
 
-- **Prompt plus duration → sound-effect candidates.** Return WAV files with explicit sample rate, channels, duration, seed and model version. Audition candidates before placing them in a game or video; check event timing and tails, not just timbre.
-- **Class ID → a narrow family of variations.** For example, generate alternative UI pings or percussion hits. This is the educational project below. A class ID is a finite choice; it does not understand arbitrary sentences.
-- **Existing audio plus a mask or context → repair/continuation.** This requires a model explicitly trained for the input contract. Preserve timing, inspect transitions and make the provenance of generated regions visible. The tiny class-conditioned model below does not support this by itself.
-- **Acoustic features → waveform.** A conditional diffusion vocoder can render mel features produced elsewhere. Feature extraction parameters and vocoder expectations must match exactly; this is not the same input contract as text-to-audio.
+> **Principle.** Judge a generator by its output: measure generated examples and real held-out examples in exactly the same way, class by class, and compare the spread as well as the middle. The training loss cannot tell you how the result sounds.
+>
+> **Use it when** any answer from a whole range is right. **It misleads when** your measurements miss what a listener notices, so always listen as well.
 
-For an application, put generation in a job with a cancel path, store the requested duration and model settings, and return a playable file rather than an unlabeled tensor. Keep the original source recording and generated result separate. Apply a deliberate playback-level policy and never begin auditioning unverified output at high volume. Quality gates should include clipping, silence, audible artifacts, content adherence and consent/provenance. The first project chooses finite sound classes and very short mono waveforms so each part of the contract is inspectable.
+<a id="one-diffusion-model-several-audio-jobs"></a>
+## One method, several audio jobs
 
-**What you will make.** A small model that generates half-second thumps, pings and hisses when given a class label. The sounds are synthesized by our own code, not scraped recordings. This is a deliberately bounded audio task: it will not produce intelligible speech, human-quality music, arbitrary text-to-audio, or realistic room acoustics.
+- **A class to a family of variations.** This project. A class number is a finite choice; the model does not understand sentences.
+- **A text prompt and a duration to a sound effect.** The same method, with a text encoder and far more data.
+- **Audio with a gap to repaired audio.** Needs a model trained with that input. This one was not.
+- **Acoustic features to a waveform.** A **vocoder**. The feature settings must match its training exactly.
 
-**Why this follows the image adapter.** You have already seen corrupt-data training and iterative generation. Here the whole neural network is trained, so there is no pretrained visual or audio knowledge hiding most of the work. The short waveform and simple classes make the experiment manageable and the failure modes understandable.
+For transcription, detection or speaker recognition, use a model trained to recognise ({{ch:speech}}). A generator is the wrong tool.
 
 <a id="audio-project-step-1-listen-to-the-training-problem"></a>
-## Audio project step 1 listen to the training problem
+## Step 1: listen to the training problem
 
-Return to the companion-script folder before this project. If you opened a new terminal, set `DIFFUSION_EXAMPLES` to the actual absolute folder path again. If the image virtual environment is active, run `deactivate` first. Use a separate audio environment so its libraries cannot silently replace the image project's dependencies.
-
-The commands below install the CUDA wheel for the intended GPU. For a CPU-only smoke test, replace the PyTorch installation line with `python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu`, and add `--device cpu` to training, sampling and evaluation commands. CPU training is a mechanics check, not a practical substitute for the planned GPU run.
+From the companion folder:
 
 ```bash
-cd "$DIFFUSION_EXAMPLES"
-python3.11 -m venv .venv-audio
-source .venv-audio/bin/activate
-python -m pip install --upgrade pip
-python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cu126
-python -m pip install numpy==1.26.4 scipy==1.15.3
-python -m pip check
-python make_tiny_sfx.py --out data/tiny_sfx --per-class 800
+python examples/diffusion/make_tiny_sfx.py --out data/tiny_sfx --per-class 800
 ```
 
-You now have 2,400 mono WAV files: 1,920 training, 240 validation and 240 test. Open several files at low playback volume. You should hear clearly different families, with variations in frequency, onset, decay and amplitude. If you cannot identify the intended classes reliably, fix the data before asking a model to learn them.
+You now have 2,400 mono WAV files that a formula made: thumps, pings and hisses. 1,920 are for training, 240 for validation, 240 for the test. Play several from each folder at low volume. If you cannot tell the classes apart, a model has no chance.
 
 <a id="waveform-sample-rate-channels-and-duration"></a>
-### Waveform sample rate channels and duration
+### What the network sees
 
-A **waveform** is a sequence of amplitude samples over time. A **sample rate** of 16,000 Hz means 16,000 amplitude measurements per second per channel; it is not the number of training examples. **Mono** has one channel; stereo has two. For this project the tensor shape for one example is `[1, 8192]`: one channel, 8,192 values. Its duration is `8192 / 16000 = 0.512` seconds.
+{{Ch:speech}} explains [waveforms and sample rates](#waveforms-frames-and-log-mel-features). Each clip here is 8,192 samples at 16,000 per second, so 0.512 seconds. One batch is a tensor of shape `[batch, 1, 8192]`: one channel, 8,192 numbers between -1 and 1. The clips are created at 16 kHz, so nothing needs resampling.
 
-The file stores signed 16-bit PCM. Loading converts those integers to floating-point numbers approximately in `[-1, 1]`. “16-bit audio” describes file quantization; “FP16 training” describes arithmetic precision inside the model. They are different decisions.
+Length is expensive. Ten seconds of stereo at 44.1 kHz is 882,000 numbers, 108 times as many as one of these clips.
 
-Changing only a WAV header from 44.1 kHz to 16 kHz changes playback speed and pitch. Proper **resampling** creates a new sequence with filtering. Frequencies above half the destination sample rate need suitable attenuation to avoid aliasing. Our generated data are created directly at 16 kHz, so the first project does not need resampling at all.
-
-Longer audio is a real size increase. A 10-second stereo 44.1 kHz waveform contains 882,000 values, about 108 times as many as this mono half-second example. It is not a harmless setting change. In an attention model the token-cost increase can be even less forgiving.
-
-One manifest record is:
+One row of the manifest:
 
 ```text
 path,label,split,group,source,rights,sha256
 ping/ping_0000.wav,ping,train,ping_0000,synthetic_book_generator_seed_123,generated_locally_no_recorded_people,<actual checksum>
 ```
 
-The actual generator writes the checksum. Preserve source and rights fields when replacing synthetic sounds. A real recording session, speaker, musician or original long file may define a group. All overlapping windows from the same original belong to the same split. Otherwise the validation set may be a slightly shifted version of training audio.
+The trainer checks every file against its checksum before use. A `group` names the original recording. All windows cut from one recording belong to one split; {{ch:data}} shows what goes wrong otherwise.
+
+Look at the numbers too, not just the shape. The loudest sample in the set is 0.8, but a typical one is much smaller: the standard deviation over all training clips is 0.10. The noise we will add has a standard deviation of 1. Remember that; it comes back.
 
 <a id="audio-project-step-2-the-smallest-useful-full-training-loop"></a>
-## Audio project step 2 the smallest useful full training loop
+## Step 2: train the whole network
 
-The complete implementation is `tiny_audio_ddpm.py`. First test one update, saving and loading:
+First prove that the parts fit together, with one update and one clip:
 
 ```bash
-python tiny_audio_ddpm.py train --data data/tiny_sfx \
-  --out runs/audio-smoke --steps 1 --batch 1 \
-  --log-every 1 --save-every 1
-python tiny_audio_ddpm.py sample --checkpoint runs/audio-smoke/step-1.pt \
+python examples/diffusion/tiny_audio_ddpm.py train --data data/tiny_sfx --out runs/audio-smoke --steps 1
+python examples/diffusion/tiny_audio_ddpm.py sample --checkpoint runs/audio-smoke/step-1.pt \
   --class-name ping --n 1 --out samples/audio-smoke
 ```
 
-The resulting sample should not be expected to sound good. Its purpose is to prove that model input and output shapes match, the checkpoint is readable and the sampler produces a valid WAV file. A CPU-only mechanics check can use `--device cpu`; sampling still invokes the network hundreds of times and may be slow.
-
-Then run a measured pilot:
+The clip will be noise. That is fine: shapes match, the checkpoint loads and a valid WAV file comes out. Then the real run:
 
 ```bash
-python tiny_audio_ddpm.py train --data data/tiny_sfx \
-  --out runs/audio-pilot --steps 200 --batch 4 \
-  --log-every 50 --save-every 200
+python examples/diffusion/tiny_audio_ddpm.py train --data data/tiny_sfx --out runs/audio
 ```
 
-Inspect `metrics.jsonl`, which records training MSE, fixed-noise validation MSE, elapsed seconds, and CUDA peak allocated/reserved GiB when using CUDA. The code prints the actual parameter count. It uses float32 rather than hiding numerical details behind a mixed-precision wrapper; the model is deliberately small. On a 24 GB card this is a conservative candidate workload, not a GPU-memory measurement made by the author.
-
-If it runs cleanly, continue the same run to a 10,000-update experiment:
-
-```bash
-python tiny_audio_ddpm.py train --data data/tiny_sfx \
-  --out runs/audio-pilot --resume runs/audio-pilot/step-200.pt \
-  --steps 10000 --batch 4 --log-every 100 --save-every 1000
-```
-
-The checkpoint includes network, exponential-moving-average network, optimizer, diffusion-step count, random-generator state and a material run configuration. Every WAV is checked against its manifest SHA-256 before use. Resume requires the original output directory, its latest saved checkpoint, unchanged data, source code, batch, accumulation, learning rate, seed, training device, numerical precision, schedule and library versions. Increasing the total step target or changing log/checkpoint frequency is allowed, as in this pilot-to-long example. To change a material training setting, start a deliberately new experiment. CPU inference remains possible for a CUDA-trained checkpoint; this strict same-device rule applies to continuation of optimization. The initial `run.json` is retained rather than overwritten. Each continuation appends an invocation record with its actual optimizer learning rate; metrics include an invocation ID, so replayed steps after a crash are distinguishable. A fresh run refuses a nonempty output directory. The supplied file format is intended for checkpoints you created or trust; it uses `torch.load(..., weights_only=True)` and should not be changed to unrestricted loading to silence errors from an unknown file.
+The trainer prints how many parameters there are and how much of a clip one output can see. Every 500 updates it prints the error on training data and on a fixed set of noisy validation clips, for each class. To stop early and go on later, pass the latest checkpoint with `--resume` and the same `--out`. It refuses to resume if the data, the code or a setting that matters has changed.
 
 <a id="read-the-audio-training-loop-in-ordinary-language"></a>
-### Read the audio training loop in ordinary language
+### The contract for this model
 
-This time we use DDPM noise prediction, rather than Sana's flow target. For clean waveform `x0`, Gaussian noise `epsilon` and a timestep with retained signal power `alpha_bar[t]`, the corruption is:
+| Part | Here |
+|---|---|
+| Data | Waveforms times 8, in `[-6.4, 6.4]`, spread 0.82 |
+| Target | Velocity, `a * noise - s * clip`, with `a² + s² = 1` |
+| Loss | Mean squared error, all 256 noise levels equally often |
+| Schedule | Cosine: signal and noise power add to 1 at every level [D17](#source-d17) |
+| Sampler | DDPM: 256 steps, each adding a little fresh noise back [D01](#source-d01) |
 
-```text
-xt = sqrt(alpha_bar[t]) * x0 + sqrt(1 - alpha_bar[t]) * epsilon
-training target = epsilon
-```
+Each update takes a batch of clips and their class numbers, draws one noise level per clip, mixes, replaces about one label in ten by "no label", and asks the network for the velocity. The class is a hint. It is never the target, and nothing teaches the model to turn a hiss into a ping.
 
-The square-root factors control signal and noise power. The network gets `xt`, time and class, then estimates the actual added noise. This differs from predicting `epsilon - z0` along Sana's straight path. Both produce a generator, but their loss targets and reverse updates must not be mixed [D01](#source-d01).
-
-For every optimizer update, the script performs these operations:
-
-1. Select a small batch of clean waveforms and class IDs.
-2. Draw a timestep independently for each waveform.
-3. Draw fresh Gaussian noise of exactly the same shape as the waveform.
-4. Mix clean audio with noise according to the selected noise level.
-5. Drop the class label for roughly 10% of examples, substituting a learned null label.
-6. Ask the network to predict the added noise.
-7. Compare prediction and noise with mean squared error, backpropagate, clip gradients, and update the weights.
-8. Update a slowly moving copy of the weights for evaluation and sampling.
-
-The class label is conditioning; the target is still noise. The training pairs are not “hiss goes in, ping comes out.” At high noise levels all three classes look noise-like. The condition helps identify which clean distribution the reverse process should favor.
-
-The model is a small 1D U-Net: convolutions operate along time instead of across image width and height. It reduces the temporal length by factors of four three times, processes the compressed features, then upsamples while using skip connections. Time and class embeddings modify intermediate features. This is an original educational implementation, not the released DiffWave architecture. DiffWave is a primary example of applying diffusion directly to waveforms [D18](#source-d18).
+The network is a **U-Net**. It shortens the waveform three times by a factor of four, works on the short version, where one step covers a long stretch of time, and then expands it again. Skip connections carry the fine detail across. The noise level and the class adjust the features in every block. DiffWave is a well-known larger model that also works directly on waveforms [D18](#source-d18).
 
 <a id="why-these-audio-hyperparameters-are-small"></a>
-### Why these audio hyperparameters are small
+### Why these settings
 
-- **8,192 samples:** enough for a short transient but not for phrases, melodies or long room reverberation.
-- **Batch 4:** a conservative initial batch. Reduce to 1 if you need to diagnose memory; use `--accum 4` if you want roughly the same effective batch afterward.
-- **Learning rate 0.0002:** a starting value for this newly initialized small network. It is not a recommended rate for an arbitrary pretrained audio transformer.
-- **256 diffusion levels:** the discretization used by both training and the simple ancestral sampler. It does not mean 256 optimizer steps.
-- **Cosine noise schedule:** brings the terminal signal close to pure noise while distributing intermediate signal levels. The cumulative signal-power curve is converted into per-step noise amounts. This follows the schedule idea in Improved DDPM rather than silently reusing a thousand-step linear schedule at 256 steps [D17](#source-d17).
-- **0.1 condition dropout:** teaches a null-conditioned case, enabling ordinary classifier-free guidance later.
-- **EMA factor 0.999:** the evaluation copy retains most of its previous value and incorporates 0.1% of the current weights each update. Early in a short run it lags considerably; do not judge a one-step EMA sample as a trained model.
-- **10,000 updates:** a bounded experiment. At batch 4, it is 40,000 waveform presentations, about 20.8 average passes over the 1,920 training examples. Training uses random sampling with replacement, so these are average exposures, not exact complete epochs.
-
-The code does not include every production optimization. This is useful: you can inspect the loss, forward noising and reverse update without disentangling several frameworks. If the experiment is too slow, measure where time goes before adding mixed precision, compilation, larger batches or a different sampler.
+- **8,192 samples.** Long enough for one short event, far too short for a phrase or a room.
+- **Batch 32, learning rate 0.0002, 6,000 updates.** That is 192,000 clips drawn with replacement, about 100 passes over the training set.
+- **256 noise levels.** They have nothing to do with the number of updates.
+- **A slow copy of the weights.** After each update a second network moves 0.1% of the way toward the trained one (an exponential moving average). It is steadier, and it is the one that generates. In the first few hundred updates it lags far behind.
+- **Label hidden in 10% of clips.** This allows [guidance](#ask-for-something-conditioning-and-guidance) later.
+- **Velocity, a gain of 8, and layers that see the whole clip.** The first edition had none of the three, and its model was poor. The story is in [the next step](#the-first-recipe-failed-quietly).
 
 <a id="audio-project-step-3-generate-and-compare-every-class"></a>
-## Audio project step 3 generate and compare every class
+## Step 3: generate and compare every class
 
 ```bash
-for CLASS in thump ping hiss; do
-  python tiny_audio_ddpm.py sample \
-    --checkpoint runs/audio-pilot/step-10000.pt \
-    --class-name "$CLASS" --n 16 --seed 17 --cfg 1 \
-    --out samples/audio-10000
- done
-python audit_audio.py --data data/tiny_sfx --samples samples/audio-10000
-python tiny_audio_ddpm.py evaluate --data data/tiny_sfx \
-  --checkpoint runs/audio-pilot/step-10000.pt --split val
+python examples/diffusion/tiny_audio_ddpm.py sample \
+  --checkpoint runs/audio/step-6000.pt --n 64 --out samples/audio
+python examples/diffusion/audit_audio.py \
+  --data data/tiny_sfx --samples samples/audio --out runs/audio-audit
 ```
 
-The sampler starts with a new noise waveform, evaluates the denoiser at decreasing noise levels and applies the matching DDPM posterior update. Its final clean estimate is bounded to the waveform range. The file writer preserves generated relative amplitude instead of peak-normalizing every clip. That makes loudness and clipping defects visible in the diagnostics.
-
-At first, use `--cfg 1`, which gives the conditional prediction without extrapolation under our formula. Then make a separate comparison with `--cfg 2`. Increasing guidance must not be the only way to make classes recognizable; it can amplify harshness and reduce variation. The two prediction calls used by guidance add inference work. They do not retrain the model.
-
-Listen quietly first. A bad generator can output unexpectedly loud noise, tones or clicks. Never judge sound quality only by looking at an attractive spectrogram.
-
-<a id="audio-inference-on-gpu-and-cpu"></a>
-### Audio inference on GPU and CPU
-
-Training and inference use the same class order, waveform length and sample rate. The checkpoint records these values and the cosine schedule identity; the loader rejects mismatches. Inference restores the EMA weights, creates the matching schedule and changes only the device. Both CPU and CUDA paths in this small implementation use float32. There is no tokenizer, text encoder, latent codec or vocoder to substitute: conditioning is the stored class vocabulary, and the generated tensor already is a waveform.
-
-To generate one sample on CPU:
-
-```bash
-python tiny_audio_ddpm.py sample \
-  --checkpoint runs/audio-pilot/step-10000.pt \
-  --class-name ping --n 1 --seed 17 --cfg 1 --device cpu \
-  --out samples/audio-cpu
-```
-
-CPU generation is implemented but still requires 256 network evaluations per unguided sample; guidance above 1 uses two predictions per step. It is appropriate for a functionality check or occasional output, not a claimed real-time engine. GPU and CPU outputs need not be numerically identical. The writer clips to the valid range and quantizes to mono PCM16 at 16 kHz; it does not resample or peak-normalize each sample. Thus the saved half-second duration and relative amplitude retain the training contract. For evaluation on either device, the real-input loader uses the same PCM-to-float conversion as training.
-
-The source-code hash and data-manifest hash are stored in training checkpoints. Retain the code and manifest that produced a checkpoint. Increasing duration, changing class order or swapping the noise schedule without retraining is not a portable inference optimization.
+Listen first, quietly. A bad generator can be loud. The sampler writes files at the level the model produced and does not make each one equally loud, so level problems stay visible.
 
 <a id="an-audio-evaluation-sheet-that-answers-the-task"></a>
-### An audio evaluation sheet that answers the task
+### What the audit measures
 
-For each checkpoint, generate the same class/seed combinations. Rename or shuffle files before listening so that knowing the checkpoint does not bias your score. Evaluate:
+The audit asks three questions of the generated clips, and asks the same of real clips the model never saw:
 
-- **Class correctness:** can a listener distinguish thump, ping and hiss without seeing the filename?
-- **Signal integrity:** unexpected DC offset, near-full-scale samples, clicks at boundaries, persistent noise, abrupt truncation or unwanted silence.
-- **Diversity:** varied valid frequencies, decays and onsets within each class. Listen to several outputs in sequence.
-- **Distribution match:** compare ranges of duration, amplitude, spectral centroid and envelope with held-out real/synthetic examples. A model that always emits the loudest ping has not captured the distribution.
-- **Memorization:** compare suspicious samples with nearest training sounds. The included audit uses log-magnitude short-time Fourier features to screen for spectral neighbors. It is a review aid, not proof that an output is or is not a copy.
+1. **Is it the class you asked for?** A small classifier, fitted on real training clips, sees only brightness, tone against noise, and length.
+2. **Does it cover the range?** Strongest pitch, length, loudest sample, and two signs of a dirty signal: background level in the first 4 ms, before any real sound starts, and **offset**, the average of the waveform. A clean waveform swings around zero.
+3. **Is it a copy?** Its similarity to the closest training clip.
 
-MSE on newly noised held-out waveforms is a useful learning diagnostic, especially with fixed noise and timesteps for checkpoint comparisons. It is not a listening score. Waveform MSE between two independently generated sounds is usually not a meaningful quality metric: a tiny phase shift can produce a large pointwise error while sounding similar.
+For each measure the **gap** compares two sets of clips: 0 means the same distribution, 1 means no overlap. Real clips against other real clips give about 0.1 here. That is the best you can expect.
 
-A **spectrogram** shows energy at frequencies over time, computed from short overlapping waveform windows. A **mel spectrogram** pools those frequencies on a perceptually motivated scale. Both are representations, not automatically playable audio. A spectrogram-generating model needs a reconstruction process or vocoder, and its settings must match that decoder. A **vocoder** turns acoustic features into a waveform; it is another model or algorithm to train, acquire and evaluate. Our project uses waveforms directly so there is no hidden vocoder.
+{{receipt:sound-generator}}
 
-For larger text-to-audio work, embedding-based audio quality/distribution measures and audio-text similarity may be informative when computed with a documented protocol and enough examples. They can be fooled by background cues or domain mismatch. Do not use a single audio-text similarity score as a substitute for checking clicks, intelligibility, rhythmic continuity or whether a prompted event actually occurs.
+![Spectrograms, real above generated, the first four clips of each class. Generated thumps look like real ones. Generated pings show the same two lines as real pings, with a slight wobble and a fainter upper line. Generated hisses fade like real ones.](assets/figures/sound-generator-spectrograms.png)
 
-Only after choosing the checkpoint using validation should you run:
+These are the first four clips of each class, not the best four. A **spectrogram** shows time to the right, pitch upward, and energy as darkness. Hear the first clip of each class, at low volume to begin with:
 
-```bash
-python tiny_audio_ddpm.py evaluate --data data/tiny_sfx \
-  --checkpoint runs/audio-pilot/step-10000.pt --split test
-```
+| Class | Real | Generated |
+|---|---|---|
+| Thump | <audio controls preload="none" src="assets/audio/sound-real-thump.wav" aria-label="Real thump"></audio> | <audio controls preload="none" src="assets/audio/sound-generated-thump.wav" aria-label="Generated thump"></audio> |
+| Ping | <audio controls preload="none" src="assets/audio/sound-real-ping.wav" aria-label="Real ping"></audio> | <audio controls preload="none" src="assets/audio/sound-generated-ping.wav" aria-label="Generated ping"></audio> |
+| Hiss | <audio controls preload="none" src="assets/audio/sound-real-hiss.wav" aria-label="Real hiss"></audio> | <audio controls preload="none" src="assets/audio/sound-generated-hiss.wav" aria-label="Generated hiss"></audio> |
 
-If an earlier checkpoint is better, change the checkpoint path. The objective is a defensible selection, not necessarily using the largest step number.
+Take the good news first. Every generated clip is recognised as the class you asked for. Pitch covers nearly the same range as in real clips: the middle 90% of the generated pings lie between {{m:sound-generator:ping_peak_hz_p5}} and {{m:sound-generator:ping_peak_hz_p95}}, the real ones between {{m:sound-generator:ping_peak_hz_real_p5}} and {{m:sound-generator:ping_peak_hz_real_p95}}. The hisses are close in pitch, length and loudness.
+
+Now what is still wrong:
+
+- **Pings are short and quiet.** Their median length is {{m:sound-generator:ping_length_ms}} against {{m:sound-generator:ping_length_ms_real}} for real ones, with a gap of {{m:sound-generator:ping_length_ms_gap}}. The upper tone fades too fast, and the pitch wobbles where a real ping is perfectly steady.
+- **Nothing is silent.** Real pings and hisses start after a few milliseconds of true silence. Generated ones have a faint noise there: {{m:sound-generator:ping_lead_in_db}} relative to the peak for the median ping. That is quiet, and it is not silence. The gap is 1.00: a detector that listened only to the first 4 ms could tell every generated ping and hiss from a real one.
+- **No listener has rated them.** All of this comes from measurement. A panel of a few people, with shuffled files and no labels, is the next honest step.
+- **The classifier no longer helps.** It says 100% for real and generated clips alike. It answered its question, and the remaining faults lie outside it. When a measure reaches its ceiling, you need a stricter measure.
+
+<a id="the-first-recipe-failed-quietly"></a>
+### The first recipe failed quietly
+
+The first edition of this book printed a recipe for this model that nobody had run on a GPU: noise as the target, no gain, batch 4, 10,000 updates. Its loss fell smoothly to a small number. Then we measured the sounds.
+
+![Spectrograms of four pings each. Real pings show two steady lines. Pings from the first recipe are smeared patches with a dark line at the very bottom, and one contains two separate onsets. Pings from the new recipe show two lines again, slightly wavy.](assets/figures/sound-generator-pings.png)
+
+This is the first of those pings from the first recipe:
+
+<audio controls preload="none" src="assets/audio/sound-first-recipe-ping.wav" aria-label="Ping from the first recipe"></audio>
+
+{{receipt:sound-generator-recipes}}
+
+The hisses were fine. The pings were hopeless: no steady pitch, and one clip has two of them. Many clips sat on a large offset, a constant push that makes a loudspeaker click. We changed three things, each for a reason.
+
+**What does a small error become?** This is the weak end of the noise target from {{ch:diffusion-principles}}, in numbers. At the noisiest level the mix holds a fraction `a = 0.006` of the clip. Suppose the predicted noise is off by 0.01 on average. In the loss that is `0.01² = 0.0001`, and nobody will notice it. To get the clip, the sampler divides by `a`: `0.01 / 0.006 = 1.6`. The first guess is off by more than the loudest sample a file can hold. The velocity target needs no such division, so the same error stays 0.01.
+
+**How loud is the data next to the noise?** The clips have a standard deviation of 0.10 and the noise has 1. Halfway through the schedule, where both get the same factor, the noise carries 100 times the power of the sound. Most training examples then teach nearly nothing about the sound. Multiplying every clip by 8 before mixing brings the two close (0.82 against 1). Dividing by 8 after sampling also makes a leftover error 8 times quieter. Karras and colleagues build the spread of the data into their models for a similar reason [N03](#source-n03). The gain is part of the contract, so it is stored in the checkpoint.
+
+**Can the network see enough?** One output of the old network depended on 171 ms of a 512 ms clip. We were sure that this explained the clip with two pings: a part that cannot see the first ping cannot know that it has happened. Two extra layers that look further apart raise the reach to 571 ms, the whole clip.
+
+Then we took each change out of the new recipe again, one at a time.
+
+- Without the gain, only {{m:sound-generator-recipes:nogain_ping}} of the pings were recognised, and the background was much louder.
+- With noise as the target, it was {{m:sound-generator-recipes:noise_ping}}, with about ten times the offset.
+- With the short reach, it was still {{m:sound-generator-recipes:short_ping}}. The pings came out shorter, and that was nearly all.
+
+So the reason we were surest of was the least important one. A likely reason, which we did not test: the sampler calls the network 256 times, and what one call cannot see can travel a little further with each call. The class number tells every part of the clip what to expect as well. We kept the longer reach because the lengths were better, and we no longer believe the story we told about it.
+
+Nor does the gain work alone. Added to the first recipe with nothing else changed, it made the offset larger ({{m:sound-generator-recipes:firstgain_offset}} of the peak), and only {{m:sound-generator-recipes:firstgain_ping}} of the pings were recognised. Repairs interact. Test the whole recipe, then take parts away.
+
+The losses in these runs cannot be compared with each other, because the target and the gain change what the loss measures. The first recipe ended with the smallest loss of all and some of the worst sounds. Only the audit, which looks at finished clips, can choose between them.
+
+<a id="is-it-copying"></a>
+### Is it copying?
+
+Compare each generated clip with all 1,920 training clips and keep the closest match. The number alone means little. Two thumps are alike because thumps are alike. What you need is the same number for real clips the model never saw:
+
+| Similarity to the closest training clip, highest value | Generated | Real, held out |
+|---|---:|---:|
+| Thump | {{m:sound-generator:thump_near_max}} | {{m:sound-generator:thump_near_real_max}} |
+| Ping | {{m:sound-generator:ping_near_max}} | {{m:sound-generator:ping_near_real_max}} |
+| Hiss | {{m:sound-generator:hiss_near_max}} | {{m:sound-generator:hiss_near_real_max}} |
+
+In no class is a generated clip closer to the training set than fresh real clips are. So there is no sign of copying here. The hiss row is the strongest evidence, because two different hisses never match in detail. For thumps the test is weak: they differ so little that a copy would hardly stand out. Similarity in a spectrogram is a reason to listen to two clips side by side. It proves nothing alone.
+
+<a id="audio-inference-on-gpu-and-cpu"></a>
+## Use it without the GPU
+
+Add `--device cpu` to any command. Each clip needs 256 passes through the network, so on a processor you wait minutes for a handful of clips. That is fine for a check. Shapes, weights and arithmetic (32-bit floats) are the same on both devices, but the results need not match digit for digit.
+
+Nothing else has to travel with the model. There is no tokenizer, codec or vocoder. The checkpoint stores its side of the contract: classes in order, length, sample rate, schedule, target and gain. The loader reads them, and refuses a checkpoint whose classes, length or schedule differ from the code. A longer clip or another class order means a new training run.
 
 <a id="audio-project-step-4-replace-synthesized-clips-carefully"></a>
-## Audio project step 4 replace synthesized clips carefully
+## Step 4: use your own sounds
 
-A safe next experiment is a narrow collection of your own non-vocal sounds: keyboard clicks, hand percussion, doors, small tools, or foley props. A directory of random songs is a much harder task with different rights and temporal structure.
+A good next experiment is a narrow set of your own non-vocal sounds: keyboard clicks, hand percussion, doors, small tools. A folder of songs is a much harder task, with other people's rights attached.
 
-Start by preparing files offline to the exact format the educational loader accepts: mono PCM16 WAV, 16 kHz, exactly 8,192 samples. The loader intentionally rejects other formats so that a sample-rate mistake cannot silently train the wrong task. Create a new manifest and matching class set; editing `CLASSES` changes the model's label vocabulary and makes old checkpoints incompatible.
+The loader accepts one format: mono, 16-bit, 16 kHz, exactly 8,192 samples. It refuses anything else, so that a sample-rate mistake cannot quietly train the wrong thing. Write a new manifest and change `CLASSES` in both scripts. A checkpoint only fits the class list it was trained with.
 
-For real recordings:
+1. Keep the original recordings unchanged, with a note on where they came from and who allowed what.
+2. Check the channels before you average stereo to mono. Channels in opposite phase cancel out.
+3. Resample with a real resampler, and write down both rates.
+4. Cut windows around the event. A random window may hold only silence.
+5. Pad short clips only if you must. This model treats padding as part of the sound and will learn to generate it.
+6. Drop damaged and clipped files. Never divide a silent clip by its tiny peak.
+7. Use one gain for the whole set. Setting every clip to the same peak erases loudness differences and lifts background noise.
+8. Split by recording session first, then cut windows. Listen to the finished files.
 
-1. Keep the original audio unchanged, with provenance and permission records.
-2. Decode to floating point and inspect channel layout. Do not blindly average stereo: oppositely phased channels can cancel.
-3. Resample with an actual resampler. Document the original and final sample rates.
-4. Choose event-centered windows for transients. Random cropping may turn a useful sound into silence.
-5. Pad only when necessary, track true length, and decide whether padding should contribute to the loss. The tiny fixed-length example assumes every position is part of the example; a serious variable-length trainer needs masks or other explicit length handling.
-6. Remove corrupt and heavily clipped examples. Do not normalize silent clips by dividing by a near-zero peak.
-7. Use sensible common gain or a documented loudness policy. Per-clip peak normalization can erase meaningful loudness variation and raise background noise.
-8. Split by original recording/session before extracting windows, and listen to the final processed files.
-
-A half-second mono 16 kHz model has a limited frequency range and context. If your target includes cymbal shimmer, stereo space or several seconds of decay, acknowledge that this representation is insufficient. Choose the correct duration, bandwidth and channel layout before a long run, then remeasure memory.
-
-For text-conditioned datasets, a sidecar or manifest caption should describe the actual audible event, texture, environment and sequence, not tags copied from an unrelated image. “Three close dry wooden taps, with a short pause before the last” conveys more useful structure than “excellent quality sound.” Captions cannot make timing controllable if the architecture never receives timing information or the examples contradict it.
+Half a second at 16 kHz cannot hold cymbal shimmer, stereo space or a long decay. If your sound needs those, choose the length, rate and channels before the long run, and measure memory again.
 
 <a id="voice-music-and-dataset-provenance"></a>
-### Voice music and dataset provenance
+### Voices and music
 
-Recorded voices may identify people even when filenames do not. Obtain explicit informed permission for the intended voice-model training and generation, including scope of use and retention, and be able to separate or delete that person's source records when required. Owning a recording device or finding a public video does not establish permission to clone the speaker. Do not impersonate someone or imply that they said generated words.
+A recorded voice identifies a person even when the file name does not. Get informed permission for training and for generation, and be able to find and delete that person's recordings later. A public video is not permission. Do not generate words in a real person's voice and let anyone think they said them.
 
-For music and effects, the recording, composition, performance and dataset license can involve different rights. Record the source URL or original filename, creator, exact license/version, attribution requirements, acquisition date, transformations and intended use. A repository's software license does not automatically license its training audio. Model licenses are a separate layer. Inspect the actual current terms rather than treating “Creative Commons,” “open,” or “research” as interchangeable legal categories.
-
-Synthetic examples in this project avoid recorded voices and borrowed artwork. That makes the first experiment easier to audit; it does not establish blanket rights for future datasets or guarantee that every pretrained model's outputs are risk-free.
+Music carries several rights at once: the composition, the performance and the recording. *Dataset Production* covers licences and records. The sounds in this project come from a formula, which is why they are free of all this.
 
 <a id="after-the-tiny-project-pretrained-audio-adaptation"></a>
-## After the tiny project pretrained audio adaptation
+## Pretrained audio models, as of October 2026
 
-A realistic text-to-audio system commonly uses a pretrained waveform autoencoder, a text encoder and a latent denoiser. This parallels the image pipeline, but the compression rate, frequency fidelity, stereo handling and long-range temporal structure are different. Before adapting the denoiser, test autoencoder reconstruction on your target sounds: metallic transients and unusual textures can reveal representation failures.
+Larger systems turn text into sound with three parts: an autoencoder that compresses the waveform, a text encoder, and a denoiser that works on the compressed form. {{Ch:image-adapter}} shows the same structure for pictures. Before you adapt the denoiser, pass your own sounds through the autoencoder and back. If metallic clicks come out dull, no amount of denoiser training will fix them.
 
-**Stable Audio Open 1.0** is an established official option: its card describes text-conditioned stereo generation at 44.1 kHz up to 47 seconds, using an autoencoder, a T5-based text representation and a latent DiT. The official `stable-audio-tools` repository contains training machinery, but a model-card inference snippet is not by itself a verified fine-tuning configuration [D19](#source-d19) [D21](#source-d21).
+We inspected these on 2 October 2026 and ran none of them.
 
-**Stable Audio Open Small** is a different model: its card specifies up to 11 seconds, stereo 44.1 kHz, and a short distilled inference recipe. Do not assume that ordinary noise-prediction fine-tuning preserves the behavior of a distilled model or that any LoRA trainer supports it. Check the exact model, objective, sampler and trainer together [D20](#source-d20).
+| Model | What its card or code says | Before you train it |
+|---|---|---|
+| Stable Audio Open 1.0 | Text to stereo, 44.1 kHz, up to 47 seconds [D19](#source-d19) | Training code exists in `stable-audio-tools`, without a tested recipe for one card [D21](#source-d21) |
+| Stable Audio Open Small | Up to 11 seconds, few sampling steps after **distillation** [D20](#source-d20) | A distilled model has a different contract; ordinary noise-prediction training may break it |
+| Stable Audio 3 | Separate base models for training and finished models for use [D22](#source-d22) | Its `train_lora.py` accepts only base models [D24](#source-d24) |
 
-**Stable Audio 3** now has an explicit official adaptation path. Its repository distinguishes base checkpoints for training from post-trained inference checkpoints, and the inspected `train_lora.py` accepts only base-model names. It supports raw audio with same-stem `.txt` captions or pre-encoded latents, and exposes duration, batch, rank, learning rate and local CSV logging. This is a genuine current route to investigate, rather than an invented Stable Audio Open LoRA flag [D22](#source-d22) [D24](#source-d24).
+Stable Audio 3 is the one with an official adapter route. If you try it:
 
-A cautious upgrade procedure is:
+1. Use a separate environment; the project pins its own PyTorch [D25](#source-d25). Record the commit and the model revision.
+2. Read the licence and access terms. The small sound-effects model also carries Gemma terms for its text encoder [D26](#source-d26).
+3. Run `python scripts/train_lora.py --help` and pick a listed base model.
+4. Start with a few seconds of audio, batch 1 and a small adapter. Demo generation can use a longer clip than your training crop, so watch its memory separately.
+5. Compare with the unchanged base: same prompts, durations and seeds, including prompts outside your domain.
 
-1. Use a separate checkout/environment. Read the official model license and download-access terms. Stable Audio 3 Small SFX also names Gemma terms for its text-conditioning component; a single umbrella “open weights” label is insufficient [D26](#source-d26).
-2. Record the repository commit, model revision and resolved `uv.lock`. The inspected project pins PyTorch 2.7.1; its own dependency environment is substantially different from our small script [D25](#source-d25).
-3. Inspect `python scripts/train_lora.py --help` at that commit and select one of its actual base-model names. Do not substitute an inference model just because its filename is similar.
-4. Start with a few seconds of audio, batch 1 and a small adapter, and keep demonstrations bounded. In the inspected script, the demonstration callback uses the model configuration's sample size, which can differ from the training crop duration. A short training crop alone is not proof that demo generation will be small.
-5. Run a very short optimization-and-reload test before budgeting a full run. Measure preprocessing, first backward pass, optimizer state allocation, checkpointing and demonstration peaks separately.
-6. Compare generated audio against the unchanged base under identical prompts, durations, seeds and sampling settings. Test content outside your adaptation domain to detect degradation.
+Its published memory figures come from different settings and partly from data-centre inference [D22](#source-d22) [D23](#source-d23). They do not tell you what your training run needs. Measure one step.
 
-**Do not promote uncertain VRAM figures into a guarantee.** Stable Audio 3's README labels its table as inference measurements on an H200. Its LoRA guide contains lower approximate memory entries but also a “medium on about 16 GB” example without a uniform duration/batch measurement protocol. These do not establish the peak VRAM of your 24 GB training run. The guide confirms support, not a benchmark reproduced in this book [D22](#source-d22) [D23](#source-d23). The tiny waveform project above is supplied in full precisely so your first audio training experiment does not depend on an unverified pretrained-model stack.
+<a id="read-a-public-training-process-after-building-your-own"></a>
+### Read someone else's training code
 
-<a id="revisit-the-theory-noise-prediction-score-prediction-and-flow-matching"></a>
-## Revisit the theory noise prediction score prediction and flow matching
+Open the original DDPM repository [D28](#source-d28) and find three functions: one that mixes in noise, one that builds the target, one that takes a sampling step. Its environment is from 2020, so read it rather than run it. Then find the same three in DiffWave, and see where its mel features enter [D29](#source-d29). You are looking for the five parts of the contract.
 
-Now that you have trained both an adapter and a full small network, the terminology should connect to code rather than remain a list of names.
+<a id="try-it-sound-generator"></a>
+## Try it
 
-**Noise prediction** asks for the particular Gaussian noise used to corrupt an example. **Clean-data prediction** asks for the original clean tensor. A **velocity parameterization**, often named `v_prediction`, predicts a schedule-dependent combination such as `v = alpha * epsilon - sigma * x0`, with `alpha² + sigma² = 1` for this convention. These targets can be converted under the corresponding schedule, but their raw outputs are not interchangeable. The training target, model output and sampler interpretation must agree.
+Predict first, then run or calculate.
 
-A **score** is the gradient of the log density of noisy data with respect to the noisy tensor. It points toward higher density locally; it is not a human quality score. For Gaussian corruption with noise standard deviation `sigma`, the optimal noise predictor and score have a known scaling relationship, `score ≈ -predicted_noise / sigma`. Score-based formulations describe reverse stochastic or deterministic dynamics using this quantity [D02](#source-d02).
-
-**Flow matching** trains a time-dependent vector field along a chosen probability path. A simple illustrative path from noise `z` at time 0 to data `x` at time 1 is `x_t = (1-t)z + t x`, with conditional target velocity `x-z`. The network predicts a movement vector and an ODE solver follows it. Real systems may use different paths, weightings, time parameterizations and coupling schemes. Flow matching includes a wider family of paths than this one example; it is related to diffusion but is not merely renaming an epsilon-prediction loss [D03](#source-d03).
-
-Be especially careful with the word “velocity”: diffusion `v_prediction` and a rectified-flow vector field can use different definitions. Copying a loss from one into the other while retaining the original sampler is a silent conceptual bug.
-
-There are at least three different schedules in a training project:
-
-- **Learning-rate schedule:** how optimizer step sizes change during training.
-- **Noise/path schedule and timestep sampling:** how corrupted examples and targets are constructed and which regions of the path receive training weight.
-- **Sampling schedule:** which noise/time levels and solver updates are used to generate an example after training.
-
-Fewer sampling steps can speed inference without reducing the number of learned parameters. It can also reduce quality or require distillation. Changing the training noise schedule for a pretrained checkpoint is not a free speed optimization; it changes the problem the network sees. Start with the base model's objective and schedule, and change one component only when you can explain and test the consequences.
+1. **By hand.** At one noise level the mix holds a tenth of the clip (`a = 0.1`). A network that predicts noise is off by 0.02 on average at that level. How far off is its guess at the clip? How loud is that error in the file, with a gain of 1 and with a gain of 8? Compare both with a typical clip, which has a standard deviation of 0.10.
+2. **Turn up the guidance.** Sample the finished model with `--guidance 3` and run the audit again. All classes are already recognised. So what can still change, and for which class would you worry?
+3. **Read a claim.** A colleague says: "I added the gain and the velocity target, and 100% of my pings are recognised. The gain did it." Which of our runs supports that, which one speaks against it, and what would you run next?
+4. **Other data.** You train the same kind of model to produce plausible heating curves: 24 hours of room temperature, one value per minute, for "weekday" and "weekend". What must the network's reach be? Name one measure for a single curve, one for the range of curves, and one for copying, each with its comparison to real data.
 
 <a id="end-of-project-checklist"></a>
 ## End of project checklist
@@ -288,8 +269,3 @@ You are ready to move on when you can answer these questions without memorizing 
 10. Does the model do something useful beyond reproducing training examples?
 
 If you can answer those, the next model family is a controlled engineering change rather than a new collection of unexplained flags.
-
-<a id="read-a-public-training-process-after-building-your-own"></a>
-## Read a public training process after building your own
-
-Open the original DDPM repository beside the paper and find the functions that construct noisy data, define the prediction target and update a sample. Its TensorFlow 1.15/TPU environment is historical; use it to understand the published process rather than replacing this book's environment with its old requirements [D28](#source-d28). Then compare the DiffWave repository's waveform and mel-conditioning paths with our finite class labels. Trace where its conditioning enters, what its preprocessing saves and how inference obtains a waveform [D29](#source-d29). The exercise is to identify the data-model-loss-sampler contract in real code, not to assume that a paper's released configuration will fit your card.
