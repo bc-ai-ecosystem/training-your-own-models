@@ -938,4 +938,4 @@ Checked 2 October 2026 unless a source entry states otherwise. A cited implement
 ## Second edition: adapting language models
 
 <a id="source-p01"></a>
-- **P01.** [Rheon Surrogate Lab](https://github.com/MrScripty/rheon-surrogate-lab), water and air results, `projects/surrogate-lab/notes/water-air/results.md` and `training.md`. Read in the author's copy, 24 December 2026: summary, per-run scores and training notes.
+- **P01.** [Rheon Surrogate Lab](https://github.com/MrScripty/rheon-surrogate-lab), water and air results, `projects/surrogate-lab/notes/water-air/results.md` and `training.md`. Read in the author's copy, 24 December 2026: summary, per-run scores and training notes. Not yet public, as H01.
