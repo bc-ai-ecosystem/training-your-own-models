@@ -1,0 +1,147 @@
+{
+ "date": "2026-12-26",
+ "command": "python examples/scaling/widths.py --out widths",
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "numpy": "2.5.4"
+ },
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "budget": {
+  "wall_s": 5.6
+ },
+ "metrics": [
+  {
+   "key": "train16",
+   "label": "Width 16 train",
+   "value": 0.7388784090677897,
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "val16",
+   "label": "Width 16 val",
+   "value": 1.6347872813542683,
+   "digits": 3
+  },
+  {
+   "key": "bytes/s16",
+   "label": "Width 16 bytes/s",
+   "value": 206107.10614809324,
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "parameters16",
+   "label": "Width 16 parameters",
+   "value": 7600,
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "train32",
+   "label": "Width 32 train",
+   "value": 0.11470753202835719,
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "val32",
+   "label": "Width 32 val",
+   "value": 2.508298714955648,
+   "digits": 3
+  },
+  {
+   "key": "bytes/s32",
+   "label": "Width 32 bytes/s",
+   "value": 194819.62420862282,
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "parameters32",
+   "label": "Width 32 parameters",
+   "value": 21344,
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "train64",
+   "label": "Width 64 train",
+   "value": 0.07051510860522588,
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "val64",
+   "label": "Width 64 val",
+   "value": 3.1962289015452066,
+   "digits": 3
+  },
+  {
+   "key": "bytes/s64",
+   "label": "Width 64 bytes/s",
+   "value": 125415.10031843075,
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "parameters64",
+   "label": "Width 64 parameters",
+   "value": 67264,
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "train128",
+   "label": "Width 128 train",
+   "value": 0.06473211323221524,
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "val128",
+   "label": "Width 128 val",
+   "value": 3.808584531148275,
+   "digits": 3
+  },
+  {
+   "key": "bytes/s128",
+   "label": "Width 128 bytes/s",
+   "value": 52567.10090684996,
+   "digits": 0,
+   "detail": true
+  },
+  {
+   "key": "parameters128",
+   "label": "Width 128 parameters",
+   "value": 232832,
+   "digits": 0,
+   "detail": true
+  }
+ ],
+ "id": "scaling-curve",
+ "page": "scaling",
+ "title": "Sixteen strings, four widths",
+ "question": "Does widening one block improve prediction at fixed exposure?",
+ "result": "Training loss fell while validation loss rose at each increase in width.",
+ "baseline": "Width 16 with the same strings and updates.",
+ "failure": {
+  "what": "More capacity",
+  "observed": "The widest model fit the sample and did worst on fresh strings.",
+  "lesson": "Plot both losses."
+ },
+ "limits": [
+  "Three training seeds and one shared validation sample. Equal target count, unequal arithmetic. No GPU memory measurement.",
+  "Shared machine. CPU timings describe this run only."
+ ],
+ "curve": "scaling-curve"
+}

@@ -946,3 +946,8 @@ Checked 2 October 2026 unless a source entry states otherwise. A cited implement
 - **S71.** [ONNX Runtime quantization](https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html), dynamic quantization.
 <a id="source-s72"></a>
 - **S72.** [Pumas Library v0.9.0 development guide](https://github.com/MrScripty/Pumas-Library/blob/v0.9.0/docs/DEVELOPMENT.md), Torch native acceptance check.
+
+<a id="source-s73"></a>
+- **S73.** Rheon Surrogate Lab, parent of `7731d172d`, `docs/plans/water-learning-sequence-v1/results.md`, equal-update pressure trials. Author's local copy, unpublished.
+<a id="source-s74"></a>
+- **S74.** Same lab, `projects/surrogate-lab/notes/water-air-screen/screen.md`, first failure on five evaluation scenes. Author's local copy, unpublished.

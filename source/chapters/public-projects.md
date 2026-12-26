@@ -112,6 +112,7 @@ The [audio notebook](https://github.com/huggingface/diffusion-models-class/blob/
 
 **Original exercise:** keep model outputs and evaluation fixed while comparing two attention implementations or precision settings. Report numerical tolerance, peak memory, tokens per second, warm-up policy, and evaluation difference. Decide whether the improvement is worth the added setup and debugging cost. Architecture research, pipeline engineering, and raw-kernel engineering are different next projects; the beginner need not complete all three to become a useful practitioner.
 
+<a id="audit-a-public-fine-tuning-script-before-running-it"></a>
 <a id="a-compact-source-audit-checklist"></a>
 ## A compact source audit checklist
 
