@@ -35,16 +35,7 @@ The Flash release includes a vision configuration, audio configuration and speci
 
 The model card describes a vision encoder and two-stage audio input path, plus a separate five-layer speculative drafter. This book treats those as input-understanding and inference components rather than assuming native image or waveform output. [A10](#source-a10)
 
-<a id="a-configuration-field-is-not-the-entire-implementation"></a>
-### A configuration field is not the entire implementation
-
-Three inspection details prevent expensive mistakes.
-
-First, the released `MiMoV2MoEGate.forward` rejects training mode for its `noaux_tc` routing path. This is direct evidence that the inspected Hugging Face model implementation is not a ready-made full-training recipe. A separate research training framework can exist without making this particular loader trainable. [A02](#source-a02)
-
-Second, the main configuration contains an MTP-related count, while the separate `dflash/config.json` describes a five-layer drafter and an eight-position block. Read the separate component rather than assuming one legacy field completely specifies speculative decoding. [A15](#source-a15)
-
-Third, the quantization configuration combines `quant_method=fp8` with `store_dtype=mxfp4`, and lists higher-precision exceptions. Storage format, runtime arithmetic and accumulator precision need not match. A filename or Hub dtype badge cannot tell you exactly how many bytes your chosen engine allocates. [A14](#source-a14)
+See the [implementation check](#a-configuration-field-is-not-the-entire-implementation).
 
 <a id="training-data-and-post-training-implications"></a>
 ### Training data and post training implications

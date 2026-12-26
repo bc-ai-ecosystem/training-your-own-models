@@ -1,0 +1,94 @@
+{
+ "date": "2026-12-26",
+ "command": "python examples/local-attention/recall.py --out recall",
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "numpy": "2.5.4"
+ },
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "budget": {
+  "wall_s": 2.706
+ },
+ "metrics": [
+  {
+   "key": "near8",
+   "label": "Window 8 near",
+   "value": 1.0,
+   "split": "validation",
+   "digits": 3
+  },
+  {
+   "key": "near-loss8",
+   "label": "Window 8 near-loss",
+   "value": 0.02182749720911185,
+   "split": "validation",
+   "digits": 3
+  },
+  {
+   "key": "far8",
+   "label": "Window 8 far",
+   "value": 0.5,
+   "split": "validation",
+   "digits": 3
+  },
+  {
+   "key": "far-loss8",
+   "label": "Window 8 far-loss",
+   "value": 0.7466581463813782,
+   "split": "validation",
+   "digits": 3
+  },
+  {
+   "key": "near32",
+   "label": "Window 32 near",
+   "value": 1.0,
+   "split": "validation",
+   "digits": 3
+  },
+  {
+   "key": "near-loss32",
+   "label": "Window 32 near-loss",
+   "value": 0.00923131499439478,
+   "split": "validation",
+   "digits": 3
+  },
+  {
+   "key": "far32",
+   "label": "Window 32 far",
+   "value": 1.0,
+   "split": "validation",
+   "digits": 3
+  },
+  {
+   "key": "far-loss32",
+   "label": "Window 32 far-loss",
+   "value": 0.00922988789776961,
+   "split": "validation",
+   "digits": 3
+  }
+ ],
+ "id": "local-attention",
+ "page": "architecture-costs",
+ "title": "Move the digit, keep the question",
+ "question": "Can an eight-position window read a clue 24 places back?",
+ "result": "Both windows read the nearby digit. Only the full window recovered the distant digit reliably.",
+ "baseline": "Full causal attention over 32 positions.",
+ "failure": {
+  "what": "Short window",
+  "observed": "Distant accuracy fell to chance while nearby recall stayed perfect.",
+  "lesson": "Move the evidence before you change the model."
+ },
+ "limits": [
+  "One block, three training seeds and fixed generated validation rows. Dense masks measure access, not speed.",
+  "Shared machine. CPU timings describe this run only."
+ ]
+}
