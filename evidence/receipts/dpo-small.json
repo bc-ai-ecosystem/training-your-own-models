@@ -53,7 +53,7 @@
   },
   {
    "key": "start_correct_s0",
-   "label": "Fully correct, seed 0; before the repair",
+   "label": "Five checks passed, seed 0; before the repair",
    "value": 59.0,
    "split": "test jobs",
    "unit": "%",
@@ -62,7 +62,7 @@
   },
   {
    "key": "start_correct_s1",
-   "label": "Fully correct, seed 1; before the repair",
+   "label": "Five checks passed, seed 1; before the repair",
    "value": 57.5,
    "split": "test jobs",
    "unit": "%",
@@ -71,7 +71,7 @@
   },
   {
    "key": "start_correct_s2",
-   "label": "Fully correct, seed 2; before the repair",
+   "label": "Five checks passed, seed 2; before the repair",
    "value": 64.0,
    "split": "test jobs",
    "unit": "%",
@@ -124,7 +124,7 @@
   },
   {
    "key": "dpo_low_correct_s0",
-   "label": "Fully correct, seed 0; DPO at 5e-6",
+   "label": "Five checks passed, seed 0; DPO at 5e-6",
    "value": 70.0,
    "split": "test jobs",
    "unit": "%",
@@ -133,7 +133,7 @@
   },
   {
    "key": "dpo_low_correct_s1",
-   "label": "Fully correct, seed 1; DPO at 5e-6",
+   "label": "Five checks passed, seed 1; DPO at 5e-6",
    "value": 73.5,
    "split": "test jobs",
    "unit": "%",
@@ -142,7 +142,7 @@
   },
   {
    "key": "dpo_low_correct_s2",
-   "label": "Fully correct, seed 2; DPO at 5e-6",
+   "label": "Five checks passed, seed 2; DPO at 5e-6",
    "value": 79.0,
    "split": "test jobs",
    "unit": "%",
@@ -195,7 +195,7 @@
   },
   {
    "key": "dpo_high_correct_s0",
-   "label": "Fully correct, seed 0; DPO at 1e-5",
+   "label": "Five checks passed, seed 0; DPO at 1e-5",
    "value": 63.0,
    "split": "test jobs",
    "unit": "%",
@@ -204,7 +204,7 @@
   },
   {
    "key": "dpo_high_correct_s1",
-   "label": "Fully correct, seed 1; DPO at 1e-5",
+   "label": "Five checks passed, seed 1; DPO at 1e-5",
    "value": 57.5,
    "split": "test jobs",
    "unit": "%",
@@ -213,7 +213,7 @@
   },
   {
    "key": "dpo_high_correct_s2",
-   "label": "Fully correct, seed 2; DPO at 1e-5",
+   "label": "Five checks passed, seed 2; DPO at 1e-5",
    "value": 56.0,
    "split": "test jobs",
    "unit": "%",
@@ -266,7 +266,7 @@
   },
   {
    "key": "chosen_correct_s0",
-   "label": "Fully correct, seed 0; SFT on chosen",
+   "label": "Five checks passed, seed 0; SFT on chosen",
    "value": 50.0,
    "split": "test jobs",
    "unit": "%",
@@ -275,7 +275,7 @@
   },
   {
    "key": "chosen_correct_s1",
-   "label": "Fully correct, seed 1; SFT on chosen",
+   "label": "Five checks passed, seed 1; SFT on chosen",
    "value": 61.5,
    "split": "test jobs",
    "unit": "%",
@@ -284,7 +284,7 @@
   },
   {
    "key": "chosen_correct_s2",
-   "label": "Fully correct, seed 2; SFT on chosen",
+   "label": "Five checks passed, seed 2; SFT on chosen",
    "value": 61.0,
    "split": "test jobs",
    "unit": "%",
@@ -337,7 +337,7 @@
   },
   {
    "key": "all_correct_s0",
-   "label": "Fully correct, seed 0; SFT on everything",
+   "label": "Five checks passed, seed 0; SFT on everything",
    "value": 80.0,
    "split": "test jobs",
    "unit": "%",
@@ -346,7 +346,7 @@
   },
   {
    "key": "all_correct_s1",
-   "label": "Fully correct, seed 1; SFT on everything",
+   "label": "Five checks passed, seed 1; SFT on everything",
    "value": 80.5,
    "split": "test jobs",
    "unit": "%",
@@ -355,7 +355,7 @@
   },
   {
    "key": "all_correct_s2",
-   "label": "Fully correct, seed 2; SFT on everything",
+   "label": "Five checks passed, seed 2; SFT on everything",
    "value": 81.0,
    "split": "test jobs",
    "unit": "%",

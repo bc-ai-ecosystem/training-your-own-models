@@ -5,7 +5,7 @@
  "date": "2026-12-24",
  "question": "Is QLoRA worth it for a 0.6B model on a 24 GB GPU?",
  "command": "python examples/llm/compare_updates.py fourbit --final-test --out runs/fourbit",
- "result": "QLoRA wrote notes about as well as LoRA (76% fully correct) with 5.7 instead of 6.9 GiB of peak memory. General questions fell from 87% to 75% through four-bit storage alone, and to 59% after training.",
+ "result": "QLoRA wrote notes about as well as LoRA (76% passing five checks) with 5.7 instead of 6.9 GiB of peak memory. General questions fell from 87% to 75% through four-bit storage alone, and to 59% after training.",
  "metrics": [
   {
    "key": "untouched_retained",

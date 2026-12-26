@@ -16,24 +16,26 @@ Read this as of 24 December 2026. All three change quickly. The linked pages are
 
 [Pumas Library](https://github.com/MrScripty/Pumas-Library) is a desktop app and a local server for models. It searches Hugging Face, resumes interrupted downloads, imports files you already have, and keeps each model's details beside its files. Other programs can then use the same copy. To run a model it installs one of several engines, such as llama.cpp, stable-diffusion.cpp or PyTorch, and offers the model to other programs through a local address. [Version 0.9.0](https://github.com/MrScripty/Pumas-Library/releases/tag/v0.9.0) was released on 24 December 2026, under the MIT license. [H08](#source-h08)
 
+**December 26, 2026 check.** GitHub’s latest release link still led to 0.9.0. The 0.9.1 tag documents fixes for Qwen3-ASR and English-only Whisper transcription, fresh Torch installs on Linux and macOS, access checks and shared requests. Check the actual build before relying on a fix. Some models still need extra audio packages. [U28](#source-u28)
+
 **It does not train.** It is useful before training and after it.
 
 | Where in the book | What it can do for you |
 |---|---|
 | {{Ch:workspace}} | Fetch a large model over a slow line and pick up again after an interruption |
 | {{Ch:reading-a-model}} | Show a model's kind, format and size before you download it |
-| {{Ch:speech}} | Run an untouched speech model, as the baseline to beat |
-| {{Ch:image-adapter}} | Run an untouched image model on your prompts, for the same reason |
-| {{Ch:shipping}} | Import a finished model file and serve it to your own program |
+| {{Ch:speech}} | Use the chapter’s direct Python baseline. For a Pumas comparison verify the Qwen3-ASR fix and match clips, prompts, decoding and scoring |
+| {{Ch:image-adapter}} | Try a supported image model and compare the same prompts and settings |
+| {{Ch:shipping}} | Check support for the operation. The documented ONNX route covers embeddings. Use `examples/shipping/serve.py` for the book’s digit classifier [U29](#source-u29) |
 
 Know these limits before you plan around it:
 
 - The PyTorch it installs is there to serve models. Keep the training environment from {{ch:workspace}} separate.
 - Linux on an ordinary PC is the main platform. Windows and Apple-silicon versions exist, and several engines have never been run on a real graphics card there. The release notes list which.
 - The installers are not signed, so Windows and macOS will warn you. Compare the file with the published checksums.
-- The new vLLM and SGLang engines have been tested only against a stand-in and have not yet served a real model.
-- For text from a PyTorch model, the reported token counts are placeholders. Measure with your own code.
-- Support for running local models through Ollama ends in version 0.10.0. The same files run through llama.cpp.
+- The 0.9.0 notes describe vLLM and SGLang tests with stand-ins. Check live inference before depending on either.
+- The 0.9.1 Torch generation response uses placeholder usage counts. Embedding and reranking routes get counts from the encoder. [U30](#source-u30) [U31](#source-u31)
+- The announced 0.10.0 change concerns local Ollama support. Move compatible GGUF files to llama.cpp. Ollama Cloud is separate.
 - An optional feature shares your models with other people over a network. It is off until you turn it on.
 
 We have not yet taken a model trained in one of this book's projects and served it through Pumas 0.9.0. If you do, run your evaluation again on the served model, as {{ch:shipping}} says for any export.
@@ -41,23 +43,23 @@ We have not yet taken a model trained in one of this book's projects and served 
 <a id="tools-tuldok"></a>
 ## Tuldok
 
-[Tuldok](https://github.com/MrScripty/Tuldok) is a local workspace for experiments. You describe datasets, training recipes and benchmarks as small files in your Git repository, next to your own scripts. Tuldok works out which steps depend on which, runs those that are out of date, and shows the results side by side. [H07](#source-h07)
+[Tuldok](https://github.com/MrScripty/Tuldok) is a local workspace for experiments. You describe datasets, training recipes and benchmarks as small files in your Git repository, next to your own scripts. Tuldok uses declared dependencies to plan which steps need to run again and shows results side by side. [H07](#source-h07)
 
 Its habits are the ones from {{ch:run-records}}:
 
 - It runs steps from a **committed** copy of your code. A run from edited files is possible, and is marked as scratch.
-- It records the content hash of what goes in and comes out, so that a changed file marks every result built on it as out of date.
-- It shows the plan and its limits, and waits for your yes, before it spends anything.
+- List imported helpers too. If `train.py` imports `preprocess.py`, put both in `sources` so an edit to the helper invalidates the old result.
+- Planning runs no project code. Thread and memory declarations are advisory. Builds can be preapproved, and `estimate` executes project code. Inspect a borrowed project before either operation. [U32](#source-u32)
 - If your script writes one row per case, it can compare two models case by case, and check a saved comparison again later.
 - It can check a plan for the next test in which the decision rule is already written down.
 
-**What it costs you.** It needs Linux, or WSL2 on Windows, and a PostgreSQL database on your machine, which a script sets up. For five runs a ledger in a text file is the better tool. The [small example project](https://github.com/MrScripty/Tuldok/tree/main/examples/tiny-project) is the place to start: it trains a small network and compares it with "always predict zero".
+**Setup.** For native Linux or WSL2 setup, install Python 3.10+ and PostgreSQL 16–18 tools. The helper initializes a private database. Compose can run PostgreSQL 17 in a container with Tuldok on the host. Start on CPU with [text intents](https://github.com/MrScripty/Tuldok/tree/1b3d8952/examples/text-intents) or the [validation trial](https://github.com/MrScripty/Tuldok/blob/1b3d8952/docs/agent-quickstart.md#L262), then try committed replay and handoff. The managed tiny project expects separate CUDA and CPU environments.
 
 **Its limits:**
 
-- There is **no license** in the repository yet and no released version. You can read it. Without a license you have no general permission to copy, change or redistribute it, so ask first.
-- **Split by group before you hand it your data.** In a project folder, the step called `freeze` divides single records among training, validation and test by a seeded shuffle. It has no setting for groups. If ten recordings come from one speaker, they will end up on different sides, which is the leak from {{ch:data}}. Make the split in your own script and give Tuldok the finished files.
-- Its built-in training covers simple classifiers on a CPU. Everything else is your own script, which is the point.
+- At the December 26 snapshot we found no project-wide license or published release. A bundled font has separate terms. Check permissions before redistributing.
+- **Split by group first.** Project `freeze` orders eligible records by seeded content hash with an ID fallback and divides that order by shares. A speaker can cross splits. Preserve externally assigned groups in downstream steps rather than splitting the records again. [U32](#source-u32)
+- Built-in CPU classification covers images, text and audio intervals. You can also run your own GPU training script.
 - It runs the commands you give it. Look at a project from somebody else before you say yes.
 
 <a id="tools-rheon"></a>

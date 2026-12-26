@@ -9,7 +9,7 @@
  "metrics": [
   {
    "key": "rules_correct",
-   "label": "Fully correct, rules only",
+   "label": "Five checks passed, rules only",
    "value": 0.0,
    "split": "test jobs",
    "unit": "%",
@@ -17,7 +17,7 @@
   },
   {
    "key": "shots_correct",
-   "label": "Fully correct, rules and 4 examples",
+   "label": "Five checks passed, rules and 4 examples",
    "value": 21.5,
    "split": "test jobs",
    "unit": "%",

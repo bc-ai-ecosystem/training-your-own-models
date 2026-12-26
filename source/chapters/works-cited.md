@@ -1,7 +1,7 @@
 <a id="works-cited"></a>
 # Works cited
 
-Checked 2 October 2026 unless a source entry states otherwise. A cited implementation can explain a design without being a measured reproduction. Repository main branches can change; use the pinned versions and captured revisions in each project.
+Original source checks date to October 2, 2026 unless an entry gives another date. The December 26 revision adds U01 onward. Earlier wheel and API references document first-edition choices. For edition 2 use `companion/requirements.txt` and {{ch:workspace}}, tested with Python 3.14 and PyTorch 2.15.0. Repository branches can change.
 
 ## Foundation
 
@@ -33,7 +33,7 @@ Checked 2 October 2026 unless a source entry states otherwise. A cited implement
 - **F09.** scikit-learn developers. Common pitfalls and recommended practices. Train/test separation and preprocessing leakage. https://scikit-learn.org/1.9/common_pitfalls.html
 
 <a id="source-f10"></a>
-- **F10.** PyTorch Foundation. PyTorch 2.8 Release Blog. 6 August 2025. Verified release used as the tiny-transformer reference API pin. https://pytorch.org/blog/pytorch-2-8/
+- **F10.** PyTorch Foundation. PyTorch 2.8 Release Blog. 6 August 2025. First-edition tiny-transformer reference pin. https://pytorch.org/blog/pytorch-2-8/
 
 <a id="source-f11"></a>
 - **F11.** PyTorch contributors. scaled_dot_product_attention, PyTorch 2.8. Causal masking, dropout behavior, and supported attention implementations. https://docs.pytorch.org/docs/2.8/generated/torch.nn.functional.scaled_dot_product_attention.html
@@ -48,7 +48,7 @@ Checked 2 October 2026 unless a source entry states otherwise. A cited implement
 - **F14.** PyTorch contributors. Reproducibility. Seeds, deterministic operations, and cross-platform limitations. https://docs.pytorch.org/docs/stable/notes/randomness.html
 
 <a id="source-f15"></a>
-- **F15.** PyTorch Foundation. Previous PyTorch Versions. Official wheel commands for CPU and CUDA variants, including torch 2.8.0 with torchvision 0.23.0 and torch 2.7.1 with torchvision 0.22.1. https://pytorch.org/get-started/previous-versions/
+- **F15.** First-edition wheels. PyTorch Foundation. Previous PyTorch Versions. Official wheel commands for CPU and CUDA variants, including torch 2.8.0 with torchvision 0.23.0 and torch 2.7.1 with torchvision 0.22.1. https://pytorch.org/get-started/previous-versions/
 
 ## Tiny Ml Embedding
 
@@ -110,7 +110,7 @@ Checked 2 October 2026 unless a source entry states otherwise. A cited implement
 - **M20.** scikit-learn, [Cross-validation guide](https://scikit-learn.org/stable/modules/cross_validation.html). Group-aware and time-aware evaluation principles; this source was the stable guide at verification, while the executed estimator version is 1.8.0
 
 <a id="source-m21"></a>
-- **M21.** torchvision, [official compatibility table](https://github.com/pytorch/vision/blob/main/README.md). PyTorch 2.8 pairs with torchvision 0.23 and supports Python 3.9-3.13 according to the published table
+- **M21.** First-edition compatibility. torchvision, [official compatibility table](https://github.com/pytorch/vision/blob/main/README.md). PyTorch 2.8 pairs with torchvision 0.23 and supports Python 3.9-3.13 according to the published table
 
 <a id="source-m22"></a>
 - **M22.** Reimers and Gurevych, [Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks](https://arxiv.org/abs/1908.10084), 2019. Primary background reading on independently encoded sentence representations
@@ -148,10 +148,10 @@ Checked 2 October 2026 unless a source entry states otherwise. A cited implement
 - **M33.** Qwen, [official architecture configuration](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/raw/main/config.json) and [Transformers 4.57.1 Qwen3 implementation](https://raw.githubusercontent.com/huggingface/transformers/v4.57.1/src/transformers/models/qwen3/modeling_qwen3.py). Shape-based parameter calculation and Qwen3 backbone configuration. Derived count is 595,776,512 for this backbone, not a claim of author-executed loading; the program reports the actual loaded count
 
 <a id="source-m34"></a>
-- **M34.** [SentenceTransformer v5.1.1 implementation](https://raw.githubusercontent.com/huggingface/sentence-transformers/v5.1.1/sentence_transformers/SentenceTransformer.py), [MultipleNegativesRankingLoss v5.1.1 implementation](https://raw.githubusercontent.com/huggingface/sentence-transformers/v5.1.1/sentence_transformers/losses/MultipleNegativesRankingLoss.py), [Qwen3 v4.57.1 implementation](https://raw.githubusercontent.com/huggingface/transformers/v4.57.1/src/transformers/models/qwen3/modeling_qwen3.py), and [PyTorch 2.8 AMP API](https://docs.pytorch.org/docs/2.8/amp.html). Source-reviewed loader/tokenizer/forward/loss, SDPA-compatible model, and autocast APIs. This is not an empirically tested dependency lock
+- **M34.** First-edition implementation. [SentenceTransformer v5.1.1 implementation](https://raw.githubusercontent.com/huggingface/sentence-transformers/v5.1.1/sentence_transformers/SentenceTransformer.py), [MultipleNegativesRankingLoss v5.1.1 implementation](https://raw.githubusercontent.com/huggingface/sentence-transformers/v5.1.1/sentence_transformers/losses/MultipleNegativesRankingLoss.py), [Qwen3 v4.57.1 implementation](https://raw.githubusercontent.com/huggingface/transformers/v4.57.1/src/transformers/models/qwen3/modeling_qwen3.py), and [PyTorch 2.8 AMP API](https://docs.pytorch.org/docs/2.8/amp.html). Source-reviewed loader/tokenizer/forward/loss, SDPA-compatible model, and autocast APIs. This is not an empirically tested dependency lock
 
 <a id="source-m35"></a>
-- **M35.** PyTorch, [official previous-version installation commands, v2.8.0](https://pytorch.org/get-started/previous-versions/#v280). CPU/CUDA 12.8 wheel indexes and matching pinned release. Hardware/driver compatibility must still be established locally
+- **M35.** First-edition installation. PyTorch, [official previous-version installation commands, v2.8.0](https://pytorch.org/get-started/previous-versions/#v280). CPU/CUDA 12.8 wheel indexes and matching pinned release. Hardware/driver compatibility must still be established locally
 
 <a id="source-m36"></a>
 - **M36.** Qwen, [verified immutable model revision 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/commit/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3) and [repository files/sizes](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/tree/main). Source identity and approximate BF16-weight download size
@@ -624,7 +624,7 @@ Checked 2 October 2026 unless a source entry states otherwise. A cited implement
 - **S23.** Transformers 5.4.0 Cohere documentation. URL: https://huggingface.co/docs/transformers/v5.4.0/model_doc/cohere_asr Inspected: native model/processor API and generation usage. Cohere local inference script syntax-checked only. Weight access is left to an authorized user-controlled setup.
 
 <a id="source-s24"></a>
-- **S24.** Official PyTorch wheel installation matrix. URL: https://pytorch.org/get-started/previous-versions/ Inspected: PyTorch 2.10.0 Linux/Windows CUDA 12.6/12.8/13.0 and CPU wheel indexes. The chapter selects only torch for this project; torchvision/torchaudio are not required by its code. No package installation executed.
+- **S24.** First-edition environment notes. Official PyTorch wheel installation matrix. URL: https://pytorch.org/get-started/previous-versions/ Inspected: PyTorch 2.10.0 Linux/Windows CUDA 12.6/12.8/13.0 and CPU wheel indexes. The chapter selects only torch for this project; torchvision/torchaudio are not required by its code. No package installation executed.
 
 ## Large Architecture
 
@@ -809,7 +809,7 @@ Checked 2 October 2026 unless a source entry states otherwise. A cited implement
 - **H06.** Same lab, [model card water-band-lowband](https://github.com/MrScripty/rheon-surrogate-lab/blob/main/projects/surrogate-lab/notes/fits/water-band-lowband-cuda--83953976d98b4196.md).
 
 <a id="source-h07"></a>
-- **H07.** [Tuldok](https://github.com/MrScripty/Tuldok), README and `docs/contracts/project-folder.md`, read 24 December 2026.
+- **H07.** [Tuldok README](https://github.com/MrScripty/Tuldok/blob/1b3d8952/README.md), originally read December 24, 2026. Rechecked at main revision `1b3d8952` on December 26.
 
 <a id="source-h08"></a>
 - **H08.** [Pumas Library v0.9.0 release notes](https://github.com/MrScripty/Pumas-Library/releases/tag/v0.9.0), 24 December 2026.
@@ -1038,3 +1038,18 @@ Checked 2 October 2026 unless a source entry states otherwise. A cited implement
 
 <a id="source-u27"></a>
 - **U27.** [SciPy conjugate gradient requirements](https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.linalg.cg.html).
+
+<a id="source-u28"></a>
+- **U28.** [Pumas Library 0.9.1 tagged change notes](https://github.com/MrScripty/Pumas-Library/blob/v0.9.1/docs/release-notes-0.9.1.md).
+
+<a id="source-u29"></a>
+- **U29.** [Pumas ONNX embedding support](https://github.com/MrScripty/Pumas-Library/blob/v0.9.1/docs/adr/0009-onnx-runtime-downloaded-runtime.md).
+
+<a id="source-u30"></a>
+- **U30.** [Pumas Torch generation response](https://github.com/MrScripty/Pumas-Library/blob/v0.9.1/torch-server/openai_api.py#L124).
+
+<a id="source-u31"></a>
+- **U31.** [Pumas text routes](https://github.com/MrScripty/Pumas-Library/blob/v0.9.1/torch-server/text_api.py#L137).
+
+<a id="source-u32"></a>
+- **U32.** [Tuldok project folder contract](https://github.com/MrScripty/Tuldok/blob/1b3d8952/docs/contracts/project-folder.md).

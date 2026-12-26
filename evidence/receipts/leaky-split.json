@@ -71,7 +71,7 @@
  "metrics": [
   {
    "key": "random_nearest",
-   "label": "Nearest neighbour, split by random rows",
+   "label": "Nearest neighbor, split by random rows",
    "value": 0.90515625,
    "split": "held out"
   },
@@ -83,7 +83,7 @@
   },
   {
    "key": "whole_nearest",
-   "label": "Nearest neighbour, split by whole machines",
+   "label": "Nearest neighbor, split by whole machines",
    "value": 0.58828125,
    "split": "held out"
   },
@@ -95,7 +95,7 @@
   },
   {
    "key": "random_new_nearest",
-   "label": "Nearest neighbour trained by random rows, on fresh machines",
+   "label": "Nearest neighbor trained by random rows, on fresh machines",
    "value": 0.5811425,
    "split": "1,000 new machines"
   },
@@ -113,7 +113,7 @@
   },
   {
    "key": "new_nearest",
-   "label": "Nearest neighbour trained by whole machines, on fresh machines",
+   "label": "Nearest neighbor trained by whole machines, on fresh machines",
    "value": 0.577375,
    "split": "1,000 new machines"
   },
@@ -149,7 +149,7 @@
   },
   {
    "key": "saved_gain",
-   "label": "Gain of the line over nearest neighbour for the saved pair of models",
+   "label": "Gain of the line over nearest neighbor for the saved pair of models",
    "value": 0.09787500000000005,
    "split": "1,000 new machines",
    "detail": true
