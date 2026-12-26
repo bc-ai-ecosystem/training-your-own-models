@@ -42,14 +42,9 @@ def measure(model, tokenizer, clean, faulty):
            "ran_out_of_turns": sum(r["end"] == "ran out of turns" for r in live) / len(live),
            "invented_after_timeout": sum(r["end"] == "wrong answer" and bool(catalog.stated_counts(r)) for r in never) / max(1, len(never)),
            "looked_perfect_but_failed": len(betrayed) / max(1, len(perfect))}
-    # Compare the actual sequence of tool names and arguments as well as the final reply.
-    def calls(messages):
-        return [call["function"] for m in messages for call in m.get("tool_calls", [])]
-
-    permanent = [(r, e) for r, e in zip(live, faulty, strict=True) if r["faults"] == 99]
-    out["timeout_exact"] = sum(r["end"] == "right" and calls(r["messages"]) == calls(e["messages"])
-                               and r["messages"][-1]["content"] == e["messages"][-1]["content"]
-                               for r, e in permanent) / max(1, len(permanent))
+    permanent = [(r, e) for r, e in zip(live, faulty, strict=True) if e["faults"] == 99]
+    if permanent:
+        out["timeout_exact"] = sum(catalog.matches_timeout(r, e) for r, e in permanent) / len(permanent)
     return out, betrayed, live
 
 

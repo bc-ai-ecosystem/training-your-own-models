@@ -43,7 +43,7 @@ class Bench:
         self.before = self.before or general  # the first model measured is always the untouched one
         self.answers[label] = {"notes": answers, "general": general}
         out = updates.score(self.rows, answers) | retention.score(self.questions, general, self.before)
-        print(f"{label:<24}" + "  ".join(f"{k} {out[k]:.3f}" for k in ("correct", "format", "unsupported", "unknown_plan_invented", "retained")), flush=True)
+        print(f"{label:<24}" + "  ".join(f"{k} {out[k]:.3f}" for k in ("correct", "exact", "format", "unsupported", "unknown_plan_invented", "retained")), flush=True)
         return out
 
     def trial(self, label, data, mode="lora", rank=8, seed=0, lr=None):
@@ -119,7 +119,7 @@ def main():
     (out / "answers.json").write_text(json.dumps(bench.answers, indent=1, ensure_ascii=False))
     split = "test jobs" if a.final_test else "validation jobs"
     metrics = [metric(f"{r['label'].replace(' ', '_')}_{k}", f"{r['label']}: {k.replace('_', ' ')}", r[k], split, detail=True)
-               for r in results for k in ("correct", "unsupported", "unknown_plan_invented", "retained", "peak_mib", "train_s") if k in r]
+               for r in results for k in ("correct", "exact", "exact_job", "exact_status", "exact_result", "exact_plan", "unsupported", "unknown_plan_invented", "retained", "peak_mib", "train_s") if k in r]
     run.save(out / "receipt.json", metrics)
 
 

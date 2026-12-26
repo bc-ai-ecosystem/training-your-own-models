@@ -222,3 +222,13 @@ def closed_loop(episodes, answer_batch, faults=None):
         r["end"] = r["end"] or "ran out of turns"
         del r["executor"], r["catalog"]
     return runs
+
+
+def matches_timeout(run, episode):
+    """Require the expert's tool names, arguments, retry and final explanation."""
+    def calls(messages):
+        return [call["function"] for m in messages for call in m.get("tool_calls", [])]
+
+    actual, expected = run["messages"], episode["messages"]
+    return (episode["faults"] == 99 and run["end"] == "right" and calls(actual) == calls(expected)
+            and actual[-1]["content"] == expected[-1]["content"])

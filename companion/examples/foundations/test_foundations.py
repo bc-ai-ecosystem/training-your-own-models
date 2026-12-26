@@ -70,6 +70,8 @@ class Loop(unittest.TestCase):
         self.assertGreater(final["double_softmax"], math.log(1 + 2 / math.e) - 1e-6)
 
     def test_a_middling_rate_beats_both_ends(self):
+        self.addCleanup(torch.set_num_threads, torch.get_num_threads())
+        torch.set_num_threads(1)  # Match learning_rate_sweep.py on the unstable high-rate run.
         x, y = make_spirals(600, seed=1)
         result = {}
         for lr in (1e-5, 1e-2, 3.0):

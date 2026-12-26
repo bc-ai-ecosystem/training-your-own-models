@@ -99,6 +99,13 @@ class ToolLoop(unittest.TestCase):
     def test_the_expert_survives_a_live_executor(self):
         self.assertTrue(all(r["end"] == "right" for r in self.play(catalog.expert, faulty=True)))
 
+    def test_timeout_needs_the_retry_and_reason(self):
+        episode = next(e for e in catalog.make_episodes("test", 150, 0, True) if e["faults"] == 99)
+        messages = episode["messages"]
+        self.assertTrue(catalog.matches_timeout(dict(end="right", messages=messages), episode))
+        for wrong in (messages[:-3] + messages[-1:], messages[:-1] + [{"content": "I couldn't find it."}]):
+            self.assertFalse(catalog.matches_timeout(dict(end="right", messages=wrong), episode))
+
     def test_perfect_on_recordings_can_still_loop_forever(self):
         def never_gives_up(request, messages):  # identical to the expert on every clean recording
             step = catalog.expert(request, messages)
