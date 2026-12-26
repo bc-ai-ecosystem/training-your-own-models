@@ -58,11 +58,12 @@ can each be excellent while the next one is poor.</p>
 <p><img alt="The same generated picture with three targets: one label, one box, and one mask" loading="lazy" src="../assets/vision-output-contracts.png"/></p>
 <p><em>One picture, three targets. These are the labels, not
 predictions.</em></p>
-<p>Read the table before you label anything. Labels go down the list
-cheaply and never up: a mask gives you a box in one line of code, and no
-code will turn a box into a mask. To count touching parts you need
-instance masks from the start, because a semantic mask has already
-merged them.</p>
+<p>A mask gives you an enclosing box, but several outlines can fit the
+same box. Give a segmentation model the image and a box prompt to
+propose a mask, then inspect its edges and correct it before training.
+See Segment Anything and SAM 3. To count touching parts, consider
+labeled centers or detections. Choose instance masks when you need each
+outline. <a href="works-cited.html#source-u23">U23</a> <a href="works-cited.html#source-u24">U24</a></p>
 <a id="what-detection-adds-to-classification"></a>
 <a id="intersection-over-union"></a>
 <h2>How to score a place</h2>
@@ -567,8 +568,10 @@ same name, and a <code>manifest.json</code> that says
 write down where the edge <em>is</em>. Does the outline include the
 shadow, the blurred rim, the part hidden behind a finger? Have two
 people label the same twenty pictures and score one against the other
-with <code>mask_metrics.py</code>. No model can be shown to be better
-than that number.</p>
+with <code>mask_metrics.py</code>. Use agreement as a reference. A model
+matching one annotator exactly would score 1 against that person.
+Resolve disputed labels together and report how often people
+disagreed.</p>
 <ul>
 <li>Split by scene or session, then cut into crops, never the other way
 round. <a href="data.html#build-a-dataset-that-teaches-the-job">Chapter 4</a>
@@ -588,11 +591,12 @@ from a pretrained detector or instance segmenter. The torchvision
 tutorial fine-tunes one on a small dataset. <a href="works-cited.html#source-m10">M10</a> Three habits from this chapter carry over:
 look up the box convention (torchvision's detectors take pixels as
 <code>[x0, y0, x1, y1]</code> and reserve label 0 for the background),
-pass empty pictures as empty lists of boxes and not as invented ones,
-and check which score a published number uses. <strong>Average
-precision</strong> at IoU 0.5 and the average over stricter bars, which
-the COCO benchmark uses, are different numbers for the same model. The
-license of the code does not cover the weights. <a href="works-cited.html#source-m11">M11</a></p>
+give empty images a floating-point boxes tensor of shape
+<code>(0, 4)</code> and an empty integer labels tensor of shape
+<code>(0,)</code>, and check which score a published number uses.
+<strong>Average precision</strong> at IoU 0.5 and the average over
+stricter bars, which the COCO benchmark uses, are different numbers for
+the same model. The license of the code does not cover the weights. <a href="works-cited.html#source-m11">M11</a></p>
 <a id="exercises-spatial-outputs"></a>
 <h2>Try it</h2>
 <ol type="1">

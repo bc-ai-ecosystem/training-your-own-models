@@ -54,9 +54,9 @@ a benchmark.</p>
 <tr>
 <td>The same models under two splits</td>
 <td><a href="data.html#build-a-dataset-that-teaches-the-job">chapter 4</a></td>
-<td>2026-12-24</td>
+<td>2026-12-26</td>
 <td>x86_64</td>
-<td>3.55 s</td>
+<td>3.41 s</td>
 </tr>
 <tr>
 <td>A comparison of two models by independent machine</td>
@@ -288,6 +288,14 @@ a benchmark.</p>
 <td>13.1 min</td>
 </tr>
 <tr>
+<td>Five checks and exact house wording</td>
+<td><a href="adapters.html#teach-a-small-language-model-one-useful-behavior">chapter
+17</a></td>
+<td>2026-12-26</td>
+<td>x86_64</td>
+<td>0.116 s</td>
+</tr>
+<tr>
 <td>What prompting alone achieves</td>
 <td><a href="adapters.html#teach-a-small-language-model-one-useful-behavior">chapter
 17</a></td>
@@ -350,6 +358,14 @@ a benchmark.</p>
 <td>2026-12-24</td>
 <td>x86_64</td>
 <td>30 s</td>
+</tr>
+<tr>
+<td>Permanent timeouts and retries</td>
+<td><a href="tool-use.html#teach-a-tool-decision-and-a-complete-tool-interaction">chapter
+20</a></td>
+<td>2026-12-26</td>
+<td>x86_64</td>
+<td>0.028 s</td>
 </tr>
 <tr>
 <td>Perfect single decisions, failing conversations</td>
@@ -582,8 +598,10 @@ macOS or an AMD card.</li>
 <li>The data is mostly generated. That makes a lesson clear and a score
 flattering. A result on generated data says nothing about your
 data.</li>
-<li>A receipt with one seed shows that something can happen. Only the
-receipts that list several seeds say how often.</li>
+<li>Identify what each seed changes. Several sampling seeds for one
+image adapter probe generation variation. To measure variation across
+training runs, repeat training. Record split and evaluation seeds
+separately.</li>
 <li>The first edition ran almost none of its neural projects. Where a
 chapter still describes a project without a receipt, treat its settings
 as a starting point nobody has checked.</li>
@@ -600,8 +618,9 @@ steps, each cheaper than the one after.</p>
 <li>Make the data and look at ten examples with your own eyes.</li>
 <li>Train for a handful of steps. Save, load the result in a new
 process, and compare the outputs.</li>
-<li>Run the published command and compare your result with the receipt.
-The numbers will differ a little. The conclusion should not.</li>
+<li>Run the published command and compare results. If the ordering
+reverses, check data, settings and uncertainty across repeats before
+judging reproducibility.</li>
 </ol>
 <p>If step 5 gives a different conclusion, that is worth an <a href="https://github.com/bc-ai-ecosystem/training-your-own-models/issues">issue</a>,
 with your receipt attached.</p>

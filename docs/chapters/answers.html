@@ -197,14 +197,15 @@ does more harm. In our run with a batch of 8, a constant rate of 0.3
 fell to 0.422, where a batch of 64 still managed 0.937. The lower end
 moves too, but less: at 0.001 it went from 0.964 to 0.850.</p>
 <p><strong>Stuck at 1.61.</strong> That is ln 5, the price of knowing
-nothing about a five-way choice. The model is giving every review the
-same even answer. Check first that a repeated batch of 32 can be
-memorized. Then print one decoded review beside its label, to see that
-the text arrives at all and is not cut off or empty. Then check that the
-parameters have gradients and that the learning rate is not a thousand
-times too small. If the reviews were mostly 5 stars, a model that had
-learned only the proportions would already be below 1.61, so it has not
-even learned that.</p>
+nothing about a five-way choice. Check individual probabilities. Giving
+the true class 0.1 on one example and 0.4 on another also averages ln 5
+in loss. Check first that a repeated batch of 32 can be memorized. Then
+print one decoded review beside its label, to see that the text arrives
+at all and is not cut off or empty. Then check that the parameters have
+gradients and that the learning rate is not a thousand times too small.
+If the reviews were mostly 5 stars, a model that had learned only the
+proportions would already be below 1.61, so it has not even learned
+that.</p>
 <h3>Find the first wrong
 boundary</h3>
 <p><strong>A different optimizer.</strong> The score recovers, almost to
@@ -335,9 +336,10 @@ fall. During generation <code>lamp</code> does not exist yet, so the
 skill the model learned is useless.</p>
 <p><strong>3. Two tables.</strong> 256 × 128 = 32,768 and 50,000 × 128 =
 6,400,000. A hundred pages is a few hundred thousand characters. Most of
-the 50,000 rows would be fetched rarely or never, and rows that are
-never fetched learn nothing. Bytes, or a small vocabulary built from
-your own text, suit so little data better.</p>
+the 50,000 rows would be fetched rarely or never, so they have few
+direct input examples. In our tied table, even a never-fetched row gets
+gradients through competition at the full softmax output. <a href="works-cited.html#source-u09">U09</a> Bytes, or a small vocabulary built from your
+own text, suit so little data better.</p>
 <p><strong>4. Temperatures.</strong> A small linear layer turns each
 reading (or several channels at that hour) into a vector of width D. The
 head turns the last vector into one number, and the loss is squared or
@@ -373,12 +375,13 @@ days ago as an extra input. And score the rising hours separately, or
 the average will hide them, just as it hid the colors.</p>
 <p><strong>4. Asking about the older record.</strong> The distance from
 the first room to the answer is 128 to 140 bytes, so a context of 192
-reaches it. Now "copy the nearest room" is wrong half of the time, and
-the only rule that always works is to match the item number. Expect the
-training loss to be higher at first and the skill to take longer to
-appear. Test on both kinds of question separately. A rule that is never
-contradicted by the training data is a rule the model may use, whether
-or not you meant it.</p>
+reaches it. With distinct rooms and balanced targets, copying the
+nearest room fails half the time. Keeping two records in both cases
+prevents solving the task by counting records. Match the item number
+instead. Expect the training loss to be higher at first and the skill to
+take longer to appear. Test on both kinds of question separately. A rule
+that is never contradicted by the training data is a rule the model may
+use, whether or not you meant it.</p>
 <h3>Control what a
 sequence model learns from</h3>
 <p><strong>1. Three microbatches.</strong> Average of the means: (4 + 4
@@ -415,13 +418,13 @@ Adam state plus the activations. With 0.5 GB of activations that is 3.5
 GB, less than the 4 GB at the optimizer step, so the step is the peak.
 With 6 GB it is 9 GB, and the start of the backward pass is the
 peak.</p>
-<p><strong>2. Batch 2, context 512.</strong> That is 1,024 positions,
-the same as batch 1 with context 1,024, so expect the same numbers as
-that row of the receipt. Checkpointing is hardly worth it here: the
-activations are smaller than the stored state, and the state does not
-shrink. You pay for an extra forward pass and get back little. At batch
-16 with context 1,024 the same switch removes almost three quarters of
-the peak.</p>
+<p><strong>2. Batch 2, context 512.</strong> Compare saved activations
+with the gradients that replace them. The worksheet predicts 0.545 GiB
+or 0.385 GiB with recomputation. The measured proxy has the same number
+of positions but shape 1 × 1,024. Memory fell from 607 MiB to 469 MiB
+while time rose from 33 ms to 58 ms. That trade can be worthwhile if
+memory limits the batch. Measure 2 × 512 before assuming the same
+saving.</p>
 <p><strong>3. Larger images.</strong> 224 / 16 = 14, so 196 positions;
 448 / 16 = 28, so 784. The state does not change (apart from a position
 table, if the model has one). Activations grow 4 times. Attention

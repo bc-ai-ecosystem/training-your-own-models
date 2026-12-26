@@ -30,24 +30,25 @@ terminal in its top folder. Commands in the book are written to run from
 there. Where a chapter works inside one project folder instead, its
 first command is a <code>cd</code>, and the commands after it stay in
 that folder:</p>
-<pre class="bash"><code>python examples/first-model/train.py --output runs/first</code></pre>
+<pre class="bash"><code>python3 examples/first-model/train.py --help</code></pre>
 <p>A path such as <code>runs/first</code> is relative to the folder you
 are in. If a script cannot find a file, that is the first thing to
 check: <code>pwd</code> prints where you are, <code>ls</code> what is
 there. Put quotes round a path that contains spaces.</p>
-<p>The commands are written for Bash on Linux, which is what they were
-tested on. On Windows, WSL2 gives you the same shell and access to the
-GPU.</p>
+<p>The commands were tested in Bash on Linux. On Windows, WSL2 can run
+them. For CUDA you also need a supported GPU and a compatible Windows
+driver. <a href="works-cited.html#source-u01">U01</a></p>
 <p>Ctrl+C asks a running script to stop. What it leaves behind depends
 on the script, so try stopping a short run before you trust a long
 one.</p>
 <a id="python-files-and-environments"></a>
 <h2>One environment for the
 whole book</h2>
-<p>A <strong>virtual environment</strong> is a private folder of Python
-packages, so that this book's versions and your other projects' versions
-do not fight. Make it once:</p>
-<pre class="bash"><code>python3 -m venv .venv
+<p>A <strong>virtual environment</strong> gives this project its own
+packages. The first lesson alone works on older Python versions. For the
+full set of pins, NumPy, SciPy and scikit-learn require at least Python
+3.12. Use the tested Python 3.14 interpreter here.</p>
+<pre class="bash"><code>python3.14 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt</code></pre>
 <p>The install is several gigabytes, mostly PyTorch and NVIDIA's

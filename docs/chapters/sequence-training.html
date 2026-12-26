@@ -205,22 +205,24 @@ measured.</p>
 <a id="a-leaked-future-token"></a>
 <h2>A leaked future token</h2>
 <p>The script trains the same model twice. The second time, its
-attention mask allows everything, so each position can see the token it
-is asked to predict.</p>
+attention mask allows everything, so each position except the last can
+see the token it is asked to predict.</p>
 <p>The logged loss of the leaky model is 0.115 nats per byte. The honest
 one has 0.256 nats per byte. If you choose by that number, you choose
 the broken model.</p>
-<p>Then the script asks both to predict each byte when the text really
-ends there, as it does in use. The honest model scores 0.254 nats per
-byte, about what it did before. The leaky one falls to 1.998 nats per
-byte. A blind guess among 256 bytes scores 5.55.</p>
-<p>The leaky model learned to copy from its right-hand neighbor. It
-never had to learn the language.</p>
-<p>You do not need to train anything to catch this. Change some late
-tokens, and look at the scores for the early ones. They must not move at
-all. With the causal mask they moved by 0.000; without it, by 11.079.
-Put that check in your tests. It works for any model and takes a
-second.</p>
+<p>Then the script asks both to predict the next byte at every eighth
+prefix length when the text really ends there, as it does in use. The
+honest model scores 0.254 nats per byte, about what it did before. The
+leaky one falls to 1.998 nats per byte. A blind guess among 256 bytes
+scores 5.55.</p>
+<p>The result fits copying from the right. Logged loss averages all
+positions. To isolate the effect of hiding the suffix, compare both
+scores at the same sampled positions.</p>
+<p>Change later token IDs and compare earlier scores. With the causal
+mask the change was 0.000, without it 11.079. For a causal regression
+test disable dropout, including functional attention dropout. In
+evaluation mode repeat the unchanged input first. Set and record a
+tolerance for that backend and precision before editing. <a href="works-cited.html#source-u10">U10</a></p>
 <p>The same leak appears wherever a sequence has a direction: a forecast
 with a feature computed from the whole day, a heart signal smoothed over
 future samples.</p>
@@ -273,6 +275,8 @@ trained to care most about those.</p>
 <p>The fix is to divide every summed loss by the count of the
 <em>whole</em> update:</p>
 <pre class="python"><code>total = sum(count_graded(batch) for batch in microbatches)
+if total == 0:
+    raise ValueError("no graded tokens")
 for batch in microbatches:
     (summed_loss(batch) / total).backward()
 optimizer.step()</code></pre>
@@ -286,10 +290,11 @@ average your loss is. The trainer of <a href="mini-language-model.html#train-a-m
 because every window has the same number of targets.</p>
 <p>Two more things the count tells you:</p>
 <ul>
-<li><strong>Zero is possible.</strong> If all answers in a batch were
-cut off, no target is left, and the loss is 0 divided by 0. The script
-got <code>nan</code>. One such batch destroys the weights if you apply
-it.</li>
+<li><strong>Zero is possible.</strong> With all targets ignored the mean
+loss was <code>nan</code>. That scalar alone tells you neither the
+gradient nor the new weights. Skip both optimizer and schedule for an
+empty update. An empty microbatch can contribute zero summed loss to a
+valid update. <a href="works-cited.html#source-u11">U11</a></li>
 <li><strong>Speed needs a unit.</strong> "Tokens per second" may count
 padding, questions, or only graded tokens. Log graded tokens and total
 positions separately.</li>
@@ -303,9 +308,8 @@ token. Then this line looks reasonable:</p>
 end token after each answer. In a batch of three answers, 0 end tokens
 were still graded. With a mask built from the true lengths, there were
 3.</p>
-<p>A model trained the first way writes a good answer and then keeps
-talking, because nothing ever taught it to stop. Build masks from
-lengths, which you know, not from what a token looks like.</p>
+<p>Masking real stops removes their supervision. Check whether
+generation actually runs on. Build masks from lengths.</p>
 <a id="packing-and-truncation-are-modeling-decisions"></a>
 <h2>Packing</h2>
 <p>Padding wastes work. If answers are 30 tokens and the window is 512,
@@ -359,6 +363,10 @@ second with itself unpacked. The largest change in any score:</p>
 <p>The middle row is the one people miss. The mask is right, and the
 model still sees a document that begins at position 64. The last row is
 rounding error.</p>
+<p>On supported hardware, PyTorch variable-length attention accepts
+cumulative sequence boundaries. That can save building the square mask.
+Still test causality, positions and which targets are graded at each
+join. <a href="works-cited.html#source-u12">U12</a></p>
 <p>With rotary positions the middle row would look better, because
 attention then depends on the distance between two positions, which
 stays the same. Test your own model and find out. Also check the join:
@@ -390,10 +398,10 @@ mistake you make. The script cuts every record of the household text to
 </tr>
 </tbody>
 </table></div>
-<p>Cut the end, and there is nothing to learn from. Cut the start, and
-it is worse: the model is graded on an answer it has no way to know. It
-learns to guess with confidence. You met the same thing in <a href="mini-language-model.html#train-a-miniature-language-model-from-random-weights">chapter
-13</a>, where a short window did the cutting.</p>
+<p>Cutting the end can remove every target. Cutting the start can leave
+the answer without its evidence. Check accuracy and confidence
+separately before drawing conclusions about guessing. See <a href="mini-language-model.html#train-a-miniature-language-model-from-random-weights">chapter
+13</a>.</p>
 <p>So count before you train. How many examples exceed the limit? How
 many graded tokens survive? In how many is the evidence gone? Then drop
 the examples, split them where it makes sense, or pay for a longer
@@ -422,9 +430,10 @@ book.</p>
 4.0, 4.0 and 1.0. Calculate the average of the means and the average
 over tokens. Which one would worry you more on a loss curve, and which
 describes the batch?</li>
-<li>In <code>packing_errors</code>, swap the two documents, so that the
-one you compare comes first. Predict all three numbers before you run
-it.</li>
+<li>In <code>packing_errors</code>, compare the leading document. Set
+<code>alone = model(first[None])[0]</code> and
+<code>tail = slice(0, len(first))</code>. Predict all three numbers
+first. Swapping arguments alone still tests the trailing document.</li>
 <li>You train on weekly records from many machines: temperature every
 minute, with a repair marked now and then. You want to predict a failure
 in the next hour. What is a "document"? What is graded? Name one feature

@@ -26,7 +26,12 @@ speech into written words. The model here is Qwen3-ASR-0.6B, which its
 makers publish under Apache-2.0 with a documented training path <a href="works-cited.html#source-s01">S01</a> <a href="works-cited.html#source-s25">S25</a>. The "0.6B"
 counts only the language half. With the part that listens, the file
 holds 782,426,112 parameters. (The first edition said 938 million. That
-count included one shared table twice.)</p>
+count included one shared table twice.) The companion loads
+<code>Qwen/Qwen3-ASR-0.6B-hf</code>. New downloads pin the processor and
+weights together at
+<code>7f1569a48a89f3e3f4dc3a5c9d28bddd903bc76c</code>. The archived
+weights, tokenizer, configuration files and chat template match that
+snapshot by file hash. <a href="works-cited.html#source-u22">U22</a></p>
 <p>Several neighboring jobs need other tools:</p>
 <ul>
 <li><strong>Diarization</strong> says who spoke when. A transcript does
@@ -210,7 +215,10 @@ failure you will later call a hallucination.</p>
 ends of the cut. Cutting only where it is quiet loses soft consonants
 and whispers. For long recordings, forced alignment proposes the cut
 points and you check the doubtful ones. The project refuses clips longer
-than 8 seconds; it never shortens one for you.</p>
+than 8 seconds; it never shortens one for you. Eight seconds is this
+project’s limit. The publisher also describes long recordings and
+streaming. Test streaming separately for delay and revisions to earlier
+words. <a href="works-cited.html#source-s01">S01</a></p>
 <a id="make-leakage-difficult"></a>
 <h3>Split by speaker and by
 session</h3>
@@ -292,8 +300,10 @@ loss with the right words handed over, and the error rate of transcripts
 the model writes itself. It keeps the adapter from every such point. The
 one with the lowest validation error rate wins, and ties go to the
 earlier one.</p>
-<p>Compare everything on validation, choose, and only then run the test
-clips once:</p>
+<p>Choose on validation, then open the separate workshop test clips
+once. Both passes reuse the ordinary speech and nonspeech clips as
+regression probes. If they influence settings, collect fresh probes
+before claiming generalization.</p>
 <pre class="bash"><code>python examples/asr/evaluate_asr.py --adapters runs/asr-seed7/best --out runs/asr-validation
 python examples/asr/evaluate_asr.py --adapters runs/asr-seed7/best --out runs/asr-test --final-test</code></pre>
 <a id="evaluate-recognition-not-just-readable-output"></a>
@@ -455,7 +465,11 @@ words and invented names was made after reading the transcripts.
 Validation showed the same pattern. Ordinary speech is 73 short clips of
 read books. A difference of about half a point there is a hint and not a
 finding. The graphics card was shared with other jobs, so times are not
-benchmarks.</p>
+benchmarks. Only workshop clips change between validation and test.
+Ordinary speech and nonspeech are recurring probes. The original command
+used a local folder. A December 26 file check matched weights,
+tokenizer, configuration and template to the Qwen3-ASR snapshot
+7f1569a4. The speech chapter gives the full revision.</p>
 </blockquote>
 <p>Take it one question at a time.</p>
 <p><strong>The trained words worked.</strong> With voices and sentences
@@ -526,8 +540,8 @@ GPU memory. The frozen model needs 2 bytes per number, about 1.6 GB; the
 adapter with its gradients and optimizer state adds a few tens of
 megabytes; the rest is activations for one short clip at a time.
 Training every weight in 32-bit numbers instead would need about 0.78
-billion × 16 bytes = 12.5 GB before activations. That would still fit a
-24 GB card, and there is no sign here that it is needed.</p>
+billion × 16 bytes = 12.5 GB before activations. Measure a complete
+update and evaluation before deciding whether that fits 24 GB.</p>
 <p>The adapter file is about 9 MB. You can keep one for each site or
 customer beside a single copy of the model.</p>
 <a id="save-once-run-on-cpu-and-gpu"></a>

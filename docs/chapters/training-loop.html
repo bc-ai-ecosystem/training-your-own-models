@@ -425,9 +425,9 @@ one of those choices.</p>
 optimizer has told you very little.</p>
 <p><strong>Gradient clipping</strong> shortens the gradient when its
 total length passes a limit, keeping its direction. It protects a run
-from one bad batch. Log the length before clipping. If the clip acts on
-nearly every update, it has become your real learning rate, and
-something else needs fixing.</p>
+from one bad batch. Log the length before clipping. Frequent clipping
+limits the gradient norm. Check the actual parameter changes too, since
+AdamW rescales each coordinate using its history.</p>
 <a id="batch-size-is-a-statistical-and-systems-choice"></a>
 <h2>Batch size</h2>
 <p>A batch is the group of examples behind one update. A larger one
@@ -480,8 +480,9 @@ before. None of them can repair wrong labels.</p>
 <strong>BF16</strong> uses 16, with the same range as FP32 and much
 coarser steps. <strong>FP16</strong> also uses 16, with finer steps and
 a much smaller range, so small gradients can vanish to zero.</p>
-<p><strong>Autocast</strong> keeps the parameters in FP32 and does the
-heavy arithmetic in the smaller format, operation by operation:</p>
+<p><strong>Autocast</strong> selects a computation format for each
+eligible operation. The parameters stay in the format you supplied, here
+FP32.</p>
 <pre class="python"><code>with torch.autocast("cuda", dtype=torch.bfloat16):
     loss = loss_fn(model(x), y)
 loss.backward()</code></pre>
@@ -490,8 +491,9 @@ can trust</a> shows you how to check. FP16 also needs <strong>loss
 scaling</strong>: multiply the loss before the backward pass and divide
 the gradients after it, before clipping. PyTorch's examples give the
 exact order. <a href="works-cited.html#source-f12">F12</a></p>
-<p>If a loss becomes <code>nan</code>, run the same step in FP32. That
-tells you in a minute whether precision is the cause.</p>
+<p>If the loss becomes <code>nan</code>, replay the same step in FP32
+with the same inputs and starting state. A difference gives you a lead
+on a precision problem.</p>
 <a id="a-controlled-tuning-sequence"></a>
 <h2>A tuning sequence you can
 defend</h2>

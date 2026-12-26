@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>17  Teach a small language model one useful behavior · Training Your Own Models</title><link rel="canonical" href="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/adapters.html"><meta name="description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:type" content="website"><meta property="og:site_name" content="Training Your Own Models"><meta property="og:title" content="17  Teach a small language model one useful behavior · Training Your Own Models"><meta property="og:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:url" content="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/adapters.html"><meta property="og:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Training Your Own Models. On One 24 GB GPU. Vibe Authored by Dr.Puma."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="17  Teach a small language model one useful behavior · Training Your Own Models"><meta name="twitter:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta name="twitter:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">→</span><span>Training Your<br>Own Models</span></a><nav aria-label="Main navigation"><a href="../chapters/start.html">Read</a><a href="../labs.html">Labs</a><a href="../runs.html">Runs</a><a href="../search.html">Search</a><a href="../downloads.html">Downloads</a></nav></header><div class="reader"><aside class="sidebar"><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html" aria-current="page"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></aside><main class="prose" id="main"><details class="mobile-toc"><summary>Browse the book</summary><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html" aria-current="page"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></details><div class="chapter-meta"><span class="eyebrow">Adapting pretrained models · Chapter 17 / 33</span><span>23 min read</span></div><article class="manuscript"><a id="teach-a-small-language-model-one-useful-behavior"></a>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>17  Teach a small language model one useful behavior · Training Your Own Models</title><link rel="canonical" href="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/adapters.html"><meta name="description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:type" content="website"><meta property="og:site_name" content="Training Your Own Models"><meta property="og:title" content="17  Teach a small language model one useful behavior · Training Your Own Models"><meta property="og:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:url" content="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/adapters.html"><meta property="og:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Training Your Own Models. On One 24 GB GPU. Vibe Authored by Dr.Puma."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="17  Teach a small language model one useful behavior · Training Your Own Models"><meta name="twitter:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta name="twitter:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">→</span><span>Training Your<br>Own Models</span></a><nav aria-label="Main navigation"><a href="../chapters/start.html">Read</a><a href="../labs.html">Labs</a><a href="../runs.html">Runs</a><a href="../search.html">Search</a><a href="../downloads.html">Downloads</a></nav></header><div class="reader"><aside class="sidebar"><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html" aria-current="page"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></aside><main class="prose" id="main"><details class="mobile-toc"><summary>Browse the book</summary><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html" aria-current="page"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></details><div class="chapter-meta"><span class="eyebrow">Adapting pretrained models · Chapter 17 / 33</span><span>24 min read</span></div><article class="manuscript"><a id="teach-a-small-language-model-one-useful-behavior"></a>
 <h1>17 Teach a
 small language model one useful behavior</h1>
 <p>You have a language model that almost does your job. It writes good
@@ -80,11 +80,11 @@ field true. Training does not remove the need for either check.</p>
 <h2>The deliverable and the
 baseline</h2>
 <p>The project turns messy workplace messages into status notes in a
-house style. A real test message:</p>
+house style. Here is a generated message with the revised wording.</p>
 <blockquote>
 <p>right, for the kitchen order I make it 378 plates unpacked. thought
-it was 378 plates, recounted, 376. 7 turned out chipped. Ivo wants to
-return them but hasn't picked a day.</p>
+it was 378 plates, recounted, 376. 7 turned out chipped. Ivo has agreed
+to return them but hasn't picked a day.</p>
 </blockquote>
 <p>The note it should become:</p>
 <blockquote>
@@ -96,21 +96,25 @@ passing. Chatter contains other people's names, days and numbers. The
 status word is a judgment. And about a third of the messages contain no
 plan at all, so the honest note says <code>Next step: not agreed.</code>
 A model that likes to be helpful will fill that gap.</p>
-<p>Because a program writes both the message and the facts behind it, a
-program can also check the answer. <code>updates.py</code> gives each
-note independent yes/no checks: format, status, numbers, result, plan. A
-note is <strong>correct</strong> only if all five pass. A separate
-check, <strong>unsupported</strong>, asks whether the note contains any
-number, name or day that is not in the right answer.</p>
+<p>The original <code>correct</code> score means <strong>passes five
+automatic checks</strong> for format, status, numbers, result and plan.
+The number check compares sets, the result checks a phrase and the plan
+checks names, days and whether agreement is missing.
+<code>unsupported</code> flags extra numbers, names or days. Swap two
+numbers or replace an action and the note can still pass. The companion
+now checks each field against the record and reports exact wording
+separately.</p>
 <p>Jobs are the source. Notes about the kitchen order appear only in the
 test set, together with names and phrasings that training never shows.
 The splits follow the rule from <a href="data.html#build-a-dataset-that-teaches-the-job">chapter 4</a>: 16 jobs for
 training, 4 for validation, 6 for the final test.</p>
-<p>Now the baseline. Ask the untouched model with all the rules in the
-prompt, then again with four worked examples added:</p>
+<p>Use validation jobs to decide whether training is worthwhile. Try the
+rules alone and then four examples. The receipt below is a retrospective
+look at the frozen test comparison. Save <code>--final-test</code> for
+after all choices are fixed.</p>
 <pre class="bash"><code>cd examples/llm
 python make_data.py
-python compare_updates.py prompt --out runs/prompt --final-test</code></pre>
+python compare_updates.py prompt --out runs/prompt</code></pre>
 <blockquote class="box box-run-receipt">
 <p><strong>Run receipt: What prompting alone achieves.</strong> With the
 rules alone no note was fully right. Four worked examples raised that to
@@ -125,12 +129,12 @@ rules alone no note was fully right. Four worked examples raised that to
 </thead>
 <tbody>
 <tr>
-<td>Fully correct, rules only</td>
+<td>Five checks passed, rules only</td>
 <td>0.0%</td>
 <td>test jobs</td>
 </tr>
 <tr>
-<td>Fully correct, rules and 4 examples</td>
+<td>Five checks passed, rules and 4 examples</td>
 <td>21.5%</td>
 <td>test jobs</td>
 </tr>
@@ -145,7 +149,7 @@ rules alone no note was fully right. Four worked examples raised that to
 <td>test jobs</td>
 </tr>
 <tr>
-<td>Last corrected number used, 4 examples</td>
+<td>Number set matches after correction, 4 examples</td>
 <td>30.4%</td>
 <td>test jobs</td>
 </tr>
@@ -174,17 +178,17 @@ the prompt's fault. The rules describe the format with placeholders such
 as <job>, and the model copied the angle brackets into its notes. Read
 the outputs before you quote a baseline. A few examples fixed the
 brackets; they did not fix the facts.</job></p>
-<p><strong>Limits.</strong> One prompt wording and one set of four
-examples. A better prompt may exist. 200 notes about 6 jobs, all from
-one generator. Greedy decoding, with the model's hidden reasoning
-switched off.</p>
+<p><strong>Limits.</strong> Original five checks can miss changed
+actions and swapped fields. The archived test used wants to for an
+undated commitment. One prompt wording and one set of four examples. A
+better prompt may exist. 200 notes about 6 jobs, all from one generator.
+Greedy decoding, with the model's hidden reasoning switched off.</p>
 </blockquote>
-<p>The baseline is useful because it says <em>what</em> training must
-fix. Examples repaired the format. The facts stayed broken: with
-examples in the prompt, the model still used the last corrected number
-in only 30.4% of the messages that contain a correction, and 45.0% of
-the notes contain something the right answer does not. If the prompt had
-solved this, the chapter would end here.</p>
+<p>On the archived test, examples helped the format. The number set
+matched on 30.4% of corrected messages and 45.0% of notes added a
+detected number, name or day. The old test said “wants to” for an
+undated plan. That overstated commitment in the reference. New messages
+say “has agreed to”, so keep new runs separate.</p>
 <a id="make-one-record-you-can-read"></a>
 <h2>Make one record you can read</h2>
 <p>A training example pairs what the model will see with what it should
@@ -402,42 +406,42 @@ training at LoRA's rate lost every one of the general questions.</p>
 </thead>
 <tbody>
 <tr>
-<td>Fully correct, LoRA at 3e-05</td>
+<td>Five checks passed, LoRA at 3e-05</td>
 <td>59.0%</td>
 <td>validation jobs</td>
 </tr>
 <tr>
-<td>Fully correct, LoRA at 0.0001</td>
+<td>Five checks passed, LoRA at 0.0001</td>
 <td>87.5%</td>
 <td>validation jobs</td>
 </tr>
 <tr>
-<td>Fully correct, LoRA at 0.0005</td>
+<td>Five checks passed, LoRA at 0.0005</td>
 <td>79.5%</td>
 <td>validation jobs</td>
 </tr>
 <tr>
-<td>Fully correct, LoRA at 0.002</td>
+<td>Five checks passed, LoRA at 0.002</td>
 <td>72.0%</td>
 <td>validation jobs</td>
 </tr>
 <tr>
-<td>Fully correct, every weight at 3e-06</td>
+<td>Five checks passed, every weight at 3e-06</td>
 <td>87.0%</td>
 <td>validation jobs</td>
 </tr>
 <tr>
-<td>Fully correct, every weight at 1e-05</td>
+<td>Five checks passed, every weight at 1e-05</td>
 <td>85.0%</td>
 <td>validation jobs</td>
 </tr>
 <tr>
-<td>Fully correct, every weight at 3e-05</td>
+<td>Five checks passed, every weight at 3e-05</td>
 <td>74.0%</td>
 <td>validation jobs</td>
 </tr>
 <tr>
-<td>Fully correct, every weight at 0.0001</td>
+<td>Five checks passed, every weight at 0.0001</td>
 <td>40.5%</td>
 <td>validation jobs</td>
 </tr>
@@ -446,14 +450,16 @@ training at LoRA's rate lost every one of the general questions.</p>
 <p>Run 2026-12-24 · NVIDIA GeForce RTX 5090 Laptop GPU · 4.8 min · peak
 14,505 MiB of GPU memory allocated. Command:
 <code>python examples/llm/compare_updates.py lr --lora-lr 3e-5 --full-lr 3e-6 --out runs/lr-low</code></p>
-<p><strong>Limits.</strong> One seed per rate, scored on validation
-jobs, used only to choose. The best rate for full training is the lowest
-one tried, so a lower one might do as well. The rates were run in two
-batches; the command shows the first batch.</p>
+<p><strong>Limits.</strong> Original five checks can miss changed
+actions and swapped fields. The archived test used wants to for an
+undated commitment. One seed per rate, scored on validation jobs, used
+only to choose. The best rate for full training is the lowest one tried,
+so a lower one might do as well. The rates were run in two batches; the
+command shows the first batch.</p>
 </blockquote>
 <blockquote class="box box-run-receipt">
 <p><strong>Run receipt: LoRA against training every weight.</strong>
-Full training wrote 84% fully correct notes and LoRA 77%, and full
+Full training wrote 84% notes passing five checks and LoRA 77%, and full
 training was ahead in all three seeds. It needed about twice the
 memory.</p>
 <div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
@@ -466,22 +472,22 @@ memory.</p>
 </thead>
 <tbody>
 <tr>
-<td>Fully correct notes; LoRA, rank 8</td>
+<td>Notes passing five checks; LoRA, rank 8</td>
 <td>76.7%</td>
 <td>test jobs</td>
 </tr>
 <tr>
-<td>Fully correct notes; every weight</td>
+<td>Notes passing five checks; every weight</td>
 <td>83.7%</td>
 <td>test jobs</td>
 </tr>
 <tr>
-<td>Contains something the right note does not; LoRA, rank 8</td>
+<td>Extra detected number, name or day; LoRA, rank 8</td>
 <td>12.8%</td>
 <td>test jobs</td>
 </tr>
 <tr>
-<td>Contains something the right note does not; every weight</td>
+<td>Extra detected number, name or day; every weight</td>
 <td>7.7%</td>
 <td>test jobs</td>
 </tr>
@@ -515,29 +521,76 @@ memory.</p>
 <p>Run 2026-12-24 · NVIDIA GeForce RTX 5090 Laptop GPU · 13.1 min · peak
 14,502 MiB of GPU memory allocated. Command:
 <code>python examples/llm/compare_updates.py methods --final-test --out runs/methods-test</code></p>
-<p><strong>Limits.</strong> Three seeds, one small model, one task. On
-the validation jobs, with one seed, the two were equal. Each method used
-the best learning rate from its own small search. One LoRA run repeated
-with the same seed gave a different score, so a gap of a few notes is
-noise. Sixty general questions can show large damage and no more than
-that. Other programs shared the GPU, so times are not benchmarks.</p>
+<p><strong>Limits.</strong> Original five checks can miss changed
+actions and swapped fields. The archived test used wants to for an
+undated commitment. Three seeds, one small model, one task. On the
+validation jobs, with one seed, the two were equal. Each method used the
+best learning rate from its own small search. One LoRA run repeated with
+the same seed gave a different score, initialization and arithmetic were
+not isolated. Sixty general questions can show large damage and no more
+than that. Other programs shared the GPU, so times are not
+benchmarks.</p>
 </blockquote>
 <p>First compare with where we came from. The untouched model got no
 note fully right from the rules alone. Both kinds of training got most
 of them right, on jobs, names and phrasings they had never seen.</p>
-<p>Then compare the two. Full training was ahead in every seed. On the
-validation jobs the two had been equal, so the size of the lead is
-uncertain. We also ran LoRA with seed 0 twice, with identical settings.
-It scored 81.5% once and 85.0% the other time, because GPU arithmetic is
-not exactly repeatable. Any gap of that size between two methods could
-be nothing at all. The honest summary is that full training was somewhat
-better here and LoRA was close.</p>
-<p>Neither damaged the unrelated questions. The untouched model gets
-86.7% of them right, LoRA 88.9% and full training 90.0%. That is what
-the learning-rate search bought: at LoRA's rate, full training scored
-0.0% on the same questions. Without this second test, you would only
-have seen a mediocre note writer. The questions show that the rest of
-the model was gone.</p>
+<p>Full training led on the five checks in every test seed. On
+validation the two methods had tied. LoRA seed 0 scored 81.5% and 85.0%
+on repeat. The original code seeded training after constructing the
+adapter. One factor starts random, even though the product starts at
+zero. We cannot attribute the gap to GPU arithmetic. New trials seed
+before construction. Compare initial tensors before diagnosing a repeat.
+<a href="works-cited.html#source-u17">U17</a></p>
+<p>The same 60 unrelated questions recur during rate selection and
+testing. Treat them as regression probes. The untouched model scored
+86.7%, LoRA 88.9% and full training 90.0%. At LoRA’s rate, full training
+scored 0.0%.</p>
+<p>Run
+<code>python audit_saved.py notes runs/methods/answers.json --out runs/note-audit</code>
+on saved predictions. Each method answered 200 messages across three
+seeds. The stricter check catches a job swapped with its blocker. It can
+also reject an accurate paraphrase.</p>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: Five checks and exact house wording.</strong>
+Exact matches were fewer for both methods. Full training still led.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>lora five checks</td>
+<td>460</td>
+<td>600 notes</td>
+</tr>
+<tr>
+<td>lora exact</td>
+<td>444</td>
+<td>600 notes</td>
+</tr>
+<tr>
+<td>full five checks</td>
+<td>502</td>
+<td>600 notes</td>
+</tr>
+<tr>
+<td>full exact</td>
+<td>487</td>
+<td>600 notes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 2026-12-26 · x86_64 · 0.116 s. Command:
+<code>python examples/llm/audit_saved.py notes runs/methods-test/answers.json --out runs/note-audit</code></p>
+<p><strong>Limits.</strong> Original undated messages said wants to. An
+exact match can reject a sound paraphrase. CPU rescore of archived test
+outputs from three training seeds on the same cases. Timings exclude
+generation.</p>
+</blockquote>
 <a id="measure-the-run-you-actually-made"></a>
 <h3>Measure the run you actually
 made</h3>
@@ -567,10 +620,10 @@ it is modest, and it was not free:</p>
 <pre class="bash"><code>python compare_updates.py fourbit --out runs/fourbit --final-test</code></pre>
 <blockquote class="box box-run-receipt">
 <p><strong>Run receipt: What four bits save on a small model, and what
-they cost.</strong> QLoRA wrote notes about as well as LoRA (76% fully
-correct) with 5.7 instead of 6.9 GiB of peak memory. General questions
-fell from 87% to 75% through four-bit storage alone, and to 59% after
-training.</p>
+they cost.</strong> QLoRA wrote notes about as well as LoRA (76% passing
+five checks) with 5.7 instead of 6.9 GiB of peak memory. General
+questions fell from 87% to 75% through four-bit storage alone, and to
+59% after training.</p>
 <div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -596,7 +649,7 @@ training.</p>
 <td>60 general questions</td>
 </tr>
 <tr>
-<td>Fully correct notes after QLoRA</td>
+<td>Notes passing five checks after QLoRA</td>
 <td>76.2%</td>
 <td>test jobs</td>
 </tr>
@@ -620,11 +673,13 @@ notes scored about the same as LoRA's while nearly a third of the
 general questions the model used to answer were lost. Quantize first and
 measure the untouched quantized model. It is the real starting point of
 a QLoRA run.</p>
-<p><strong>Limits.</strong> Three training seeds; the untouched four-bit
-model was measured once. QLoRA used LoRA's learning rate and got no
-search of its own. One model of 0.6B parameters and one four-bit format.
-Larger models were not tested. Other programs shared the GPU, so times
-are not benchmarks.</p>
+<p><strong>Limits.</strong> Original five checks can miss changed
+actions and swapped fields. The archived test used wants to for an
+undated commitment. Three training seeds; the untouched four-bit model
+was measured once. QLoRA used LoRA's learning rate and got no search of
+its own. One model of 0.6B parameters and one four-bit format. Larger
+models were not tested. Other programs shared the GPU, so times are not
+benchmarks.</p>
 </blockquote>
 <p>By the project's own score, QLoRA looks like a bargain: notes about
 as good as LoRA's, with less memory. The sixty unrelated questions tell
@@ -648,10 +703,10 @@ number of <em>different</em> examples changes.</p>
 <thead>
 <tr>
 <th style="text-align: right;">Examples</th>
-<th style="text-align: right;">Right format</th>
-<th style="text-align: right;">Says so when there is no plan</th>
-<th style="text-align: right;">Last corrected number used</th>
-<th style="text-align: right;">Everything right</th>
+<th style="text-align: right;">Format</th>
+<th style="text-align: right;">Missing plan check</th>
+<th style="text-align: right;">Corrected number set</th>
+<th style="text-align: right;">Five checks</th>
 </tr>
 </thead>
 <tbody>
@@ -680,8 +735,8 @@ number of <em>different</em> examples changes.</p>
 </table></div>
 <blockquote class="box box-run-receipt">
 <p><strong>Run receipt: The same number of updates on 25, 100 or 400
-examples.</strong> Fully correct notes: 60% with 25 examples, 75% with
-100 and 78% with 400, averaged over three seeds.</p>
+examples.</strong> Notes passing five checks: 60% with 25 examples, 75%
+with 100 and 78% with 400, averaged over three seeds.</p>
 <div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -692,17 +747,17 @@ examples.</strong> Fully correct notes: 60% with 25 examples, 75% with
 </thead>
 <tbody>
 <tr>
-<td>Fully correct notes, 25 examples</td>
+<td>Notes passing five checks, 25 examples</td>
 <td>59.7%</td>
 <td>test jobs</td>
 </tr>
 <tr>
-<td>Fully correct notes, 100 examples</td>
+<td>Notes passing five checks, 100 examples</td>
 <td>75.2%</td>
 <td>test jobs</td>
 </tr>
 <tr>
-<td>Fully correct notes, 400 examples</td>
+<td>Notes passing five checks, 400 examples</td>
 <td>77.8%</td>
 <td>test jobs</td>
 </tr>
@@ -711,18 +766,19 @@ examples.</strong> Fully correct notes: 60% with 25 examples, 75% with
 <p>Run 2026-12-24 · NVIDIA GeForce RTX 5090 Laptop GPU · 10.7 min · peak
 7,093 MiB of GPU memory allocated. Command:
 <code>python examples/llm/compare_updates.py size --sizes 25 100 --final-test --out runs/size-test2</code></p>
-<p><strong>Limits.</strong> Three seeds per size. Every size got 150
-updates, so the 25 examples were each repeated 48 times and the 400
-three times. The 400-example rows come from the runs of the
-lopsided-data experiment, which used the same settings and test
-messages. All examples come from one generator. Real data varies more,
-and usually needs more of it.</p>
+<p><strong>Limits.</strong> Original five checks can miss changed
+actions and swapped fields. The archived test used wants to for an
+undated commitment. Three seeds per size. Every size got 150 updates, so
+the 25 examples were each repeated 48 times and the 400 three times. The
+400-example rows come from the runs of the lopsided-data experiment,
+which used the same settings and test messages. All examples come from
+one generator. Real data varies more, and usually needs more of it.</p>
 </blockquote>
-<p>Twenty-five examples taught the format. More examples bought the
-judgment: which number counts, and when to say that nothing was agreed.
-Most of that came with the first hundred. From 100 to 400 the average
-rises a little and the seeds overlap, so on this evidence you could not
-promise that the last 300 were worth writing.</p>
+<p>Twenty-five examples taught the format. With more examples the number
+set matched more often and missing plans more often stayed missing. Most
+of that came with the first hundred. From 100 to 400 the average rises a
+little and the seeds overlap, so on this evidence you could not promise
+that the last 300 were worth writing.</p>
 <p>This is a useful order to know. If your adapter gets the
 <em>look</em> wrong, check the data for contradictions before you
 collect more of it. If it gets decisions wrong, collect more of exactly
@@ -777,12 +833,12 @@ plan</td>
 <td>test jobs</td>
 </tr>
 <tr>
-<td>Plan right when there is one; trained on all kinds of plan</td>
+<td>Known plan check; trained on all kinds of plan</td>
 <td>93.7%</td>
 <td>test jobs</td>
 </tr>
 <tr>
-<td>Fully correct notes; trained on all kinds of plan</td>
+<td>Notes passing five checks; trained on all kinds of plan</td>
 <td>77.8%</td>
 <td>test jobs</td>
 </tr>
@@ -798,12 +854,12 @@ plans</td>
 <td>test jobs</td>
 </tr>
 <tr>
-<td>Plan right when there is one; trained on no unknown plans</td>
+<td>Known plan check; trained on no unknown plans</td>
 <td>96.5%</td>
 <td>test jobs</td>
 </tr>
 <tr>
-<td>Fully correct notes; trained on no unknown plans</td>
+<td>Notes passing five checks; trained on no unknown plans</td>
 <td>59.7%</td>
 <td>test jobs</td>
 </tr>
@@ -812,11 +868,12 @@ plans</td>
 <p>Run 2026-12-24 · NVIDIA GeForce RTX 5090 Laptop GPU · 9.0 min · peak
 6,976 MiB of GPU memory allocated. Command:
 <code>python examples/llm/compare_updates.py shortcut --final-test --out runs/shortcut-test</code></p>
-<p><strong>Limits.</strong> Three seeds; the ranges are 1% to 7% and 35%
-to 43%. The count of named persons and days misses inventions such as
-'the team will file on the next day', so it is a lower bound. One
-generator wrote the training and the test messages; real gaps are less
-tidy.</p>
+<p><strong>Limits.</strong> Original five checks can miss changed
+actions and swapped fields. The archived test used wants to for an
+undated commitment. Three seeds; the ranges are 1% to 7% and 35% to 43%.
+The count of named persons and days misses inventions such as 'the team
+will file on the next day', so it is a lower bound. One generator wrote
+the training and the test messages; real gaps are less tidy.</p>
 </blockquote>
 <p>Both adapters write the house format almost perfectly. Where a plan
 exists, both report it. They part on the messages without one. Two notes
@@ -892,7 +949,7 @@ the returns desk. What will it learn, and which test would show it?</li>
 <p><strong>Checkpoint.</strong> You can say why you are training instead
 of prompting, show the exact tokens that are graded, and name one
 regularity in your examples that you did not intend.</p>
-</article><aside class="callout"><span class="eyebrow">Run receipt</span><h2>The same number of updates on 25, 100 or 400 examples</h2><p>Fully correct notes: 60% with 25 examples, 75% with 100 and 78% with 400, averaged over three seeds.</p><a href="../runs/adapter-data-size.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>Each method needs its own learning rate</h2><p>LoRA did best at 0.0001 and full training at 3e-06. Full training at LoRA&#x27;s rate lost every one of the general questions.</p><a href="../runs/adapter-learning-rate.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>LoRA against training every weight</h2><p>Full training wrote 84% fully correct notes and LoRA 77%, and full training was ahead in all three seeds. It needed about twice the memory.</p><a href="../runs/lora-vs-full.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>What prompting alone achieves</h2><p>With the rules alone no note was fully right. Four worked examples raised that to 21.5%, mostly by fixing the format.</p><a href="../runs/prompt-baseline.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>What four bits save on a small model, and what they cost</h2><p>QLoRA wrote notes about as well as LoRA (76% fully correct) with 5.7 instead of 6.9 GiB of peak memory. General questions fell from 87% to 75% through four-bit storage alone, and to 59% after training.</p><a href="../runs/qlora-small-model.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>A training set in which every message had a plan</h2><p>With no plan in the message, the adapter trained on complete examples said so 19% of the time, against 94% after training on all kinds of plan.</p><a href="../runs/style-shortcut.html">See the curve and the full record →</a></aside><nav class="pager" aria-label="Adjacent chapters"><a href="reading-a-model.html"><small>← Previous</small>16  Choose a model by its actual structure and files</a><a href="domain-knowledge.html"><small>Next →</small>18  Teach domain conventions without turning weights into a database</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#prompt-retrieve-or-train">Prompt, retrieve or train</a><a href="#the-deliverable-and-the-baseline">The deliverable and the
+</article><aside class="callout"><span class="eyebrow">Run receipt</span><h2>The same number of updates on 25, 100 or 400 examples</h2><p>Notes passing five checks: 60% with 25 examples, 75% with 100 and 78% with 400, averaged over three seeds.</p><a href="../runs/adapter-data-size.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>Each method needs its own learning rate</h2><p>LoRA did best at 0.0001 and full training at 3e-06. Full training at LoRA&#x27;s rate lost every one of the general questions.</p><a href="../runs/adapter-learning-rate.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>LoRA against training every weight</h2><p>Full training wrote 84% notes passing five checks and LoRA 77%, and full training was ahead in all three seeds. It needed about twice the memory.</p><a href="../runs/lora-vs-full.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>Five checks and exact house wording</h2><p>Exact matches were fewer for both methods. Full training still led.</p><a href="../runs/note-audit.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>What prompting alone achieves</h2><p>With the rules alone no note was fully right. Four worked examples raised that to 21.5%, mostly by fixing the format.</p><a href="../runs/prompt-baseline.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>What four bits save on a small model, and what they cost</h2><p>QLoRA wrote notes about as well as LoRA (76% passing five checks) with 5.7 instead of 6.9 GiB of peak memory. General questions fell from 87% to 75% through four-bit storage alone, and to 59% after training.</p><a href="../runs/qlora-small-model.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>A training set in which every message had a plan</h2><p>With no plan in the message, the adapter trained on complete examples said so 19% of the time, against 94% after training on all kinds of plan.</p><a href="../runs/style-shortcut.html">See the curve and the full record →</a></aside><nav class="pager" aria-label="Adjacent chapters"><a href="reading-a-model.html"><small>← Previous</small>16  Choose a model by its actual structure and files</a><a href="domain-knowledge.html"><small>Next →</small>18  Teach domain conventions without turning weights into a database</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#prompt-retrieve-or-train">Prompt, retrieve or train</a><a href="#the-deliverable-and-the-baseline">The deliverable and the
 baseline</a><a href="#make-one-record-you-can-read">Make one record you can read</a><a href="#why-the-template-is-part-of-the-model">Why the template is part
 of the model</a><a href="#loss-masks-teach-the-desired-part">Loss masks teach the desired
 part</a><a href="#lora-is-a-learned-correction-matrix">LoRA is a learned

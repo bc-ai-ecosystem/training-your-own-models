@@ -81,14 +81,15 @@ not answer half of its questions. Nobody saw it, because the loss looked
 fine.</p>
 <a id="why-the-loss-looks-fine"></a>
 <h3>Why the loss looks fine</h3>
-<p>Work out what a color is worth. A model that knows there are five
-colors and guesses pays ln 5 = 1.61 nats for the first letter, more or
-less. A model that reads the color pays nearly 0. That happens once in a
-record of about 166 bytes. So the average loss differs by</p>
+<p>Five equally likely colors cost ln 5 = 1.61 nats for the whole word.
+Blue and black share an initial, so the first letter costs about 1.33
+nats and later letters settle the remaining 0.28. Reading the record
+could save that cost once in about 166 bytes. The average saving per
+byte is</p>
 <pre class="text"><code>1.61 / 166 ≈ 0.01 nats per byte</code></pre>
-<p>One model answers every color question and the other none, and their
-losses differ in the second decimal place. The rest of the loss is
-spelling, and digits that nobody could predict.</p>
+<p>A perfect reader and a uniform guesser differ only in the second
+decimal place of loss, yet the guesser gets just one color in five right
+on average.</p>
 <p>So the project scores what you want: <strong>whole answers, exactly
 right, about items it has never seen.</strong></p>
 <a id="install-only-the-small-project-environment"></a>
@@ -130,9 +131,11 @@ the middle of a record. For one continuous stream that is fine; <a href="sequenc
 be kept apart.</p>
 <a id="move-the-same-pipeline-to-the-gpu"></a>
 <h2>Run the experiment</h2>
-<p>One thing changes: the context. Five lengths, three seeds each, the
-same number of updates, and the same number of bytes in every
-update.</p>
+<p>Across five contexts and three seeds each, we hold updates and target
+bytes per update (3,840) fixed. The number of windows, learned position
+table and validation reset points change too. For a closer loss
+comparison, score identical target positions with each context ending
+just before the target.</p>
 <pre class="bash"><code>python examples/tiny-transformer/context_experiment.py \
   --output runs/context --device cuda</code></pre>
 <p>This trains 15 models. On a CPU, start with
@@ -286,9 +289,8 @@ python examples/tiny-transformer/score_answers.py runs/byte/checkpoint.pt</code>
 scores the validation split. Next to the model it prints baselines,
 because a number needs something to stand beside:</p>
 <ul>
-<li><strong>Counting.</strong> For every byte, or pair, or run of five
-bytes in the training text, count what comes next, and predict from the
-counts. No network at all.</li>
+<li><strong>Counting.</strong> Count next bytes given zero, one or four
+previous bytes, then predict from the counts.</li>
 <li><strong>The commonest answer.</strong> Say the same color every
 time.</li>
 </ul>
@@ -376,16 +378,18 @@ questions are a format the model never trained on. Test split, scored
 once. The time is for scoring on a CPU; training took under a minute on
 the GPU.</p>
 </blockquote>
-<p>The model answered 100.0% of the room questions and 99.5% of the
-color questions about items it had never seen. The counting baselines
-show how much of the loss is mere spelling: four bytes of memory already
-bring it down to 0.570 nats per byte.</p>
+<p>We skip the first two records for context. That leaves 396 questions
+per 200-record split, 198 of each kind. The model answered 100.0% of the
+room questions and 99.5% of the color questions about items it had never
+seen. The counting baselines show how much of the loss is mere spelling:
+four bytes of memory already bring it down to 0.570 nats per byte.</p>
 <a id="did-it-learn-the-rule-you-meant"></a>
 <h3>Did it learn the rule you
 meant?</h3>
 <p>Look at the last two rows. They come from a test the training text
 never contained: two records in a row, then a question about the
-<em>first</em> one.</p>
+<em>first</em> one. Of 200 draws, 156 had different rooms and entered
+this probe.</p>
 <p>In 69.2% of the cases the model gave the room of the second. In
 training, the right record was always the nearest one. "Copy the nearest
 room" and "find the item, then copy its room" gave the same answers, and
@@ -482,11 +486,10 @@ learns colors sooner, and compare exact answers, time and memory.</li>
 Rain in the mountains takes three days to arrive. What will your loss
 look like, what will the model get wrong, and what would you change: the
 model, the training time, or the input?</li>
-<li>Change <code>make_data.py</code> so that in half of the cases two
-records come first and the question is about the older one. Work out the
-distance and choose a context. Then predict what
-<code>score_answers.py</code> will report for its two-record
-questions.</li>
+<li>In <code>make_data.py</code>, put two records before each room
+question. Ask about either item equally often in the same format. Work
+out the distance and choose a context. Predict the two-record probe
+score and test both distances separately.</li>
 </ol>
 <p>After that, try a small collection of text you wrote or may use.
 Split it by document. Before you train, write down one question that a

@@ -571,12 +571,12 @@ are level.</p>
 <code>python examples/tiny-ml/compare_transfer.py --data data/beans --out runs/transfer-beans --methods scratch head fine-tune --seeds 0 1 2 3 --final-test</code></p>
 <p><strong>Limits.</strong> Real photographs, 128 test pictures, so one
 picture is 0.008. Four seeds. A seed changes the starting weights and
-which training pictures are used. Every combination makes the same
-number of updates, so in the larger sets each picture is seen fewer
-times. The publisher's split was used as it is. We do not know whether
-photographs of one plant are in more than one part. The graphics card
-and the processor were shared with other programs, so times are not
-benchmarks.</p>
+which training pictures are used. Methods share an update count within
+each size. Counts reconstructed from whole epochs and batches of 16
+including partial batches. The publisher's split was used as it is. We
+do not know whether photographs of one plant are in more than one part.
+The graphics card and the processor were shared with other programs, so
+times are not benchmarks.</p>
 </blockquote>
 <p>With five labeled leaves per class, borrowing is clearly ahead. With
 20 per class, the frozen network does as well (0.799) as the small one
@@ -596,7 +596,7 @@ python examples/tiny-ml/compare_transfer.py --data data/parts-many --out runs/tr
   --methods scratch head --per-class 50 400 3200 --updates 2000 --final-test</code></pre>
 <blockquote class="box box-run-receipt">
 <p><strong>Run receipt: Metal parts, more and more labels.</strong> Not
-within 2,000 updates. The frozen ImageNet features are far ahead with 50
+in this sweep. The frozen ImageNet features are far ahead with 50
 pictures per class of the small network with 3,200.</p>
 <div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
@@ -647,18 +647,19 @@ pictures per class of the small network with 3,200.</p>
 <p>Run 2026-12-24 · x86_64 · 23.0 min. Command:
 <code>python examples/tiny-ml/compare_transfer.py --data data/parts-many --out runs/transfer-parts --methods scratch head --per-class 50 400 3200 --updates 2000 --final-test --device cpu</code></p>
 <p><strong>Limits.</strong> Drawn pictures, 600 test pictures, three
-seeds. Every combination makes the same number of updates, so in the
-larger sets each picture is seen fewer times. The graphics card and the
-processor were shared with other programs, so times are not
-benchmarks.</p>
+seeds. Methods share an update count within each size. Counts
+reconstructed from whole epochs and batches of 16 including partial
+batches. The graphics card and the processor were shared with other
+programs, so times are not benchmarks.</p>
 </blockquote>
-<p>Not here. It gets to 0.658 with 400 pictures per class and to 0.595
-with 3,200. The frozen network needs only 50 to reach 0.971. Be careful
-with the first half of that. Every run makes the same 2,000 updates, so
-with 3,200 pictures per class each one is seen about three times.
-Perhaps the small network would get there with much longer training. We
-did not try. What we can say is that sixty-four times the labels bought
-less than ten megabytes of borrowed weights.</p>
+<p>The small network reaches 0.658 with 400 pictures per class and 0.595
+with 3,200. Frozen features reach 0.971 with just 50. Methods at the
+same size share a budget. Across sizes the trainer rounds to whole
+epochs and updates even on the last partial batch. So 50, 400 and 3,200
+pictures per class took 2,130, 2,025 and 1,800 updates respectively. The
+largest set got only three passes. Longer training might change the
+comparison. The leaf runs also varied, from 853 updates at five pictures
+per class to 780 at 320.</p>
 <p>The license of torchvision's code does not cover the weights or the
 pictures they were trained on. If you sell something, read those terms
 separately. <a href="works-cited.html#source-m11">M11</a></p>
@@ -795,6 +796,6 @@ where it does not.</li>
 through, and how large the thing is that it must find. When it fails,
 you open the confusion matrix before you add layers. And when somebody
 shows you 99%, you ask on which day the test pictures were taken.</p>
-</article><aside class="callout"><span class="eyebrow">Run receipt</span><h2>Four networks, one assumption</h2><p>Trained on shapes in the left half, the convolutional network recognizes them just as well in the right half and the dense networks fall to guessing. After a fixed shuffle of the pixels the order is reversed.</p><a href="../runs/cnn-vs-dense.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>Trained on three desks</h2><p>Nearly perfect on validation and test pictures from the same three desks. On other desks it guesses.</p><a href="../runs/desk-trap.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>Acceptable, bent or scratched</h2><p>From random weights the small network finds the scratches and guesses about the bends. A new output layer on a frozen ImageNet network gets nearly everything right.</p><a href="../runs/image-classifier.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>Real leaves, more and more labels</h2><p>Borrowed features save labels: frozen, they do as well with 20 pictures per class as the small network does with 80. With 320 per class the two are level.</p><a href="../runs/transfer-beans.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>Metal parts, more and more labels</h2><p>Not within 2,000 updates. The frozen ImageNet features are far ahead with 50 pictures per class of the small network with 3,200.</p><a href="../runs/transfer-parts.html">See the curve and the full record →</a></aside><nav class="pager" aria-label="Adjacent chapters"><a href="run-records.html"><small>← Previous</small>9  Leave evidence you can check later</a><a href="spatial-outputs.html"><small>Next →</small>11  Predict boxes, masks and outlines</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#one-filter-many-positions">One filter, many positions</a><a href="#watch-the-assumption-work">Watch the assumption work,
+</article><aside class="callout"><span class="eyebrow">Run receipt</span><h2>Four networks, one assumption</h2><p>Trained on shapes in the left half, the convolutional network recognizes them just as well in the right half and the dense networks fall to guessing. After a fixed shuffle of the pixels the order is reversed.</p><a href="../runs/cnn-vs-dense.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>Trained on three desks</h2><p>Nearly perfect on validation and test pictures from the same three desks. On other desks it guesses.</p><a href="../runs/desk-trap.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>Acceptable, bent or scratched</h2><p>From random weights the small network finds the scratches and guesses about the bends. A new output layer on a frozen ImageNet network gets nearly everything right.</p><a href="../runs/image-classifier.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>Real leaves, more and more labels</h2><p>Borrowed features save labels: frozen, they do as well with 20 pictures per class as the small network does with 80. With 320 per class the two are level.</p><a href="../runs/transfer-beans.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>Metal parts, more and more labels</h2><p>Not in this sweep. The frozen ImageNet features are far ahead with 50 pictures per class of the small network with 3,200.</p><a href="../runs/transfer-parts.html">See the curve and the full record →</a></aside><nav class="pager" aria-label="Adjacent chapters"><a href="run-records.html"><small>← Previous</small>9  Leave evidence you can check later</a><a href="spatial-outputs.html"><small>Next →</small>11  Predict boxes, masks and outlines</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#one-filter-many-positions">One filter, many positions</a><a href="#watch-the-assumption-work">Watch the assumption work,
 and fail</a><a href="#sort-the-metal-parts">Sort the metal parts</a><a href="#transfer-learning-before-a-bigger-scratch-network">Borrow the eyes</a><a href="#small-image-datasets-fail-in-recognizable-ways">The network that learned the
 desk</a><a href="#what-data-the-two-image-architectures-need">Now your own photographs</a><a href="#exercises-image-classifier">Try it</a><a href="#checkpoint-image-classifier">Checkpoint</a></aside></div><footer class="footer"><div><strong>Training Your Own Models</strong><br>Vibe Authored by Dr.Puma · Second edition</div><div><a href="../chapters/glossary.html">Glossary</a><a href="../chapters/works-cited.html">References</a><a href="https://github.com/bc-ai-ecosystem/training-your-own-models">GitHub →</a></div></footer><script src="../assets/site.js" defer></script></body></html>

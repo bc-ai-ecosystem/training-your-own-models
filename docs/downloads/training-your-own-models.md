@@ -50,7 +50,7 @@ Before each exercise, write down what you expect. Being wrong on paper is the fa
 <a id="evidence-and-execution-labels"></a>
 ## What the evidence means
 
-A box marked **Run receipt** reports something that was run on a real machine for this edition: the command, the hardware, the time, the peak memory, the result, and one thing that went wrong. The web edition shows the learning curve. Every other number is arithmetic you can check, or comes from a source listed in [Works cited](#works-cited).
+A **Run receipt** records an experiment from this edition. Look for the command, hardware and results. Timing, peak memory, failure notes and learning curves appear where available. Follow the links to [Works cited](#works-cited) for outside claims.
 
 [Appendix D](#companion-guide-and-verification-record) lists all the runs, and the chapters that have none. The runs are small on purpose. They show that a method works and what to look for. They do not promise you the same speed or the same scores.
 
@@ -158,22 +158,22 @@ Disk fills faster than people expect. One project can hold a downloaded model, a
 Download the companion from this book's site, unpack it, and open a terminal in its top folder. Commands in the book are written to run from there. Where a chapter works inside one project folder instead, its first command is a `cd`, and the commands after it stay in that folder:
 
 ```bash
-python examples/first-model/train.py --output runs/first
+python3 examples/first-model/train.py --help
 ```
 
 A path such as `runs/first` is relative to the folder you are in. If a script cannot find a file, that is the first thing to check: `pwd` prints where you are, `ls` what is there. Put quotes round a path that contains spaces.
 
-The commands are written for Bash on Linux, which is what they were tested on. On Windows, WSL2 gives you the same shell and access to the GPU.
+The commands were tested in Bash on Linux. On Windows, WSL2 can run them. For CUDA you also need a supported GPU and a compatible Windows driver. [U01](#source-u01)
 
 Ctrl+C asks a running script to stop. What it leaves behind depends on the script, so try stopping a short run before you trust a long one.
 
 <a id="python-files-and-environments"></a>
 ## One environment for the whole book
 
-A **virtual environment** is a private folder of Python packages, so that this book's versions and your other projects' versions do not fight. Make it once:
+A **virtual environment** gives this project its own packages. The first lesson alone works on older Python versions. For the full set of pins, NumPy, SciPy and scikit-learn require at least Python 3.12. Use the tested Python 3.14 interpreter here.
 
 ```bash
-python3 -m venv .venv
+python3.14 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
@@ -343,7 +343,7 @@ It refuses to score the same model twice. If you use the test set to choose betw
 
 Training needs a measure that notices small improvements. That is the **loss**. Here it is **binary cross-entropy**: the negative natural logarithm of the probability given to the correct class. Probability 0.5 costs 0.693. Probability 0.61 costs 0.49. Probability 0.99 costs 0.01, and a confident mistake costs a great deal.
 
-Remember 0.693, which is ln 2. It is the price of knowing nothing about a two-way choice, and a loss stuck there is telling you so.
+Remember 0.693, or ln 2. Giving each side half the probability costs that much. Other predictions can have the same average loss. Inspect a few probabilities and compare with always predicting the training class frequencies.
 
 The loss compares the model with the labels. It knows nothing about the world. Reverse all the labels and the model will learn the reversed task, with an equally good loss.
 
@@ -583,7 +583,7 @@ Set `w1 = 0.5`, `w2 = 3`, `x = 2`, and `target = 1`.
 | `h`, if `a` moves | 1, because `a` is positive | 12 × 1 = 12 |
 | `a`, if `w1` moves | `x` = 2 | 12 × 2 = **24** for `w1` |
 
-Multiplying the local slopes along the path is the **chain rule**. Doing it from the loss backwards, and reusing the running product, is **backpropagation**. There is nothing else in it. A network with a billion parameters does this same walk with bigger tables.
+Multiplying the local slopes along the path is the **chain rule**. Doing it from the loss backwards, and reusing the running product, is **backpropagation**. When several paths reach a parameter, add their contributions. A network with a billion parameters does this same walk with bigger tables.
 
 **Check it without calculus.** Move `w1` a hair each way and look at the loss. At 0.501 it is 4.024036. At 0.499 it is 3.976036. The difference divided by 0.002 is 24. This is a **finite-difference check**. It is far too slow to train with, and it is the best way to find out whether a gradient you wrote yourself is right.
 
@@ -743,7 +743,7 @@ Four of these rows deserve a second look, because each hides a way to fail.
 
 **The prediction time** decides which columns are allowed. Your records contain tomorrow's actual weather, because by now tomorrow has happened. The baker will not have it at 18:00. If you train on the weather that occurred, the model looks good on old data and gets worse the day you use it. For every input column, ask: at what moment does this value exist?
 
-**The target** is what the records call the right answer, and it may not be the thing you want. The bakery recorded *sales*. It wants *demand*. On a day when the shelf was empty by noon, sales say 60 and demand was more. A model trained on sales learns to keep selling out. Mark those days, and either leave them out or treat 60 as "at least 60".
+**The target** is what the records call the right answer. The bakery records sales and wants demand. When the shelf empties at 60 loaves, keep the observation as a lower bound. Dropping sellouts removes busy days. Record requests after the shelf empties or try a larger supply on selected days to learn how much demand went unseen.
 
 **The cost of a mistake** decides what "better" means. Suppose tomorrow's demand is 50.
 
@@ -752,7 +752,7 @@ Four of these rows deserve a second look, because each hides a way to fail.
 | 45 | 5 too few | 5 × $3 = $15 |
 | 55 | 5 too many | 5 × $1 = $5 |
 
-Both forecasts are wrong by five loaves. One costs three times as much. If you score models by average error alone you will call them equal, so write the cost down now and score with it later.
+Both forecasts are wrong by five loaves. One costs three times as much. If you score models by average error alone you will call them equal, so write the cost down now and score with it later. With observed demand, minimizing this cost targets the conditional 75th percentile because 3/(3 + 1) = 0.75. Quantile loss fits that target. It cannot tell you how many people walked away from an empty shelf. [U04](#source-u04)
 
 The last two rows protect you from yourself. The rule you use today is the **baseline**: the score to beat. The giving-up line is easy to write before you have spent a month and hard to write after.
 
@@ -956,21 +956,24 @@ python examples/evidence/leaky_split.py --out runs/leaky-split
 > | Straight line, split by random rows | 0.715 | held out |
 > | Nearest neighbor, split by whole machines | 0.588 | held out |
 > | Straight line, split by whole machines | 0.677 | held out |
-> | Nearest neighbor, on machines nobody has seen | 0.577 | 1,000 new machines |
-> | Straight line, on machines nobody has seen | 0.661 | 1,000 new machines |
-> | Datasets where the random split preferred nearest neighbor | 50 | held out |
-> | Datasets where the machine split preferred it | 8 | held out |
-> | Datasets where it was better on new machines | 0 | 1,000 new machines |
+> | Nearest neighbor trained by random rows, on fresh machines | 0.581 | 1,000 new machines |
+> | Straight line trained by random rows, on fresh machines | 0.666 | 1,000 new machines |
+> | Fresh wins for nearest neighbor trained by random rows | 0 | 1,000 new machines |
+> | Nearest neighbor trained by whole machines, on fresh machines | 0.577 | 1,000 new machines |
+> | Straight line trained by whole machines, on fresh machines | 0.661 | 1,000 new machines |
+> | Fresh wins for nearest neighbor trained by whole machines | 0 | 1,000 new machines |
+> | Random-row choices that lost on fresh machines | 50 | paired |
+> | Whole-machine choices that lost on fresh machines | 8 | paired |
 >
-> Run 2026-12-24 · x86_64 · 3.55 s. Command: `python examples/evidence/leaky_split.py --out runs/leaky-split`
+> Run 2026-12-26 · x86_64 · 3.41 s. Command: `python examples/evidence/leaky_split.py --out runs/leaky-split`
 >
-> **What went wrong.** Nearest neighbor looked excellent. It scored 0.905 on held-out rows and 0.577 on new machines. A model that memorizes wins on a test that contains what it memorized.
+> **What went wrong.** Nearest neighbor looked excellent. The same random-row fits averaged 0.905 on held-out rows and 0.581 on fresh machines. A model that memorizes wins on a test that contains what it memorized.
 >
 > **Limits.** Invented data, built so that rows from one machine resemble each other. How large the gap is in real data depends on how alike the repeats are. 80 machines with 8 readings each. The scores are averages over 50 datasets.
 
-With the random split, nearest neighbor scores 0.905. It looks like the clear winner. On new machines it scores 0.577, not much better than a coin. It had not learned what failure looks like. It had learned what each machine looks like, and looked up the answer.
+With random rows, nearest neighbor scores 0.905. Take those same fits to new machines and the score drops to 0.581. The line scores 0.666 there. Recognizing the machine helped only while familiar machines kept turning up.
 
-The random split did more than flatter the score. It chose the wrong model, in 50 of 50 datasets. The split by machine chose wrongly in 8, because its test sets were small. It was sometimes unlucky. The random split was always wrong.
+For each draw, choose the higher held-out score, taking the line on a tie. Count a mistake only if the other fit wins on fresh machines. Random rows chose wrongly in 50 of 50 draws. Whole machines chose wrongly in 8. Even a well designed split can be unlucky.
 
 One warning sign needs no experiment. If a model that memorizes does best on your test, ask what it is recognizing.
 
@@ -1069,7 +1072,7 @@ Your new model scores 78%. The old one scored 53%. That looks settled, and it ma
 <a id="make-the-baseline-answer-first"></a>
 ## Make the baseline answer first
 
-Before training, let the simplest plausible system answer the test cases, and save its answers. A few that cost almost nothing:
+Before training, let the simplest plausible system answer the validation cases, and save its answers. A few that cost almost nothing:
 
 | Task | Simple system |
 |---|---|
@@ -1180,7 +1183,7 @@ python examples/evidence/bootstrap_compare.py compare runs/leaky-split/predictio
 
 The straight line leads by 0.250, a huge margin, on 128 rows, which sounds like plenty. But those rows are 16 machines. Resampled by machine, the interval runs from -0.008 to 0.484. The honest verdict is *inconclusive*. Treat the rows as independent and the interval shrinks to 0.133 to 0.367, and you announce a victory.
 
-Because the data is invented, the true answer can be looked up. On a thousand new machines this very pair of models differs by 0.098. The line is better, and the test had made its lead look more than twice as large as it is.
+On a thousand fresh machines the estimated gap for this same pair is 0.098. The line still wins, by less than half the first estimate. Even a thousand machines are a sample.
 
 Can the interval itself be trusted? That can be tested too: invent many test sets where the true difference is known, and count how often the interval contains it.
 
@@ -1273,7 +1276,7 @@ Watch both. Run the task's own test at a few saved points during training, and c
 <a id="open-the-test-set-once"></a>
 ### Open the test set once
 
-Every choice you make by looking at a score teaches *you* something about those cases. After fifty choices, the validation score is flattering, because you kept what suited it. That is what the test set is for. It stays closed until you have stopped choosing, and then it is opened once.
+Freeze the metric, decision rule, baseline and candidate before scoring both systems on the same untouched cases. [U02](#source-u02) Every choice you make by looking at a score teaches *you* something about those cases. After fifty choices, the validation score is flattering, because you kept what suited it. That is what the test set is for. It stays closed until you have stopped choosing, and then it is opened once.
 
 If the test reveals a problem, by all means fix it. But that test has now been used. The next honest claim needs new cases. [Chapter 9](#make-a-run-reproducible-and-recoverable) suggests keeping a log of every opening.
 
@@ -1390,7 +1393,7 @@ python examples/tiny-ml/train_tabular.py --final-test runs/classification
 <a id="read-the-first-result-before-tuning"></a>
 ## Read the first result before tuning
 
-**Average precision** sorts the rows by score and asks how many of the top ones are real faults, averaged over every place you could cut the list. Guessing scores the fault rate, here 0.300 on the test machines, so read 0.683 against that and not against zero. [Chapter 5](#decide-whether-the-model-actually-improved) has the other metrics.
+**Average precision** weights precision at each score threshold by the gain in recall. Rank three cases fault, healthy, fault with distinct scores. Each fault adds half the recall, so the score is (1 + 2/3)/2 = 5/6. A constant score gives the fault rate, here 0.300. A random ordering can differ. Compare 0.683 with that reference. [U03](#source-u03)
 
 At the chosen threshold the test set gives this table of counts:
 
@@ -1439,7 +1442,7 @@ python examples/foundations/compare_tabular.py --out runs/compare
 
 The interval from the bootstrap runs from -0.050 to 0.087. Zero sits comfortably inside it. The 40 machines cannot tell the two models apart, and an honest report of the first run says exactly that.
 
-The repeats show the same thing from outside. On 40 validation machines boosting won 12 of 20, with gaps from -0.083 to 0.079. On 2,000 machines, where the noise is small enough to see through, it won 1 of 20. The first edition of this book reported boosting's 0.703 against 0.681 as a result. It was luck. At this amount of data, logistic regression is slightly the better model.
+The repeats show the same thing from outside. On 40 validation machines boosting won 12 of 20, with gaps from -0.083 to 0.079. On the same 2,000 fresh machines reused throughout the comparison, it won 1 of 20. The first edition of this book reported boosting's 0.703 against 0.681 as a result. It was luck. At this amount of data, logistic regression is slightly the better model.
 
 The difference is also tiny: -0.006 on average. Either model would do. What would not do is a decision, a new system to maintain, or a paragraph in a book, built on a gap that small from 40 machines.
 
@@ -1460,9 +1463,9 @@ The same script trains both models on more and more machines and scores them on 
 
 Logistic regression is nearly finished learning at 240 machines. It has nine numbers to find (four readings, four "was missing" flags and a bias), and more data does not give it a way to express the jump at load 0.8. Boosting starts well behind, because it has to discover the shape of everything from examples. It catches up somewhere between 240 and 480 machines and then pulls ahead.
 
-So "which model is better?" had no answer without "with how much data?" Plot this curve for your own project by training on a quarter, a half and all of your independent units. A curve that is still climbing says that more data will help. A flat one says it will not, and that you need a better input or a different model.
+Plot a learning curve for your own project with a quarter, half and all of your independent units. A rising curve makes another collection round worth testing. A flat section is evidence only over the range you tried. Check the inputs and model too.
 
-Look at the last line of the receipt too. Even scoring with the true fault probabilities, the ones we used to roll the dice, gives only 0.683. The rest is chance. Apart from luck on a small sample, no model gets past that, and on real data nobody will tell you where the ceiling is.
+Look at the last line of the receipt. Ranking by the probabilities that generated the faults scores 0.683. That gives us a reference for how much outcomes vary even with the risks in hand. A lucky ranking can still beat it on a finite sample.
 
 <a id="a-probability-is-a-claim-that-needs-checking"></a>
 ## A probability is a claim that needs checking
@@ -1724,7 +1727,7 @@ A learning rate only means something together with its optimizer. Run the same s
 
 So a recipe that says "learning rate 0.001" without naming the optimizer has told you very little.
 
-**Gradient clipping** shortens the gradient when its total length passes a limit, keeping its direction. It protects a run from one bad batch. Log the length before clipping. If the clip acts on nearly every update, it has become your real learning rate, and something else needs fixing.
+**Gradient clipping** shortens the gradient when its total length passes a limit, keeping its direction. It protects a run from one bad batch. Log the length before clipping. Frequent clipping limits the gradient norm. Check the actual parameter changes too, since AdamW rescales each coordinate using its history.
 
 <a id="batch-size-is-a-statistical-and-systems-choice"></a>
 ## Batch size
@@ -1758,7 +1761,7 @@ Add one when you see training and validation separate, and not before. None of t
 
 Numbers can be stored in fewer bits to save memory and time. **FP32** uses 32 and is the safe choice. **BF16** uses 16, with the same range as FP32 and much coarser steps. **FP16** also uses 16, with finer steps and a much smaller range, so small gradients can vanish to zero.
 
-**Autocast** keeps the parameters in FP32 and does the heavy arithmetic in the smaller format, operation by operation:
+**Autocast** selects a computation format for each eligible operation. The parameters stay in the format you supplied, here FP32.
 
 ```python
 with torch.autocast("cuda", dtype=torch.bfloat16):
@@ -1768,7 +1771,7 @@ loss.backward()
 
 Use BF16 on a card that supports it in hardware, which [Set up a workspace you can trust](#your-computer-and-the-training-workspace) shows you how to check. FP16 also needs **loss scaling**: multiply the loss before the backward pass and divide the gradients after it, before clipping. PyTorch's examples give the exact order. [F12](#source-f12)
 
-If a loss becomes `nan`, run the same step in FP32. That tells you in a minute whether precision is the cause.
+If the loss becomes `nan`, replay the same step in FP32 with the same inputs and starting state. A difference gives you a lead on a precision problem.
 
 <a id="a-controlled-tuning-sequence"></a>
 ## A tuning sequence you can defend
@@ -1933,7 +1936,7 @@ Each test rang for its own mistake and stayed silent for the five others, on eve
 <a id="give-it-something-it-must-not-see"></a>
 ### One more test: change what it must not see
 
-If some information must not reach the model, change that information and look at the output. It must not move, not even in the last decimal. Set the forbidden column to nonsense. Change the patient's name. When a model predicts the next word of a text, change a word that comes *later* and check that the earlier predictions stay the same. A language model that fails this one is reading the answer, and will show a wonderful loss. [Chapter 12](#how-a-language-model-becomes-a-prediction-machine) explains why, and [chapter 13](#train-a-miniature-language-model-from-random-weights) runs the test.
+Test forbidden inputs by changing just one. For a causal language model, edit a later token ID, keep the length fixed and disable dropout in evaluation mode. Repeat the unchanged input first to measure numerical variation. An earlier prediction moving beyond that tolerance warrants investigation. A bidirectional encoder can legitimately see both sides. See [chapter 12](#how-a-language-model-becomes-a-prediction-machine) and [chapter 13](#train-a-miniature-language-model-from-random-weights).
 
 <a id="when-loss-does-not-fall"></a>
 ## When the loss does not fall
@@ -2072,7 +2075,7 @@ Record the hashes of what went in and of what came out. If the output of one ste
 
 Two things happen before a long run.
 
-**Write the decision rule.** [Chapter 5](#decide-whether-the-model-actually-improved) explains it: what you compare, by which number, and what you will do for each of the three outcomes. Put it in the experiment plan and commit the file. Then the date on the commit shows that the rule came before the result, to others and to you.
+**Write the decision rule.** [Chapter 5](#decide-whether-the-model-actually-improved) explains it: what you compare, by which number, and what you will do for each of the three outcomes. Put it in the experiment plan and commit the file. Git dates can be set by the author. For proof of timing, lodge the plan with an independent timestamping service before the run. [U05](#source-u05)
 
 **Do a preflight.** Spend one minute trying to make the run fail before it spends eight hours. Read all the input files and check their hashes. Run two updates at the largest input size. Save, load and evaluate once. Check the free disk space against the size of all the checkpoints you plan to keep. Most long runs that die do so at the first save or the first evaluation, on something this would have found.
 
@@ -2081,7 +2084,7 @@ Two things happen before a long run.
 
 Starting weights, the order of the examples, dropout, augmentation and sampling all use random numbers. Set the seed of each generator you use: Python's, NumPy's, PyTorch's, and those in the data-loading processes.
 
-A seed makes a run repeatable on the same machine with the same software. It does not promise the same numbers on another card or in another version, and some GPU operations vary by themselves. PyTorch says so plainly. [F14](#source-f14)
+Set a seed and test replay on the same machine with the same software. It does not promise the same numbers on another card or in another version, and some GPU operations vary by themselves. PyTorch says so plainly. [F14](#source-f14)
 
 A seed also hides something. If model A beats model B with seed 7, seeds 8 and 9 may disagree. Before you believe a small difference, run both with several seeds and look at the spread. If the difference disappears in the spread, report that.
 
@@ -2140,7 +2143,7 @@ A summary is something a program or a person wrote. The predictions are the evid
 python examples/evidence/recheck.py runs/leaky-split
 ```
 
-`recheck.py` reads `predictions.csv`, computes the accuracy of each model, and compares it with `summary.json`. Now open `summary.json` in an editor, raise one score by three points, and run it again. It objects. It also notices rows that were dropped, rows that appear twice, and predictions that belong to other cases.
+`recheck.py` reads `predictions.csv`, computes the accuracy of each model, and compares it with `summary.json`. Now open `summary.json` in an editor, raise one score by three points, and run it again. It objects. It also notices rows that were dropped, rows that appear twice, and changes to the set of case IDs. Swapping predictions while preserving accuracy can escape this check. Compare saved outputs by ID to catch that.
 
 The last check deserves its own rule. **Matching counts are not matching cases.** Two results on "200 test cases" can be compared only if they are the same 200. A split made again with another seed has the same size and other contents. Compare the list of case IDs, or its hash:
 
@@ -2423,7 +2426,7 @@ python examples/tiny-ml/compare_transfer.py --data data/beans --out runs/transfe
 >
 > Run 2026-12-24 · NVIDIA GeForce RTX 5090 Laptop GPU · 15.0 min · peak 665 MiB of GPU memory allocated. Command: `python examples/tiny-ml/compare_transfer.py --data data/beans --out runs/transfer-beans --methods scratch head fine-tune --seeds 0 1 2 3 --final-test`
 >
-> **Limits.** Real photographs, 128 test pictures, so one picture is 0.008. Four seeds. A seed changes the starting weights and which training pictures are used. Every combination makes the same number of updates, so in the larger sets each picture is seen fewer times. The publisher's split was used as it is. We do not know whether photographs of one plant are in more than one part. The graphics card and the processor were shared with other programs, so times are not benchmarks.
+> **Limits.** Real photographs, 128 test pictures, so one picture is 0.008. Four seeds. A seed changes the starting weights and which training pictures are used. Methods share an update count within each size. Counts reconstructed from whole epochs and batches of 16 including partial batches. The publisher's split was used as it is. We do not know whether photographs of one plant are in more than one part. The graphics card and the processor were shared with other programs, so times are not benchmarks.
 
 With five labeled leaves per class, borrowing is clearly ahead. With 20 per class, the frozen network does as well (0.799) as the small one with 80 (0.799). That is what transfer learning buys: labels you do not have to make. With 320 per class the two are level, 0.881 and 0.887, and a network a fifteenth of the size does the job. Fine-tuning has the best average there, and its four runs are spread so widely that one of them only matches the others.
 
@@ -2437,7 +2440,7 @@ python examples/tiny-ml/compare_transfer.py --data data/parts-many --out runs/tr
   --methods scratch head --per-class 50 400 3200 --updates 2000 --final-test
 ```
 
-> **Run receipt: Metal parts, more and more labels.** Not within 2,000 updates. The frozen ImageNet features are far ahead with 50 pictures per class of the small network with 3,200.
+> **Run receipt: Metal parts, more and more labels.** Not in this sweep. The frozen ImageNet features are far ahead with 50 pictures per class of the small network with 3,200.
 >
 > | Measured | Value | On |
 > |---|---|---|
@@ -2451,9 +2454,9 @@ python examples/tiny-ml/compare_transfer.py --data data/parts-many --out runs/tr
 >
 > Run 2026-12-24 · x86_64 · 23.0 min. Command: `python examples/tiny-ml/compare_transfer.py --data data/parts-many --out runs/transfer-parts --methods scratch head --per-class 50 400 3200 --updates 2000 --final-test --device cpu`
 >
-> **Limits.** Drawn pictures, 600 test pictures, three seeds. Every combination makes the same number of updates, so in the larger sets each picture is seen fewer times. The graphics card and the processor were shared with other programs, so times are not benchmarks.
+> **Limits.** Drawn pictures, 600 test pictures, three seeds. Methods share an update count within each size. Counts reconstructed from whole epochs and batches of 16 including partial batches. The graphics card and the processor were shared with other programs, so times are not benchmarks.
 
-Not here. It gets to 0.658 with 400 pictures per class and to 0.595 with 3,200. The frozen network needs only 50 to reach 0.971. Be careful with the first half of that. Every run makes the same 2,000 updates, so with 3,200 pictures per class each one is seen about three times. Perhaps the small network would get there with much longer training. We did not try. What we can say is that sixty-four times the labels bought less than ten megabytes of borrowed weights.
+The small network reaches 0.658 with 400 pictures per class and 0.595 with 3,200. Frozen features reach 0.971 with just 50. Methods at the same size share a budget. Across sizes the trainer rounds to whole epochs and updates even on the last partial batch. So 50, 400 and 3,200 pictures per class took 2,130, 2,025 and 1,800 updates respectively. The largest set got only three passes. Longer training might change the comparison. The leaf runs also varied, from 853 updates at five pictures per class to 780 at 320.
 
 The license of torchvision's code does not cover the weights or the pictures they were trained on. If you sell something, read those terms separately. [M11](#source-m11)
 
@@ -2550,7 +2553,7 @@ They look like three grades of the same question. They are three different outpu
 
 *One picture, three targets. These are the labels, not predictions.*
 
-Read the table before you label anything. Labels go down the list cheaply and never up: a mask gives you a box in one line of code, and no code will turn a box into a mask. To count touching parts you need instance masks from the start, because a semantic mask has already merged them.
+A mask gives you an enclosing box, but several outlines can fit the same box. Give a segmentation model the image and a box prompt to propose a mask, then inspect its edges and correct it before training. See Segment Anything and SAM 3. To count touching parts, consider labeled centers or detections. Choose instance masks when you need each outline. [U23](#source-u23) [U24](#source-u24)
 
 <a id="what-detection-adds-to-classification"></a>
 <a id="intersection-over-union"></a>
@@ -2807,7 +2810,7 @@ The tempting extra steps here are the dangerous ones. "Fill all holes" is wrong 
 
 Put them in the same layout and all the scripts here will read them: `train`, `val` and `test`, each with `images/` and `masks/` holding PNG files of the same name, and a `manifest.json` that says `{"max_objects": 1}` if you want boxes. Masks hold only 0 and 255.
 
-The effort is in the labels, and before you draw the hundredth one, write down where the edge *is*. Does the outline include the shadow, the blurred rim, the part hidden behind a finger? Have two people label the same twenty pictures and score one against the other with `mask_metrics.py`. No model can be shown to be better than that number.
+The effort is in the labels, and before you draw the hundredth one, write down where the edge *is*. Does the outline include the shadow, the blurred rim, the part hidden behind a finger? Have two people label the same twenty pictures and score one against the other with `mask_metrics.py`. Use agreement as a reference. A model matching one annotator exactly would score 1 against that person. Resolve disputed labels together and report how often people disagreed.
 
 - Split by scene or session, then cut into crops, never the other way round. [Chapter 4](#build-a-dataset-that-teaches-the-job) shows what the wrong order does
 - Leave unlabeled pixels out of the loss. Calling them background teaches the network that they are
@@ -2817,7 +2820,7 @@ The effort is in the labels, and before you draw the hundredth one, write down w
 <a id="when-a-detector-or-pretrained-segmenter-is-the-right-next-step"></a>
 ### When to stop building your own
 
-Our detector finds one object. For several objects per picture, start from a pretrained detector or instance segmenter. The torchvision tutorial fine-tunes one on a small dataset. [M10](#source-m10) Three habits from this chapter carry over: look up the box convention (torchvision's detectors take pixels as `[x0, y0, x1, y1]` and reserve label 0 for the background), pass empty pictures as empty lists of boxes and not as invented ones, and check which score a published number uses. **Average precision** at IoU 0.5 and the average over stricter bars, which the COCO benchmark uses, are different numbers for the same model. The license of the code does not cover the weights. [M11](#source-m11)
+Our detector finds one object. For several objects per picture, start from a pretrained detector or instance segmenter. The torchvision tutorial fine-tunes one on a small dataset. [M10](#source-m10) Three habits from this chapter carry over: look up the box convention (torchvision's detectors take pixels as `[x0, y0, x1, y1]` and reserve label 0 for the background), give empty images a floating-point boxes tensor of shape `(0, 4)` and an empty integer labels tensor of shape `(0,)`, and check which score a published number uses. **Average precision** at IoU 0.5 and the average over stricter bars, which the COCO benchmark uses, are different numbers for the same model. The license of the code does not cover the weights. [M11](#source-m11)
 
 <a id="exercises-spatial-outputs"></a>
 ## Try it
@@ -2883,7 +2886,7 @@ The simple way is a second learned table with one row per position, added to the
 
 Many current models use **rotary position embeddings** (RoPE) instead. They turn pairs of numbers inside the attention calculation by an angle that grows with the position. Turning `[1, 0]` by 0 leaves `[1, 0]`; turning it by a quarter circle gives `[0, 1]`. When two turned vectors are compared, the difference between their angles counts, so the comparison depends on how far apart the two positions are. [J07](#source-j07)
 
-Either way, raising a "maximum length" setting in a configuration file does not teach a model to use the extra length. It has to be trained on sequences that long.
+A learned table runs out of rows at its indexing limit. With some relative position schemes you can extend context at inference time. Test retrieval at increasing distances before relying on it. [U06](#source-u06)
 
 <a id="attention-lets-a-position-combine-information"></a>
 <a id="4-attention-a-token-reads-other-tokens"></a>
@@ -2962,7 +2965,7 @@ A blocked score is set to minus infinity before softmax, so its weight is exactl
 
 A wrong mask rarely crashes. It gives you a beautiful training loss and a model that cannot write. [Chapter 14](#sequence-training) makes that mistake on purpose and measures it.
 
-Not every sequence model needs a causal mask. If the whole input exists before the model starts, as when you label a finished recording, positions may read in both directions. If you take a pretrained causal model and remove its mask, you have changed the function it learned, and it must be trained again.
+Not every sequence model needs a causal mask. If the whole input exists before the model starts, as when you label a finished recording, positions may read in both directions. If you take a pretrained causal model and remove its mask, you have changed the function it learned, so evaluate it and expect to need adaptation. LLM2Vec gives a worked example. [U07](#source-u07)
 
 <a id="6-mlp-transform-features-at-each-position"></a>
 <a id="7-normalization-and-residual-connections"></a>
@@ -3024,7 +3027,7 @@ The loop has controls of its own. None of them changes a weight.
 - **Temperature** divides the logits before softmax. Below 1, the favorites gain. Above 1, the long shots do.
 - **Top-k** and **top-p** throw away the unlikely tail before drawing: keep k tokens, or keep the fewest tokens whose probabilities add up to p.
 
-Rerunning the model on the whole text for each token repeats work, because the keys and values of old positions do not change. A **KV cache** stores them. It is fast, and it takes memory that grows with length. Training does not use it, so memory seen while generating tells you nothing about memory for training.
+A **KV cache** saves earlier keys and values so a causal generator can reuse them. Full-history storage grows with length. Sliding and chunked layers can stop adding entries at their limits. Estimate training memory separately. [U08](#source-u08)
 
 <a id="base-models-and-instruction-models"></a>
 ## Base models and instruction models
@@ -3110,13 +3113,13 @@ The first edition of this book used 128, warned in general that a context can be
 <a id="why-the-loss-looks-fine"></a>
 ### Why the loss looks fine
 
-Work out what a color is worth. A model that knows there are five colors and guesses pays ln 5 = 1.61 nats for the first letter, more or less. A model that reads the color pays nearly 0. That happens once in a record of about 166 bytes. So the average loss differs by
+Five equally likely colors cost ln 5 = 1.61 nats for the whole word. Blue and black share an initial, so the first letter costs about 1.33 nats and later letters settle the remaining 0.28. Reading the record could save that cost once in about 166 bytes. The average saving per byte is
 
 ```text
 1.61 / 166 ≈ 0.01 nats per byte
 ```
 
-One model answers every color question and the other none, and their losses differ in the second decimal place. The rest of the loss is spelling, and digits that nobody could predict.
+A perfect reader and a uniform guesser differ only in the second decimal place of loss, yet the guesser gets just one color in five right on average.
 
 So the project scores what you want: **whole answers, exactly right, about items it has never seen.**
 
@@ -3154,7 +3157,7 @@ Training takes random windows from the text. A window may start in the middle of
 <a id="move-the-same-pipeline-to-the-gpu"></a>
 ## Run the experiment
 
-One thing changes: the context. Five lengths, three seeds each, the same number of updates, and the same number of bytes in every update.
+Across five contexts and three seeds each, we hold updates and target bytes per update (3,840) fixed. The number of windows, learned position table and validation reset points change too. For a closer loss comparison, score identical target positions with each context ending just before the target.
 
 ```bash
 python examples/tiny-transformer/context_experiment.py \
@@ -3213,7 +3216,7 @@ python examples/tiny-transformer/score_answers.py runs/byte/checkpoint.pt
 
 The defaults are the winning setting: context 192. The second command scores the validation split. Next to the model it prints baselines, because a number needs something to stand beside:
 
-- **Counting.** For every byte, or pair, or run of five bytes in the training text, count what comes next, and predict from the counts. No network at all.
+- **Counting.** Count next bytes given zero, one or four previous bytes, then predict from the counts.
 - **The commonest answer.** Say the same color every time.
 
 When you have finished making choices, and only then, score the test split once:
@@ -3244,12 +3247,12 @@ python examples/tiny-transformer/score_answers.py runs/byte/checkpoint.pt \
 >
 > **Limits.** One seed, one synthetic text. A few lines of ordinary code would answer these questions perfectly. The two-record questions are a format the model never trained on. Test split, scored once. The time is for scoring on a CPU; training took under a minute on the GPU.
 
-The model answered 100.0% of the room questions and 99.5% of the color questions about items it had never seen. The counting baselines show how much of the loss is mere spelling: four bytes of memory already bring it down to 0.570 nats per byte.
+We skip the first two records for context. That leaves 396 questions per 200-record split, 198 of each kind. The model answered 100.0% of the room questions and 99.5% of the color questions about items it had never seen. The counting baselines show how much of the loss is mere spelling: four bytes of memory already bring it down to 0.570 nats per byte.
 
 <a id="did-it-learn-the-rule-you-meant"></a>
 ### Did it learn the rule you meant?
 
-Look at the last two rows. They come from a test the training text never contained: two records in a row, then a question about the *first* one.
+Look at the last two rows. They come from a test the training text never contained: two records in a row, then a question about the *first* one. Of 200 draws, 156 had different rooms and entered this probe.
 
 In 69.2% of the cases the model gave the room of the second. In training, the right record was always the nearest one. "Copy the nearest room" and "find the item, then copy its room" gave the same answers, and nothing told the model which one you meant.
 
@@ -3300,7 +3303,7 @@ This program calculates the whole window again for every byte. That is simple an
 1. In `make_data.py`, swap the two questions, so that the color is asked first. Work out both distances. Then predict which answers a context of 128 gets right, and train it to check.
 2. Two training runs show each model the same number of bytes. The first uses twice the width. The second uses the normal width and half the batch size, and so makes twice as many updates. Predict which one learns colors sooner, and compare exact answers, time and memory.
 3. You predict tomorrow's river level from the last 48 hourly readings. Rain in the mountains takes three days to arrive. What will your loss look like, what will the model get wrong, and what would you change: the model, the training time, or the input?
-4. Change `make_data.py` so that in half of the cases two records come first and the question is about the older one. Work out the distance and choose a context. Then predict what `score_answers.py` will report for its two-record questions.
+4. In `make_data.py`, put two records before each room question. Ask about either item equally often in the same format. Work out the distance and choose a context. Predict the two-record probe score and test both distances separately.
 
 After that, try a small collection of text you wrote or may use. Split it by document. Before you train, write down one question that a reader of the text could answer, and the distance from its evidence to its answer.
 
@@ -3383,15 +3386,15 @@ Each section below explains some of those rows.
 <a id="a-leaked-future-token"></a>
 ## A leaked future token
 
-The script trains the same model twice. The second time, its attention mask allows everything, so each position can see the token it is asked to predict.
+The script trains the same model twice. The second time, its attention mask allows everything, so each position except the last can see the token it is asked to predict.
 
 The logged loss of the leaky model is 0.115 nats per byte. The honest one has 0.256 nats per byte. If you choose by that number, you choose the broken model.
 
-Then the script asks both to predict each byte when the text really ends there, as it does in use. The honest model scores 0.254 nats per byte, about what it did before. The leaky one falls to 1.998 nats per byte. A blind guess among 256 bytes scores 5.55.
+Then the script asks both to predict the next byte at every eighth prefix length when the text really ends there, as it does in use. The honest model scores 0.254 nats per byte, about what it did before. The leaky one falls to 1.998 nats per byte. A blind guess among 256 bytes scores 5.55.
 
-The leaky model learned to copy from its right-hand neighbor. It never had to learn the language.
+The result fits copying from the right. Logged loss averages all positions. To isolate the effect of hiding the suffix, compare both scores at the same sampled positions.
 
-You do not need to train anything to catch this. Change some late tokens, and look at the scores for the early ones. They must not move at all. With the causal mask they moved by 0.000; without it, by 11.079. Put that check in your tests. It works for any model and takes a second.
+Change later token IDs and compare earlier scores. With the causal mask the change was 0.000, without it 11.079. For a causal regression test disable dropout, including functional attention dropout. In evaluation mode repeat the unchanged input first. Set and record a tolerance for that backend and precision before editing. [U10](#source-u10)
 
 The same leak appears wherever a sequence has a direction: a forecast with a feature computed from the whole day, a heart signal smoothed over future samples.
 
@@ -3415,6 +3418,8 @@ The fix is to divide every summed loss by the count of the *whole* update:
 
 ```python
 total = sum(count_graded(batch) for batch in microbatches)
+if total == 0:
+    raise ValueError("no graded tokens")
 for batch in microbatches:
     (summed_loss(batch) / total).backward()
 optimizer.step()
@@ -3426,7 +3431,7 @@ You may want equal weight per example rather than per token. That is a fair choi
 
 Two more things the count tells you:
 
-- **Zero is possible.** If all answers in a batch were cut off, no target is left, and the loss is 0 divided by 0. The script got `nan`. One such batch destroys the weights if you apply it.
+- **Zero is possible.** With all targets ignored the mean loss was `nan`. That scalar alone tells you neither the gradient nor the new weights. Skip both optimizer and schedule for an empty update. An empty microbatch can contribute zero summed loss to a valid update. [U11](#source-u11)
 - **Speed needs a unit.** "Tokens per second" may count padding, questions, or only graded tokens. Log graded tokens and total positions separately.
 
 <a id="padding-with-the-end-token"></a>
@@ -3440,7 +3445,7 @@ targets[targets == end_id] = -100      # wrong
 
 It removes the padding from the loss. It also removes the one real end token after each answer. In a batch of three answers, 0 end tokens were still graded. With a mask built from the true lengths, there were 3.
 
-A model trained the first way writes a good answer and then keeps talking, because nothing ever taught it to stop. Build masks from lengths, which you know, not from what a token looks like.
+Masking real stops removes their supervision. Check whether generation actually runs on. Build masks from lengths.
 
 <a id="packing-and-truncation-are-modeling-decisions"></a>
 ## Packing
@@ -3476,6 +3481,8 @@ There is an exact test: a packed document must get the same scores as it does al
 
 The middle row is the one people miss. The mask is right, and the model still sees a document that begins at position 64. The last row is rounding error.
 
+On supported hardware, PyTorch variable-length attention accepts cumulative sequence boundaries. That can save building the square mask. Still test causality, positions and which targets are graded at each join. [U12](#source-u12)
+
 With rotary positions the middle row would look better, because attention then depends on the distance between two positions, which stays the same. Test your own model and find out. Also check the join: the last token of one document must not be graded on predicting the first token of the next.
 
 <a id="cutting-long-examples"></a>
@@ -3488,7 +3495,7 @@ A length limit has to drop something. Which end you cut decides which mistake yo
 | The first 128 bytes | 0.0% | 100.0% |
 | The last 128 bytes | 100.0% | 0.0% |
 
-Cut the end, and there is nothing to learn from. Cut the start, and it is worse: the model is graded on an answer it has no way to know. It learns to guess with confidence. You met the same thing in [chapter 13](#train-a-miniature-language-model-from-random-weights), where a short window did the cutting.
+Cutting the end can remove every target. Cutting the start can leave the answer without its evidence. Check accuracy and confidence separately before drawing conclusions about guessing. See [chapter 13](#train-a-miniature-language-model-from-random-weights).
 
 So count before you train. How many examples exceed the limit? How many graded tokens survive? In how many is the evidence gone? Then drop the examples, split them where it makes sense, or pay for a longer window with the arithmetic of [chapter 15](#the-real-memory-and-compute-budget).
 
@@ -3509,7 +3516,7 @@ It takes ten minutes, and it is the cheapest debugging in this book.
 ## Try it
 
 1. Three microbatches have 10, 10 and 980 graded tokens and mean losses 4.0, 4.0 and 1.0. Calculate the average of the means and the average over tokens. Which one would worry you more on a loss curve, and which describes the batch?
-2. In `packing_errors`, swap the two documents, so that the one you compare comes first. Predict all three numbers before you run it.
+2. In `packing_errors`, compare the leading document. Set `alone = model(first[None])[0]` and `tail = slice(0, len(first))`. Predict all three numbers first. Swapping arguments alone still tests the trailing document.
 3. You train on weekly records from many machines: temperature every minute, with a repair marked now and then. You want to predict a failure in the next hour. What is a "document"? What is graded? Name one feature that would leak the future.
 4. A trainer divides by the number of *positions* in the update, ungraded ones included. The gradient still points in the right direction. So what is different, and when would it matter?
 
@@ -3523,9 +3530,9 @@ For any position in your batch you can say who may read it, whether it is graded
 
 You have a model you can run, and you want to know whether you can train it. The size of the download will not tell you. A model that answers questions in 2 GB can need 16 GB before it trains on its first word, and then run out of memory because you made the sentences longer.
 
-Two piles of numbers grow for different reasons. Keep them apart, and you can predict the peak with a pencil, usually to within a tenth, before you start.
+Estimate two parts of the update with a pencil. Then measure a complete step to find the peak.
 
-> **Principle.** Stored state follows the number of *trainable parameters*. Activations follow the *shape of the batch*: how many examples, how long, how wide, how deep. Fix the pile that is too big; shrinking the other one does nothing.
+> **Principle.** Count all stored weights, including frozen ones. Add gradients and optimizer state for trainable parameters. Activations follow the *shape of the batch*: how many examples, how long, how wide, how deep. Fix the pile that is too big; shrinking the other one does nothing.
 >
 > **Use it when** you choose a model, a batch or a context length, or when a run dies with "out of memory". **It misleads when** you forget the third pile: temporary buffers, which belong to the code you happen to be running. Count first, then measure.
 
@@ -3567,7 +3574,7 @@ In FP32 that is 4 + 4 + 8 = **16 bytes per trainable parameter**. One billion pa
 
 ![Bars of weights, gradients and Adam state for models from 100 million to 3 billion parameters, with a dashed line at 24 GB. The 3 billion bar is far above the line.](assets/memory-states.png)
 
-This table explains most of the choices in this book. Half a billion parameters train comfortably on a 24 GB card. One billion is at the edge, because the batch still needs room. Three billion do not fit this way, and a shorter context cannot help: the 48 GB are there before the first token arrives.
+This table explains most of the choices in this book. Half a billion need 8 GB of state in this recipe and one billion need 16 GB. On a 24 GB card the batch and work buffers still have to fit. Three billion do not fit this way, and a shorter context cannot help: the 48 GB are there before the first token arrives.
 
 "Mixed precision" is not one number. Three common arrangements:
 
@@ -3626,19 +3633,19 @@ The count follows the shape for every kind of data. Doubling the side of an imag
 Two parts can break the simple rule:
 
 - **Attention scores.** A plain implementation stores B × heads × T² numbers per block. PyTorch's attention function avoids it on most hardware, and can fall back to the plain way when a mask or a format is not supported. [F11](#source-f11)
-- **Scores over a large vocabulary.** The head produces B × T × V numbers. One sequence of 2,048 tokens with a vocabulary of 151,936 gives 311 million scores, 1.24 GB in FP32, for one tensor. A small model with a large vocabulary can spend more here than in its blocks.
+- **Scores over a large vocabulary.** The head produces B × T × V numbers. One sequence of 2,048 tokens with a vocabulary of 151,936 gives 311 million scores, 1.24 GB in FP32, for one tensor. A small model with a large vocabulary can spend more here than in its blocks. For training, try chunked linear cross-entropy to avoid holding all logits. Check for fallback and profile which attention kernel actually ran. [U10](#source-u10) [U13](#source-u13)
 
 <a id="the-peak-is-a-maximum-of-two-moments"></a>
-### The peak is the larger of two moments
+### Estimate two moments in the update
 
-It is tempting to add the two piles. They do not reach their full height at the same time.
+Start with a steady update after Adam has created its state and you have cleared gradients to `None`.
 
 - **As the backward pass begins**, all activations are there and no gradients yet: 12 bytes per parameter plus activations.
 - **At the optimizer step**, the activations are gone and the gradients are complete: 16 bytes per parameter.
 
-The backward pass moves from the first moment to the second, freeing activations while it fills in gradients. The peak is whichever end is higher. On paper, a small batch peaks at the step, and you can make it larger almost for free. A large batch peaks at the start of the backward pass, and every added example costs its full price.
+The worksheet takes the larger endpoint. During backward a large output head can allocate its gradient while most saved tensors are still live. AdamW can also allocate temporary buffers for list operations. Either can put the peak above the estimate. [U14](#source-u14)
 
-This holds when gradients are deleted between updates, which PyTorch does by default. If you accumulate gradients over several microbatches, they are still there when the next one arrives, and you do have to add them.
+Call `optimizer.zero_grad(set_to_none=True)` between updates. A step alone leaves gradients in place. During accumulation, budget for existing gradients alongside the next microbatch. This restores effective batch size without guaranteeing throughput.
 
 <a id="predict-then-measure"></a>
 ## Predict, then measure
@@ -3685,7 +3692,7 @@ The first command predicts a peak of 2.336 GiB, which is 2,392 MiB. The second t
 | 8 × 1,024 | 2,392 MiB | 2,472 MiB | 784 MiB |
 | 16 × 1,024 | 4,488 MiB | 4,628 MiB | 1,236 MiB |
 
-**Counting works.** Every prediction came out low, by between 3.0% and 15.8%. The missing part is the third pile, temporary buffers. At the smallest shape it was mostly one 32 MiB work area, requested by a library during the backward pass. At the largest it is probably the gradients of activations, which exist only while the backward pass goes through a block. The larger the batch, the smaller the miss. Leave a margin of a fifth, and the pencil is good enough to plan with.
+Predictions fell short by 3.0% to 15.8% of measured allocated tensor memory. A fifth extra on the estimate barely covers the worst miss here. This was one FP32 architecture with 256 symbols and no dropout. Capture a CUDA memory snapshot and compare allocator totals with device memory if your estimate misses. Try checkpointing selected operations before recomputing whole blocks. [U15](#source-u15) [U16](#source-u16)
 
 **Shape is what counts, not batch size.** Four examples of 256 positions and one example of 1,024 needed almost the same memory: 605 MiB and 607 MiB.
 
@@ -3872,7 +3879,7 @@ The last lines of the script's output look ahead. **LoRA**, the method of [chapt
 
 A **dense model** uses nearly all of its weights for every token. A **mixture of experts**, or MoE, sends each token through a few of its many expert networks. That reduces the arithmetic per token. The unused experts still have to be stored.
 
-`Qwen3-30B-A3B` shows both numbers in its name: 30.5B total, 3.3B active. [L50](#source-l50) Suppose you store all 30.5B in four bits, half a byte each. That is 15.25 GB before any other cost. The "3B" in the name describes speed. It says nothing useful about whether the model fits.
+`Qwen3-30B-A3B` shows both numbers in its name: 30.5B total, 3.3B active. [L50](#source-l50) Suppose you store all 30.5B in four bits, half a byte each. That is 15.25 GB before any other cost. Active count hints at arithmetic per token. Memory traffic and kernels also determine speed. It says nothing useful about whether the model fits.
 
 Another label is "effective". The card of Gemma 4 E2B gives 2.3B effective parameters and 5.1B with embeddings. [L51](#source-l51) When you read a size, ask which question it answers:
 
@@ -3889,11 +3896,11 @@ Another label is "effective". The card of Gemma 4 E2B gives 2.3B effective param
 Parameter count is only the first check. Before you point a training script at a new model, find the answers to these:
 
 1. **Which layers?** Most small language models repeat attention and feed-forward layers. A **hybrid** replaces some attention with convolutions or a recurrent state. The usual memory formulas and the usual list of adapter targets then miss parts of it.
-2. **Which tokenizer?** Count tokens on your own text, including your part numbers and your languages. A large vocabulary shortens the sequence and enlarges the embedding table. Never swap a pretrained tokenizer: row 812 of the table means whatever token 812 meant during training.
+2. **Which tokenizer?** Count tokens on your own text, including your part numbers and your languages. A larger vocabulary enlarges the table and may shorten the sequence. Measure it. Never swap a pretrained tokenizer: row 812 of the table means whatever token 812 meant during training.
 3. **Which chat template?** The markers that separate roles were learned. [Chapter 17](#teach-a-small-language-model-one-useful-behavior) shows how to print them.
 4. **Which context length did you test?** `max_position_embeddings` is what the code accepts, not what fits your card or works on your data.
 5. **Which license?** Read it for the exact checkpoint. Two sizes from one family can differ.
-6. **Which file format?** Training needs the original weights, usually `safetensors`. **GGUF** files are packed for inference programs such as llama.cpp, often in four bits. A publisher's GGUF is not a starting point for training, and it does not contain your changes. [Chapter 30](#turn-a-checkpoint-into-a-usable-application) covers conversion in the other direction.
+6. **Which file format?** Prefer original weights, usually `safetensors`. Transformers can dequantize supported GGUF checkpoints for training, but discarded detail is gone. [Chapter 30](#turn-a-checkpoint-into-a-usable-application) exports a digit classifier to ONNX. [U19](#source-u19)
 
 The scripts in this part of the book were checked with Qwen3 text models only. Another family needs the same checks again: print a rendered example, print the target, print the names of the trainable parameters, then do a short run and reload it.
 
@@ -3936,6 +3943,8 @@ LiquidAI publishes exact counts for its LFM2 cards: 354,483,968 parameters for t
 
 Next-token training works on such a model without new labels. The code around it changes: the cache, the padding behavior, the adapter targets, and the tool-call format, which looks like Python by default instead of JSON. Never run text a model produced through `eval`. Parse a small, fixed call syntax and check it against a list of allowed tools. [L57](#source-l57) [L58](#source-l58) [L59](#source-l59) The models use Liquid's own license.
 
+Two later reading exercises, checked December 26, 2026. Liquid’s October 27 LFM3 1.7B base combines 13 short convolutions, five windowed attention layers and six global attention layers. Which keep a fixed history and which grow with the prompt? For December’s Qwen4-35B-A3B, budget roughly 35 billion main parameters plus about 20.5 billion in the ten-million-entry n-gram table. Neither checkpoint was run here. [U20](#source-u20) [U21](#source-u21)
+
 <a id="teach-a-small-language-model-one-useful-behavior"></a>
 # 17  Teach a small language model one useful behavior
 
@@ -3970,9 +3979,9 @@ A validator can make an output well formed. It cannot make a wrong field true. T
 <a id="the-deliverable-and-the-baseline"></a>
 ## The deliverable and the baseline
 
-The project turns messy workplace messages into status notes in a house style. A real test message:
+The project turns messy workplace messages into status notes in a house style. Here is a generated message with the revised wording.
 
-> right, for the kitchen order I make it 378 plates unpacked. thought it was 378 plates, recounted, 376. 7 turned out chipped. Ivo wants to return them but hasn't picked a day.
+> right, for the kitchen order I make it 378 plates unpacked. thought it was 378 plates, recounted, 376. 7 turned out chipped. Ivo has agreed to return them but hasn't picked a day.
 
 The note it should become:
 
@@ -3980,27 +3989,27 @@ The note it should become:
 
 Four things make this harder than it looks. Numbers get corrected in passing. Chatter contains other people's names, days and numbers. The status word is a judgment. And about a third of the messages contain no plan at all, so the honest note says `Next step: not agreed.` A model that likes to be helpful will fill that gap.
 
-Because a program writes both the message and the facts behind it, a program can also check the answer. `updates.py` gives each note independent yes/no checks: format, status, numbers, result, plan. A note is **correct** only if all five pass. A separate check, **unsupported**, asks whether the note contains any number, name or day that is not in the right answer.
+The original `correct` score means **passes five automatic checks** for format, status, numbers, result and plan. The number check compares sets, the result checks a phrase and the plan checks names, days and whether agreement is missing. `unsupported` flags extra numbers, names or days. Swap two numbers or replace an action and the note can still pass. The companion now checks each field against the record and reports exact wording separately.
 
 Jobs are the source. Notes about the kitchen order appear only in the test set, together with names and phrasings that training never shows. The splits follow the rule from [chapter 4](#build-a-dataset-that-teaches-the-job): 16 jobs for training, 4 for validation, 6 for the final test.
 
-Now the baseline. Ask the untouched model with all the rules in the prompt, then again with four worked examples added:
+Use validation jobs to decide whether training is worthwhile. Try the rules alone and then four examples. The receipt below is a retrospective look at the frozen test comparison. Save `--final-test` for after all choices are fixed.
 
 ```bash
 cd examples/llm
 python make_data.py
-python compare_updates.py prompt --out runs/prompt --final-test
+python compare_updates.py prompt --out runs/prompt
 ```
 
 > **Run receipt: What prompting alone achieves.** With the rules alone no note was fully right. Four worked examples raised that to 21.5%, mostly by fixing the format.
 >
 > | Measured | Value | On |
 > |---|---|---|
-> | Fully correct, rules only | 0.0% | test jobs |
-> | Fully correct, rules and 4 examples | 21.5% | test jobs |
+> | Five checks passed, rules only | 0.0% | test jobs |
+> | Five checks passed, rules and 4 examples | 21.5% | test jobs |
 > | Right format, rules only | 1.0% | test jobs |
 > | Right format, rules and 4 examples | 80.0% | test jobs |
-> | Last corrected number used, 4 examples | 30.4% | test jobs |
+> | Number set matches after correction, 4 examples | 30.4% | test jobs |
 > | Right status word, 4 examples | 53.5% | test jobs |
 > | Contains an unsupported number, name or day, 4 examples | 45.0% | test jobs |
 > | General questions right, untouched model | 86.7% | 60 questions |
@@ -4009,9 +4018,9 @@ python compare_updates.py prompt --out runs/prompt --final-test
 >
 > **What went wrong.** The zero in the first row is partly the prompt's fault. The rules describe the format with placeholders such as <Job>, and the model copied the angle brackets into its notes. Read the outputs before you quote a baseline. A few examples fixed the brackets; they did not fix the facts.
 >
-> **Limits.** One prompt wording and one set of four examples. A better prompt may exist. 200 notes about 6 jobs, all from one generator. Greedy decoding, with the model's hidden reasoning switched off.
+> **Limits.** Original five checks can miss changed actions and swapped fields. The archived test used wants to for an undated commitment. One prompt wording and one set of four examples. A better prompt may exist. 200 notes about 6 jobs, all from one generator. Greedy decoding, with the model's hidden reasoning switched off.
 
-The baseline is useful because it says *what* training must fix. Examples repaired the format. The facts stayed broken: with examples in the prompt, the model still used the last corrected number in only 30.4% of the messages that contain a correction, and 45.0% of the notes contain something the right answer does not. If the prompt had solved this, the chapter would end here.
+On the archived test, examples helped the format. The number set matched on 30.4% of corrected messages and 45.0% of notes added a detected number, name or day. The old test said “wants to” for an undated plan. That overstated commitment in the reference. New messages say “has agreed to”, so keep new runs separate.
 
 <a id="make-one-record-you-can-read"></a>
 ## Make one record you can read
@@ -4137,27 +4146,27 @@ python compare_updates.py methods --out runs/methods --final-test
 >
 > | Measured | Value | On |
 > |---|---|---|
-> | Fully correct, LoRA at 3e-05 | 59.0% | validation jobs |
-> | Fully correct, LoRA at 0.0001 | 87.5% | validation jobs |
-> | Fully correct, LoRA at 0.0005 | 79.5% | validation jobs |
-> | Fully correct, LoRA at 0.002 | 72.0% | validation jobs |
-> | Fully correct, every weight at 3e-06 | 87.0% | validation jobs |
-> | Fully correct, every weight at 1e-05 | 85.0% | validation jobs |
-> | Fully correct, every weight at 3e-05 | 74.0% | validation jobs |
-> | Fully correct, every weight at 0.0001 | 40.5% | validation jobs |
+> | Five checks passed, LoRA at 3e-05 | 59.0% | validation jobs |
+> | Five checks passed, LoRA at 0.0001 | 87.5% | validation jobs |
+> | Five checks passed, LoRA at 0.0005 | 79.5% | validation jobs |
+> | Five checks passed, LoRA at 0.002 | 72.0% | validation jobs |
+> | Five checks passed, every weight at 3e-06 | 87.0% | validation jobs |
+> | Five checks passed, every weight at 1e-05 | 85.0% | validation jobs |
+> | Five checks passed, every weight at 3e-05 | 74.0% | validation jobs |
+> | Five checks passed, every weight at 0.0001 | 40.5% | validation jobs |
 >
 > Run 2026-12-24 · NVIDIA GeForce RTX 5090 Laptop GPU · 4.8 min · peak 14,505 MiB of GPU memory allocated. Command: `python examples/llm/compare_updates.py lr --lora-lr 3e-5 --full-lr 3e-6 --out runs/lr-low`
 >
-> **Limits.** One seed per rate, scored on validation jobs, used only to choose. The best rate for full training is the lowest one tried, so a lower one might do as well. The rates were run in two batches; the command shows the first batch.
+> **Limits.** Original five checks can miss changed actions and swapped fields. The archived test used wants to for an undated commitment. One seed per rate, scored on validation jobs, used only to choose. The best rate for full training is the lowest one tried, so a lower one might do as well. The rates were run in two batches; the command shows the first batch.
 
-> **Run receipt: LoRA against training every weight.** Full training wrote 84% fully correct notes and LoRA 77%, and full training was ahead in all three seeds. It needed about twice the memory.
+> **Run receipt: LoRA against training every weight.** Full training wrote 84% notes passing five checks and LoRA 77%, and full training was ahead in all three seeds. It needed about twice the memory.
 >
 > | Measured | Value | On |
 > |---|---|---|
-> | Fully correct notes; LoRA, rank 8 | 76.7% | test jobs |
-> | Fully correct notes; every weight | 83.7% | test jobs |
-> | Contains something the right note does not; LoRA, rank 8 | 12.8% | test jobs |
-> | Contains something the right note does not; every weight | 7.7% | test jobs |
+> | Notes passing five checks; LoRA, rank 8 | 76.7% | test jobs |
+> | Notes passing five checks; every weight | 83.7% | test jobs |
+> | Extra detected number, name or day; LoRA, rank 8 | 12.8% | test jobs |
+> | Extra detected number, name or day; every weight | 7.7% | test jobs |
 > | General questions still right; LoRA, rank 8 | 88.9% | 60 general questions |
 > | General questions still right; every weight | 90.0% | 60 general questions |
 > | General questions right, untouched model | 86.7% | 60 general questions |
@@ -4166,13 +4175,28 @@ python compare_updates.py methods --out runs/methods --final-test
 >
 > Run 2026-12-24 · NVIDIA GeForce RTX 5090 Laptop GPU · 13.1 min · peak 14,502 MiB of GPU memory allocated. Command: `python examples/llm/compare_updates.py methods --final-test --out runs/methods-test`
 >
-> **Limits.** Three seeds, one small model, one task. On the validation jobs, with one seed, the two were equal. Each method used the best learning rate from its own small search. One LoRA run repeated with the same seed gave a different score, so a gap of a few notes is noise. Sixty general questions can show large damage and no more than that. Other programs shared the GPU, so times are not benchmarks.
+> **Limits.** Original five checks can miss changed actions and swapped fields. The archived test used wants to for an undated commitment. Three seeds, one small model, one task. On the validation jobs, with one seed, the two were equal. Each method used the best learning rate from its own small search. One LoRA run repeated with the same seed gave a different score, initialization and arithmetic were not isolated. Sixty general questions can show large damage and no more than that. Other programs shared the GPU, so times are not benchmarks.
 
 First compare with where we came from. The untouched model got no note fully right from the rules alone. Both kinds of training got most of them right, on jobs, names and phrasings they had never seen.
 
-Then compare the two. Full training was ahead in every seed. On the validation jobs the two had been equal, so the size of the lead is uncertain. We also ran LoRA with seed 0 twice, with identical settings. It scored 81.5% once and 85.0% the other time, because GPU arithmetic is not exactly repeatable. Any gap of that size between two methods could be nothing at all. The honest summary is that full training was somewhat better here and LoRA was close.
+Full training led on the five checks in every test seed. On validation the two methods had tied. LoRA seed 0 scored 81.5% and 85.0% on repeat. The original code seeded training after constructing the adapter. One factor starts random, even though the product starts at zero. We cannot attribute the gap to GPU arithmetic. New trials seed before construction. Compare initial tensors before diagnosing a repeat. [U17](#source-u17)
 
-Neither damaged the unrelated questions. The untouched model gets 86.7% of them right, LoRA 88.9% and full training 90.0%. That is what the learning-rate search bought: at LoRA's rate, full training scored 0.0% on the same questions. Without this second test, you would only have seen a mediocre note writer. The questions show that the rest of the model was gone.
+The same 60 unrelated questions recur during rate selection and testing. Treat them as regression probes. The untouched model scored 86.7%, LoRA 88.9% and full training 90.0%. At LoRA’s rate, full training scored 0.0%.
+
+Run `python audit_saved.py notes runs/methods/answers.json --out runs/note-audit` on saved predictions. Each method answered 200 messages across three seeds. The stricter check catches a job swapped with its blocker. It can also reject an accurate paraphrase.
+
+> **Run receipt: Five checks and exact house wording.** Exact matches were fewer for both methods. Full training still led.
+>
+> | Measured | Value | On |
+> |---|---|---|
+> | lora five checks | 460 | 600 notes |
+> | lora exact | 444 | 600 notes |
+> | full five checks | 502 | 600 notes |
+> | full exact | 487 | 600 notes |
+>
+> Run 2026-12-26 · x86_64 · 0.116 s. Command: `python examples/llm/audit_saved.py notes runs/methods-test/answers.json --out runs/note-audit`
+>
+> **Limits.** Original undated messages said wants to. An exact match can reject a sound paraphrase. CPU rescore of archived test outputs from three training seeds on the same cases. Timings exclude generation.
 
 <a id="measure-the-run-you-actually-made"></a>
 ### Measure the run you actually made
@@ -4194,14 +4218,14 @@ The saving grows with the base. For a base of 0.6 billion parameters it is modes
 python compare_updates.py fourbit --out runs/fourbit --final-test
 ```
 
-> **Run receipt: What four bits save on a small model, and what they cost.** QLoRA wrote notes about as well as LoRA (76% fully correct) with 5.7 instead of 6.9 GiB of peak memory. General questions fell from 87% to 75% through four-bit storage alone, and to 59% after training.
+> **Run receipt: What four bits save on a small model, and what they cost.** QLoRA wrote notes about as well as LoRA (76% passing five checks) with 5.7 instead of 6.9 GiB of peak memory. General questions fell from 87% to 75% through four-bit storage alone, and to 59% after training.
 >
 > | Measured | Value | On |
 > |---|---|---|
 > | General questions right, untouched model | 86.7% | 60 general questions |
 > | General questions right, untouched model in four bits | 75.0% | 60 general questions |
 > | General questions right after QLoRA | 59.4% | 60 general questions |
-> | Fully correct notes after QLoRA | 76.2% | test jobs |
+> | Notes passing five checks after QLoRA | 76.2% | test jobs |
 > | Peak memory while training with QLoRA | 5.7 GiB |  |
 > | Peak memory while training with LoRA | 6.9 GiB |  |
 >
@@ -4209,7 +4233,7 @@ python compare_updates.py fourbit --out runs/fourbit --final-test
 >
 > **What went wrong.** The task score hid the damage. The notes scored about the same as LoRA's while nearly a third of the general questions the model used to answer were lost. Quantize first and measure the untouched quantized model. It is the real starting point of a QLoRA run.
 >
-> **Limits.** Three training seeds; the untouched four-bit model was measured once. QLoRA used LoRA's learning rate and got no search of its own. One model of 0.6B parameters and one four-bit format. Larger models were not tested. Other programs shared the GPU, so times are not benchmarks.
+> **Limits.** Original five checks can miss changed actions and swapped fields. The archived test used wants to for an undated commitment. Three training seeds; the untouched four-bit model was measured once. QLoRA used LoRA's learning rate and got no search of its own. One model of 0.6B parameters and one four-bit format. Larger models were not tested. Other programs shared the GPU, so times are not benchmarks.
 
 By the project's own score, QLoRA looks like a bargain: notes about as good as LoRA's, with less memory. The sixty unrelated questions tell another story. Storing the weights in four bits cost some of them before any training happened. Training on top of that cost more. LoRA on the full-precision base, with the same rate and the same data, lost none on average.
 
@@ -4224,25 +4248,25 @@ More data costs people's time, so it deserves the same kind of comparison. Below
 python compare_updates.py size --out runs/size --final-test
 ```
 
-| Examples | Right format | Says so when there is no plan | Last corrected number used | Everything right |
+| Examples | Format | Missing plan check | Corrected number set | Five checks |
 |---:|---:|---:|---:|---:|
 | 25 | 96.5% | 78.4% | 59.4% | 59.7% |
 | 100 | 96.8% | 87.3% | 75.4% | 75.2% |
 | 400 | 97.0% | 93.6% | 79.0% | 77.8% |
 
-> **Run receipt: The same number of updates on 25, 100 or 400 examples.** Fully correct notes: 60% with 25 examples, 75% with 100 and 78% with 400, averaged over three seeds.
+> **Run receipt: The same number of updates on 25, 100 or 400 examples.** Notes passing five checks: 60% with 25 examples, 75% with 100 and 78% with 400, averaged over three seeds.
 >
 > | Measured | Value | On |
 > |---|---|---|
-> | Fully correct notes, 25 examples | 59.7% | test jobs |
-> | Fully correct notes, 100 examples | 75.2% | test jobs |
-> | Fully correct notes, 400 examples | 77.8% | test jobs |
+> | Notes passing five checks, 25 examples | 59.7% | test jobs |
+> | Notes passing five checks, 100 examples | 75.2% | test jobs |
+> | Notes passing five checks, 400 examples | 77.8% | test jobs |
 >
 > Run 2026-12-24 · NVIDIA GeForce RTX 5090 Laptop GPU · 10.7 min · peak 7,093 MiB of GPU memory allocated. Command: `python examples/llm/compare_updates.py size --sizes 25 100 --final-test --out runs/size-test2`
 >
-> **Limits.** Three seeds per size. Every size got 150 updates, so the 25 examples were each repeated 48 times and the 400 three times. The 400-example rows come from the runs of the lopsided-data experiment, which used the same settings and test messages. All examples come from one generator. Real data varies more, and usually needs more of it.
+> **Limits.** Original five checks can miss changed actions and swapped fields. The archived test used wants to for an undated commitment. Three seeds per size. Every size got 150 updates, so the 25 examples were each repeated 48 times and the 400 three times. The 400-example rows come from the runs of the lopsided-data experiment, which used the same settings and test messages. All examples come from one generator. Real data varies more, and usually needs more of it.
 
-Twenty-five examples taught the format. More examples bought the judgment: which number counts, and when to say that nothing was agreed. Most of that came with the first hundred. From 100 to 400 the average rises a little and the seeds overlap, so on this evidence you could not promise that the last 300 were worth writing.
+Twenty-five examples taught the format. With more examples the number set matched more often and missing plans more often stayed missing. Most of that came with the first hundred. From 100 to 400 the average rises a little and the seeds overlap, so on this evidence you could not promise that the last 300 were worth writing.
 
 This is a useful order to know. If your adapter gets the *look* wrong, check the data for contradictions before you collect more of it. If it gets decisions wrong, collect more of exactly those decisions.
 
@@ -4270,16 +4294,16 @@ python compare_updates.py shortcut --out runs/shortcut --final-test
 > |---|---|---|
 > | Says so when there is no plan; trained on all kinds of plan | 93.6% | test jobs |
 > | Names a person or day when there is no plan; trained on all kinds of plan | 5.4% | test jobs |
-> | Plan right when there is one; trained on all kinds of plan | 93.7% | test jobs |
-> | Fully correct notes; trained on all kinds of plan | 77.8% | test jobs |
+> | Known plan check; trained on all kinds of plan | 93.7% | test jobs |
+> | Notes passing five checks; trained on all kinds of plan | 77.8% | test jobs |
 > | Says so when there is no plan; trained on no unknown plans | 19.1% | test jobs |
 > | Names a person or day when there is no plan; trained on no unknown plans | 38.7% | test jobs |
-> | Plan right when there is one; trained on no unknown plans | 96.5% | test jobs |
-> | Fully correct notes; trained on no unknown plans | 59.7% | test jobs |
+> | Known plan check; trained on no unknown plans | 96.5% | test jobs |
+> | Notes passing five checks; trained on no unknown plans | 59.7% | test jobs |
 >
 > Run 2026-12-24 · NVIDIA GeForce RTX 5090 Laptop GPU · 9.0 min · peak 6,976 MiB of GPU memory allocated. Command: `python examples/llm/compare_updates.py shortcut --final-test --out runs/shortcut-test`
 >
-> **Limits.** Three seeds; the ranges are 1% to 7% and 35% to 43%. The count of named persons and days misses inventions such as 'the team will file on the next day', so it is a lower bound. One generator wrote the training and the test messages; real gaps are less tidy.
+> **Limits.** Original five checks can miss changed actions and swapped fields. The archived test used wants to for an undated commitment. Three seeds; the ranges are 1% to 7% and 35% to 43%. The count of named persons and days misses inventions such as 'the team will file on the next day', so it is a lower bound. One generator wrote the training and the test messages; real gaps are less tidy.
 
 Both adapters write the house format almost perfectly. Where a plan exists, both report it. They part on the messages without one. Two notes from the adapter that never saw a missing plan:
 
@@ -4379,14 +4403,14 @@ The experiment trains `Qwen/Qwen3-0.6B-Base` on 400 short pages about the old wa
 - the fact: `The bin that currently stores part P-508 is bin`
 - the fact, with the current record in front: `Record for part P-508: bin D-22. The bin that currently stores part P-508 is bin`
 
-One copy of the model is left alone. Three others are trained with a gentle, a medium and a strong learning rate, for the same number of updates. Predict before you read on: what does each copy know, and what will it say about a part that has moved when the new record is right in front of it?
+One copy of the model is left alone. Three others are trained with a gentle, a medium and a strong learning rate, for the same number of updates. Predict before you read on: what does each copy know, and what will it say about a part that has moved when the new record is right in front of it? In this seed, 30 bins changed and five moves stayed within the same room. The record and stale-answer checks below exclude those five. The language probe uses ten sentences.
 
 ```bash
 cd examples/llm
 python facts_in_weights.py --out runs/facts --seeds 1
 ```
 
-| Model | Knows the letter rule | Recites the bin, before the move | Reads the new record correctly, moved parts | Perplexity on ordinary sentences |
+| Model | Knows the letter rule | Recites the bin before the move | Reads the record for 25 parts that changed rooms | Perplexity on ordinary sentences |
 |---|---:|---:|---:|---:|
 | Untouched | 0% | 0% | 100% | 18 |
 | Gentle, `5e-6` | 100% | 5% | 92% | 27 |
@@ -4399,7 +4423,7 @@ Go down the columns.
 
 **The facts came last, and at a price.** To recite nearly all the bins, the model had to be trained so hard that ordinary English suffered. **Perplexity** is `e` to the power of the loss, and roughly the number of equally likely tokens the model hesitates between. Lower is better. On sentences about soup, rain and railways it went from 18 to 141.
 
-**Then the parts moved.** From memory, the strong model gives the old bin for 100% of the moved parts. You probably expected that. The third column is the one to remember. Put the new record in the prompt, and the untouched model simply reads it. The strong model still names the *old* bin 40% of the time, and often a bin that belongs to neither version. Training the facts in did more than let them go stale. It spoiled the cure.
+**Then the parts moved.** From memory, the strong model gives the old bin for 100% of the parts that changed rooms. You probably expected that. The third column is the one to remember. Put the new record in the prompt, and the untouched model simply reads it. The strong model still names the *old* bin 40% of the time, and often a bin that belongs to neither version. Training the facts in did more than let them go stale. It spoiled the cure.
 
 > **Run receipt: Learning a rule, learning facts, and the price.** Gentle training taught the letter rule and almost no bins. Training hard enough to memorize the bins made the model ignore the record: it read the new bin correctly for 12% of the moved parts, against 100% for the untouched model.
 >
@@ -4618,7 +4642,7 @@ The questions come in kinds, and they are scored separately:
 | jargon | Walter is burning up again. | Knowing that Walter is the badge printer |
 | jargon-new | The same, for six machines whose nicknames are never in training | Something no training pair contains |
 
-There are 768 training pairs, all of them jargon, for 192 articles about 24 machines. Validation and test ask about other articles on the same machines, with descriptions of the problem that training did not use. The last kind is a control: training on these pairs cannot help with it, and if it seems to, look for a leak.
+There are 768 training pairs, all of them jargon, for 192 articles about 24 machines. Validation and test ask about other articles on the same machines, with descriptions of the problem that training did not use. A new nickname tests transfer. Shared descriptions of faults can still help.
 
 <a id="what-the-keyword-baseline-represents"></a>
 ### Start with keyword search
@@ -4658,7 +4682,7 @@ python evaluate_saved.py --runs runs/map runs/lora runs/full --out runs/compare
 ```
 
 <a id="the-embedding-experiment-controls"></a>
-All use the loss from the start of the chapter with scale 20 and 32 pairs per batch. A batch never holds two pairs for the same article, because that would be a false negative by construction. The untouched model is scored first and stays in the running: if no epoch beats it on validation, it is what gets saved. The score that decides is the average over the kinds, so a method cannot win on jargon by forgetting everything else.
+All use the loss from the start of the chapter with scale 20 and 32 pairs per batch. A batch never holds two pairs for the same article, because that would be a false negative by construction. The untouched model is scored first and stays in the running: if no epoch beats it on validation, it is what gets saved. The score that decides is the average over the kinds, which can hide a collapse on one kind. Set a minimum acceptable score per kind before choosing.
 
 <a id="what-the-comparison-showed"></a>
 ### What the comparison showed
@@ -4707,7 +4731,7 @@ Right article first, out of 360:
 
 Read the table by column.
 
-**Codes.** Keyword search is perfect and everything else is worse. An error code is a string to match. If a question contains one, send it to keyword search and stop there. You can recognize a code with one line of ordinary code.
+**Codes.** Keyword search got every code here. Combining keyword and embedding ranks, counting only positive scores from each system, moved untouched code top-one accuracy from 0.271 to 0.729, while plain questions went from 0.240 to 0.010. Test ambiguous and unfamiliar codes before sending a query to keyword search alone.
 
 **Plain English.** The untouched embedder does what keyword search cannot, though it is no wizard: 0.240 first, 0.562 in the first five.
 
@@ -4899,7 +4923,7 @@ python tool_loop.py --out runs/tools --final-test
 >
 > **What went wrong.** The adapter trained on clean transcripts met its first timeout in the live test. A frequent reply was: I couldn't find the part. Do you have the part ID? The user had just typed the ID. A recording scores the situations it contains. Test the loop with the failures your service really has.
 >
-> **Limits.** Three seeds per adapter. A fictional catalog, two read-only tools, generated questions, and one kind of fault. When a lookup never works, any reply without a stock count is accepted, so that score also passes replies with a false reason.
+> **Limits.** Original loop check can accept a wrong reason without a retry. See the timeout audit. Three seeds per adapter. A fictional catalog, two read-only tools, generated questions, and one kind of fault. When a lookup never works, any reply without a stock count is accepted, so that score also passes replies with a false reason.
 
 Look at the first adapter alone, and read down the levels. Single decisions: 98.4% right. The whole loop, while every lookup works: 96.2%. If you had stopped here you would have shipped it.
 
@@ -4910,11 +4934,30 @@ Then some lookups time out, and 26.0% of the conversations that had looked *perf
 > **Tool:** `{"error": "timeout"}`
 > **Model:** I couldn't find the part. Do you have the part ID?
 
-The scores were not wrong. They were answers about a world without timeouts. In its training data, a lookup with no result meant "ask the user", so that is what it does.
+An empty search says no match. A timeout leaves the stock unknown. We cannot infer why the model confused them. The original scorer accepts some replies that withhold a count but give the wrong reason, even without a retry. Read the loop scores as passes under that rule.
 
 The three seeds add something. After a single timeout, the adapters trained on clean transcripts recovered in 0%, 22% and 59% of the cases. On normal questions the same three are close together. Training data settles what the model does in the situations it contains. Elsewhere, you get whatever the seed left behind.
 
-The remedy was cheap: the same number of conversations and updates, with failures recorded too. That adapter finishes 98.7% of the live conversations. It is good at the one fault it was shown. A slow reply, half a reply or a stale record would each need their own examples, and their own test.
+Training with timeout examples gave 98.7% on the live check. Test slow, partial and stale replies separately.
+
+Run `python audit_saved.py tools runs/tools/traces.json --out runs/timeout-audit`. Across three seeds, 30 clean-training replies passed after one call during permanent timeouts. “Exact” below requires the expert’s final reply and call count, including a search when needed. Saved traces omit call arguments. The updated live evaluator checks the actual sequence of calls and arguments too.
+
+> **Run receipt: Permanent timeouts and retries.** The clean adapter sometimes passed with one call. Only the timeout-trained adapter matched the expert reply and call count.
+>
+> | Measured | Value | On |
+> |---|---|---|
+> | clean transcripts cases | 87 | permanent timeout |
+> | clean transcripts accepted | 61 | permanent timeout |
+> | clean transcripts one call pass | 30 | permanent timeout |
+> | clean transcripts exact | 0 | permanent timeout |
+> | with timeouts cases | 87 | permanent timeout |
+> | with timeouts accepted | 87 | permanent timeout |
+> | with timeouts one call pass | 0 | permanent timeout |
+> | with timeouts exact | 87 | permanent timeout |
+>
+> Run 2026-12-26 · x86_64 · 0.028 s. Command: `python examples/llm/audit_saved.py tools runs/tools-test/traces.json --out runs/timeout-audit`
+>
+> **Limits.** The archived trace retains call count and final text but omits arguments. CPU rescore of archived test outputs from three training seeds on the same cases. Timings exclude generation.
 
 <a id="what-a-real-corpus-needs"></a>
 ## What a real corpus needs
@@ -5207,14 +5250,14 @@ python evaluate.py --systems full=runs/full-0 --out runs/final --final-test
 
 The fully trained model was overconfident, with a fitted temperature well above 1. After scaling, the loss and the calibration error both fell by a lot, and accuracy did not move, because it cannot. The head-only model was a different case. Its probabilities were already fair, and temperature did nothing for them: a calibration error of 0.056 before and 0.060 after. Modest probabilities and good decisions are different virtues.
 
-Overconfidence comes from training on. Once the training records are answered correctly, the loss can still fall by making the right answers more extreme, and the model does the same on records it gets wrong.
+Training longer can sharpen predictions even after training accuracy stops rising. That is one possible explanation. To check it, compare calibration across saved checkpoints on the same held-out groups.
 
 <a id="know-when-not-to-answer"></a>
 ### Know when not to answer
 
-Now you can choose a **threshold**: act when the highest probability is above it, otherwise pass the message to a person. Two numbers go together. **Coverage** is the share of decisions you act on. **Risk** is the share of those that are wrong.
+Now you can choose a **threshold**: act when the highest probability is at or above it, otherwise pass the message to a person. Two numbers go together. **Coverage** is the share of decisions you act on. **Risk** is the share of those that are wrong.
 
-We allowed 2% risk, and `evaluate.py` took the lowest threshold that met this on the calibration split, one for each seed. On the test split the kept decisions were wrong 0.004 of the time. The price was coverage: 0.345, 0.289 and 0.037 for the three seeds. The last model passes almost everything to a person, although its accuracy is higher than that of the second. On the calibration split its fourteenth most confident decision was wrong, and with 2% allowed that ended the matter.
+We targeted 2% risk empirically on 24 calibration groups. The script scans every distinct cutoff and keeps the lowest qualifying one, including ties. An early error can be diluted by later correct answers. This gives no guarantee on new groups. Mean test risk was 0.004. Out of 432 decisions per seed we kept 149 (0.345), 125 (0.289) and 16 (0.037).
 
 So report both numbers, always. "Under 1% errors" is easy if you answer one message in thirty. And a threshold belongs to one model, one kind of data and one error budget. A 0.9 copied from somebody else's example means nothing here.
 
@@ -5230,7 +5273,7 @@ If it matters, ask in several orders and average the probabilities. We did not t
 
 Training all 596,574,720 weights takes four numbers of four bytes for each: the weight, its gradient, and two running averages kept by AdamW. That is 9.5 GB before a single activation. The run peaked at 14,952 MiB with 16 short records in a batch. `head` keeps the backbone frozen in 16-bit numbers and peaked at 1,249 MiB.
 
-At three billion weights the same sum gives 48 GB, so a model of that size needs an adapter on this card. [Chapter 15](#the-real-memory-and-compute-budget) works through the rest.
+At three billion weights this full FP32 AdamW recipe needs 48 GB for parameter state. On this card consider an adapter, a different optimizer or offloading state. See [chapter 15](#the-real-memory-and-compute-budget).
 
 <a id="what-this-category-does-2"></a>
 ## A model estimates; ordinary code authorizes
@@ -5458,7 +5501,7 @@ It is zero when both agree and it is not symmetric: the other way round, the sam
 
 [Chapter 17](#teach-a-small-language-model-one-useful-behavior) left us a model with a known bad habit: trained on notes that always contain a plan, it makes one up when there is none. Can preferences repair it?
 
-The script lets that model answer 400 new training messages. Where it is wrong, it keeps a pair: the correct note as chosen, the model's own note as rejected. Then it trains three times from the same starting weights, each time for the same number of updates:
+The script lets that model answer 400 new training messages. Where it fails the original five checks from [chapter 17](#teach-a-small-language-model-one-useful-behavior), it keeps a pair: the correct note as chosen, the model's own note as rejected. Then it trains three times from the same starting weights, each time for the same number of updates:
 
 - **DPO** on chosen against rejected
 - **SFT on chosen**: ordinary supervised training on the correct notes of those same pairs
@@ -5472,7 +5515,7 @@ python make_data.py
 python dpo_small.py --out runs/dpo --final-test
 ```
 
-| Model | Says so when there is no plan | Plan right when there is one | Everything right |
+| Model | Missing plan check | Known plan check | Five checks |
 |---|---:|---:|---:|
 | Start, with the bad habit | 18.6% | 97.7% | 60.2% |
 | DPO, gentle (`5e-6`) | 66.2% | 95.5% | 74.2% |
@@ -5484,17 +5527,17 @@ Look at the first column alone. The stronger DPO run and SFT on chosen repaired 
 
 The second column shows what they did instead. They now say "not agreed" to people who wrote down a perfectly good plan. The reason is in the pairs: 98% of them came from messages without a plan, against 34% of the messages they were drawn from. By keeping only failures, the script built a second [lopsided data set](#separate-voice-from-subject-matter), leaning the other way.
 
-Plain supervised training on *all* the new notes, successes included, did best. The gentle DPO run did better than the other two that saw only failures. It repaired more than half of the habit and left the good behavior nearly alone.
+Plain supervised training on *all* the new notes, successes included, did best. The gentle DPO run did better than the other two that saw only failures. It repaired more than half of the habit and left the good behavior nearly alone. These are automatic checks. Selecting pairs by exact fields would change the training data and require another run.
 
-> **Run receipt: Repairing one bad habit with preference pairs.** Ordinary training on all new examples ended at 80.5% fully correct notes, the better DPO run at 74.2%, and training on the corrected failures alone at 57.5%. The start was 60.2%.
+> **Run receipt: Repairing one bad habit with preference pairs.** Ordinary training on all new examples ended at 80.5% notes passing five checks, the better DPO run at 74.2%, and training on the corrected failures alone at 57.5%. The start was 60.2%.
 >
 > | Measured | Value | On |
 > |---|---|---|
-> | Fully correct notes; before the repair | 60.2% | test jobs |
-> | Fully correct notes; DPO at 5e-6 | 74.2% | test jobs |
-> | Fully correct notes; DPO at 1e-5 | 58.8% | test jobs |
-> | Fully correct notes; SFT on chosen | 57.5% | test jobs |
-> | Fully correct notes; SFT on everything | 80.5% | test jobs |
+> | Notes passing five checks; before the repair | 60.2% | test jobs |
+> | Notes passing five checks; DPO at 5e-6 | 74.2% | test jobs |
+> | Notes passing five checks; DPO at 1e-5 | 58.8% | test jobs |
+> | Notes passing five checks; SFT on chosen | 57.5% | test jobs |
+> | Notes passing five checks; SFT on everything | 80.5% | test jobs |
 > | Pairs whose message has no plan | 98% | pairs |
 > | New messages without a plan | 34% | 400 new messages |
 >
@@ -5502,7 +5545,7 @@ Plain supervised training on *all* the new notes, successes included, did best. 
 >
 > **What went wrong.** Pairs collected only from failures are a lopsided data set. Nearly all of them say that no plan was agreed. Models trained hard on them began to say so when there was a plan. Score the habit you repair and its opposite. A repair measured only on the broken cases looks perfect.
 >
-> **Limits.** Three seeds. Learning rates were chosen on validation jobs with one seed, and a small early search with another starting model found DPO at 5e-5 and above producing broken notes. SFT on everything uses 400 new notes, the other methods only the failures among them. That difference is the point of the comparison, and it is also an advantage. The right answer is known here. DPO is usually used where people can compare answers but cannot write the best one, and this experiment does not test that.
+> **Limits.** Original five checks can miss changed actions and swapped fields. The archived test used wants to for an undated commitment. Three seeds. Learning rates were chosen on validation jobs with one seed, and a small early search with another starting model found DPO at 5e-5 and above producing broken notes. SFT on everything uses 400 new notes, the other methods only the failures among them. That difference is the point of the comparison, and it is also an advantage. The right answer is known here. DPO is usually used where people can compare answers but cannot write the best one, and this experiment does not test that.
 
 DPO's own numbers gave a warning. In the gentle run, the chosen answers gained and the rejected ones lost a little: 6.6 and -2.4 in log-probability. In the stronger run the chosen ones gained about as much, while the rejected ones moved by -22.0. The loss counts only the gap, and pushing the rejected answer down is the easy way to widen it. In our early search, still higher rates left notes such as `done, not agreed.` Log both sides, never just the loss.
 
@@ -5524,7 +5567,7 @@ A confident teacher hides it, though. Suppose its raw scores for three classes a
 <a id="a-student-of-610-parameters"></a>
 ### A student of 610 parameters
 
-The project uses scikit-learn's small handwritten digits: 8 × 8 pixels, ten classes, no download, no GPU. We own 40 labeled images and 700 unlabeled ones. A teacher with 19,210 parameters has been trained on 460 other labeled images. The student has 610 parameters. Five students get the same size, the same starting weights and the same number of updates. Only their targets differ.
+The project uses scikit-learn's small handwritten digits: 8 × 8 pixels, ten classes, no download, no GPU. We own 40 labeled images and 700 unlabeled ones. A teacher with 19,210 parameters has been trained on 460 other labeled images. The student has 610 parameters. Five students get the same size, the same starting weights and the same number of updates. The recipes also change the input pool from 40 to 740. The soft recipe applies temperature and squared scaling even to the 40 owned labels. To isolate soft targets, keep the pool and temperature fixed and use the same ordinary loss on the owned labels in both arms.
 
 ```bash
 python distill_digits.py --out runs/distill
@@ -5553,9 +5596,9 @@ python distill_digits.py --out runs/distill-test --seeds 20 --temperature 2 --fi
 
 Read it from the top. The largest step, from 68.0% to 91.1%, came from the teacher's plain answers on images we could not label ourselves. The full probabilities added a little more: they helped in 13 of 20 seeds and hurt in 5. Part of that average comes from a few unlucky starts that the softer targets rescued. The median student moved only from 93.0% to 93.4%. The usual description of distillation puts the odds first. Here, extra labeled inputs did most of the work.
 
-The student with 700 *true* labels got 91.8%, no better than the ones taught by a good teacher. At this size the student itself is the limit.
+The student with 700 *true* labels got 91.8%, no better than the ones taught by a good teacher. Try several widths before concluding that capacity explains the tie.
 
-Now the bad teacher. It had seen only our 40 labels and is right 78.0% of the time. Its student ended at 75.6%. That beats training on the 40 labels alone, and it is where a student of this teacher stops. Nothing in its loss says that anything is wrong. Fluent errors are copied as efficiently as good answers.
+Now the bad teacher. It had seen only our 40 labels and is right 78.0% of the time. Its student ended at 75.6%. That beats training on the 40 labels alone in this run. Nothing in its loss says that anything is wrong. Fluent errors are copied as efficiently as good answers.
 
 <a id="distill-a-language-model-through-its-answers"></a>
 ### Distill a language model through its answers
@@ -5590,7 +5633,7 @@ The corrected model failed at the first saved moment in all 24 runs. (No model w
 
 Look at the middle row. It started from the same weights and had the same number of updates, in the same order, with the same rate. That is an **equal-budget control**. Without it, two wrong stories are open. If the corrected model had improved, you might have praised the correction when more training alone would have done as much. Since it got worse, you might have blamed the extra training. The control closes both: extra training helped a little, so the damage came with the inputs.
 
-And read the limit. The mistakes were collected **once**. What repeated collection would do, a few updates, new rollouts, a few updates, was not tested there. This result does not say that on-policy correction fails. It says that one frozen batch of old mistakes was not on-policy correction. The project's own suggestion was to mix clean and predicted inputs. [Chapter 27](#dynamics-and-rollouts) continues that story, and TRL has a trainer for on-policy distillation of language models. [L33](#source-l33)
+And read the limit. The mistakes were collected **once**. What repeated collection would do, a few updates, new rollouts, a few updates, was not tested there. This result does not say that on-policy correction fails. It says that one frozen batch of old mistakes was not on-policy correction. The project's own suggestion was to mix clean and predicted inputs. [Chapter 27](#dynamics-and-rollouts) continues that story, and TRL offers an experimental on-policy GKD trainer distinct from its pairwise DPO trainer. [U18](#source-u18) [L33](#source-l33)
 
 The DPO pairs above were also collected once, from a model that then changed. Sixty updates later they are old.
 
@@ -5617,7 +5660,7 @@ You are building an offline tool for workshop notes. Someone says "replace the O
 <a id="asr-application-patterns"></a>
 ## What the model does, and what it does not
 
-**Automatic speech recognition (ASR)** turns recorded speech into written words. The model here is Qwen3-ASR-0.6B, which its makers publish under Apache-2.0 with a documented training path [S01](#source-s01) [S25](#source-s25). The "0.6B" counts only the language half. With the part that listens, the file holds 782,426,112 parameters. (The first edition said 938 million. That count included one shared table twice.)
+**Automatic speech recognition (ASR)** turns recorded speech into written words. The model here is Qwen3-ASR-0.6B, which its makers publish under Apache-2.0 with a documented training path [S01](#source-s01) [S25](#source-s25). The "0.6B" counts only the language half. With the part that listens, the file holds 782,426,112 parameters. (The first edition said 938 million. That count included one shared table twice.) The companion loads `Qwen/Qwen3-ASR-0.6B-hf`. New downloads pin the processor and weights together at `7f1569a48a89f3e3f4dc3a5c9d28bddd903bc76c`. The archived weights, tokenizer, configuration files and chat template match that snapshot by file hash. [U22](#source-u22)
 
 Several neighboring jobs need other tools:
 
@@ -5706,7 +5749,7 @@ The eight untrained terms are the interesting column. They show whether the mode
 
 Suppose a two-minute recording holds ten sentences, and you keep the first eight seconds. If the row still carries all ten sentences, the target asks for nine sentences that are not in the sound. The only way for the model to lower its loss is to invent. You have trained the exact failure you will later call a hallucination.
 
-Cut at pauses, keep each piece with its own words, and listen to both ends of the cut. Cutting only where it is quiet loses soft consonants and whispers. For long recordings, forced alignment proposes the cut points and you check the doubtful ones. The project refuses clips longer than 8 seconds; it never shortens one for you.
+Cut at pauses, keep each piece with its own words, and listen to both ends of the cut. Cutting only where it is quiet loses soft consonants and whispers. For long recordings, forced alignment proposes the cut points and you check the doubtful ones. The project refuses clips longer than 8 seconds; it never shortens one for you. Eight seconds is this project’s limit. The publisher also describes long recordings and streaming. Test streaming separately for delay and revisions to earlier words. [S01](#source-s01)
 
 <a id="make-leakage-difficult"></a>
 ### Split by speaker and by session
@@ -5772,7 +5815,7 @@ clip B: 20 tokens, mean loss 0.4      weighted by tokens:      (5 × 2.0 + 20 ×
 
 Every 24 updates it scores the 72 validation clips in two ways: the loss with the right words handed over, and the error rate of transcripts the model writes itself. It keeps the adapter from every such point. The one with the lowest validation error rate wins, and ties go to the earlier one.
 
-Compare everything on validation, choose, and only then run the test clips once:
+Choose on validation, then open the separate workshop test clips once. Both passes reuse the ordinary speech and nonspeech clips as regression probes. If they influence settings, collect fresh probes before claiming generalization.
 
 ```bash
 python examples/asr/evaluate_asr.py --adapters runs/asr-seed7/best --out runs/asr-validation
@@ -5833,7 +5876,7 @@ Three rules keep the number honest. Add up the mistakes and the words over all c
 >
 > **What went wrong.** Validation loss and overall error rate both improved at the first check, which looks like plain success. At the same check, correct spellings of the untrained terms had dropped. The model had begun to write ordinary words such as clevis and sprag as if they were brand names: Clavus, Spragg. Score something the training set does not contain. An average can improve while the part you did not train gets worse.
 >
-> **Limits.** Every workshop clip is a synthetic voice, clean and close. Real rooms, accents and mumbling were not tested. Three training seeds on one data set. Eight untrained terms are few, so their percentages move in large steps. The split of untrained terms into real words and invented names was made after reading the transcripts. Validation showed the same pattern. Ordinary speech is 73 short clips of read books. A difference of about half a point there is a hint and not a finding. The graphics card was shared with other jobs, so times are not benchmarks.
+> **Limits.** Every workshop clip is a synthetic voice, clean and close. Real rooms, accents and mumbling were not tested. Three training seeds on one data set. Eight untrained terms are few, so their percentages move in large steps. The split of untrained terms into real words and invented names was made after reading the transcripts. Validation showed the same pattern. Ordinary speech is 73 short clips of read books. A difference of about half a point there is a hint and not a finding. The graphics card was shared with other jobs, so times are not benchmarks. Only workshop clips change between validation and test. Ordinary speech and nonspeech are recurring probes. The original command used a local folder. A December 26 file check matched weights, tokenizer, configuration and template to the Qwen3-ASR snapshot 7f1569a4. The speech chapter gives the full revision.
 
 Take it one question at a time.
 
@@ -5863,7 +5906,7 @@ Repeated phrases, or many words for a short clip, are good reasons to send a tra
 <a id="a-realistic-24-gb-planning-budget"></a>
 ### What it cost
 
-Training took about 7.5 min for each seed on a shared card, much of it spent writing validation transcripts, and held at most 1,834 MiB of GPU memory. The frozen model needs 2 bytes per number, about 1.6 GB; the adapter with its gradients and optimizer state adds a few tens of megabytes; the rest is activations for one short clip at a time. Training every weight in 32-bit numbers instead would need about 0.78 billion × 16 bytes = 12.5 GB before activations. That would still fit a 24 GB card, and there is no sign here that it is needed.
+Training took about 7.5 min for each seed on a shared card, much of it spent writing validation transcripts, and held at most 1,834 MiB of GPU memory. The frozen model needs 2 bytes per number, about 1.6 GB; the adapter with its gradients and optimizer state adds a few tens of megabytes; the rest is activations for one short clip at a time. Training every weight in 32-bit numbers instead would need about 0.78 billion × 16 bytes = 12.5 GB before activations. Measure a complete update and evaluation before deciding whether that fits 24 GB.
 
 The adapter file is about 9 MB. You can keep one for each site or customer beside a single copy of the model.
 
@@ -5975,7 +6018,7 @@ The guess with the smallest squared error is the average weighted by those share
 
 The original was never 0.38. The guess is a compromise between two possibilities, and that is why it cannot be the final output. It is still useful. It says "probably the right-hand one, not surely", and it points the right way.
 
-Now look at the ends. With almost no noise, one original explains the mix and the guess is nearly exact. With almost pure noise, every original is equally likely and the guess is the mean of the whole dataset. A single step from noise to data therefore gives the most blurred answer possible.
+At pure noise independent of the original, direct squared-error prediction of the clean example gives the dataset mean in expectation. That explains the blur in this exercise. Distillation and consistency training can produce varied samples in one step. SD-Turbo is one example of a distilled generator. [U25](#source-u25) [U26](#source-u26)
 
 <a id="revisit-the-theory-noise-prediction-score-prediction-and-flow-matching"></a>
 ## Three targets for the same information
@@ -5992,9 +6035,9 @@ The network does not have to output the original. The mix is known, so any one o
 | Clean data | Near clean data, finding the noise means dividing by a tiny `s` | This chapter's script, with `--target data` |
 | Velocity | Neither end divides by something tiny | [Chapter 25](#project-build-a-tiny-sound-generator-from-random-weights) |
 
-They hold the same information, but the loss does not treat them alike. A squared error on the noise counts mistakes near clean data heavily; the same error on the clean data counts mistakes near pure noise heavily. So the choice of target is also a choice of what the network works hardest on.
+These conversions work where the coefficients you divide by are nonzero, but the loss does not treat them alike. A squared error on the noise counts mistakes near clean data heavily; the same error on the clean data counts mistakes near pure noise heavily. So the choice of target is also a choice of what the network works hardest on.
 
-Two more names for the same thing appear in papers. The **score** is the direction in which noisy data becomes more probable. For the best possible predictor it is the predicted noise with its sign flipped, divided by `s` [D02](#source-d02). It has nothing to do with a quality score. **Flow matching** trains the velocity along a chosen path from noise to data, then follows it like a leaf on a stream [D03](#source-d03). On the straight line above, that is our velocity target.
+Two more names for the same thing appear in papers. The **score** is the direction in which noisy data becomes more probable. For the best possible predictor it is the predicted noise with its sign flipped, divided by `s` for nonzero `s` [D02](#source-d02). It has nothing to do with a quality score. **Flow matching** trains the velocity along a chosen path from noise to data, then follows it like a leaf on a stream [D03](#source-d03). On the straight line above, that is our velocity target.
 
 Be careful with the word velocity. In a **v-prediction** model the schedule is a quarter circle (`a² + s² = 1`) and `v = a * noise - s * original`. In a flow model the path is usually the straight line. Some codebases run `t` from noise to data, which flips the sign. Read the code that builds the target. The name will not tell you.
 
@@ -6029,9 +6072,9 @@ mix the guessed original and the guessed noise again, at the new t
 continue from there
 ```
 
-By hand, one step from `t = 0.5` to `t = 0.25`: `0.75 * 0.38 + 0.25 * 0.02 = 0.29`. The point moved from 0.2 toward +1. At the new, lower noise level the evidence for +1 is stronger, so the next guess is bolder. After enough steps the point arrives at one of the two originals. It never stops in the middle, although every single guess was a compromise.
+By hand, one step from `t = 0.5` to `t = 0.25`: `0.75 * 0.38 + 0.25 * 0.02 = 0.29`. The point moved from 0.2 toward +1. At the new, lower noise level the evidence for +1 is stronger, so the next guess is bolder. This start favors +1. Start exactly at zero and symmetry keeps this deterministic mean update at zero.
 
-The starting noise decides where a point ends. This version adds no more randomness, so the same start always gives the same result. DDPM samplers, like the one in the next chapter, add a little fresh noise after each step. Both are valid for the same network, as long as they read its output correctly.
+The starting noise decides where a point ends. This version adds no more randomness, so the same start always gives the same result. DDPM samplers, like the one in the next chapter, add a little fresh noise after each step. Match the sampler to the path, schedule and prediction target.
 
 Three things are called steps or schedules in such a project. Keep them apart:
 
@@ -6178,7 +6221,7 @@ Predict first, then run.
 <a id="checkpoint-diffusion-principles"></a>
 ## Checkpoint
 
-You can explain why one step from noise gives a blur and many steps do not. For any generative model you meet, you can name its data, target, loss, schedule and sampler, and say which of them you may change after training.
+You can explain why predicting a clean example directly from independent noise with squared error gives the mean, and how a series of smaller steps can preserve detail. For any generative model you meet, you can name its data, target, loss, schedule and sampler, and say which of them you may change after training.
 
 <a id="project-build-a-tiny-sound-generator-from-random-weights"></a>
 # 25  Project: build a tiny sound generator from random weights
@@ -6295,7 +6338,7 @@ The audit asks three questions of the generated clips, and asks the same of real
 2. **Does it cover the range?** Strongest pitch, length, loudest sample, and two signs of a dirty signal: background level in the first 4 ms, before any real sound starts, and **offset**, the average of the waveform. A clean waveform swings around zero.
 3. **Is it a copy?** Its similarity to the closest training clip.
 
-For each measure the **gap** compares two sets of clips: 0 means the same distribution, 1 means no overlap. Real clips against other real clips give about 0.1 here. That is the best you can expect.
+For each feature the **gap** is the empirical Kolmogorov–Smirnov distance. Sort the values and find the largest difference between the two fractions at or below a cutoff. Two real samples give about 0.1 here. A sample compared with itself gives zero.
 
 > **Run receipt: A sound generator from random weights.** All 192 generated clips were recognized as the class asked for, and none was closer to the training set than real held-out clips are. Pings came out shorter and quieter than real ones, over a faint background noise.
 >
@@ -6405,14 +6448,14 @@ Compare each generated clip with all 1,920 training clips and keep the closest m
 | Ping | 0.959 | 1.000 |
 | Hiss | 0.856 | 0.864 |
 
-In no class is a generated clip closer to the training set than fresh real clips are. So there is no sign of copying here. The hiss row is the strongest evidence, because two different hisses never match in detail. For thumps the test is weak: they differ so little that a copy would hardly stand out. Similarity in a spectrogram is a reason to listen to two clips side by side. It proves nothing alone.
+These maxima compare 64 generated clips with 80 real clips per class. The larger sample has more chances for a close match. No generated maximum exceeded its real counterpart here. Inspect close pairs by ear, especially similar thumps that make copies hard to spot.
 
 <a id="audio-inference-on-gpu-and-cpu"></a>
 ## Use it without the GPU
 
-Add `--device cpu` to any command. Each clip needs 256 passes through the network, so on a processor you wait minutes for a handful of clips. That is fine for a check. Shapes, weights and arithmetic (32-bit floats) are the same on both devices, but the results need not match digit for digit.
+Add `--device cpu` to the training and sampling commands only. The audit takes no device flag. Each clip needs 256 passes through the network, so on a processor you wait minutes for a handful of clips. That is fine for a check. Shapes, weights and arithmetic (32-bit floats) are the same on both devices, but the results need not match digit for digit.
 
-Nothing else has to travel with the model. There is no tokenizer, codec or vocoder. The checkpoint stores its side of the contract: classes in order, length, sample rate, schedule, target and gain. The loader reads them, and refuses a checkpoint whose classes, length or schedule differ from the code. A longer clip or another class order means a new training run.
+Nothing else has to travel with the model. There is no tokenizer, codec or vocoder. The checkpoint stores its side of the contract: classes in order, length, sample rate, schedule, target and gain. The loader reads them, and refuses a checkpoint whose classes, length or schedule differ from the code. Map reordered labels back to the saved order before loading. A new clip length needs a separate compatibility check.
 
 <a id="audio-project-step-4-replace-synthesized-clips-carefully"></a>
 ## Step 4: use your own sounds
@@ -6574,7 +6617,7 @@ If the base already gives you what you want, stop here. You do not need an adapt
 
 The denoiser never sees pixels. A 512 by 512 color picture has 786,432 numbers. The autoencoder turns it into a 64 by 64 grid with 4 numbers per cell, 16,384 in all: 48 times fewer. The denoiser works on that small grid, called the **latent**.
 
-So encode a real card, decode it, and look: that is the best any adapter could do. The evaluation script below saves four such pairs as `round_trip.jpg`. Here the outlines, colors and stitches survive. The fine grain of the paper does not, and flat areas pick up faint blotches. On average a pixel is off by 2.9% of the full brightness range.
+So encode a real card, decode it, and look: this tests the detail this encoder and decoder preserve together. It sets no upper bound on generation. The evaluation script below saves four such pairs as `round_trip.jpg`. Here the outlines, colors and stitches survive. The fine grain of the paper does not, and flat areas pick up faint blotches. On average a pixel is off by 2.9% of the full brightness range.
 
 It also gives a cheap speed-up. Pictures and captions never change during training, so the script encodes each pair once and keeps the results. Keep every latent under the same index as its caption. A cache that stores by position while the loader shuffles will quietly pair a mug with "a blue house".
 
@@ -6591,7 +6634,7 @@ The denoiser here is a **U-Net**. It shrinks the grid step by step to see the wh
 | Schedule | Signal and noise shares whose squares add to 1, read from the model's own scheduler file |
 | Sampler | The model's own Euler sampler, 4 steps, no guidance |
 
-These come with the base model. They are not yours to choose any more.
+SD-Turbo was built by adversarial diffusion distillation. We use its scheduler settings but choose TAESD, uniform noise levels, noise-prediction squared error and four inference steps for this exercise. [U26](#source-u26)
 
 <a id="image-project-step-3-one-small-training-run"></a>
 ## Train the adapter
@@ -6705,7 +6748,7 @@ A model can pass a style test by handing back its training pictures. So the scri
 
 *The eight closest pairs from the test. Top: generated. Bottom: the nearest training card.*
 
-No copy, then. But look at the pairs. The boat is the card's boat, and the tree is the card's tree. With only eight drawings behind 192 cards, the adapter learned eight templates along with the style. More cards from the same script would not change that. More kinds of object would.
+This screen flagged no copies. It cannot rule out copying. But look at the pairs. The boat is the card's boat, and the tree is the card's tree. With only eight drawings behind 192 cards, the adapter learned eight templates along with the style. More cards from the same script would not change that. More kinds of object would.
 
 If you find real copies in your own project, remove repeated pictures, stop earlier, and add variety. The check cannot prove that a picture is original. It only finds the ones that are plainly not.
 
@@ -6818,17 +6861,17 @@ And the five numbers beat both, at 0.5%. This wave obeys a law that five numbers
 <a id="error-size-and-direction"></a>
 ## One error number hides two failures
 
-What does an error of 100% mean here? The error is the size of the mistake divided by the size of the true wave. Predict a flat line, and the mistake is the whole wave: exactly 1, or 100%. So **1 is the score of predicting nothing**. Write that line on every plot.
+What does an error of 100% mean here? The error is the size of the mistake divided by the size of the true wave. Predict zero everywhere, and the mistake is the whole wave: exactly 1, or 100%. So **1 is the score of predicting nothing**. Write that line on every plot.
 
-Now take a perfect wave and put it in the wrong place, shifted by a quarter of a wave. Its overlap with the truth is zero, and its error is √2, about 1.41. The perfect wave in the wrong place scores worse than no wave.
+Take a single sinusoid over a whole period and shift it by a quarter period. Extra harmonics can change this result. Its overlap with the truth is zero, and its error is √2, about 1.41. The perfect wave in the wrong place scores worse than no wave.
 
 So report three numbers.
 
 - **Error**, as above.
 - **Energy ratio**: the squares of the predicted cells added up, divided by the same for the truth. 1 is right. Near 0 the model has gone flat, and above 1 it is inventing motion.
-- **Direction**: a cosine. 1 means the right shape in the right place, 0 means no relation to the truth, whatever the size.
+- **Direction** uses cosine. One means aligned. Zero means orthogonal for nonzero waves, even when one is a predictable phase shift of the other. The code also returns zero for a silent prediction. Check energy to tell them apart.
 
-The three belong together. With *q* the square root of the energy ratio and *c* the direction,
+The identity holds per wave. The program averages each measure separately, so inserting the averages can break it. With *q* the square root of the energy ratio and *c* the direction,
 
 ```text
 error² = (q − 1)² + 2 q (1 − c)
@@ -7099,14 +7142,14 @@ pressure    1     0    -1      one unit is pushed across each face
 
 Check it. Across the first face the pressure drops by 1, so one unit leaves the first cell. Across the second face it drops by 1 again, so one unit passes through the middle and arrives in the last cell. Every cell is right.
 
-Now add 5 to all three pressures. The drops do not change, so nothing about the flow does. A constant pushes nothing. This is the **nullspace** of the problem: the part of the answer that has no effect. Compare two pressures only after removing their averages, or you will count a harmless constant as an error.
+Now add 5 to all three pressures. The drops do not change, so nothing about the flow does. A constant pushes nothing. This is the **nullspace** of the problem: the part of the answer that has no effect. Compare two pressures only after removing their averages, or you will count a harmless constant as an error. In a sealed domain, check that sources sum to zero in each connected component. Fix a pressure offset separately in each one.
 
 In a big box the difficulty shows. The rule is local, and its answer is not. A push at one end is felt at the other, because each cell passes it on.
 
 <a id="how-the-classical-solver-works"></a>
 ### How it is done without learning
 
-The classical method is **conjugate gradients**. Guess a pressure, measure how much source is left over, improve the guess, repeat until the leftover is small enough. [Q19](#source-q19) It needs no training, works for boxes of any shape, and can tell you how wrong it still is. It also takes many rounds, because each round passes the news only one cell further.
+**Conjugate gradients** works on the symmetric positive-definite problem left after removing the constant modes. The residual measures mismatch in the equation. Pressure error also depends on how the system amplifies that mismatch. Each matrix application uses neighbors, while the inner products combine information across the box. [Q19](#source-q19) [U27](#source-u27)
 
 A rough, cheap answer can point each round in a better direction. Such a helper is a **preconditioner**, and the method is then written **PCG**. Two common helpers are **Jacobi**, which divides each cell by its own number, and symmetric Gauss-Seidel, **SGS**, which sweeps through the cells in order and back.
 
@@ -7184,7 +7227,7 @@ There is no optimizer and no learning rate. It is still training: the numbers co
 python examples/fluid-solver/modal_pressure.py --output runs/modal
 ```
 
-You need Python with PyTorch, the same as everywhere in this book. If [Pumas Library](#tools) manages a PyTorch for you, its interpreter works too.
+Use the companion Python environment from [Set up a workspace you can trust](#your-computer-and-the-training-workspace). If you reuse a managed interpreter, check installed packages first. The historical Pumas launcher below has its own requirements.
 
 > **Run receipt: A pressure solver that found the formula.** The 4,095 fitted gains solve new boxes to 2.7e-11. They equal the known formula to 4.8e-10.
 >
@@ -7211,7 +7254,7 @@ You need Python with PyTorch, the same as everywhere in this book. If [Pumas Lib
 >
 > **Limits.** An empty, sealed box of 16 cells a side with one fluid. Nothing here holds for obstacles. Conjugate gradients were run without a helper, in plain Python with PyTorch. A tuned solver would be faster. Other programs kept the computer busy, so read the time as an upper bound.
 
-The model trained on noise alone and never saw a smooth source. It gets smooth sources right to 2.7e-11. (The part after the *e* counts the zeros: 1e-3 is a thousandth, 1e-6 a millionth.) One solve takes 0.48 ms where conjugate gradients, stopped at a far looser accuracy, take 8.47 ms. If you stopped reading here, you would have a success to report.
+The model trained on noise alone and never saw a smooth source. It gets smooth sources right to 2.7e-11. (The part after the *e* counts the zeros: 1e-3 is a thousandth, 1e-6 a millionth.) One solve takes 0.48 ms where conjugate gradients, stopped at a far looser accuracy, take 8.47 ms. These are the best of 60 CPU trials against unpreconditioned conjugate gradients. Compare with a preconditioned solver before generalizing the speed difference.
 
 <a id="what-the-model-learned"></a>
 ## Read what it learned
@@ -7997,6 +8040,9 @@ Two downloads both say “0.6B.” One writes an answer and the other gives you 
 
 For a query and ten documents, an embedder can give you eleven vectors. Store ten and compare the query with each. A generator might write a perfectly good answer and leave you without a single comparison.
 
+
+For two newer examples, compare the bounded and global history in LFM3 and count Qwen4-35B-A3B’s separate n-gram table before estimating memory. See [chapter 16](#choose-a-model-by-its-actual-structure-and-files) for the December 26 reading exercise. [U20](#source-u20) [U21](#source-u21)
+
 | Job | Starting point and reason | Evidence date |
 |---|---|---|
 | Write text | `Qwen/Qwen3-0.6B` for a causal language model [L03](#source-l03), [S75](#source-s75) | Card checked December 26, 2026 |
@@ -8251,7 +8297,7 @@ Where an exercise asks for a number, the answer gives the arithmetic. Where it a
 
 **Smaller batches.** The upper end moves down. Eight examples give a noisier gradient, and a large step in a noisy direction does more harm. In our run with a batch of 8, a constant rate of 0.3 fell to 0.422, where a batch of 64 still managed 0.937. The lower end moves too, but less: at 0.001 it went from 0.964 to 0.850.
 
-**Stuck at 1.61.** That is ln 5, the price of knowing nothing about a five-way choice. The model is giving every review the same even answer. Check first that a repeated batch of 32 can be memorized. Then print one decoded review beside its label, to see that the text arrives at all and is not cut off or empty. Then check that the parameters have gradients and that the learning rate is not a thousand times too small. If the reviews were mostly 5 stars, a model that had learned only the proportions would already be below 1.61, so it has not even learned that.
+**Stuck at 1.61.** That is ln 5, the price of knowing nothing about a five-way choice. Check individual probabilities. Giving the true class 0.1 on one example and 0.4 on another also averages ln 5 in loss. Check first that a repeated batch of 32 can be memorized. Then print one decoded review beside its label, to see that the text arrives at all and is not cut off or empty. Then check that the parameters have gradients and that the learning rate is not a thousand times too small. If the reviews were mostly 5 stars, a model that had learned only the proportions would already be below 1.61, so it has not even learned that.
 
 ### Find the first wrong boundary
 
@@ -8297,7 +8343,7 @@ Where an exercise asks for a number, the answer gives the arithmetic. Where it a
 
 **2. Five tokens.** There are five predictions: `the` → `red`; `the red` → `lamp`; `the red lamp` → `is`; `the red lamp is` → `on`; and all five → the full stop. If position 2 could read position 3, it would see `lamp` and only need to copy it. The training loss would fall. During generation `lamp` does not exist yet, so the skill the model learned is useless.
 
-**3. Two tables.** 256 × 128 = 32,768 and 50,000 × 128 = 6,400,000. A hundred pages is a few hundred thousand characters. Most of the 50,000 rows would be fetched rarely or never, and rows that are never fetched learn nothing. Bytes, or a small vocabulary built from your own text, suit so little data better.
+**3. Two tables.** 256 × 128 = 32,768 and 50,000 × 128 = 6,400,000. A hundred pages is a few hundred thousand characters. Most of the 50,000 rows would be fetched rarely or never, so they have few direct input examples. In our tied table, even a never-fetched row gets gradients through competition at the full softmax output. [U09](#source-u09) Bytes, or a small vocabulary built from your own text, suit so little data better.
 
 **4. Temperatures.** A small linear layer turns each reading (or several channels at that hour) into a vector of width D. The head turns the last vector into one number, and the loss is squared or absolute error; or it predicts a range, if you need to know how sure it is. Positions, attention, the causal mask, blocks and residual connections stay. To fill a gap in an old recording, the later readings exist and are useful, so drop the causal mask. Hide the gap itself: the model must not read the values it has to fill in.
 
@@ -8309,7 +8355,7 @@ Where an exercise asks for a number, the answer gives the arithmetic. Where it a
 
 **3. The river.** The loss will fall and most hours will be predicted well, because a river level mostly follows its own last few readings. The model will miss the floods, whose cause lies 72 hours back in a window of 48. More training or a larger model cannot help. Lengthen the window to well over 72 hours, or add the mountain rainfall of three days ago as an extra input. And score the rising hours separately, or the average will hide them, just as it hid the colors.
 
-**4. Asking about the older record.** The distance from the first room to the answer is 128 to 140 bytes, so a context of 192 reaches it. Now "copy the nearest room" is wrong half of the time, and the only rule that always works is to match the item number. Expect the training loss to be higher at first and the skill to take longer to appear. Test on both kinds of question separately. A rule that is never contradicted by the training data is a rule the model may use, whether or not you meant it.
+**4. Asking about the older record.** The distance from the first room to the answer is 128 to 140 bytes, so a context of 192 reaches it. With distinct rooms and balanced targets, copying the nearest room fails half the time. Keeping two records in both cases prevents solving the task by counting records. Match the item number instead. Expect the training loss to be higher at first and the skill to take longer to appear. Test on both kinds of question separately. A rule that is never contradicted by the training data is a rule the model may use, whether or not you meant it.
 
 ### Control what a sequence model learns from
 
@@ -8325,7 +8371,7 @@ Where an exercise asks for a number, the answer gives the arithmetic. Where it a
 
 **1. Two batches.** The state is 250 million × 16 bytes = 4 GB. At the start of the backward pass there are 3 GB of weights and Adam state plus the activations. With 0.5 GB of activations that is 3.5 GB, less than the 4 GB at the optimizer step, so the step is the peak. With 6 GB it is 9 GB, and the start of the backward pass is the peak.
 
-**2. Batch 2, context 512.** That is 1,024 positions, the same as batch 1 with context 1,024, so expect the same numbers as that row of the receipt. Checkpointing is hardly worth it here: the activations are smaller than the stored state, and the state does not shrink. You pay for an extra forward pass and get back little. At batch 16 with context 1,024 the same switch removes almost three quarters of the peak.
+**2. Batch 2, context 512.** Compare saved activations with the gradients that replace them. The worksheet predicts 0.545 GiB or 0.385 GiB with recomputation. The measured proxy has the same number of positions but shape 1 × 1,024. Memory fell from 607 MiB to 469 MiB while time rose from 33 ms to 58 ms. That trade can be worthwhile if memory limits the batch. Measure 2 × 512 before assuming the same saving.
 
 **3. Larger images.** 224 / 16 = 14, so 196 positions; 448 / 16 = 28, so 784. The state does not change (apart from a position table, if the model has one). Activations grow 4 times. Attention scores, if they are stored, grow 16 times.
 
@@ -8531,7 +8577,7 @@ This table is made from the run receipts when the book is built, so it cannot cl
 | The same model on XOR labels | [chapter 1](#train-your-first-model-before-learning-the-whole-field) | 2026-12-24 | x86_64 | 0.136 s |
 | Nine models on the XOR labels | [chapter 2](#numbers-tensors-parameters-and-learning) | 2026-12-24 | x86_64 | 4.0 min |
 | A model cannot recover an input it was not given | [chapter 3](#task-design) | 2026-12-24 | x86_64 | 0.506 s |
-| The same models under two splits | [chapter 4](#build-a-dataset-that-teaches-the-job) | 2026-12-24 | x86_64 | 3.55 s |
+| The same models under two splits | [chapter 4](#build-a-dataset-that-teaches-the-job) | 2026-12-26 | x86_64 | 3.41 s |
 | A comparison of two models by independent machine | [chapter 5](#decide-whether-the-model-actually-improved) | 2026-12-24 | x86_64 | 0.093 s |
 | How often a 95% interval contains the truth | [chapter 5](#decide-whether-the-model-actually-improved) | 2026-12-24 | x86_64 | 29.8 s |
 | The same comparison with five times as many machines | [chapter 5](#decide-whether-the-model-actually-improved) | 2026-12-24 | x86_64 | 0.149 s |
@@ -8562,6 +8608,7 @@ This table is made from the run receipts when the book is built, so it cannot cl
 | The same number of updates on 25, 100 or 400 examples | [chapter 17](#teach-a-small-language-model-one-useful-behavior) | 2026-12-24 | NVIDIA GeForce RTX 5090 Laptop GPU | 10.7 min |
 | Each method needs its own learning rate | [chapter 17](#teach-a-small-language-model-one-useful-behavior) | 2026-12-24 | NVIDIA GeForce RTX 5090 Laptop GPU | 4.8 min |
 | LoRA against training every weight | [chapter 17](#teach-a-small-language-model-one-useful-behavior) | 2026-12-24 | NVIDIA GeForce RTX 5090 Laptop GPU | 13.1 min |
+| Five checks and exact house wording | [chapter 17](#teach-a-small-language-model-one-useful-behavior) | 2026-12-26 | x86_64 | 0.116 s |
 | What prompting alone achieves | [chapter 17](#teach-a-small-language-model-one-useful-behavior) | 2026-12-24 | NVIDIA GeForce RTX 5090 Laptop GPU | 44.5 s |
 | What four bits save on a small model, and what they cost | [chapter 17](#teach-a-small-language-model-one-useful-behavior) | 2026-12-24 | NVIDIA GeForce RTX 5090 Laptop GPU | 5.6 min |
 | A training set in which every message had a plan | [chapter 17](#teach-a-small-language-model-one-useful-behavior) | 2026-12-24 | NVIDIA GeForce RTX 5090 Laptop GPU | 9.0 min |
@@ -8570,6 +8617,7 @@ This table is made from the run receipts when the book is built, so it cannot cl
 | Teaching an embedder nicknames | [chapter 19](#project-make-related-text-easy-to-retrieve) | 2026-12-24 | NVIDIA GeForce RTX 5090 Laptop GPU | 47.7 s |
 | The tiny encoder in batches of four | [chapter 19](#project-make-related-text-easy-to-retrieve) | 2026-12-24 | x86_64 | 28.7 s |
 | A tiny encoder from nothing | [chapter 19](#project-make-related-text-easy-to-retrieve) | 2026-12-24 | x86_64 | 30 s |
+| Permanent timeouts and retries | [chapter 20](#teach-a-tool-decision-and-a-complete-tool-interaction) | 2026-12-26 | x86_64 | 0.028 s |
 | Perfect single decisions, failing conversations | [chapter 20](#teach-a-tool-decision-and-a-complete-tool-interaction) | 2026-12-24 | NVIDIA GeForce RTX 5090 Laptop GPU | 23.4 min |
 | Calibration, and when not to answer | [chapter 21](#from-a-language-model-to-a-decision-model) | 2026-12-24 | x86_64 | 8.06 s |
 | Choosing among options with a pointer | [chapter 21](#from-a-language-model-to-a-decision-model) | 2026-12-24 | NVIDIA GeForce RTX 5090 Laptop GPU | 3.6 min |
@@ -8609,7 +8657,7 @@ These chapters have no run behind them in this edition:
 
 - One machine, one operating system. Nothing was tested on Windows, macOS or an AMD card.
 - The data is mostly generated. That makes a lesson clear and a score flattering. A result on generated data says nothing about your data.
-- A receipt with one seed shows that something can happen. Only the receipts that list several seeds say how often.
+- Identify what each seed changes. Several sampling seeds for one image adapter probe generation variation. To measure variation across training runs, repeat training. Record split and evaluation seeds separately.
 - The first edition ran almost none of its neural projects. Where a chapter still describes a project without a receipt, treat its settings as a starting point nobody has checked.
 
 <a id="your-local-acceptance-checklist"></a>
@@ -8621,7 +8669,7 @@ Before you trust a project on your machine, take it through five steps, each che
 2. Run the project's tests: `python -m unittest discover examples/<project>`.
 3. Make the data and look at ten examples with your own eyes.
 4. Train for a handful of steps. Save, load the result in a new process, and compare the outputs.
-5. Run the published command and compare your result with the receipt. The numbers will differ a little. The conclusion should not.
+5. Run the published command and compare results. If the ordering reverses, check data, settings and uncertainty across repeats before judging reproducibility.
 
 If step 5 gives a different conclusion, that is worth an [issue](https://github.com/bc-ai-ecosystem/training-your-own-models/issues), with your receipt attached.
 
@@ -8648,24 +8696,26 @@ Read this as of 24 December 2026. All three change quickly. The linked pages are
 
 [Pumas Library](https://github.com/MrScripty/Pumas-Library) is a desktop app and a local server for models. It searches Hugging Face, resumes interrupted downloads, imports files you already have, and keeps each model's details beside its files. Other programs can then use the same copy. To run a model it installs one of several engines, such as llama.cpp, stable-diffusion.cpp or PyTorch, and offers the model to other programs through a local address. [Version 0.9.0](https://github.com/MrScripty/Pumas-Library/releases/tag/v0.9.0) was released on 24 December 2026, under the MIT license. [H08](#source-h08)
 
+**December 26, 2026 check.** GitHub’s latest release link still led to 0.9.0. The 0.9.1 tag documents fixes for Qwen3-ASR and English-only Whisper transcription, fresh Torch installs on Linux and macOS, access checks and shared requests. Check the actual build before relying on a fix. Some models still need extra audio packages. [U28](#source-u28)
+
 **It does not train.** It is useful before training and after it.
 
 | Where in the book | What it can do for you |
 |---|---|
 | [Set up a workspace you can trust](#your-computer-and-the-training-workspace) | Fetch a large model over a slow line and pick up again after an interruption |
 | [Chapter 16](#choose-a-model-by-its-actual-structure-and-files) | Show a model's kind, format and size before you download it |
-| [Chapter 23](#speech-recognition-train-a-small-model-to-hear-your-domain) | Run an untouched speech model, as the baseline to beat |
-| [Chapter 26](#project-teach-an-image-generator-a-small-visual-style) | Run an untouched image model on your prompts, for the same reason |
-| [Chapter 30](#turn-a-checkpoint-into-a-usable-application) | Import a finished model file and serve it to your own program |
+| [Chapter 23](#speech-recognition-train-a-small-model-to-hear-your-domain) | Use the chapter’s direct Python baseline. For a Pumas comparison verify the Qwen3-ASR fix and match clips, prompts, decoding and scoring |
+| [Chapter 26](#project-teach-an-image-generator-a-small-visual-style) | Try a supported image model and compare the same prompts and settings |
+| [Chapter 30](#turn-a-checkpoint-into-a-usable-application) | Check support for the operation. The documented ONNX route covers embeddings. Use `examples/shipping/serve.py` for the book’s digit classifier [U29](#source-u29) |
 
 Know these limits before you plan around it:
 
 - The PyTorch it installs is there to serve models. Keep the training environment from [Set up a workspace you can trust](#your-computer-and-the-training-workspace) separate.
 - Linux on an ordinary PC is the main platform. Windows and Apple-silicon versions exist, and several engines have never been run on a real graphics card there. The release notes list which.
 - The installers are not signed, so Windows and macOS will warn you. Compare the file with the published checksums.
-- The new vLLM and SGLang engines have been tested only against a stand-in and have not yet served a real model.
-- For text from a PyTorch model, the reported token counts are placeholders. Measure with your own code.
-- Support for running local models through Ollama ends in version 0.10.0. The same files run through llama.cpp.
+- The 0.9.0 notes describe vLLM and SGLang tests with stand-ins. Check live inference before depending on either.
+- The 0.9.1 Torch generation response uses placeholder usage counts. Embedding and reranking routes get counts from the encoder. [U30](#source-u30) [U31](#source-u31)
+- The announced 0.10.0 change concerns local Ollama support. Move compatible GGUF files to llama.cpp. Ollama Cloud is separate.
 - An optional feature shares your models with other people over a network. It is off until you turn it on.
 
 We have not yet taken a model trained in one of this book's projects and served it through Pumas 0.9.0. If you do, run your evaluation again on the served model, as [chapter 30](#turn-a-checkpoint-into-a-usable-application) says for any export.
@@ -8673,23 +8723,23 @@ We have not yet taken a model trained in one of this book's projects and served 
 <a id="tools-tuldok"></a>
 ## Tuldok
 
-[Tuldok](https://github.com/MrScripty/Tuldok) is a local workspace for experiments. You describe datasets, training recipes and benchmarks as small files in your Git repository, next to your own scripts. Tuldok works out which steps depend on which, runs those that are out of date, and shows the results side by side. [H07](#source-h07)
+[Tuldok](https://github.com/MrScripty/Tuldok) is a local workspace for experiments. You describe datasets, training recipes and benchmarks as small files in your Git repository, next to your own scripts. Tuldok uses declared dependencies to plan which steps need to run again and shows results side by side. [H07](#source-h07)
 
 Its habits are the ones from [chapter 9](#make-a-run-reproducible-and-recoverable):
 
 - It runs steps from a **committed** copy of your code. A run from edited files is possible, and is marked as scratch.
-- It records the content hash of what goes in and comes out, so that a changed file marks every result built on it as out of date.
-- It shows the plan and its limits, and waits for your yes, before it spends anything.
+- List imported helpers too. If `train.py` imports `preprocess.py`, put both in `sources` so an edit to the helper invalidates the old result.
+- Planning runs no project code. Thread and memory declarations are advisory. Builds can be preapproved, and `estimate` executes project code. Inspect a borrowed project before either operation. [U32](#source-u32)
 - If your script writes one row per case, it can compare two models case by case, and check a saved comparison again later.
 - It can check a plan for the next test in which the decision rule is already written down.
 
-**What it costs you.** It needs Linux, or WSL2 on Windows, and a PostgreSQL database on your machine, which a script sets up. For five runs a ledger in a text file is the better tool. The [small example project](https://github.com/MrScripty/Tuldok/tree/main/examples/tiny-project) is the place to start: it trains a small network and compares it with "always predict zero".
+**Setup.** For native Linux or WSL2 setup, install Python 3.10+ and PostgreSQL 16–18 tools. The helper initializes a private database. Compose can run PostgreSQL 17 in a container with Tuldok on the host. Start on CPU with [text intents](https://github.com/MrScripty/Tuldok/tree/1b3d8952/examples/text-intents) or the [validation trial](https://github.com/MrScripty/Tuldok/blob/1b3d8952/docs/agent-quickstart.md#L262), then try committed replay and handoff. The managed tiny project expects separate CUDA and CPU environments.
 
 **Its limits:**
 
-- There is **no license** in the repository yet and no released version. You can read it. Without a license you have no general permission to copy, change or redistribute it, so ask first.
-- **Split by group before you hand it your data.** In a project folder, the step called `freeze` divides single records among training, validation and test by a seeded shuffle. It has no setting for groups. If ten recordings come from one speaker, they will end up on different sides, which is the leak from [chapter 4](#build-a-dataset-that-teaches-the-job). Make the split in your own script and give Tuldok the finished files.
-- Its built-in training covers simple classifiers on a CPU. Everything else is your own script, which is the point.
+- At the December 26 snapshot we found no project-wide license or published release. A bundled font has separate terms. Check permissions before redistributing.
+- **Split by group first.** Project `freeze` orders eligible records by seeded content hash with an ID fallback and divides that order by shares. A speaker can cross splits. Preserve externally assigned groups in downstream steps rather than splitting the records again. [U32](#source-u32)
+- Built-in CPU classification covers images, text and audio intervals. You can also run your own GPU training script.
 - It runs the commands you give it. Look at a project from somebody else before you say yes.
 
 <a id="tools-rheon"></a>
@@ -8818,7 +8868,7 @@ Use each link to return to the explanation and its worked project. Terms introdu
 - **False negative.** A genuinely positive or relevant example treated as negative by a decision or training construction. [Explanation](#false-negatives-hard-negatives-and-leakage)
 - **Feature.** Information represented in a form the model can consume. [Explanation](#features-are-the-information-you-make-available)
 - **Feature channel.** One learned component of a representation at each spatial or temporal position. [Explanation](#convolutions-features-and-the-output-head)
-- **Final holdout protocol.** Evaluating a protected test set only after model and pipeline choices are fixed. [Explanation](#reserve-the-test-set-for-one-final-comparison)
+- **Final holdout protocol.** Evaluating a protected test set only after model and pipeline choices are fixed. [Explanation](#open-the-test-set-once)
 - **Fine tuning.** Further training starting from pretrained weights. [Explanation](#three-different-meanings-of-full-training)
 - **Finite-difference check.** Measure a slope by nudging a value. [Explanation](#one-backward-pass-by-hand)
 - **FlashAttention.** IO-aware execution of exact attention. [Explanation](#latent-attention-and-exact-kernels)
@@ -8873,7 +8923,7 @@ Use each link to return to the explanation and its worked project. Terms introdu
 - **Log-Mel spectrogram.** Successive short-window frequency representations pooled through Mel filters and logarithmically scaled, using the model processor’s expected conventions. [Explanation](#waveforms-frames-and-log-mel-features)
 - **Logistic regression.** A linear score transformed into a class probability, fitted from labeled examples. [Explanation](#start-with-a-baseline-you-can-beat)
 - **Logit.** An unnormalized prediction score before probability conversion. [Explanation](#a-loss-turns-a-desired-output-into-a-training-signal)
-- **Logits.** Unnormalized scores over the vocabulary before conversion to token probabilities. [Explanation](#sequence-length-can-dominate-the-surprise)
+- **Logits.** Unnormalized scores over the vocabulary before conversion to token probabilities. [Explanation](#the-output-head-decides-what-is-predicted)
 - **LoRA.** Low-rank adaptation: freeze a base matrix and learn a smaller factorized correction. [Explanation](#lora-is-a-learned-correction-matrix)
 - **LoRA alpha.** A scale parameter; standard LoRA multiplies the adapter correction by alpha divided by rank. [Explanation](#lora-is-a-learned-correction-matrix)
 - **LoRA rank.** The inner dimension of the two adapter matrices, controlling the rank and capacity of their product. [Explanation](#lora-is-a-learned-correction-matrix)
@@ -9019,7 +9069,7 @@ Use each link to return to the explanation and its worked project. Terms introdu
 <a id="works-cited"></a>
 # Works cited
 
-Checked 2 October 2026 unless a source entry states otherwise. A cited implementation can explain a design without being a measured reproduction. Repository main branches can change; use the pinned versions and captured revisions in each project.
+Original source checks date to October 2, 2026 unless an entry gives another date. The December 26 revision adds U01 onward. Earlier wheel and API references document first-edition choices. For edition 2 use `companion/requirements.txt` and [Set up a workspace you can trust](#your-computer-and-the-training-workspace), tested with Python 3.14 and PyTorch 2.15.0. Repository branches can change.
 
 ## Foundation
 
@@ -9051,7 +9101,7 @@ Checked 2 October 2026 unless a source entry states otherwise. A cited implement
 - **F09.** scikit-learn developers. Common pitfalls and recommended practices. Train/test separation and preprocessing leakage. https://scikit-learn.org/1.9/common_pitfalls.html
 
 <a id="source-f10"></a>
-- **F10.** PyTorch Foundation. PyTorch 2.8 Release Blog. 6 August 2025. Verified release used as the tiny-transformer reference API pin. https://pytorch.org/blog/pytorch-2-8/
+- **F10.** PyTorch Foundation. PyTorch 2.8 Release Blog. 6 August 2025. First-edition tiny-transformer reference pin. https://pytorch.org/blog/pytorch-2-8/
 
 <a id="source-f11"></a>
 - **F11.** PyTorch contributors. scaled_dot_product_attention, PyTorch 2.8. Causal masking, dropout behavior, and supported attention implementations. https://docs.pytorch.org/docs/2.8/generated/torch.nn.functional.scaled_dot_product_attention.html
@@ -9066,7 +9116,7 @@ Checked 2 October 2026 unless a source entry states otherwise. A cited implement
 - **F14.** PyTorch contributors. Reproducibility. Seeds, deterministic operations, and cross-platform limitations. https://docs.pytorch.org/docs/stable/notes/randomness.html
 
 <a id="source-f15"></a>
-- **F15.** PyTorch Foundation. Previous PyTorch Versions. Official wheel commands for CPU and CUDA variants, including torch 2.8.0 with torchvision 0.23.0 and torch 2.7.1 with torchvision 0.22.1. https://pytorch.org/get-started/previous-versions/
+- **F15.** First-edition wheels. PyTorch Foundation. Previous PyTorch Versions. Official wheel commands for CPU and CUDA variants, including torch 2.8.0 with torchvision 0.23.0 and torch 2.7.1 with torchvision 0.22.1. https://pytorch.org/get-started/previous-versions/
 
 ## Tiny Ml Embedding
 
@@ -9128,7 +9178,7 @@ Checked 2 October 2026 unless a source entry states otherwise. A cited implement
 - **M20.** scikit-learn, [Cross-validation guide](https://scikit-learn.org/stable/modules/cross_validation.html). Group-aware and time-aware evaluation principles; this source was the stable guide at verification, while the executed estimator version is 1.8.0
 
 <a id="source-m21"></a>
-- **M21.** torchvision, [official compatibility table](https://github.com/pytorch/vision/blob/main/README.md). PyTorch 2.8 pairs with torchvision 0.23 and supports Python 3.9-3.13 according to the published table
+- **M21.** First-edition compatibility. torchvision, [official compatibility table](https://github.com/pytorch/vision/blob/main/README.md). PyTorch 2.8 pairs with torchvision 0.23 and supports Python 3.9-3.13 according to the published table
 
 <a id="source-m22"></a>
 - **M22.** Reimers and Gurevych, [Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks](https://arxiv.org/abs/1908.10084), 2019. Primary background reading on independently encoded sentence representations
@@ -9166,10 +9216,10 @@ Checked 2 October 2026 unless a source entry states otherwise. A cited implement
 - **M33.** Qwen, [official architecture configuration](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/raw/main/config.json) and [Transformers 4.57.1 Qwen3 implementation](https://raw.githubusercontent.com/huggingface/transformers/v4.57.1/src/transformers/models/qwen3/modeling_qwen3.py). Shape-based parameter calculation and Qwen3 backbone configuration. Derived count is 595,776,512 for this backbone, not a claim of author-executed loading; the program reports the actual loaded count
 
 <a id="source-m34"></a>
-- **M34.** [SentenceTransformer v5.1.1 implementation](https://raw.githubusercontent.com/huggingface/sentence-transformers/v5.1.1/sentence_transformers/SentenceTransformer.py), [MultipleNegativesRankingLoss v5.1.1 implementation](https://raw.githubusercontent.com/huggingface/sentence-transformers/v5.1.1/sentence_transformers/losses/MultipleNegativesRankingLoss.py), [Qwen3 v4.57.1 implementation](https://raw.githubusercontent.com/huggingface/transformers/v4.57.1/src/transformers/models/qwen3/modeling_qwen3.py), and [PyTorch 2.8 AMP API](https://docs.pytorch.org/docs/2.8/amp.html). Source-reviewed loader/tokenizer/forward/loss, SDPA-compatible model, and autocast APIs. This is not an empirically tested dependency lock
+- **M34.** First-edition implementation. [SentenceTransformer v5.1.1 implementation](https://raw.githubusercontent.com/huggingface/sentence-transformers/v5.1.1/sentence_transformers/SentenceTransformer.py), [MultipleNegativesRankingLoss v5.1.1 implementation](https://raw.githubusercontent.com/huggingface/sentence-transformers/v5.1.1/sentence_transformers/losses/MultipleNegativesRankingLoss.py), [Qwen3 v4.57.1 implementation](https://raw.githubusercontent.com/huggingface/transformers/v4.57.1/src/transformers/models/qwen3/modeling_qwen3.py), and [PyTorch 2.8 AMP API](https://docs.pytorch.org/docs/2.8/amp.html). Source-reviewed loader/tokenizer/forward/loss, SDPA-compatible model, and autocast APIs. This is not an empirically tested dependency lock
 
 <a id="source-m35"></a>
-- **M35.** PyTorch, [official previous-version installation commands, v2.8.0](https://pytorch.org/get-started/previous-versions/#v280). CPU/CUDA 12.8 wheel indexes and matching pinned release. Hardware/driver compatibility must still be established locally
+- **M35.** First-edition installation. PyTorch, [official previous-version installation commands, v2.8.0](https://pytorch.org/get-started/previous-versions/#v280). CPU/CUDA 12.8 wheel indexes and matching pinned release. Hardware/driver compatibility must still be established locally
 
 <a id="source-m36"></a>
 - **M36.** Qwen, [verified immutable model revision 97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/commit/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3) and [repository files/sizes](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/tree/main). Source identity and approximate BF16-weight download size
@@ -9642,7 +9692,7 @@ Checked 2 October 2026 unless a source entry states otherwise. A cited implement
 - **S23.** Transformers 5.4.0 Cohere documentation. URL: https://huggingface.co/docs/transformers/v5.4.0/model_doc/cohere_asr Inspected: native model/processor API and generation usage. Cohere local inference script syntax-checked only. Weight access is left to an authorized user-controlled setup.
 
 <a id="source-s24"></a>
-- **S24.** Official PyTorch wheel installation matrix. URL: https://pytorch.org/get-started/previous-versions/ Inspected: PyTorch 2.10.0 Linux/Windows CUDA 12.6/12.8/13.0 and CPU wheel indexes. The chapter selects only torch for this project; torchvision/torchaudio are not required by its code. No package installation executed.
+- **S24.** First-edition environment notes. Official PyTorch wheel installation matrix. URL: https://pytorch.org/get-started/previous-versions/ Inspected: PyTorch 2.10.0 Linux/Windows CUDA 12.6/12.8/13.0 and CPU wheel indexes. The chapter selects only torch for this project; torchvision/torchaudio are not required by its code. No package installation executed.
 
 ## Large Architecture
 
@@ -9827,7 +9877,7 @@ Checked 2 October 2026 unless a source entry states otherwise. A cited implement
 - **H06.** Same lab, [model card water-band-lowband](https://github.com/MrScripty/rheon-surrogate-lab/blob/main/projects/surrogate-lab/notes/fits/water-band-lowband-cuda--83953976d98b4196.md).
 
 <a id="source-h07"></a>
-- **H07.** [Tuldok](https://github.com/MrScripty/Tuldok), README and `docs/contracts/project-folder.md`, read 24 December 2026.
+- **H07.** [Tuldok README](https://github.com/MrScripty/Tuldok/blob/1b3d8952/README.md), originally read December 24, 2026. Rechecked at main revision `1b3d8952` on December 26.
 
 <a id="source-h08"></a>
 - **H08.** [Pumas Library v0.9.0 release notes](https://github.com/MrScripty/Pumas-Library/releases/tag/v0.9.0), 24 December 2026.
@@ -9975,3 +10025,99 @@ Checked 2 October 2026 unless a source entry states otherwise. A cited implement
 
 <a id="source-s75"></a>
 - **S75.** [Qwen3-0.6B model card](https://huggingface.co/Qwen/Qwen3-0.6B), generation interface checked December 26, 2026.
+
+<a id="source-u01"></a>
+- **U01.** [NVIDIA CUDA on WSL](https://docs.nvidia.com/cuda/wsl-user-guide/index.html).
+
+<a id="source-u02"></a>
+- **U02.** [Scikit-learn on cross-validation](https://scikit-learn.org/stable/modules/cross_validation.html).
+
+<a id="source-u03"></a>
+- **U03.** [Scikit-learn average precision](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html).
+
+<a id="source-u04"></a>
+- **U04.** [Scikit-learn quantile loss](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_pinball_loss.html).
+
+<a id="source-u05"></a>
+- **U05.** [Git commit date options](https://git-scm.com/docs/git-commit).
+
+<a id="source-u06"></a>
+- **U06.** [Training-free context extension](https://arxiv.org/abs/2401.01325).
+
+<a id="source-u07"></a>
+- **U07.** [LLM2Vec](https://arxiv.org/abs/2404.05961).
+
+<a id="source-u08"></a>
+- **U08.** [Transformers KV caches](https://huggingface.co/docs/transformers/en/kv_cache).
+
+<a id="source-u09"></a>
+- **U09.** [Press and Wolf on weight tying](https://arxiv.org/abs/1608.05859).
+
+<a id="source-u10"></a>
+- **U10.** [PyTorch scaled dot product attention](https://docs.pytorch.org/docs/2.15/generated/torch.nn.functional.scaled_dot_product_attention.html).
+
+<a id="source-u11"></a>
+- **U11.** [PyTorch cross-entropy reduction](https://docs.pytorch.org/docs/2.15/generated/torch.nn.CrossEntropyLoss.html).
+
+<a id="source-u12"></a>
+- **U12.** [PyTorch variable-length attention](https://docs.pytorch.org/docs/2.15/nn.attention.varlen.html).
+
+<a id="source-u13"></a>
+- **U13.** [PyTorch linear cross-entropy options](https://docs.pytorch.org/docs/2.15/generated/torch.nn.LinearCrossEntropyOptions.html).
+
+<a id="source-u14"></a>
+- **U14.** [PyTorch AdamW](https://docs.pytorch.org/docs/2.15/generated/torch.optim.AdamW.html).
+
+<a id="source-u15"></a>
+- **U15.** [CUDA memory snapshots](https://docs.pytorch.org/docs/2.15/torch_cuda_memory.html).
+
+<a id="source-u16"></a>
+- **U16.** [Selective activation checkpointing](https://pytorch.org/blog/activation-checkpointing-techniques/).
+
+<a id="source-u17"></a>
+- **U17.** [PEFT LoRA initialization](https://huggingface.co/docs/peft/en/developer_guides/lora).
+
+<a id="source-u18"></a>
+- **U18.** [TRL experimental GKD trainer](https://huggingface.co/docs/trl/gkd_trainer).
+
+<a id="source-u19"></a>
+- **U19.** [Transformers GGUF support](https://huggingface.co/docs/transformers/main/en/gguf).
+
+<a id="source-u20"></a>
+- **U20.** [Liquid LFM3 architecture](https://huggingface.co/blog/LiquidAI/lfm3).
+
+<a id="source-u21"></a>
+- **U21.** [Qwen4 architecture and parameter accounting](https://huggingface.co/blog/qwen4).
+
+<a id="source-u22"></a>
+- **U22.** [Qwen3-ASR Transformers checkpoint](https://huggingface.co/Qwen/Qwen3-ASR-0.6B-hf/tree/7f1569a48a89f3e3f4dc3a5c9d28bddd903bc76c).
+
+<a id="source-u23"></a>
+- **U23.** [Segment Anything](https://arxiv.org/abs/2304.02643).
+
+<a id="source-u24"></a>
+- **U24.** [SAM 3](https://github.com/facebookresearch/sam3).
+
+<a id="source-u25"></a>
+- **U25.** [Consistency Models](https://arxiv.org/abs/2303.01469).
+
+<a id="source-u26"></a>
+- **U26.** [SD-Turbo model card](https://huggingface.co/stabilityai/sd-turbo).
+
+<a id="source-u27"></a>
+- **U27.** [SciPy conjugate gradient requirements](https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.linalg.cg.html).
+
+<a id="source-u28"></a>
+- **U28.** [Pumas Library 0.9.1 tagged change notes](https://github.com/MrScripty/Pumas-Library/blob/v0.9.1/docs/release-notes-0.9.1.md).
+
+<a id="source-u29"></a>
+- **U29.** [Pumas ONNX embedding support](https://github.com/MrScripty/Pumas-Library/blob/v0.9.1/docs/adr/0009-onnx-runtime-downloaded-runtime.md).
+
+<a id="source-u30"></a>
+- **U30.** [Pumas Torch generation response](https://github.com/MrScripty/Pumas-Library/blob/v0.9.1/torch-server/openai_api.py#L124).
+
+<a id="source-u31"></a>
+- **U31.** [Pumas text routes](https://github.com/MrScripty/Pumas-Library/blob/v0.9.1/torch-server/text_api.py#L137).
+
+<a id="source-u32"></a>
+- **U32.** [Tuldok project folder contract](https://github.com/MrScripty/Tuldok/blob/1b3d8952/docs/contracts/project-folder.md).

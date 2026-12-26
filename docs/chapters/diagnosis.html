@@ -269,15 +269,14 @@ large" fits one.</p>
 <a id="give-it-something-it-must-not-see"></a>
 <h3>One more test: change
 what it must not see</h3>
-<p>If some information must not reach the model, change that information
-and look at the output. It must not move, not even in the last decimal.
-Set the forbidden column to nonsense. Change the patient's name. When a
-model predicts the next word of a text, change a word that comes
-<em>later</em> and check that the earlier predictions stay the same. A
-language model that fails this one is reading the answer, and will show
-a wonderful loss. <a href="sequence-models.html#how-a-language-model-becomes-a-prediction-machine">Chapter 12</a>
-explains why, and <a href="mini-language-model.html#train-a-miniature-language-model-from-random-weights">chapter
-13</a> runs the test.</p>
+<p>Test forbidden inputs by changing just one. For a causal language
+model, edit a later token ID, keep the length fixed and disable dropout
+in evaluation mode. Repeat the unchanged input first to measure
+numerical variation. An earlier prediction moving beyond that tolerance
+warrants investigation. A bidirectional encoder can legitimately see
+both sides. See <a href="sequence-models.html#how-a-language-model-becomes-a-prediction-machine">chapter 12</a>
+and <a href="mini-language-model.html#train-a-miniature-language-model-from-random-weights">chapter
+13</a>.</p>
 <a id="when-loss-does-not-fall"></a>
 <h2>When the loss does not fall</h2>
 <p>Take one small batch and train on it over and over. A healthy model

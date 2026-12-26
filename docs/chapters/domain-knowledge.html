@@ -109,7 +109,9 @@ question is a sentence to finish, in wording the pages never use:</p>
 gentle, a medium and a strong learning rate, for the same number of
 updates. Predict before you read on: what does each copy know, and what
 will it say about a part that has moved when the new record is right in
-front of it?</p>
+front of it? In this seed, 30 bins changed and five moves stayed within
+the same room. The record and stale-answer checks below exclude those
+five. The language probe uses ten sentences.</p>
 <pre class="bash"><code>cd examples/llm
 python facts_in_weights.py --out runs/facts --seeds 1</code></pre>
 <div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
@@ -117,9 +119,9 @@ python facts_in_weights.py --out runs/facts --seeds 1</code></pre>
 <tr>
 <th>Model</th>
 <th style="text-align: right;">Knows the letter rule</th>
-<th style="text-align: right;">Recites the bin, before the move</th>
-<th style="text-align: right;">Reads the new record correctly, moved
-parts</th>
+<th style="text-align: right;">Recites the bin before the move</th>
+<th style="text-align: right;">Reads the record for 25 parts that
+changed rooms</th>
 <th style="text-align: right;">Perplexity on ordinary sentences</th>
 </tr>
 </thead>
@@ -166,12 +168,12 @@ power of the loss, and roughly the number of equally likely tokens the
 model hesitates between. Lower is better. On sentences about soup, rain
 and railways it went from 18 to 141.</p>
 <p><strong>Then the parts moved.</strong> From memory, the strong model
-gives the old bin for 100% of the moved parts. You probably expected
-that. The third column is the one to remember. Put the new record in the
-prompt, and the untouched model simply reads it. The strong model still
-names the <em>old</em> bin 40% of the time, and often a bin that belongs
-to neither version. Training the facts in did more than let them go
-stale. It spoiled the cure.</p>
+gives the old bin for 100% of the parts that changed rooms. You probably
+expected that. The third column is the one to remember. Put the new
+record in the prompt, and the untouched model simply reads it. The
+strong model still names the <em>old</em> bin 40% of the time, and often
+a bin that belongs to neither version. Training the facts in did more
+than let them go stale. It spoiled the cure.</p>
 <blockquote class="box box-run-receipt">
 <p><strong>Run receipt: Learning a rule, learning facts, and the
 price.</strong> Gentle training taught the letter rule and almost no

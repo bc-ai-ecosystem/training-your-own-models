@@ -18,8 +18,9 @@ precise answer to a question nobody asked.</p>
 <a id="make-the-baseline-answer-first"></a>
 <h2>Make the baseline answer
 first</h2>
-<p>Before training, let the simplest plausible system answer the test
-cases, and save its answers. A few that cost almost nothing:</p>
+<p>Before training, let the simplest plausible system answer the
+validation cases, and save its answers. A few that cost almost
+nothing:</p>
 <div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -258,10 +259,9 @@ sounds like plenty. But those rows are 16 machines. Resampled by
 machine, the interval runs from -0.008 to 0.484. The honest verdict is
 <em>inconclusive</em>. Treat the rows as independent and the interval
 shrinks to 0.133 to 0.367, and you announce a victory.</p>
-<p>Because the data is invented, the true answer can be looked up. On a
-thousand new machines this very pair of models differs by 0.098. The
-line is better, and the test had made its lead look more than twice as
-large as it is.</p>
+<p>On a thousand fresh machines the estimated gap for this same pair is
+0.098. The line still wins, by less than half the first estimate. Even a
+thousand machines are a sample.</p>
 <p>Can the interval itself be trusted? That can be tested too: invent
 many test sets where the true difference is known, and count how often
 the interval contains it.</p>
@@ -426,11 +426,12 @@ validation data. If the loss improves and the task gets worse, look at
 the labels and at what the loss rewards before you change the model.</p>
 <a id="open-the-test-set-once"></a>
 <h3>Open the test set once</h3>
-<p>Every choice you make by looking at a score teaches <em>you</em>
-something about those cases. After fifty choices, the validation score
-is flattering, because you kept what suited it. That is what the test
-set is for. It stays closed until you have stopped choosing, and then it
-is opened once.</p>
+<p>Freeze the metric, decision rule, baseline and candidate before
+scoring both systems on the same untouched cases. <a href="works-cited.html#source-u02">U02</a> Every choice you make by looking at a score
+teaches <em>you</em> something about those cases. After fifty choices,
+the validation score is flattering, because you kept what suited it.
+That is what the test set is for. It stays closed until you have stopped
+choosing, and then it is opened once.</p>
 <p>If the test reveals a problem, by all means fix it. But that test has
 now been used. The next honest claim needs new cases. <a href="run-records.html#make-a-run-reproducible-and-recoverable">Chapter 9</a> suggests
 keeping a log of every opening.</p>

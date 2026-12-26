@@ -68,8 +68,8 @@ cheaply, then spend</h2>
 <p><strong>Write the decision rule.</strong> <a href="evaluation.html#decide-whether-the-model-actually-improved">Chapter 5</a>
 explains it: what you compare, by which number, and what you will do for
 each of the three outcomes. Put it in the experiment plan and commit the
-file. Then the date on the commit shows that the rule came before the
-result, to others and to you.</p>
+file. Git dates can be set by the author. For proof of timing, lodge the
+plan with an independent timestamping service before the run. <a href="works-cited.html#source-u05">U05</a></p>
 <p><strong>Do a preflight.</strong> Spend one minute trying to make the
 run fail before it spends eight hours. Read all the input files and
 check their hashes. Run two updates at the largest input size. Save,
@@ -84,7 +84,7 @@ sources</h2>
 and sampling all use random numbers. Set the seed of each generator you
 use: Python's, NumPy's, PyTorch's, and those in the data-loading
 processes.</p>
-<p>A seed makes a run repeatable on the same machine with the same
+<p>Set a seed and test replay on the same machine with the same
 software. It does not promise the same numbers on another card or in
 another version, and some GPU operations vary by themselves. PyTorch
 says so plainly. <a href="works-cited.html#source-f14">F14</a></p>
@@ -211,7 +211,9 @@ the accuracy of each model, and compares it with
 <code>summary.json</code>. Now open <code>summary.json</code> in an
 editor, raise one score by three points, and run it again. It objects.
 It also notices rows that were dropped, rows that appear twice, and
-predictions that belong to other cases.</p>
+changes to the set of case IDs. Swapping predictions while preserving
+accuracy can escape this check. Compare saved outputs by ID to catch
+that.</p>
 <p>The last check deserves its own rule. <strong>Matching counts are not
 matching cases.</strong> Two results on "200 test cases" can be compared
 only if they are the same 200. A split made again with another seed has

@@ -213,11 +213,11 @@ is within the noise; see the next receipt.</p>
 <a id="read-the-first-result-before-tuning"></a>
 <h2>Read the first result
 before tuning</h2>
-<p><strong>Average precision</strong> sorts the rows by score and asks
-how many of the top ones are real faults, averaged over every place you
-could cut the list. Guessing scores the fault rate, here 0.300 on the
-test machines, so read 0.683 against that and not against zero. <a href="evaluation.html#decide-whether-the-model-actually-improved">Chapter 5</a> has the
-other metrics.</p>
+<p><strong>Average precision</strong> weights precision at each score
+threshold by the gain in recall. Rank three cases fault, healthy, fault
+with distinct scores. Each fault adds half the recall, so the score is
+(1 + 2/3)/2 = 5/6. A constant score gives the fault rate, here 0.300. A
+random ordering can differ. Compare 0.683 with that reference. <a href="works-cited.html#source-u03">U03</a></p>
 <p>At the chosen threshold the test set gives this table of counts:</p>
 <div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
@@ -345,8 +345,8 @@ real data you cannot make 2,000 more machines to check.</p>
 comfortably inside it. The 40 machines cannot tell the two models apart,
 and an honest report of the first run says exactly that.</p>
 <p>The repeats show the same thing from outside. On 40 validation
-machines boosting won 12 of 20, with gaps from -0.083 to 0.079. On 2,000
-machines, where the noise is small enough to see through, it won 1 of
+machines boosting won 12 of 20, with gaps from -0.083 to 0.079. On the
+same 2,000 fresh machines reused throughout the comparison, it won 1 of
 20. The first edition of this book reported boosting's 0.703 against
 0.681 as a result. It was luck. At this amount of data, logistic
 regression is slightly the better model.</p>
@@ -410,16 +410,14 @@ bias), and more data does not give it a way to express the jump at load
 0.8. Boosting starts well behind, because it has to discover the shape
 of everything from examples. It catches up somewhere between 240 and 480
 machines and then pulls ahead.</p>
-<p>So "which model is better?" had no answer without "with how much
-data?" Plot this curve for your own project by training on a quarter, a
-half and all of your independent units. A curve that is still climbing
-says that more data will help. A flat one says it will not, and that you
-need a better input or a different model.</p>
-<p>Look at the last line of the receipt too. Even scoring with the true
-fault probabilities, the ones we used to roll the dice, gives only
-0.683. The rest is chance. Apart from luck on a small sample, no model
-gets past that, and on real data nobody will tell you where the ceiling
-is.</p>
+<p>Plot a learning curve for your own project with a quarter, half and
+all of your independent units. A rising curve makes another collection
+round worth testing. A flat section is evidence only over the range you
+tried. Check the inputs and model too.</p>
+<p>Look at the last line of the receipt. Ranking by the probabilities
+that generated the faults scores 0.683. That gives us a reference for
+how much outcomes vary even with the risks in hand. A lucky ranking can
+still beat it on a finite sample.</p>
 <a id="a-probability-is-a-claim-that-needs-checking"></a>
 <h2>A probability is a
 claim that needs checking</h2>

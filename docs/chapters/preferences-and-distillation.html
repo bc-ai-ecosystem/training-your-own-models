@@ -93,9 +93,10 @@ experiment, with a control</h3>
 always contain a plan, it makes one up when there is none. Can
 preferences repair it?</p>
 <p>The script lets that model answer 400 new training messages. Where it
-is wrong, it keeps a pair: the correct note as chosen, the model's own
-note as rejected. Then it trains three times from the same starting
-weights, each time for the same number of updates:</p>
+fails the original five checks from <a href="adapters.html#teach-a-small-language-model-one-useful-behavior">chapter 17</a>,
+it keeps a pair: the correct note as chosen, the model's own note as
+rejected. Then it trains three times from the same starting weights,
+each time for the same number of updates:</p>
 <ul>
 <li><strong>DPO</strong> on chosen against rejected</li>
 <li><strong>SFT on chosen</strong>: ordinary supervised training on the
@@ -113,9 +114,9 @@ python dpo_small.py --out runs/dpo --final-test</code></pre>
 <thead>
 <tr>
 <th>Model</th>
-<th style="text-align: right;">Says so when there is no plan</th>
-<th style="text-align: right;">Plan right when there is one</th>
-<th style="text-align: right;">Everything right</th>
+<th style="text-align: right;">Missing plan check</th>
+<th style="text-align: right;">Known plan check</th>
+<th style="text-align: right;">Five checks</th>
 </tr>
 </thead>
 <tbody>
@@ -163,12 +164,14 @@ data set</a>, leaning the other way.</p>
 <p>Plain supervised training on <em>all</em> the new notes, successes
 included, did best. The gentle DPO run did better than the other two
 that saw only failures. It repaired more than half of the habit and left
-the good behavior nearly alone.</p>
+the good behavior nearly alone. These are automatic checks. Selecting
+pairs by exact fields would change the training data and require another
+run.</p>
 <blockquote class="box box-run-receipt">
 <p><strong>Run receipt: Repairing one bad habit with preference
 pairs.</strong> Ordinary training on all new examples ended at 80.5%
-fully correct notes, the better DPO run at 74.2%, and training on the
-corrected failures alone at 57.5%. The start was 60.2%.</p>
+notes passing five checks, the better DPO run at 74.2%, and training on
+the corrected failures alone at 57.5%. The start was 60.2%.</p>
 <div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -179,27 +182,27 @@ corrected failures alone at 57.5%. The start was 60.2%.</p>
 </thead>
 <tbody>
 <tr>
-<td>Fully correct notes; before the repair</td>
+<td>Notes passing five checks; before the repair</td>
 <td>60.2%</td>
 <td>test jobs</td>
 </tr>
 <tr>
-<td>Fully correct notes; DPO at 5e-6</td>
+<td>Notes passing five checks; DPO at 5e-6</td>
 <td>74.2%</td>
 <td>test jobs</td>
 </tr>
 <tr>
-<td>Fully correct notes; DPO at 1e-5</td>
+<td>Notes passing five checks; DPO at 1e-5</td>
 <td>58.8%</td>
 <td>test jobs</td>
 </tr>
 <tr>
-<td>Fully correct notes; SFT on chosen</td>
+<td>Notes passing five checks; SFT on chosen</td>
 <td>57.5%</td>
 <td>test jobs</td>
 </tr>
 <tr>
-<td>Fully correct notes; SFT on everything</td>
+<td>Notes passing five checks; SFT on everything</td>
 <td>80.5%</td>
 <td>test jobs</td>
 </tr>
@@ -223,7 +226,9 @@ are a lopsided data set. Nearly all of them say that no plan was agreed.
 Models trained hard on them began to say so when there was a plan. Score
 the habit you repair and its opposite. A repair measured only on the
 broken cases looks perfect.</p>
-<p><strong>Limits.</strong> Three seeds. Learning rates were chosen on
+<p><strong>Limits.</strong> Original five checks can miss changed
+actions and swapped fields. The archived test used wants to for an
+undated commitment. Three seeds. Learning rates were chosen on
 validation jobs with one seed, and a small early search with another
 starting model found DPO at 5e-5 and above producing broken notes. SFT
 on everything uses 400 new notes, the other methods only the failures
@@ -278,7 +283,10 @@ pixels, ten classes, no download, no GPU. We own 40 labeled images and
 700 unlabeled ones. A teacher with 19,210 parameters has been trained on
 460 other labeled images. The student has 610 parameters. Five students
 get the same size, the same starting weights and the same number of
-updates. Only their targets differ.</p>
+updates. The recipes also change the input pool from 40 to 740. The soft
+recipe applies temperature and squared scaling even to the 40 owned
+labels. To isolate soft targets, keep the pool and temperature fixed and
+use the same ordinary loss on the owned labels in both arms.</p>
 <pre class="bash"><code>python distill_digits.py --out runs/distill
 python distill_digits.py --out runs/distill-test --seeds 20 --temperature 2 --final-test</code></pre>
 <blockquote class="box box-run-receipt">
@@ -363,13 +371,12 @@ starts that the softer targets rescued. The median student moved only
 from 93.0% to 93.4%. The usual description of distillation puts the odds
 first. Here, extra labeled inputs did most of the work.</p>
 <p>The student with 700 <em>true</em> labels got 91.8%, no better than
-the ones taught by a good teacher. At this size the student itself is
-the limit.</p>
+the ones taught by a good teacher. Try several widths before concluding
+that capacity explains the tie.</p>
 <p>Now the bad teacher. It had seen only our 40 labels and is right
 78.0% of the time. Its student ended at 75.6%. That beats training on
-the 40 labels alone, and it is where a student of this teacher stops.
-Nothing in its loss says that anything is wrong. Fluent errors are
-copied as efficiently as good answers.</p>
+the 40 labels alone in this run. Nothing in its loss says that anything
+is wrong. Fluent errors are copied as efficiently as good answers.</p>
 <a id="distill-a-language-model-through-its-answers"></a>
 <h3>Distill a language
 model through its answers</h3>
@@ -456,7 +463,8 @@ new rollouts, a few updates, was not tested there. This result does not
 say that on-policy correction fails. It says that one frozen batch of
 old mistakes was not on-policy correction. The project's own suggestion
 was to mix clean and predicted inputs. <a href="dynamics-and-rollouts.html#dynamics-and-rollouts">Chapter 27</a> continues that story, and
-TRL has a trainer for on-policy distillation of language models. <a href="works-cited.html#source-l33">L33</a></p>
+TRL offers an experimental on-policy GKD trainer distinct from its
+pairwise DPO trainer. <a href="works-cited.html#source-u18">U18</a> <a href="works-cited.html#source-l33">L33</a></p>
 <p>The DPO pairs above were also collected once, from a model that then
 changed. Sixty updates later they are old.</p>
 <a id="exercises-preferences-and-distillation"></a>
@@ -479,7 +487,7 @@ Name the missing control and the missing test.</li>
 <p><strong>Checkpoint.</strong> You can compute a DPO loss from four
 numbers, say what soft targets add to a label, and design the control
 that makes "the new method helped" mean something.</p>
-</article><aside class="callout"><span class="eyebrow">Run receipt</span><h2>A 610-parameter student and its teachers</h2><p>A teacher&#x27;s answers on 700 unlabeled images lifted the student from 68.0% to 91.1%. Full probabilities added 1.2 points on average and won 13 of 20 seeds.</p><a href="../runs/distillation-small.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>The same lesson for a student eight times wider</h2><p>The student taught with a good teacher&#x27;s odds reached 96.1%, next to 96.2% for the teacher. The bad teacher&#x27;s student stayed at 79.0%.</p><a href="../runs/distillation-wider-student.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>Repairing one bad habit with preference pairs</h2><p>Ordinary training on all new examples ended at 80.5% fully correct notes, the better DPO run at 74.2%, and training on the corrected failures alone at 57.5%. The start was 60.2%.</p><a href="../runs/dpo-small.html">See the curve and the full record →</a></aside><nav class="pager" aria-label="Adjacent chapters"><a href="decisions.html"><small>← Previous</small>21  Project: turn a language model into a decision model</a><a href="speech.html"><small>Next →</small>23  Project: teach a small model to hear your domain</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#preference-data-says-which-answer-is-better">Preference data
+</article><aside class="callout"><span class="eyebrow">Run receipt</span><h2>A 610-parameter student and its teachers</h2><p>A teacher&#x27;s answers on 700 unlabeled images lifted the student from 68.0% to 91.1%. Full probabilities added 1.2 points on average and won 13 of 20 seeds.</p><a href="../runs/distillation-small.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>The same lesson for a student eight times wider</h2><p>The student taught with a good teacher&#x27;s odds reached 96.1%, next to 96.2% for the teacher. The bad teacher&#x27;s student stayed at 79.0%.</p><a href="../runs/distillation-wider-student.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>Repairing one bad habit with preference pairs</h2><p>Ordinary training on all new examples ended at 80.5% notes passing five checks, the better DPO run at 74.2%, and training on the corrected failures alone at 57.5%. The start was 60.2%.</p><a href="../runs/dpo-small.html">See the curve and the full record →</a></aside><nav class="pager" aria-label="Adjacent chapters"><a href="decisions.html"><small>← Previous</small>21  Project: turn a language model into a decision model</a><a href="speech.html"><small>Next →</small>23  Project: teach a small model to hear your domain</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#preference-data-says-which-answer-is-better">Preference data
 says which answer is better</a><a href="#distillation-transfers-behavior-rather-than-compressing-a-file">Distillation
 transfers behavior rather than compressing a file</a><a href="#your-own-mistakes-are-data-only-if-they-stay-yours">Your own mistakes
 are data, but they expire</a><a href="#exercises-preferences-and-distillation">Try it</a></aside></div><footer class="footer"><div><strong>Training Your Own Models</strong><br>Vibe Authored by Dr.Puma · Second edition</div><div><a href="../chapters/glossary.html">Glossary</a><a href="../chapters/works-cited.html">References</a><a href="https://github.com/bc-ai-ecosystem/training-your-own-models">GitHub →</a></div></footer><script src="../assets/site.js" defer></script></body></html>

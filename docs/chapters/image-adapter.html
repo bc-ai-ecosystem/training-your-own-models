@@ -140,8 +140,9 @@ autoencoder loses, no training brings back</h3>
 786,432 numbers. The autoencoder turns it into a 64 by 64 grid with 4
 numbers per cell, 16,384 in all: 48 times fewer. The denoiser works on
 that small grid, called the <strong>latent</strong>.</p>
-<p>So encode a real card, decode it, and look: that is the best any
-adapter could do. The evaluation script below saves four such pairs as
+<p>So encode a real card, decode it, and look: this tests the detail
+this encoder and decoder preserve together. It sets no upper bound on
+generation. The evaluation script below saves four such pairs as
 <code>round_trip.jpg</code>. Here the outlines, colors and stitches
 survive. The fine grain of the paper does not, and flat areas pick up
 faint blotches. On average a pixel is off by 2.9% of the full brightness
@@ -192,8 +193,10 @@ model's own scheduler file</td>
 </tr>
 </tbody>
 </table></div>
-<p>These come with the base model. They are not yours to choose any
-more.</p>
+<p>SD-Turbo was built by adversarial diffusion distillation. We use its
+scheduler settings but choose TAESD, uniform noise levels,
+noise-prediction squared error and four inference steps for this
+exercise. <a href="works-cited.html#source-u26">U26</a></p>
 <a id="image-project-step-3-one-small-training-run"></a>
 <h2>Train the adapter</h2>
 <pre class="bash"><code>python examples/diffusion/train_image_lora.py --data data/papercards/train --out runs/cards</code></pre>
@@ -468,11 +471,11 @@ away, and 0 of 16 came closer than a typical held-out card.</p>
 <p><img alt="Eight generated pictures above the training card closest to each. The objects sit in the same place with nearly the same outline, but the generated ones have wobbly details and often another color." loading="lazy" src="../assets/figures/image-adapter-nearest.jpg"/></p>
 <p><em>The eight closest pairs from the test. Top: generated. Bottom:
 the nearest training card.</em></p>
-<p>No copy, then. But look at the pairs. The boat is the card's boat,
-and the tree is the card's tree. With only eight drawings behind 192
-cards, the adapter learned eight templates along with the style. More
-cards from the same script would not change that. More kinds of object
-would.</p>
+<p>This screen flagged no copies. It cannot rule out copying. But look
+at the pairs. The boat is the card's boat, and the tree is the card's
+tree. With only eight drawings behind 192 cards, the adapter learned
+eight templates along with the style. More cards from the same script
+would not change that. More kinds of object would.</p>
 <p>If you find real copies in your own project, remove repeated
 pictures, stop earlier, and add variety. The check cannot prove that a
 picture is original. It only finds the ones that are plainly not.</p>

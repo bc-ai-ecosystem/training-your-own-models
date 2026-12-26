@@ -44,19 +44,21 @@ cell is right.</p>
 about the flow does. A constant pushes nothing. This is the
 <strong>nullspace</strong> of the problem: the part of the answer that
 has no effect. Compare two pressures only after removing their averages,
-or you will count a harmless constant as an error.</p>
+or you will count a harmless constant as an error. In a sealed domain,
+check that sources sum to zero in each connected component. Fix a
+pressure offset separately in each one.</p>
 <p>In a big box the difficulty shows. The rule is local, and its answer
 is not. A push at one end is felt at the other, because each cell passes
 it on.</p>
 <a id="how-the-classical-solver-works"></a>
 <h3>How it is done without
 learning</h3>
-<p>The classical method is <strong>conjugate gradients</strong>. Guess a
-pressure, measure how much source is left over, improve the guess,
-repeat until the leftover is small enough. <a href="works-cited.html#source-q19">Q19</a>
-It needs no training, works for boxes of any shape, and can tell you how
-wrong it still is. It also takes many rounds, because each round passes
-the news only one cell further.</p>
+<p><strong>Conjugate gradients</strong> works on the symmetric
+positive-definite problem left after removing the constant modes. The
+residual measures mismatch in the equation. Pressure error also depends
+on how the system amplifies that mismatch. Each matrix application uses
+neighbors, while the inner products combine information across the box.
+<a href="works-cited.html#source-q19">Q19</a> <a href="works-cited.html#source-u27">U27</a></p>
 <p>A rough, cheap answer can point each round in a better direction.
 Such a helper is a <strong>preconditioner</strong>, and the method is
 then written <strong>PCG</strong>. Two common helpers are
@@ -208,9 +210,10 @@ and its gain is unknown. The program refuses to go on.</p>
 <a id="physics-run-through-pumas"></a>
 <h3>Run it</h3>
 <pre class="bash"><code>python examples/fluid-solver/modal_pressure.py --output runs/modal</code></pre>
-<p>You need Python with PyTorch, the same as everywhere in this book. If
-<a href="tools.html#tools">Pumas Library</a> manages a PyTorch for you, its
-interpreter works too.</p>
+<p>Use the companion Python environment from <a href="workspace.html#your-computer-and-the-training-workspace">Set up a workspace you
+can trust</a>. If you reuse a managed interpreter, check installed
+packages first. The historical Pumas launcher below has its own
+requirements.</p>
 <blockquote class="box box-run-receipt">
 <p><strong>Run receipt: A pressure solver that found the
 formula.</strong> The 4,095 fitted gains solve new boxes to 2.7e-11.
@@ -313,8 +316,9 @@ upper bound.</p>
 gets smooth sources right to 2.7e-11. (The part after the <em>e</em>
 counts the zeros: 1e-3 is a thousandth, 1e-6 a millionth.) One solve
 takes 0.48 ms where conjugate gradients, stopped at a far looser
-accuracy, take 8.47 ms. If you stopped reading here, you would have a
-success to report.</p>
+accuracy, take 8.47 ms. These are the best of 60 CPU trials against
+unpreconditioned conjugate gradients. Compare with a preconditioned
+solver before generalizing the speed difference.</p>
 <a id="what-the-model-learned"></a>
 <h2>Read what it learned</h2>
 <p>Most trained models cannot be read. This one can: every number has a

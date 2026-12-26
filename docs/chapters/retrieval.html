@@ -401,8 +401,8 @@ training</td>
 <p>There are 768 training pairs, all of them jargon, for 192 articles
 about 24 machines. Validation and test ask about other articles on the
 same machines, with descriptions of the problem that training did not
-use. The last kind is a control: training on these pairs cannot help
-with it, and if it seems to, look for a leak.</p>
+use. A new nickname tests transfer. Shared descriptions of faults can
+still help.</p>
 <a id="what-the-keyword-baseline-represents"></a>
 <h3>Start with keyword search</h3>
 <p><strong>TF-IDF</strong> counts the words of each document and gives
@@ -448,8 +448,9 @@ the start of the chapter with scale 20 and 32 pairs per batch. A batch
 never holds two pairs for the same article, because that would be a
 false negative by construction. The untouched model is scored first and
 stays in the running: if no epoch beats it on validation, it is what
-gets saved. The score that decides is the average over the kinds, so a
-method cannot win on jargon by forgetting everything else.</p>
+gets saved. The score that decides is the average over the kinds, which
+can hide a collapse on one kind. Set a minimum acceptable score per kind
+before choosing.</p>
 <a id="what-the-comparison-showed"></a>
 <h3>What the comparison showed</h3>
 <p>One more competitor, before the results.
@@ -612,10 +613,11 @@ Time covers scoring the test questions. The card was shared with other
 programs, so it is no benchmark.</p>
 </blockquote>
 <p>Read the table by column.</p>
-<p><strong>Codes.</strong> Keyword search is perfect and everything else
-is worse. An error code is a string to match. If a question contains
-one, send it to keyword search and stop there. You can recognize a code
-with one line of ordinary code.</p>
+<p><strong>Codes.</strong> Keyword search got every code here. Combining
+keyword and embedding ranks, counting only positive scores from each
+system, moved untouched code top-one accuracy from 0.271 to 0.729, while
+plain questions went from 0.240 to 0.010. Test ambiguous and unfamiliar
+codes before sending a query to keyword search alone.</p>
 <p><strong>Plain English.</strong> The untouched embedder does what
 keyword search cannot, though it is no wizard: 0.240 first, 0.562 in the
 first five.</p>

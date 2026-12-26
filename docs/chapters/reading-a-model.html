@@ -186,8 +186,9 @@ arithmetic per token. The unused experts still have to be stored.</p>
 <p><code>Qwen3-30B-A3B</code> shows both numbers in its name: 30.5B
 total, 3.3B active. <a href="works-cited.html#source-l50">L50</a> Suppose you store all
 30.5B in four bits, half a byte each. That is 15.25 GB before any other
-cost. The "3B" in the name describes speed. It says nothing useful about
-whether the model fits.</p>
+cost. Active count hints at arithmetic per token. Memory traffic and
+kernels also determine speed. It says nothing useful about whether the
+model fits.</p>
 <p>Another label is "effective". The card of Gemma 4 E2B gives 2.3B
 effective parameters and 5.1B with embeddings. <a href="works-cited.html#source-l51">L51</a> When you read a size, ask which question it
 answers:</p>
@@ -229,9 +230,9 @@ some attention with convolutions or a recurrent state. The usual memory
 formulas and the usual list of adapter targets then miss parts of
 it.</li>
 <li><strong>Which tokenizer?</strong> Count tokens on your own text,
-including your part numbers and your languages. A large vocabulary
-shortens the sequence and enlarges the embedding table. Never swap a
-pretrained tokenizer: row 812 of the table means whatever token 812
+including your part numbers and your languages. A larger vocabulary
+enlarges the table and may shorten the sequence. Measure it. Never swap
+a pretrained tokenizer: row 812 of the table means whatever token 812
 meant during training.</li>
 <li><strong>Which chat template?</strong> The markers that separate
 roles were learned. <a href="adapters.html#teach-a-small-language-model-one-useful-behavior">Chapter 17</a>
@@ -241,12 +242,10 @@ shows how to print them.</li>
 fits your card or works on your data.</li>
 <li><strong>Which license?</strong> Read it for the exact checkpoint.
 Two sizes from one family can differ.</li>
-<li><strong>Which file format?</strong> Training needs the original
-weights, usually <code>safetensors</code>. <strong>GGUF</strong> files
-are packed for inference programs such as llama.cpp, often in four bits.
-A publisher's GGUF is not a starting point for training, and it does not
-contain your changes. <a href="shipping.html#turn-a-checkpoint-into-a-usable-application">Chapter 30</a>
-covers conversion in the other direction.</li>
+<li><strong>Which file format?</strong> Prefer original weights, usually
+<code>safetensors</code>. Transformers can dequantize supported GGUF
+checkpoints for training, but discarded detail is gone. <a href="shipping.html#turn-a-checkpoint-into-a-usable-application">Chapter 30</a>
+exports a digit classifier to ONNX. <a href="works-cited.html#source-u19">U19</a></li>
 </ol>
 <p>The scripts in this part of the book were checked with Qwen3 text
 models only. Another family needs the same checks again: print a
@@ -356,6 +355,12 @@ instead of JSON. Never run text a model produced through
 <code>eval</code>. Parse a small, fixed call syntax and check it against
 a list of allowed tools. <a href="works-cited.html#source-l57">L57</a> <a href="works-cited.html#source-l58">L58</a> <a href="works-cited.html#source-l59">L59</a> The models use
 Liquid's own license.</p>
+<p>Two later reading exercises, checked December 26, 2026. Liquid’s
+October 27 LFM3 1.7B base combines 13 short convolutions, five windowed
+attention layers and six global attention layers. Which keep a fixed
+history and which grow with the prompt? For December’s Qwen4-35B-A3B,
+budget roughly 35 billion main parameters plus about 20.5 billion in the
+ten-million-entry n-gram table. Neither checkpoint was run here. <a href="works-cited.html#source-u20">U20</a> <a href="works-cited.html#source-u21">U21</a></p>
 </article><aside class="callout"><span class="eyebrow">Run receipt</span><h2>What a name like 0.6B contains</h2><p>The model has 596,049,920 unique parameters; listing the tied embedding table twice gives the 751,632,384 entries its page reports.</p><a href="../runs/model-inspection.html">See the curve and the full record →</a></aside><nav class="pager" aria-label="Adjacent chapters"><a href="memory-and-compute.html"><small>← Previous</small>15  The real memory and compute budget</a><a href="adapters.html"><small>Next →</small>17  Teach a small language model one useful behavior</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#read-a-configuration-as-an-engineering-document">Read a
 configuration as an engineering document</a><a href="#count-the-model-you-will-actually-load">Count the model you will
 actually load</a><a href="#total-active-and-effective-are-not-synonyms">Total active and

@@ -172,10 +172,11 @@ the average of the waveform. A clean waveform swings around zero.</li>
 <li><strong>Is it a copy?</strong> Its similarity to the closest
 training clip.</li>
 </ol>
-<p>For each measure the <strong>gap</strong> compares two sets of clips:
-0 means the same distribution, 1 means no overlap. Real clips against
-other real clips give about 0.1 here. That is the best you can
-expect.</p>
+<p>For each feature the <strong>gap</strong> is the empirical
+Kolmogorov–Smirnov distance. Sort the values and find the largest
+difference between the two fractions at or below a cutoff. Two real
+samples give about 0.1 here. A sample compared with itself gives
+zero.</p>
 <blockquote class="box box-run-receipt">
 <p><strong>Run receipt: A sound generator from random weights.</strong>
 All 192 generated clips were recognized as the class asked for, and none
@@ -520,25 +521,25 @@ clips the model never saw:</p>
 </tr>
 </tbody>
 </table></div>
-<p>In no class is a generated clip closer to the training set than fresh
-real clips are. So there is no sign of copying here. The hiss row is the
-strongest evidence, because two different hisses never match in detail.
-For thumps the test is weak: they differ so little that a copy would
-hardly stand out. Similarity in a spectrogram is a reason to listen to
-two clips side by side. It proves nothing alone.</p>
+<p>These maxima compare 64 generated clips with 80 real clips per class.
+The larger sample has more chances for a close match. No generated
+maximum exceeded its real counterpart here. Inspect close pairs by ear,
+especially similar thumps that make copies hard to spot.</p>
 <a id="audio-inference-on-gpu-and-cpu"></a>
 <h2>Use it without the GPU</h2>
-<p>Add <code>--device cpu</code> to any command. Each clip needs 256
-passes through the network, so on a processor you wait minutes for a
-handful of clips. That is fine for a check. Shapes, weights and
-arithmetic (32-bit floats) are the same on both devices, but the results
-need not match digit for digit.</p>
+<p>Add <code>--device cpu</code> to the training and sampling commands
+only. The audit takes no device flag. Each clip needs 256 passes through
+the network, so on a processor you wait minutes for a handful of clips.
+That is fine for a check. Shapes, weights and arithmetic (32-bit floats)
+are the same on both devices, but the results need not match digit for
+digit.</p>
 <p>Nothing else has to travel with the model. There is no tokenizer,
 codec or vocoder. The checkpoint stores its side of the contract:
 classes in order, length, sample rate, schedule, target and gain. The
 loader reads them, and refuses a checkpoint whose classes, length or
-schedule differ from the code. A longer clip or another class order
-means a new training run.</p>
+schedule differ from the code. Map reordered labels back to the saved
+order before loading. A new clip length needs a separate compatibility
+check.</p>
 <a id="audio-project-step-4-replace-synthesized-clips-carefully"></a>
 <h2>Step 4: use your own sounds</h2>
 <p>A good next experiment is a narrow set of your own non-vocal sounds:

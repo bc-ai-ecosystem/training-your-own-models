@@ -189,24 +189,28 @@ can read it.</p>
 <h2>One error number hides two
 failures</h2>
 <p>What does an error of 100% mean here? The error is the size of the
-mistake divided by the size of the true wave. Predict a flat line, and
-the mistake is the whole wave: exactly 1, or 100%. So <strong>1 is the
-score of predicting nothing</strong>. Write that line on every plot.</p>
-<p>Now take a perfect wave and put it in the wrong place, shifted by a
-quarter of a wave. Its overlap with the truth is zero, and its error is
-√2, about 1.41. The perfect wave in the wrong place scores worse than no
-wave.</p>
+mistake divided by the size of the true wave. Predict zero everywhere,
+and the mistake is the whole wave: exactly 1, or 100%. So <strong>1 is
+the score of predicting nothing</strong>. Write that line on every
+plot.</p>
+<p>Take a single sinusoid over a whole period and shift it by a quarter
+period. Extra harmonics can change this result. Its overlap with the
+truth is zero, and its error is √2, about 1.41. The perfect wave in the
+wrong place scores worse than no wave.</p>
 <p>So report three numbers.</p>
 <ul>
 <li><strong>Error</strong>, as above.</li>
 <li><strong>Energy ratio</strong>: the squares of the predicted cells
 added up, divided by the same for the truth. 1 is right. Near 0 the
 model has gone flat, and above 1 it is inventing motion.</li>
-<li><strong>Direction</strong>: a cosine. 1 means the right shape in the
-right place, 0 means no relation to the truth, whatever the size.</li>
+<li><strong>Direction</strong> uses cosine. One means aligned. Zero
+means orthogonal for nonzero waves, even when one is a predictable phase
+shift of the other. The code also returns zero for a silent prediction.
+Check energy to tell them apart.</li>
 </ul>
-<p>The three belong together. With <em>q</em> the square root of the
-energy ratio and <em>c</em> the direction,</p>
+<p>The identity holds per wave. The program averages each measure
+separately, so inserting the averages can break it. With <em>q</em> the
+square root of the energy ratio and <em>c</em> the direction,</p>
 <pre class="text"><code>error² = (q − 1)² + 2 q (1 − c)</code></pre>
 <p>Check it with the misplaced wave: q = 1 and c = 0 give error² = 2.
 The first term is about size, the second about direction. Now you can

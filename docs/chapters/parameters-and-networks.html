@@ -281,9 +281,9 @@ the next one move?</p>
 </table></div>
 <p>Multiplying the local slopes along the path is the <strong>chain
 rule</strong>. Doing it from the loss backwards, and reusing the running
-product, is <strong>backpropagation</strong>. There is nothing else in
-it. A network with a billion parameters does this same walk with bigger
-tables.</p>
+product, is <strong>backpropagation</strong>. When several paths reach a
+parameter, add their contributions. A network with a billion parameters
+does this same walk with bigger tables.</p>
 <p><strong>Check it without calculus.</strong> Move <code>w1</code> a
 hair each way and look at the loss. At 0.501 it is 4.024036. At 0.499 it
 is 3.976036. The difference divided by 0.002 is 24. This is a

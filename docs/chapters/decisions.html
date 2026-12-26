@@ -554,24 +554,22 @@ head-only model was a different case. Its probabilities were already
 fair, and temperature did nothing for them: a calibration error of 0.056
 before and 0.060 after. Modest probabilities and good decisions are
 different virtues.</p>
-<p>Overconfidence comes from training on. Once the training records are
-answered correctly, the loss can still fall by making the right answers
-more extreme, and the model does the same on records it gets wrong.</p>
+<p>Training longer can sharpen predictions even after training accuracy
+stops rising. That is one possible explanation. To check it, compare
+calibration across saved checkpoints on the same held-out groups.</p>
 <a id="know-when-not-to-answer"></a>
 <h3>Know when not to answer</h3>
 <p>Now you can choose a <strong>threshold</strong>: act when the highest
-probability is above it, otherwise pass the message to a person. Two
-numbers go together. <strong>Coverage</strong> is the share of decisions
-you act on. <strong>Risk</strong> is the share of those that are
-wrong.</p>
-<p>We allowed 2% risk, and <code>evaluate.py</code> took the lowest
-threshold that met this on the calibration split, one for each seed. On
-the test split the kept decisions were wrong 0.004 of the time. The
-price was coverage: 0.345, 0.289 and 0.037 for the three seeds. The last
-model passes almost everything to a person, although its accuracy is
-higher than that of the second. On the calibration split its fourteenth
-most confident decision was wrong, and with 2% allowed that ended the
-matter.</p>
+probability is at or above it, otherwise pass the message to a person.
+Two numbers go together. <strong>Coverage</strong> is the share of
+decisions you act on. <strong>Risk</strong> is the share of those that
+are wrong.</p>
+<p>We targeted 2% risk empirically on 24 calibration groups. The script
+scans every distinct cutoff and keeps the lowest qualifying one,
+including ties. An early error can be diluted by later correct answers.
+This gives no guarantee on new groups. Mean test risk was 0.004. Out of
+432 decisions per seed we kept 149 (0.345), 125 (0.289) and 16
+(0.037).</p>
 <p>So report both numbers, always. "Under 1% errors" is easy if you
 answer one message in thirty. And a threshold belongs to one model, one
 kind of data and one error budget. A 0.9 copied from somebody else's
@@ -594,9 +592,9 @@ each: the weight, its gradient, and two running averages kept by AdamW.
 That is 9.5 GB before a single activation. The run peaked at 14,952 MiB
 with 16 short records in a batch. <code>head</code> keeps the backbone
 frozen in 16-bit numbers and peaked at 1,249 MiB.</p>
-<p>At three billion weights the same sum gives 48 GB, so a model of that
-size needs an adapter on this card. <a href="memory-and-compute.html#the-real-memory-and-compute-budget">Chapter 15</a> works through
-the rest.</p>
+<p>At three billion weights this full FP32 AdamW recipe needs 48 GB for
+parameter state. On this card consider an adapter, a different optimizer
+or offloading state. See <a href="memory-and-compute.html#the-real-memory-and-compute-budget">chapter 15</a>.</p>
 <a id="what-this-category-does-2"></a>
 <h2>A model estimates;
 ordinary code authorizes</h2>

@@ -96,11 +96,11 @@ those shares: <code>0.69 * 1 + 0.31 * (-1) = 0.38</code>.</p>
 possibilities, and that is why it cannot be the final output. It is
 still useful. It says "probably the right-hand one, not surely", and it
 points the right way.</p>
-<p>Now look at the ends. With almost no noise, one original explains the
-mix and the guess is nearly exact. With almost pure noise, every
-original is equally likely and the guess is the mean of the whole
-dataset. A single step from noise to data therefore gives the most
-blurred answer possible.</p>
+<p>At pure noise independent of the original, direct squared-error
+prediction of the clean example gives the dataset mean in expectation.
+That explains the blur in this exercise. Distillation and consistency
+training can produce varied samples in one step. SD-Turbo is one example
+of a distilled generator. <a href="works-cited.html#source-u25">U25</a> <a href="works-cited.html#source-u26">U26</a></p>
 <a id="revisit-the-theory-noise-prediction-score-prediction-and-flow-matching"></a>
 <h2>Three targets for the
 same information</h2>
@@ -145,17 +145,18 @@ grows. On the straight line that is <code>noise - original</code>, so
 </tr>
 </tbody>
 </table></div>
-<p>They hold the same information, but the loss does not treat them
-alike. A squared error on the noise counts mistakes near clean data
-heavily; the same error on the clean data counts mistakes near pure
-noise heavily. So the choice of target is also a choice of what the
-network works hardest on.</p>
+<p>These conversions work where the coefficients you divide by are
+nonzero, but the loss does not treat them alike. A squared error on the
+noise counts mistakes near clean data heavily; the same error on the
+clean data counts mistakes near pure noise heavily. So the choice of
+target is also a choice of what the network works hardest on.</p>
 <p>Two more names for the same thing appear in papers. The
 <strong>score</strong> is the direction in which noisy data becomes more
 probable. For the best possible predictor it is the predicted noise with
-its sign flipped, divided by <code>s</code> <a href="works-cited.html#source-d02">D02</a>. It has nothing to do with a quality score.
-<strong>Flow matching</strong> trains the velocity along a chosen path
-from noise to data, then follows it like a leaf on a stream <a href="works-cited.html#source-d03">D03</a>. On the straight line above, that is our
+its sign flipped, divided by <code>s</code> for nonzero <code>s</code>
+<a href="works-cited.html#source-d02">D02</a>. It has nothing to do with a quality
+score. <strong>Flow matching</strong> trains the velocity along a chosen
+path from noise to data, then follows it like a leaf on a stream <a href="works-cited.html#source-d03">D03</a>. On the straight line above, that is our
 velocity target.</p>
 <p>Be careful with the word velocity. In a <strong>v-prediction</strong>
 model the schedule is a quarter circle (<code>a² + s² = 1</code>) and
@@ -229,14 +230,14 @@ continue from there</code></pre>
 <p>By hand, one step from <code>t = 0.5</code> to <code>t = 0.25</code>:
 <code>0.75 * 0.38 + 0.25 * 0.02 = 0.29</code>. The point moved from 0.2
 toward +1. At the new, lower noise level the evidence for +1 is
-stronger, so the next guess is bolder. After enough steps the point
-arrives at one of the two originals. It never stops in the middle,
-although every single guess was a compromise.</p>
+stronger, so the next guess is bolder. This start favors +1. Start
+exactly at zero and symmetry keeps this deterministic mean update at
+zero.</p>
 <p>The starting noise decides where a point ends. This version adds no
 more randomness, so the same start always gives the same result. DDPM
 samplers, like the one in the next chapter, add a little fresh noise
-after each step. Both are valid for the same network, as long as they
-read its output correctly.</p>
+after each step. Match the sampler to the path, schedule and prediction
+target.</p>
 <p>Three things are called steps or schedules in such a project. Keep
 them apart:</p>
 <ul>
@@ -578,10 +579,11 @@ on sales?</li>
 </ol>
 <a id="checkpoint-diffusion-principles"></a>
 <h2>Checkpoint</h2>
-<p>You can explain why one step from noise gives a blur and many steps
-do not. For any generative model you meet, you can name its data,
-target, loss, schedule and sampler, and say which of them you may change
-after training.</p>
+<p>You can explain why predicting a clean example directly from
+independent noise with squared error gives the mean, and how a series of
+smaller steps can preserve detail. For any generative model you meet,
+you can name its data, target, loss, schedule and sampler, and say which
+of them you may change after training.</p>
 </article><section class="lab lab-inline" id="lab-noise"><p class="eyebrow">Browser lab</p><h2>From noise to data, one guess at a time</h2><p>Compare the best single guess with many small steps on a pattern you can see.</p><div class="lab-mount" data-lab="noise"><noscript>This lab needs JavaScript. The chapter explains the same idea in text.</noscript></div></section><aside class="callout"><span class="eyebrow">Run receipt</span><h2>The same task on the cosine schedule</h2><p>Yes. Results were close to those of the straight line at every number of steps.</p><a href="../runs/diffusion-2d-cosine.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>The same task with the noise target</h2><p>At 64 steps the two targets were equally good. At one step the noise target was far worse.</p><a href="../runs/diffusion-2d-noise.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>Two crescents from noise</h2><p>With 16 or more steps, generated points were as close to held-out points as other real points are. One step gave two clumps, worse than a plain Gaussian cloud.</p><a href="../runs/diffusion-2d.html">See the curve and the full record →</a></aside><aside class="callout"><span class="eyebrow">Run receipt</span><h2>Breaking the contract</h2><p>All six wrong readings gave samples far from real points. On another schedule the noise and clean-data networks were clearly worse, while the velocity network was unharmed.</p><a href="../runs/diffusion-contract-mismatch.html">See the curve and the full record →</a></aside><nav class="pager" aria-label="Adjacent chapters"><a href="speech.html"><small>← Previous</small>23  Project: teach a small model to hear your domain</a><a href="sound-generator.html"><small>Next →</small>25  Project: build a tiny sound generator from random weights</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#squared-error-answers-with-an-average">Squared error answers
 with an average</a><a href="#damage-an-example-then-ask-what-it-was">Damage an example, then
 ask what it was</a><a href="#revisit-the-theory-noise-prediction-score-prediction-and-flow-matching">Three targets for the
