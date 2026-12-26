@@ -951,3 +951,6 @@ Checked 2 October 2026 unless a source entry states otherwise. A cited implement
 - **S73.** Rheon Surrogate Lab, parent of `7731d172d`, `docs/plans/water-learning-sequence-v1/results.md`, equal-update pressure trials. Author's local copy, unpublished.
 <a id="source-s74"></a>
 - **S74.** Same lab, `projects/surrogate-lab/notes/water-air-screen/screen.md`, first failure on five evaluation scenes. Author's local copy, unpublished.
+
+<a id="source-s75"></a>
+- **S75.** [Qwen3-0.6B model card](https://huggingface.co/Qwen/Qwen3-0.6B), generation interface checked December 26, 2026.
