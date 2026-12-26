@@ -33,3 +33,6 @@ class Shipping(unittest.TestCase):
             path.write_text(json.dumps(dict(card, divisor=255)))
             with self.assertRaisesRegex(ValueError, "self-test"):
                 load(path.parent)
+            path.write_text(json.dumps(dict(card, labels=card["labels"][::-1])))
+            with self.assertRaisesRegex(ValueError, "unknown contract"):
+                load(path.parent)

@@ -83,7 +83,7 @@
  "result": "Both windows read the nearby digit. Only the full window recovered the distant digit reliably.",
  "baseline": "Full causal attention over 32 positions.",
  "failure": {
-  "what": "Short window",
+  "what": "The short window hid the clue.",
   "observed": "Distant accuracy fell to chance while nearby recall stayed perfect.",
   "lesson": "Move the evidence before you change the model."
  },

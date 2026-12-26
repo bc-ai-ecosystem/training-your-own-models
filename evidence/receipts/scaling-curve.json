@@ -135,7 +135,7 @@
  "result": "Training loss fell while validation loss rose at each increase in width.",
  "baseline": "Width 16 with the same strings and updates.",
  "failure": {
-  "what": "More capacity",
+  "what": "More capacity hurt generalization.",
   "observed": "The widest model fit the sample and did worst on fresh strings.",
   "lesson": "Plot both losses."
  },

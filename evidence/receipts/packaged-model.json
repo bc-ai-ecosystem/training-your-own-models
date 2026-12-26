@@ -89,7 +89,7 @@
  "result": "The float export kept every winner. The smaller file lost a correct answer.",
  "baseline": "Original logistic regression on the same validation images.",
  "failure": {
-  "what": "Wrong pixel scale",
+  "what": "We supplied the wrong pixel scale.",
   "observed": "Changing the divisor to 255 stopped startup.",
   "lesson": "Save a raw example and check scores before listening."
  },

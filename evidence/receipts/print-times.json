@@ -76,7 +76,7 @@
  "result": "The line won overall and failed the short-job limit.",
  "baseline": "Two minutes plus one per page.",
  "failure": {
-  "what": "Quality gate",
+  "what": "The line failed the quality gate.",
   "observed": "Short jobs lost more than the allowed quarter minute.",
   "lesson": "Keep the rule and inspect errors by page count."
  },

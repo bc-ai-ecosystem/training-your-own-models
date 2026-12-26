@@ -32,7 +32,7 @@ Each of `digits/float` and `digits/int8` holds a `model.onnx` and a `contract.js
 <a id="export-quantize-and-verify-instead-of-assuming"></a>
 ## Compare one conversion at a time
 
-First compare every float score on 450 validation pictures with the original. Allow a rounding difference of 0.0001, small enough to catch the scale mistake. Check the winners separately. Two very close scores can exchange places within that allowance. Then score the smaller graph against the same labels.
+First compare every float score on 450 validation pictures with the original. Allow a rounding difference of 0.0001, small enough to catch the scale mistake. Check the winners separately. The receipt counts correct answers out of 450 and changes of winner against the original. Two very close scores can exchange places within that allowance. Then score the smaller graph against the same labels.
 
 {{receipt:packaged-model}}
 
@@ -41,7 +41,7 @@ First compare every float score on 450 validation pictures with the original. Al
 <a id="measure-the-entire-path-on-the-target-device"></a>
 ## Would you take the smaller file?
 
-I would keep the float copy here. The graph shrank, the warm call took a little longer in this run and a reader got a wrong digit for the trouble. The script times nine passes of single pictures and reports the median pass divided by its picture count. It includes checking, division and decoding. It leaves out startup and the network.
+I would keep the float copy here. The graph shrank from {{m:packaged-model:float-size}} to {{m:packaged-model:int8-size}}. The warm call took a little longer in this run and one correct answer became a mistake. The script times nine passes of single pictures and reports the median pass divided by its picture count. It includes checking, division and decoding. It leaves out startup and the network.
 
 On a phone measure the installed program, peak memory, first request and a sustained stream on the phone. Even a small search model can come with a large index. A million 1,024-number vectors at four bytes each take 4.096 decimal GB before indexing. A CPU result here tells you nothing about a phone or GPU kernel.
 
@@ -74,7 +74,7 @@ Your model card can start with one sentence. “This reads single handwritten di
 <a id="optional-local-serving"></a>
 ### Other local models
 
-For an embedding model, the [tools appendix](#tools) describes Pumas Library. Its documented CPU check serves an embedder and compares sentences [S72](#source-s72). Pumas serves models. Training stays in the companion. We have not tested loading a book-trained model into it.
+For an embedding model, the [tools appendix](#tools) describes Pumas Library v0.9.0. Its documented CPU check serves an embedder and compares sentences [S72](#source-s72). Pumas serves models. Training stays in the companion. We have not tested loading a book-trained model into it.
 
 <a id="exercises-12"></a>
 ## Try it
