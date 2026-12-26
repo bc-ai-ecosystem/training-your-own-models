@@ -5,11 +5,11 @@
  "date": "2026-12-24",
  "question": "How much does more data help when the training budget stays the same?",
  "command": "python examples/llm/compare_updates.py size --sizes 25 100 --final-test --out runs/size-test2",
- "result": "Fully correct notes: 60% with 25 examples, 75% with 100 and 78% with 400, averaged over three seeds.",
+ "result": "Notes passing five checks: 60% with 25 examples, 75% with 100 and 78% with 400, averaged over three seeds.",
  "metrics": [
   {
    "key": "n25_correct",
-   "label": "Fully correct notes, 25 examples",
+   "label": "Notes passing five checks, 25 examples",
    "value": 59.667,
    "split": "test jobs",
    "unit": "%",
@@ -26,7 +26,7 @@
   },
   {
    "key": "n25_corrected",
-   "label": "Last corrected number used, 25 examples",
+   "label": "Number set matches after correction, 25 examples",
    "value": 59.42,
    "split": "test jobs",
    "unit": "%",
@@ -80,7 +80,7 @@
   },
   {
    "key": "n100_correct",
-   "label": "Fully correct notes, 100 examples",
+   "label": "Notes passing five checks, 100 examples",
    "value": 75.167,
    "split": "test jobs",
    "unit": "%",
@@ -97,7 +97,7 @@
   },
   {
    "key": "n100_corrected",
-   "label": "Last corrected number used, 100 examples",
+   "label": "Number set matches after correction, 100 examples",
    "value": 75.362,
    "split": "test jobs",
    "unit": "%",
@@ -151,7 +151,7 @@
   },
   {
    "key": "n400_correct",
-   "label": "Fully correct notes, 400 examples",
+   "label": "Notes passing five checks, 400 examples",
    "value": 77.833,
    "split": "test jobs",
    "unit": "%",
@@ -168,7 +168,7 @@
   },
   {
    "key": "n400_corrected",
-   "label": "Last corrected number used, 400 examples",
+   "label": "Number set matches after correction, 400 examples",
    "value": 78.986,
    "split": "test jobs",
    "unit": "%",
@@ -246,6 +246,7 @@
   2
  ],
  "limits": [
+  "Original five checks can miss changed actions and swapped fields. The archived test used wants to for an undated commitment.",
   "Three seeds per size.",
   "Every size got 150 updates, so the 25 examples were each repeated 48 times and the 400 three times.",
   "The 400-example rows come from the runs of the lopsided-data experiment, which used the same settings and test messages.",

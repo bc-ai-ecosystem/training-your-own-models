@@ -1,0 +1,111 @@
+{
+ "date": "2026-12-26",
+ "command": "cd examples/llm && python audit_saved.py notes runs/methods/answers.json --out runs/note-audit",
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7"
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "budget": {
+  "wall_s": 0.116
+ },
+ "metrics": [
+  {
+   "key": "lora_correct",
+   "label": "lora five checks",
+   "value": 460,
+   "split": "600 notes"
+  },
+  {
+   "key": "lora_exact",
+   "label": "lora exact",
+   "value": 444,
+   "split": "600 notes"
+  },
+  {
+   "key": "lora_exact_job",
+   "label": "lora exact job",
+   "value": 585,
+   "split": "600 notes",
+   "detail": true
+  },
+  {
+   "key": "lora_exact_status",
+   "label": "lora exact status",
+   "value": 574,
+   "split": "600 notes",
+   "detail": true
+  },
+  {
+   "key": "lora_exact_result",
+   "label": "lora exact result",
+   "value": 486,
+   "split": "600 notes",
+   "detail": true
+  },
+  {
+   "key": "lora_exact_plan",
+   "label": "lora exact plan",
+   "value": 537,
+   "split": "600 notes",
+   "detail": true
+  },
+  {
+   "key": "full_correct",
+   "label": "full five checks",
+   "value": 502,
+   "split": "600 notes"
+  },
+  {
+   "key": "full_exact",
+   "label": "full exact",
+   "value": 487,
+   "split": "600 notes"
+  },
+  {
+   "key": "full_exact_job",
+   "label": "full exact job",
+   "value": 587,
+   "split": "600 notes",
+   "detail": true
+  },
+  {
+   "key": "full_exact_status",
+   "label": "full exact status",
+   "value": 577,
+   "split": "600 notes",
+   "detail": true
+  },
+  {
+   "key": "full_exact_result",
+   "label": "full exact result",
+   "value": 502,
+   "split": "600 notes",
+   "detail": true
+  },
+  {
+   "key": "full_exact_plan",
+   "label": "full exact plan",
+   "value": 565,
+   "split": "600 notes",
+   "detail": true
+  }
+ ],
+ "id": "note-audit",
+ "title": "Five checks and exact house wording",
+ "page": "adapters",
+ "question": "How does a stricter check change the result?",
+ "result": "Exact matches were fewer for both methods. Full training still led.",
+ "baseline": "Original automatic check.",
+ "limits": [
+  "Original undated messages said wants to. An exact match can reject a sound paraphrase.",
+  "CPU rescore of archived test outputs from three training seeds on the same cases. Timings exclude generation."
+ ]
+}

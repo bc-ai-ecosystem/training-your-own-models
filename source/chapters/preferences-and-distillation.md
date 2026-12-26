@@ -55,7 +55,7 @@ It is zero when both agree and it is not symmetric: the other way round, the sam
 
 {{Ch:adapters}} left us a model with a known bad habit: trained on notes that always contain a plan, it makes one up when there is none. Can preferences repair it?
 
-The script lets that model answer 400 new training messages. Where it is wrong, it keeps a pair: the correct note as chosen, the model's own note as rejected. Then it trains three times from the same starting weights, each time for the same number of updates:
+The script lets that model answer 400 new training messages. Where it fails the original five checks from {{ch:adapters}}, it keeps a pair: the correct note as chosen, the model's own note as rejected. Then it trains three times from the same starting weights, each time for the same number of updates:
 
 - **DPO** on chosen against rejected
 - **SFT on chosen**: ordinary supervised training on the correct notes of those same pairs
@@ -69,7 +69,7 @@ python make_data.py
 python dpo_small.py --out runs/dpo --final-test
 ```
 
-| Model | Says so when there is no plan | Plan right when there is one | Everything right |
+| Model | Missing plan check | Known plan check | Five checks |
 |---|---:|---:|---:|
 | Start, with the bad habit | {{m:dpo-small:start_unknown}} | {{m:dpo-small:start_known}} | {{m:dpo-small:start_correct}} |
 | DPO, gentle (`5e-6`) | {{m:dpo-small:dpo_low_unknown}} | {{m:dpo-small:dpo_low_known}} | {{m:dpo-small:dpo_low_correct}} |
@@ -81,7 +81,7 @@ Look at the first column alone. The stronger DPO run and SFT on chosen repaired 
 
 The second column shows what they did instead. They now say "not agreed" to people who wrote down a perfectly good plan. The reason is in the pairs: {{m:dpo-small:pairs_no_plan}} of them came from messages without a plan, against {{m:dpo-small:new_no_plan}} of the messages they were drawn from. By keeping only failures, the script built a second [lopsided data set](#separate-voice-from-subject-matter), leaning the other way.
 
-Plain supervised training on *all* the new notes, successes included, did best. The gentle DPO run did better than the other two that saw only failures. It repaired more than half of the habit and left the good behavior nearly alone.
+Plain supervised training on *all* the new notes, successes included, did best. The gentle DPO run did better than the other two that saw only failures. It repaired more than half of the habit and left the good behavior nearly alone. These are automatic checks. Selecting pairs by exact fields would change the training data and require another run.
 
 {{receipt:dpo-small}}
 
@@ -105,7 +105,7 @@ A confident teacher hides it, though. Suppose its raw scores for three classes a
 <a id="a-student-of-610-parameters"></a>
 ### A student of 610 parameters
 
-The project uses scikit-learn's small handwritten digits: 8 × 8 pixels, ten classes, no download, no GPU. We own 40 labeled images and 700 unlabeled ones. A teacher with 19,210 parameters has been trained on 460 other labeled images. The student has 610 parameters. Five students get the same size, the same starting weights and the same number of updates. Only their targets differ.
+The project uses scikit-learn's small handwritten digits: 8 × 8 pixels, ten classes, no download, no GPU. We own 40 labeled images and 700 unlabeled ones. A teacher with 19,210 parameters has been trained on 460 other labeled images. The student has 610 parameters. Five students get the same size, the same starting weights and the same number of updates. The recipes also change the input pool from 40 to 740. The soft recipe applies temperature and squared scaling even to the 40 owned labels. To isolate soft targets, keep the pool and temperature fixed and use the same ordinary loss on the owned labels in both arms.
 
 ```bash
 python distill_digits.py --out runs/distill
@@ -116,9 +116,9 @@ python distill_digits.py --out runs/distill-test --seeds 20 --temperature 2 --fi
 
 Read it from the top. The largest step, from {{m:distillation-small:40_labels}} to {{m:distillation-small:teachers_answers}}, came from the teacher's plain answers on images we could not label ourselves. The full probabilities added a little more: they helped in {{m:distillation-small:odds_wins_T2}} of 20 seeds and hurt in {{m:distillation-small:odds_losses_T2}}. Part of that average comes from a few unlucky starts that the softer targets rescued. The median student moved only from {{m:distillation-small:median_answers}} to {{m:distillation-small:median_odds}}. The usual description of distillation puts the odds first. Here, extra labeled inputs did most of the work.
 
-The student with 700 *true* labels got {{m:distillation-small:700_true_labels}}, no better than the ones taught by a good teacher. At this size the student itself is the limit.
+The student with 700 *true* labels got {{m:distillation-small:700_true_labels}}, no better than the ones taught by a good teacher. Try several widths before concluding that capacity explains the tie.
 
-Now the bad teacher. It had seen only our 40 labels and is right {{m:distillation-small:bad_teacher}} of the time. Its student ended at {{m:distillation-small:bad_teachers_odds_T2}}. That beats training on the 40 labels alone, and it is where a student of this teacher stops. Nothing in its loss says that anything is wrong. Fluent errors are copied as efficiently as good answers.
+Now the bad teacher. It had seen only our 40 labels and is right {{m:distillation-small:bad_teacher}} of the time. Its student ended at {{m:distillation-small:bad_teachers_odds_T2}}. That beats training on the 40 labels alone in this run. Nothing in its loss says that anything is wrong. Fluent errors are copied as efficiently as good answers.
 
 <a id="distill-a-language-model-through-its-answers"></a>
 ### Distill a language model through its answers
@@ -153,7 +153,7 @@ The corrected model failed at the first saved moment in all 24 runs. (No model w
 
 Look at the middle row. It started from the same weights and had the same number of updates, in the same order, with the same rate. That is an **equal-budget control**. Without it, two wrong stories are open. If the corrected model had improved, you might have praised the correction when more training alone would have done as much. Since it got worse, you might have blamed the extra training. The control closes both: extra training helped a little, so the damage came with the inputs.
 
-And read the limit. The mistakes were collected **once**. What repeated collection would do, a few updates, new rollouts, a few updates, was not tested there. This result does not say that on-policy correction fails. It says that one frozen batch of old mistakes was not on-policy correction. The project's own suggestion was to mix clean and predicted inputs. {{Ch:dynamics-and-rollouts}} continues that story, and TRL has a trainer for on-policy distillation of language models. [L33](#source-l33)
+And read the limit. The mistakes were collected **once**. What repeated collection would do, a few updates, new rollouts, a few updates, was not tested there. This result does not say that on-policy correction fails. It says that one frozen batch of old mistakes was not on-policy correction. The project's own suggestion was to mix clean and predicted inputs. {{Ch:dynamics-and-rollouts}} continues that story, and TRL offers an experimental on-policy GKD trainer distinct from its pairwise DPO trainer. [U18](#source-u18) [L33](#source-l33)
 
 The DPO pairs above were also collected once, from a model that then changed. Sixty updates later they are old.
 

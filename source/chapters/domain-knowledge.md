@@ -51,14 +51,14 @@ The experiment trains `Qwen/Qwen3-0.6B-Base` on 400 short pages about the old wa
 - the fact: `The bin that currently stores part P-508 is bin`
 - the fact, with the current record in front: `Record for part P-508: bin D-22. The bin that currently stores part P-508 is bin`
 
-One copy of the model is left alone. Three others are trained with a gentle, a medium and a strong learning rate, for the same number of updates. Predict before you read on: what does each copy know, and what will it say about a part that has moved when the new record is right in front of it?
+One copy of the model is left alone. Three others are trained with a gentle, a medium and a strong learning rate, for the same number of updates. Predict before you read on: what does each copy know, and what will it say about a part that has moved when the new record is right in front of it? In this seed, 30 bins changed and five moves stayed within the same room. The record and stale-answer checks below exclude those five. The language probe uses ten sentences.
 
 ```bash
 cd examples/llm
 python facts_in_weights.py --out runs/facts --seeds 1
 ```
 
-| Model | Knows the letter rule | Recites the bin, before the move | Reads the new record correctly, moved parts | Perplexity on ordinary sentences |
+| Model | Knows the letter rule | Recites the bin before the move | Reads the record for 25 parts that changed rooms | Perplexity on ordinary sentences |
 |---|---:|---:|---:|---:|
 | Untouched | {{m:facts-in-weights:untouched_rule}} | {{m:facts-in-weights:untouched_memory}} | {{m:facts-in-weights:untouched_record}} | {{m:facts-in-weights:untouched_ppl}} |
 | Gentle, `5e-6` | {{m:facts-in-weights:gentle_rule}} | {{m:facts-in-weights:gentle_memory}} | {{m:facts-in-weights:gentle_record}} | {{m:facts-in-weights:gentle_ppl}} |
@@ -71,7 +71,7 @@ Go down the columns.
 
 **The facts came last, and at a price.** To recite nearly all the bins, the model had to be trained so hard that ordinary English suffered. **Perplexity** is `e` to the power of the loss, and roughly the number of equally likely tokens the model hesitates between. Lower is better. On sentences about soup, rain and railways it went from {{m:facts-in-weights:untouched_ppl}} to {{m:facts-in-weights:strong_ppl}}.
 
-**Then the parts moved.** From memory, the strong model gives the old bin for {{m:facts-in-weights:strong_stale}} of the moved parts. You probably expected that. The third column is the one to remember. Put the new record in the prompt, and the untouched model simply reads it. The strong model still names the *old* bin {{m:facts-in-weights:strong_record_stale}} of the time, and often a bin that belongs to neither version. Training the facts in did more than let them go stale. It spoiled the cure.
+**Then the parts moved.** From memory, the strong model gives the old bin for {{m:facts-in-weights:strong_stale}} of the parts that changed rooms. You probably expected that. The third column is the one to remember. Put the new record in the prompt, and the untouched model simply reads it. The strong model still names the *old* bin {{m:facts-in-weights:strong_record_stale}} of the time, and often a bin that belongs to neither version. Training the facts in did more than let them go stale. It spoiled the cure.
 
 {{receipt:facts-in-weights}}
 

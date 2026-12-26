@@ -1005,3 +1005,18 @@ Checked 2 October 2026 unless a source entry states otherwise. A cited implement
 
 <a id="source-u16"></a>
 - **U16.** [Selective activation checkpointing](https://pytorch.org/blog/activation-checkpointing-techniques/).
+
+<a id="source-u17"></a>
+- **U17.** [PEFT LoRA initialization](https://huggingface.co/docs/peft/en/developer_guides/lora).
+
+<a id="source-u18"></a>
+- **U18.** [TRL experimental GKD trainer](https://huggingface.co/docs/trl/gkd_trainer).
+
+<a id="source-u19"></a>
+- **U19.** [Transformers GGUF support](https://huggingface.co/docs/transformers/main/en/gguf).
+
+<a id="source-u20"></a>
+- **U20.** [Liquid LFM3 architecture](https://huggingface.co/blog/LiquidAI/lfm3).
+
+<a id="source-u21"></a>
+- **U21.** [Qwen4 architecture and parameter accounting](https://huggingface.co/blog/qwen4).

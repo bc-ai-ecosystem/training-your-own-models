@@ -33,7 +33,7 @@
   },
   {
    "key": "qlora_correct",
-   "label": "Fully correct notes after QLoRA",
+   "label": "Notes passing five checks after QLoRA",
    "value": 76.167,
    "split": "test jobs",
    "unit": "%",
@@ -63,7 +63,7 @@
   },
   {
    "key": "qlora_correct_s0",
-   "label": "Fully correct notes after QLoRA, seed 0",
+   "label": "Notes passing five checks after QLoRA, seed 0",
    "value": 78.0,
    "unit": "%",
    "digits": 1,
@@ -79,7 +79,7 @@
   },
   {
    "key": "qlora_correct_s1",
-   "label": "Fully correct notes after QLoRA, seed 1",
+   "label": "Notes passing five checks after QLoRA, seed 1",
    "value": 72.5,
    "unit": "%",
    "digits": 1,
@@ -95,7 +95,7 @@
   },
   {
    "key": "qlora_correct_s2",
-   "label": "Fully correct notes after QLoRA, seed 2",
+   "label": "Notes passing five checks after QLoRA, seed 2",
    "value": 78.0,
    "unit": "%",
    "digits": 1,
@@ -140,6 +140,7 @@
   "lesson": "Quantize first and measure the untouched quantized model. It is the real starting point of a QLoRA run."
  },
  "limits": [
+  "Original five checks can miss changed actions and swapped fields. The archived test used wants to for an undated commitment.",
   "Three training seeds; the untouched four-bit model was measured once.",
   "QLoRA used LoRA's learning rate and got no search of its own. One model of 0.6B parameters and one four-bit format. Larger models were not tested.",
   "Other programs shared the GPU, so times are not benchmarks."

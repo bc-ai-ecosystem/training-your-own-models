@@ -97,6 +97,7 @@ def main():
     lopsided = [common.encode(r, tokenizer) for r in updates.make_rows("train", 400, 0, plans=["dated", "dated", "undated"])]
     fresh = updates.make_rows("train", 400, 1)
     for seed in range(a.seeds):
+        torch.manual_seed(seed)
         model = common.load_model(mode="lora")
         common.train(model, lopsided, tokenizer.pad_token_id, 150, 1e-4, seed=seed)
         start = model.merge_and_unload()  # the bad habit is now part of the frozen weights
@@ -111,6 +112,7 @@ def main():
         chosen, everything = [p["chosen"] for p in pairs], [common.encode(r, tokenizer) for r in fresh]
         for method, rates in (("dpo", a.dpo_lr), ("sft on chosen", a.sft_lr), ("sft on all new", a.all_lr)):
             for lr in rates:
+                torch.manual_seed(seed)
                 model = common.add_lora(start, 8)
                 if method == "dpo":
                     curves[f"{method} {lr:g} {seed}"] = train_dpo(model, pairs, tokenizer.pad_token_id, a.steps, lr, a.beta, seed)

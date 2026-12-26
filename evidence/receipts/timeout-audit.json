@@ -1,0 +1,79 @@
+{
+ "date": "2026-12-26",
+ "command": "cd examples/llm && python audit_saved.py tools runs/tools/traces.json --out runs/timeout-audit",
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7"
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "budget": {
+  "wall_s": 0.028
+ },
+ "metrics": [
+  {
+   "key": "clean_cases",
+   "label": "clean transcripts cases",
+   "value": 87,
+   "split": "permanent timeout"
+  },
+  {
+   "key": "clean_accepted",
+   "label": "clean transcripts accepted",
+   "value": 61,
+   "split": "permanent timeout"
+  },
+  {
+   "key": "clean_one_call_pass",
+   "label": "clean transcripts one call pass",
+   "value": 30,
+   "split": "permanent timeout"
+  },
+  {
+   "key": "clean_exact",
+   "label": "clean transcripts exact",
+   "value": 0,
+   "split": "permanent timeout"
+  },
+  {
+   "key": "faults_cases",
+   "label": "with timeouts cases",
+   "value": 87,
+   "split": "permanent timeout"
+  },
+  {
+   "key": "faults_accepted",
+   "label": "with timeouts accepted",
+   "value": 87,
+   "split": "permanent timeout"
+  },
+  {
+   "key": "faults_one_call_pass",
+   "label": "with timeouts one call pass",
+   "value": 0,
+   "split": "permanent timeout"
+  },
+  {
+   "key": "faults_exact",
+   "label": "with timeouts exact",
+   "value": 87,
+   "split": "permanent timeout"
+  }
+ ],
+ "id": "timeout-audit",
+ "title": "Permanent timeouts and retries",
+ "page": "tool-use",
+ "question": "How does a stricter check change the result?",
+ "result": "The clean adapter sometimes passed with one call. Only the timeout-trained adapter matched the expert reply and call count.",
+ "baseline": "Original automatic check.",
+ "limits": [
+  "The archived trace retains call count and final text but omits arguments.",
+  "CPU rescore of archived test outputs from three training seeds on the same cases. Timings exclude generation."
+ ]
+}

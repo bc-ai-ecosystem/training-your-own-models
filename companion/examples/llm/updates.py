@@ -84,7 +84,7 @@ WORDING = {
         "clean": ["nothing wrong with any of them.", "not a single problem."],
         "blocked": ["the {job} is on hold because we need {thing} first.", "still no {job}, {thing} hasn't come."],
         "dated": ["{name} has promised to {action} on {day}.", "come {day}, {name} will {action}."],
-        "undated": ["{name} wants to {action} but hasn't picked a day."],
+        "undated": ["{name} has agreed to {action} but hasn't picked a day."],
         "none": ["what we do about it is still open.", "next move not discussed.", ""],
         "chatter": ["someone left {x} umbrellas in the lobby.", "{name} is on holiday until {day}.", "the lift is stuck, see you {day}."],
     },
@@ -173,7 +173,16 @@ def check_note(f, answer):
         "result": result.lower() in answer.lower(),
         "plan": got[1] == gold[1] and got[2] == gold[2] and ("not agreed" in plan) == (f["plan"] == "none"),
     }
-    checks["correct"] = all(checks.values())
+    checks["correct"] = all(checks.values())  # Historical five-check score used for DPO pair selection.
+    def fields(text):
+        job, _, rest = text.strip().partition(": ")
+        status, _, rest = rest.partition(". ")
+        result, _, action = rest.partition(". Next step: ")
+        return job, status, result, action
+
+    for name, actual, expected in zip(("job", "status", "result", "plan"), fields(answer), fields(house_note(f))):
+        checks["exact_" + name] = actual == expected
+    checks["exact"] = answer.strip() == house_note(f)
     checks["unsupported"] = any(g - k for g, k in zip(got, gold))  # a number, name or day not in the right answer
     return checks
 

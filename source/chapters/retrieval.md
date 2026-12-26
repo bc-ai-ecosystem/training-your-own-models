@@ -155,7 +155,7 @@ The questions come in kinds, and they are scored separately:
 | jargon | Walter is burning up again. | Knowing that Walter is the badge printer |
 | jargon-new | The same, for six machines whose nicknames are never in training | Something no training pair contains |
 
-There are 768 training pairs, all of them jargon, for 192 articles about 24 machines. Validation and test ask about other articles on the same machines, with descriptions of the problem that training did not use. The last kind is a control: training on these pairs cannot help with it, and if it seems to, look for a leak.
+There are 768 training pairs, all of them jargon, for 192 articles about 24 machines. Validation and test ask about other articles on the same machines, with descriptions of the problem that training did not use. A new nickname tests transfer. Shared descriptions of faults can still help.
 
 <a id="what-the-keyword-baseline-represents"></a>
 ### Start with keyword search
@@ -195,7 +195,7 @@ python evaluate_saved.py --runs runs/map runs/lora runs/full --out runs/compare
 ```
 
 <a id="the-embedding-experiment-controls"></a>
-All use the loss from the start of the chapter with scale 20 and 32 pairs per batch. A batch never holds two pairs for the same article, because that would be a false negative by construction. The untouched model is scored first and stays in the running: if no epoch beats it on validation, it is what gets saved. The score that decides is the average over the kinds, so a method cannot win on jargon by forgetting everything else.
+All use the loss from the start of the chapter with scale 20 and 32 pairs per batch. A batch never holds two pairs for the same article, because that would be a false negative by construction. The untouched model is scored first and stays in the running: if no epoch beats it on validation, it is what gets saved. The score that decides is the average over the kinds, which can hide a collapse on one kind. Set a minimum acceptable score per kind before choosing.
 
 <a id="what-the-comparison-showed"></a>
 ### What the comparison showed
@@ -223,7 +223,7 @@ Right article first, out of 360:
 
 Read the table by column.
 
-**Codes.** Keyword search is perfect and everything else is worse. An error code is a string to match. If a question contains one, send it to keyword search and stop there. You can recognize a code with one line of ordinary code.
+**Codes.** Keyword search got every code here. Adding positive keyword scores through rank fusion moved untouched code top-one accuracy from {{m:embedding-adaptation:untouched-code-top1}} to {{m:embedding-adaptation:untouched+keyword-code-top1}}, while plain questions went from {{m:embedding-adaptation:untouched-plain-top1}} to {{m:embedding-adaptation:untouched+keyword-plain-top1}}. Test ambiguous and unfamiliar codes before sending a query to keyword search alone.
 
 **Plain English.** The untouched embedder does what keyword search cannot, though it is no wizard: {{m:embedding-adaptation:untouched-plain-top1}} first, {{m:embedding-adaptation:untouched-plain-recall@5}} in the first five.
 

@@ -5,7 +5,7 @@
  "date": "2026-12-24",
  "question": "Does DPO repair the invented plans better than ordinary training with the same number of updates?",
  "command": "python examples/llm/dpo_small.py --final-test --out runs/dpo-test2",
- "result": "Ordinary training on all new examples ended at 80.5% fully correct notes, the better DPO run at 74.2%, and training on the corrected failures alone at 57.5%. The start was 60.2%.",
+ "result": "Ordinary training on all new examples ended at 80.5% notes passing five checks, the better DPO run at 74.2%, and training on the corrected failures alone at 57.5%. The start was 60.2%.",
  "metrics": [
   {
    "key": "start_unknown",
@@ -18,7 +18,7 @@
   },
   {
    "key": "start_known",
-   "label": "Plan right when there is one; before the repair",
+   "label": "Known plan check; before the repair",
    "value": 97.727,
    "split": "test jobs",
    "unit": "%",
@@ -27,7 +27,7 @@
   },
   {
    "key": "start_correct",
-   "label": "Fully correct notes; before the repair",
+   "label": "Notes passing five checks; before the repair",
    "value": 60.167,
    "split": "test jobs",
    "unit": "%",
@@ -89,7 +89,7 @@
   },
   {
    "key": "dpo_low_known",
-   "label": "Plan right when there is one; DPO at 5e-6",
+   "label": "Known plan check; DPO at 5e-6",
    "value": 95.455,
    "split": "test jobs",
    "unit": "%",
@@ -98,7 +98,7 @@
   },
   {
    "key": "dpo_low_correct",
-   "label": "Fully correct notes; DPO at 5e-6",
+   "label": "Notes passing five checks; DPO at 5e-6",
    "value": 74.167,
    "split": "test jobs",
    "unit": "%",
@@ -160,7 +160,7 @@
   },
   {
    "key": "dpo_high_known",
-   "label": "Plan right when there is one; DPO at 1e-5",
+   "label": "Known plan check; DPO at 1e-5",
    "value": 55.303,
    "split": "test jobs",
    "unit": "%",
@@ -169,7 +169,7 @@
   },
   {
    "key": "dpo_high_correct",
-   "label": "Fully correct notes; DPO at 1e-5",
+   "label": "Notes passing five checks; DPO at 1e-5",
    "value": 58.833,
    "split": "test jobs",
    "unit": "%",
@@ -231,7 +231,7 @@
   },
   {
    "key": "chosen_known",
-   "label": "Plan right when there is one; SFT on chosen",
+   "label": "Known plan check; SFT on chosen",
    "value": 48.99,
    "split": "test jobs",
    "unit": "%",
@@ -240,7 +240,7 @@
   },
   {
    "key": "chosen_correct",
-   "label": "Fully correct notes; SFT on chosen",
+   "label": "Notes passing five checks; SFT on chosen",
    "value": 57.5,
    "split": "test jobs",
    "unit": "%",
@@ -302,7 +302,7 @@
   },
   {
    "key": "all_known",
-   "label": "Plan right when there is one; SFT on everything",
+   "label": "Known plan check; SFT on everything",
    "value": 92.424,
    "split": "test jobs",
    "unit": "%",
@@ -311,7 +311,7 @@
   },
   {
    "key": "all_correct",
-   "label": "Fully correct notes; SFT on everything",
+   "label": "Notes passing five checks; SFT on everything",
    "value": 80.5,
    "split": "test jobs",
    "unit": "%",
@@ -456,6 +456,7 @@
   "lesson": "Score the habit you repair and its opposite. A repair measured only on the broken cases looks perfect."
  },
  "limits": [
+  "Original five checks can miss changed actions and swapped fields. The archived test used wants to for an undated commitment.",
   "Three seeds. Learning rates were chosen on validation jobs with one seed, and a small early search with another starting model found DPO at 5e-5 and above producing broken notes.",
   "SFT on everything uses 400 new notes, the other methods only the failures among them. That difference is the point of the comparison, and it is also an advantage.",
   "The right answer is known here. DPO is usually used where people can compare answers but cannot write the best one, and this experiment does not test that."

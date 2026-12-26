@@ -248,6 +248,7 @@
   "lesson": "A recording scores the situations it contains. Test the loop with the failures your service really has."
  },
  "limits": [
+  "Original loop check can accept a wrong reason without a retry. See the timeout audit.",
   "Three seeds per adapter.",
   "A fictional catalog, two read-only tools, generated questions, and one kind of fault.",
   "When a lookup never works, any reply without a stock count is accepted, so that score also passes replies with a false reason."

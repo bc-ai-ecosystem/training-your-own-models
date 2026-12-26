@@ -220,14 +220,14 @@ python evaluate.py --systems full=runs/full-0 --out runs/final --final-test
 
 The fully trained model was overconfident, with a fitted temperature well above 1. After scaling, the loss and the calibration error both fell by a lot, and accuracy did not move, because it cannot. The head-only model was a different case. Its probabilities were already fair, and temperature did nothing for them: a calibration error of {{m:calibration:head-calibration_error_before}} before and {{m:calibration:head-calibration_error_after}} after. Modest probabilities and good decisions are different virtues.
 
-Overconfidence comes from training on. Once the training records are answered correctly, the loss can still fall by making the right answers more extreme, and the model does the same on records it gets wrong.
+Training longer can sharpen predictions even after training accuracy stops rising. That is one possible explanation. To check it, compare calibration across saved checkpoints on the same held-out groups.
 
 <a id="know-when-not-to-answer"></a>
 ### Know when not to answer
 
-Now you can choose a **threshold**: act when the highest probability is above it, otherwise pass the message to a person. Two numbers go together. **Coverage** is the share of decisions you act on. **Risk** is the share of those that are wrong.
+Now you can choose a **threshold**: act when the highest probability is at or above it, otherwise pass the message to a person. Two numbers go together. **Coverage** is the share of decisions you act on. **Risk** is the share of those that are wrong.
 
-We allowed 2% risk, and `evaluate.py` took the lowest threshold that met this on the calibration split, one for each seed. On the test split the kept decisions were wrong {{m:calibration:full-risk}} of the time. The price was coverage: {{m:calibration:coverage-0}}, {{m:calibration:coverage-1}} and {{m:calibration:coverage-2}} for the three seeds. The last model passes almost everything to a person, although its accuracy is higher than that of the second. On the calibration split its fourteenth most confident decision was wrong, and with 2% allowed that ended the matter.
+We targeted 2% risk empirically on 24 calibration groups. The script scans every distinct cutoff and keeps the lowest qualifying one, including ties. An early error can be diluted by later correct answers. This gives no guarantee on new groups. Mean test risk was {{m:calibration:full-risk}}. Out of 432 decisions per seed we kept {{m:calibration:kept-0}} ({{m:calibration:coverage-0}}), {{m:calibration:kept-1}} ({{m:calibration:coverage-1}}) and {{m:calibration:kept-2}} ({{m:calibration:coverage-2}}).
 
 So report both numbers, always. "Under 1% errors" is easy if you answer one message in thirty. And a threshold belongs to one model, one kind of data and one error budget. A 0.9 copied from somebody else's example means nothing here.
 
@@ -243,7 +243,7 @@ If it matters, ask in several orders and average the probabilities. We did not t
 
 Training all 596,574,720 weights takes four numbers of four bytes for each: the weight, its gradient, and two running averages kept by AdamW. That is 9.5 GB before a single activation. The run peaked at {{m:decision-pointer:full-peak}} with 16 short records in a batch. `head` keeps the backbone frozen in 16-bit numbers and peaked at {{m:decision-pointer:head-peak}}.
 
-At three billion weights the same sum gives 48 GB, so a model of that size needs an adapter on this card. {{Ch:memory-and-compute}} works through the rest.
+At three billion weights this full FP32 AdamW recipe needs 48 GB for parameter state. On this card consider an adapter, a different optimizer or offloading state. See {{ch:memory-and-compute}}.
 
 <a id="what-this-category-does-2"></a>
 ## A model estimates; ordinary code authorizes

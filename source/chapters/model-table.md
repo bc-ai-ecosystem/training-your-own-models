@@ -12,6 +12,9 @@ Two downloads both say “0.6B.” One writes an answer and the other gives you 
 
 For a query and ten documents, an embedder can give you eleven vectors. Store ten and compare the query with each. A generator might write a perfectly good answer and leave you without a single comparison.
 
+
+For two newer examples, compare the bounded and global history in LFM3 and count Qwen4-35B-A3B’s separate n-gram table before estimating memory. See {{ch:reading-a-model}} for the December 26 reading exercise. [U20](#source-u20) [U21](#source-u21)
+
 | Job | Starting point and reason | Evidence date |
 |---|---|---|
 | Write text | `Qwen/Qwen3-0.6B` for a causal language model [L03](#source-l03), [S75](#source-s75) | Card checked December 26, 2026 |

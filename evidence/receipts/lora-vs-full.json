@@ -5,11 +5,11 @@
  "date": "2026-12-24",
  "question": "With the same data and the same number of updates, what does training every weight buy?",
  "command": "python examples/llm/compare_updates.py methods --final-test --out runs/methods-test",
- "result": "Full training wrote 84% fully correct notes and LoRA 77%, and full training was ahead in all three seeds. It needed about twice the memory.",
+ "result": "Full training wrote 84% notes passing five checks and LoRA 77%, and full training was ahead in all three seeds. It needed about twice the memory.",
  "metrics": [
   {
    "key": "lora_correct",
-   "label": "Fully correct notes; LoRA, rank 8",
+   "label": "Notes passing five checks; LoRA, rank 8",
    "value": 76.667,
    "split": "test jobs",
    "unit": "%",
@@ -17,7 +17,7 @@
   },
   {
    "key": "full_correct",
-   "label": "Fully correct notes; every weight",
+   "label": "Notes passing five checks; every weight",
    "value": 83.667,
    "split": "test jobs",
    "unit": "%",
@@ -25,7 +25,7 @@
   },
   {
    "key": "lora_unsupported",
-   "label": "Contains something the right note does not; LoRA, rank 8",
+   "label": "Extra detected number, name or day; LoRA, rank 8",
    "value": 12.833,
    "split": "test jobs",
    "unit": "%",
@@ -33,7 +33,7 @@
   },
   {
    "key": "full_unsupported",
-   "label": "Contains something the right note does not; every weight",
+   "label": "Extra detected number, name or day; every weight",
    "value": 7.667,
    "split": "test jobs",
    "unit": "%",
@@ -41,7 +41,7 @@
   },
   {
    "key": "lora_corrected_number_right",
-   "label": "Last corrected number used; LoRA, rank 8",
+   "label": "Number set matches after correction; LoRA, rank 8",
    "value": 77.536,
    "split": "test jobs",
    "unit": "%",
@@ -50,7 +50,7 @@
   },
   {
    "key": "full_corrected_number_right",
-   "label": "Last corrected number used; every weight",
+   "label": "Number set matches after correction; every weight",
    "value": 86.232,
    "split": "test jobs",
    "unit": "%",
@@ -230,11 +230,12 @@
   2
  ],
  "curve": "lora-vs-full",
- "baseline": "The untouched model with the same rules wrote no fully correct note.",
+ "baseline": "The untouched model with the same rules wrote no note passing all five checks.",
  "limits": [
+  "Original five checks can miss changed actions and swapped fields. The archived test used wants to for an undated commitment.",
   "Three seeds, one small model, one task. On the validation jobs, with one seed, the two were equal.",
   "Each method used the best learning rate from its own small search.",
-  "One LoRA run repeated with the same seed gave a different score, so a gap of a few notes is noise.",
+  "One LoRA run repeated with the same seed gave a different score, initialization and arithmetic were not isolated.",
   "Sixty general questions can show large damage and no more than that.",
   "Other programs shared the GPU, so times are not benchmarks."
  ]

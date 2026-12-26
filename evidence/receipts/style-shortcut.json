@@ -25,7 +25,7 @@
   },
   {
    "key": "all_known",
-   "label": "Plan right when there is one; trained on all kinds of plan",
+   "label": "Known plan check; trained on all kinds of plan",
    "value": 93.687,
    "split": "test jobs",
    "unit": "%",
@@ -33,7 +33,7 @@
   },
   {
    "key": "all_correct",
-   "label": "Fully correct notes; trained on all kinds of plan",
+   "label": "Notes passing five checks; trained on all kinds of plan",
    "value": 77.833,
    "split": "test jobs",
    "unit": "%",
@@ -101,7 +101,7 @@
   },
   {
    "key": "lop_known",
-   "label": "Plan right when there is one; trained on no unknown plans",
+   "label": "Known plan check; trained on no unknown plans",
    "value": 96.465,
    "split": "test jobs",
    "unit": "%",
@@ -109,7 +109,7 @@
   },
   {
    "key": "lop_correct",
-   "label": "Fully correct notes; trained on no unknown plans",
+   "label": "Notes passing five checks; trained on no unknown plans",
    "value": 59.667,
    "split": "test jobs",
    "unit": "%",
@@ -186,6 +186,7 @@
  ],
  "baseline": "The untouched model with the same rules named a person or a day in 13% of the messages without a plan, though almost none of its notes had the right format.",
  "limits": [
+  "Original five checks can miss changed actions and swapped fields. The archived test used wants to for an undated commitment.",
   "Three seeds; the ranges are 1% to 7% and 35% to 43%.",
   "The count of named persons and days misses inventions such as 'the team will file on the next day', so it is a lower bound.",
   "One generator wrote the training and the test messages; real gaps are less tidy."

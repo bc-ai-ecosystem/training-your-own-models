@@ -112,11 +112,15 @@ Then some lookups time out, and {{m:tool-loop:clean_perfect_failed}} of the conv
 > **Tool:** `{"error": "timeout"}`
 > **Model:** I couldn't find the part. Do you have the part ID?
 
-The scores were not wrong. They were answers about a world without timeouts. In its training data, a lookup with no result meant "ask the user", so that is what it does.
+An empty search says no match. A timeout leaves the stock unknown. We cannot infer why the model confused them. The original scorer accepts some replies that withhold a count but give the wrong reason, even without a retry. Read the loop scores as passes under that rule.
 
 The three seeds add something. After a single timeout, the adapters trained on clean transcripts recovered in {{m:tool-loop:clean_once_s0}}, {{m:tool-loop:clean_once_s1}} and {{m:tool-loop:clean_once_s2}} of the cases. On normal questions the same three are close together. Training data settles what the model does in the situations it contains. Elsewhere, you get whatever the seed left behind.
 
-The remedy was cheap: the same number of conversations and updates, with failures recorded too. That adapter finishes {{m:tool-loop:faulty_loop_live}} of the live conversations. It is good at the one fault it was shown. A slow reply, half a reply or a stale record would each need their own examples, and their own test.
+Training with timeout examples gave {{m:tool-loop:faulty_loop_live}} on the live check. Test slow, partial and stale replies separately.
+
+Run `python audit_saved.py tools runs/tools/traces.json --out runs/timeout-audit`. Across three seeds, {{m:timeout-audit:clean_one_call_pass}} clean-training replies passed after one call during permanent timeouts. “Exact” below requires the expert’s final reply and call count, including a search when needed. Saved traces omit call arguments. The updated live evaluator checks the actual sequence of calls and arguments too.
+
+{{receipt:timeout-audit}}
 
 <a id="what-a-real-corpus-needs"></a>
 ## What a real corpus needs

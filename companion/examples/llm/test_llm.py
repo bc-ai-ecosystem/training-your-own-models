@@ -56,6 +56,20 @@ class Updates(unittest.TestCase):
             result = updates.score(rows, [r["messages"][-1]["content"] for r in rows])
             self.assertEqual((result["correct"], result["unsupported"], result["unknown_plan_invented"]), (1, 0, 0))
 
+    def test_exact_fields_catch_swaps_and_changed_actions(self):
+        f = next(r["facts"] for r in self.rows["test"] if r["facts"]["status"] == "partly done"
+                 and r["facts"]["plan"] != "none")
+        note = updates.house_note(f)
+        self.assertTrue(updates.check_note(f, note)["exact"])
+        for field, changed in [
+            ("job", note.replace(f["job"], "Another job")),
+            ("plan", note.replace(f["action"], "pick a day")),
+            ("result", updates.house_note(f | {"total": f["count"], "count": f["total"]})),
+        ]:
+            checks = updates.check_note(f, changed)
+            self.assertFalse(checks["exact_" + field])
+            self.assertFalse(checks["exact"])
+
     def test_a_fluent_invention_is_caught(self):
         row = next(r for r in self.rows["test"] if r["facts"]["plan"] == "none")
         lie = row["messages"][-1]["content"].replace("not agreed", "Ivo will fix it on Friday")

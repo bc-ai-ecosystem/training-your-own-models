@@ -48,6 +48,7 @@ class Bench:
 
     def trial(self, label, data, mode="lora", rank=8, seed=0, lr=None):
         """Train from the untouched model, then measure. Peak memory covers training only."""
+        torch.manual_seed(seed)
         model = common.load_model(mode=mode, rank=rank)
         counts = common.count_parameters(model)
         torch.cuda.reset_peak_memory_stats()

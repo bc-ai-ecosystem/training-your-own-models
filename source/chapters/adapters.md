@@ -32,9 +32,9 @@ A validator can make an output well formed. It cannot make a wrong field true. T
 <a id="the-deliverable-and-the-baseline"></a>
 ## The deliverable and the baseline
 
-The project turns messy workplace messages into status notes in a house style. A real test message:
+The project turns messy workplace messages into status notes in a house style. Here is a generated message with the revised wording.
 
-> right, for the kitchen order I make it 378 plates unpacked. thought it was 378 plates, recounted, 376. 7 turned out chipped. Ivo wants to return them but hasn't picked a day.
+> right, for the kitchen order I make it 378 plates unpacked. thought it was 378 plates, recounted, 376. 7 turned out chipped. Ivo has agreed to return them but hasn't picked a day.
 
 The note it should become:
 
@@ -42,21 +42,21 @@ The note it should become:
 
 Four things make this harder than it looks. Numbers get corrected in passing. Chatter contains other people's names, days and numbers. The status word is a judgment. And about a third of the messages contain no plan at all, so the honest note says `Next step: not agreed.` A model that likes to be helpful will fill that gap.
 
-Because a program writes both the message and the facts behind it, a program can also check the answer. `updates.py` gives each note independent yes/no checks: format, status, numbers, result, plan. A note is **correct** only if all five pass. A separate check, **unsupported**, asks whether the note contains any number, name or day that is not in the right answer.
+The original `correct` score means **passes five automatic checks** for format, status, numbers, result and plan. The number check compares sets, the result checks a phrase and the plan checks names, days and whether agreement is missing. `unsupported` flags extra numbers, names or days. Swap two numbers or replace an action and the note can still pass. The companion now checks each field against the record and reports exact wording separately.
 
 Jobs are the source. Notes about the kitchen order appear only in the test set, together with names and phrasings that training never shows. The splits follow the rule from {{ch:data}}: 16 jobs for training, 4 for validation, 6 for the final test.
 
-Now the baseline. Ask the untouched model with all the rules in the prompt, then again with four worked examples added:
+Decide whether to train on validation jobs. Try the rules alone and then four examples. The receipt below is a retrospective look at the frozen test comparison. Save `--final-test` for after all choices are fixed.
 
 ```bash
 cd examples/llm
 python make_data.py
-python compare_updates.py prompt --out runs/prompt --final-test
+python compare_updates.py prompt --out runs/prompt
 ```
 
 {{receipt:prompt-baseline}}
 
-The baseline is useful because it says *what* training must fix. Examples repaired the format. The facts stayed broken: with examples in the prompt, the model still used the last corrected number in only {{m:prompt-baseline:shots_corrected}} of the messages that contain a correction, and {{m:prompt-baseline:shots_unsupported}} of the notes contain something the right answer does not. If the prompt had solved this, the chapter would end here.
+On the archived test, examples helped the format. The number set matched on {{m:prompt-baseline:shots_corrected}} of corrected messages and {{m:prompt-baseline:shots_unsupported}} of notes added a detected number, name or day. The old test said “wants to” for an undated plan. That overstated commitment in the reference. New messages say “has agreed to”, so keep new runs separate.
 
 <a id="make-one-record-you-can-read"></a>
 ## Make one record you can read
@@ -184,9 +184,13 @@ python compare_updates.py methods --out runs/methods --final-test
 
 First compare with where we came from. The untouched model got no note fully right from the rules alone. Both kinds of training got most of them right, on jobs, names and phrasings they had never seen.
 
-Then compare the two. Full training was ahead in every seed. On the validation jobs the two had been equal, so the size of the lead is uncertain. We also ran LoRA with seed 0 twice, with identical settings. It scored {{m:lora-vs-full:lora_correct_s0}} once and {{m:lora-vs-full:lora_rerun_s0}} the other time, because GPU arithmetic is not exactly repeatable. Any gap of that size between two methods could be nothing at all. The honest summary is that full training was somewhat better here and LoRA was close.
+Full training led on the five checks in every test seed. On validation the two methods had tied. LoRA seed 0 scored {{m:lora-vs-full:lora_correct_s0}} and {{m:lora-vs-full:lora_rerun_s0}} on repeat. The original code seeded training after constructing the adapter. One factor starts random, even though the product starts at zero. We cannot attribute the gap to GPU arithmetic. New trials seed before construction. Compare initial tensors before diagnosing a repeat. [U17](#source-u17)
 
-Neither damaged the unrelated questions. The untouched model gets {{m:lora-vs-full:untouched_retained}} of them right, LoRA {{m:lora-vs-full:lora_retained}} and full training {{m:lora-vs-full:full_retained}}. That is what the learning-rate search bought: at LoRA's rate, full training scored {{m:adapter-learning-rate:full_0p0001_retained}} on the same questions. Without this second test, you would only have seen a mediocre note writer. The questions show that the rest of the model was gone.
+The same 60 unrelated questions recur during rate selection and testing. Treat them as regression probes. The untouched model scored {{m:lora-vs-full:untouched_retained}}, LoRA {{m:lora-vs-full:lora_retained}} and full training {{m:lora-vs-full:full_retained}}. At LoRA’s rate, full training scored {{m:adapter-learning-rate:full_0p0001_retained}}.
+
+Run `python audit_saved.py notes runs/methods/answers.json --out runs/note-audit` on saved predictions. Each method answered 200 messages across three seeds. The stricter check catches a job swapped with its blocker. It can also reject an accurate paraphrase.
+
+{{receipt:note-audit}}
 
 <a id="measure-the-run-you-actually-made"></a>
 ### Measure the run you actually made
@@ -223,7 +227,7 @@ More data costs people's time, so it deserves the same kind of comparison. Below
 python compare_updates.py size --out runs/size --final-test
 ```
 
-| Examples | Right format | Says so when there is no plan | Last corrected number used | Everything right |
+| Examples | Format | Missing plan check | Corrected number set | Five checks |
 |---:|---:|---:|---:|---:|
 | 25 | {{m:adapter-data-size:n25_format}} | {{m:adapter-data-size:n25_unknown}} | {{m:adapter-data-size:n25_corrected}} | {{m:adapter-data-size:n25_correct}} |
 | 100 | {{m:adapter-data-size:n100_format}} | {{m:adapter-data-size:n100_unknown}} | {{m:adapter-data-size:n100_corrected}} | {{m:adapter-data-size:n100_correct}} |

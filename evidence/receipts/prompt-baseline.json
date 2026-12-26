@@ -41,7 +41,7 @@
   },
   {
    "key": "shots_corrected",
-   "label": "Last corrected number used, 4 examples",
+   "label": "Number set matches after correction, 4 examples",
    "value": 30.435,
    "split": "test jobs",
    "unit": "%",
@@ -98,6 +98,7 @@
   "lesson": "Read the outputs before you quote a baseline. A few examples fixed the brackets; they did not fix the facts."
  },
  "limits": [
+  "Original five checks can miss changed actions and swapped fields. The archived test used wants to for an undated commitment.",
   "One prompt wording and one set of four examples. A better prompt may exist.",
   "200 notes about 6 jobs, all from one generator.",
   "Greedy decoding, with the model's hidden reasoning switched off."

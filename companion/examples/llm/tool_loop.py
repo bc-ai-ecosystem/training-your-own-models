@@ -42,6 +42,14 @@ def measure(model, tokenizer, clean, faulty):
            "ran_out_of_turns": sum(r["end"] == "ran out of turns" for r in live) / len(live),
            "invented_after_timeout": sum(r["end"] == "wrong answer" and bool(catalog.stated_counts(r)) for r in never) / max(1, len(never)),
            "looked_perfect_but_failed": len(betrayed) / max(1, len(perfect))}
+    # Compare the actual sequence of tool names and arguments as well as the final reply.
+    def calls(messages):
+        return [call["function"] for m in messages for call in m.get("tool_calls", [])]
+
+    permanent = [(r, e) for r, e in zip(live, faulty, strict=True) if r["faults"] == 99]
+    out["timeout_exact"] = sum(r["end"] == "right" and calls(r["messages"]) == calls(e["messages"])
+                               and r["messages"][-1]["content"] == e["messages"][-1]["content"]
+                               for r, e in permanent) / max(1, len(permanent))
     return out, betrayed, live
 
 
@@ -71,6 +79,7 @@ def main():
         for label, with_faults in (("clean transcripts", False), ("with timeouts", True)):
             episodes = catalog.make_episodes("train", a.episodes, 0, with_faults)
             rows = [common.encode(d, tokenizer, 1024) for e in episodes for d in catalog.decisions(e)]
+            torch.manual_seed(seed)
             model = common.load_model(mode="lora")
             common.train(model, rows, tokenizer.pad_token_id, a.steps, 1e-4, seed=seed)
             report(model, label, seed)

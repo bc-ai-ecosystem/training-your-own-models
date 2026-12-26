@@ -173,6 +173,27 @@
    "split": "test",
    "digits": 3,
    "detail": true
+  },
+  {
+   "key": "kept-0",
+   "label": "Seed 0: decisions kept out of 432",
+   "value": 149,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "kept-1",
+   "label": "Seed 1: decisions kept out of 432",
+   "value": 125,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "kept-2",
+   "label": "Seed 2: decisions kept out of 432",
+   "value": 16,
+   "split": "test",
+   "detail": true
   }
  ],
  "hardware": {

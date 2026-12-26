@@ -61,7 +61,7 @@ The last lines of the script's output look ahead. **LoRA**, the method of {{ch:a
 
 A **dense model** uses nearly all of its weights for every token. A **mixture of experts**, or MoE, sends each token through a few of its many expert networks. That reduces the arithmetic per token. The unused experts still have to be stored.
 
-`Qwen3-30B-A3B` shows both numbers in its name: 30.5B total, 3.3B active. [L50](#source-l50) Suppose you store all 30.5B in four bits, half a byte each. That is 15.25 GB before any other cost. The "3B" in the name describes speed. It says nothing useful about whether the model fits.
+`Qwen3-30B-A3B` shows both numbers in its name: 30.5B total, 3.3B active. [L50](#source-l50) Suppose you store all 30.5B in four bits, half a byte each. That is 15.25 GB before any other cost. Active count hints at arithmetic per token. Memory traffic and kernels also determine speed. It says nothing useful about whether the model fits.
 
 Another label is "effective". The card of Gemma 4 E2B gives 2.3B effective parameters and 5.1B with embeddings. [L51](#source-l51) When you read a size, ask which question it answers:
 
@@ -78,11 +78,11 @@ Another label is "effective". The card of Gemma 4 E2B gives 2.3B effective param
 Parameter count is only the first check. Before you point a training script at a new model, find the answers to these:
 
 1. **Which layers?** Most small language models repeat attention and feed-forward layers. A **hybrid** replaces some attention with convolutions or a recurrent state. The usual memory formulas and the usual list of adapter targets then miss parts of it.
-2. **Which tokenizer?** Count tokens on your own text, including your part numbers and your languages. A large vocabulary shortens the sequence and enlarges the embedding table. Never swap a pretrained tokenizer: row 812 of the table means whatever token 812 meant during training.
+2. **Which tokenizer?** Count tokens on your own text, including your part numbers and your languages. A larger vocabulary enlarges the table and may shorten the sequence. Measure it. Never swap a pretrained tokenizer: row 812 of the table means whatever token 812 meant during training.
 3. **Which chat template?** The markers that separate roles were learned. {{Ch:adapters}} shows how to print them.
 4. **Which context length did you test?** `max_position_embeddings` is what the code accepts, not what fits your card or works on your data.
 5. **Which license?** Read it for the exact checkpoint. Two sizes from one family can differ.
-6. **Which file format?** Training needs the original weights, usually `safetensors`. **GGUF** files are packed for inference programs such as llama.cpp, often in four bits. A publisher's GGUF is not a starting point for training, and it does not contain your changes. {{Ch:shipping}} covers conversion in the other direction.
+6. **Which file format?** Prefer original weights, usually `safetensors`. Transformers can dequantize supported GGUF checkpoints for training, but discarded detail is gone. {{Ch:shipping}} exports a digit classifier to ONNX. [U19](#source-u19)
 
 The scripts in this part of the book were checked with Qwen3 text models only. Another family needs the same checks again: print a rendered example, print the target, print the names of the trainable parameters, then do a short run and reload it.
 
@@ -124,3 +124,5 @@ Names ending in "3B" are rounded too. Count before you rely on a three-billion l
 LiquidAI publishes exact counts for its LFM2 cards: 354,483,968 parameters for the 350M model and 742,489,344 for the 700M one. [L55](#source-l55) The successor `LiquidAI/LFM2.5-350M` has 16 layers: ten short convolutions with input-dependent gates and six grouped-query attention layers. [L56](#source-l56) A short convolution mixes a few neighboring tokens; the attention layers carry information across long distances. [L60](#source-l60)
 
 Next-token training works on such a model without new labels. The code around it changes: the cache, the padding behavior, the adapter targets, and the tool-call format, which looks like Python by default instead of JSON. Never run text a model produced through `eval`. Parse a small, fixed call syntax and check it against a list of allowed tools. [L57](#source-l57) [L58](#source-l58) [L59](#source-l59) The models use Liquid's own license.
+
+Two later reading exercises, checked December 26, 2026. Liquid’s October 27 LFM3 1.7B base combines 13 short convolutions, five windowed attention layers and six global attention layers. Which keep a fixed history and which grow with the prompt? For December’s Qwen4-35B-A3B, budget roughly 35 billion main parameters plus about 20.5 billion in the ten-million-entry n-gram table. Neither checkpoint was run here. [U20](#source-u20) [U21](#source-u21)

@@ -231,6 +231,7 @@
   0
  ],
  "limits": [
+  "Original five checks can miss changed actions and swapped fields. The archived test used wants to for an undated commitment.",
   "One seed per rate, scored on validation jobs, used only to choose.",
   "The best rate for full training is the lowest one tried, so a lower one might do as well.",
   "The rates were run in two batches; the command shows the first batch."
