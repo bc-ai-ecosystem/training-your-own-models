@@ -5,7 +5,7 @@
 <a id="what-was-actually-executed"></a>
 ## What was run
 
-This table is made from the run receipts when the book is built, so it cannot claim more than they do. Each receipt holds the command, the versions, the seeds and the limits. The times are from a laptop card that was doing other work too, so read them as "minutes, not hours" and not as a benchmark.
+This table is made from the run receipts when the book is built, so it cannot claim more than they do. Each receipt holds the command, the versions, the seeds and the limits. The CPU and GPU runs shared the machine with other work, so read them as "minutes, not hours" and not as a benchmark.
 
 {{runs}}
 
@@ -16,7 +16,6 @@ This table is made from the run receipts when the book is built, so it cannot cl
 - The data is mostly generated. That makes a lesson clear and a score flattering. A result on generated data says nothing about your data.
 - A receipt with one seed shows that something can happen. Only the receipts that list several seeds say how often.
 - The first edition ran almost none of its neural projects. Where a chapter still describes a project without a receipt, treat its settings as a starting point nobody has checked.
-- Seven pages still carry the first edition's text, apart from links and numbering: {{ch:scaling}}, {{ch:shipping}}, {{ch:architectures}}, {{ch:architecture-costs}}, {{ch:independent-project}}, {{ch:model-table}} and {{ch:public-projects}}. Their figures and model names were last checked in October 2026 or earlier.
 
 <a id="your-local-acceptance-checklist"></a>
 ## Check your own copy
