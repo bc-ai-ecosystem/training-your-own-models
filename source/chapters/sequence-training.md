@@ -45,15 +45,15 @@ Each section below explains some of those rows.
 <a id="a-leaked-future-token"></a>
 ## A leaked future token
 
-The script trains the same model twice. The second time, its attention mask allows everything, so each position can see the token it is asked to predict.
+The script trains the same model twice. The second time, its attention mask allows everything, so each position except the last can see the token it is asked to predict.
 
 The logged loss of the leaky model is {{m:masking-checks:leaky_logged}}. The honest one has {{m:masking-checks:causal_logged}}. If you choose by that number, you choose the broken model.
 
-Then the script asks both to predict each byte when the text really ends there, as it does in use. The honest model scores {{m:masking-checks:causal_honest}}, about what it did before. The leaky one falls to {{m:masking-checks:leaky_honest}}. A blind guess among 256 bytes scores 5.55.
+Then the script asks both to predict the next byte at every eighth prefix length when the text really ends there, as it does in use. The honest model scores {{m:masking-checks:causal_honest}}, about what it did before. The leaky one falls to {{m:masking-checks:leaky_honest}}. A blind guess among 256 bytes scores 5.55.
 
-The leaky model learned to copy from its right-hand neighbor. It never had to learn the language.
+The result fits copying from the right. Logged loss averages all positions. To isolate the effect of hiding the suffix, compare both scores at the same sampled positions.
 
-You do not need to train anything to catch this. Change some late tokens, and look at the scores for the early ones. They must not move at all. With the causal mask they moved by {{m:masking-checks:causal_past}}; without it, by {{m:masking-checks:leaky_past}}. Put that check in your tests. It works for any model and takes a second.
+Change later token IDs and compare earlier scores. With the causal mask the change was {{m:masking-checks:causal_past}}, without it {{m:masking-checks:leaky_past}}. For a causal regression test disable dropout, including functional attention dropout. In evaluation mode repeat the unchanged input first. Set and record a tolerance for that backend and precision before editing. [U10](#source-u10)
 
 The same leak appears wherever a sequence has a direction: a forecast with a feature computed from the whole day, a heart signal smoothed over future samples.
 
@@ -77,6 +77,8 @@ The fix is to divide every summed loss by the count of the *whole* update:
 
 ```python
 total = sum(count_graded(batch) for batch in microbatches)
+if total == 0:
+    raise ValueError("no graded tokens")
 for batch in microbatches:
     (summed_loss(batch) / total).backward()
 optimizer.step()
@@ -88,7 +90,7 @@ You may want equal weight per example rather than per token. That is a fair choi
 
 Two more things the count tells you:
 
-- **Zero is possible.** If all answers in a batch were cut off, no target is left, and the loss is 0 divided by 0. The script got `{{m:masking-checks:empty_loss}}`. One such batch destroys the weights if you apply it.
+- **Zero is possible.** With all targets ignored the mean loss was `{{m:masking-checks:empty_loss}}`. That scalar alone tells you neither the gradient nor the new weights. Skip both optimizer and schedule for an empty update. An empty microbatch can contribute zero summed loss to a valid update. [U11](#source-u11)
 - **Speed needs a unit.** "Tokens per second" may count padding, questions, or only graded tokens. Log graded tokens and total positions separately.
 
 <a id="padding-with-the-end-token"></a>
@@ -102,7 +104,7 @@ targets[targets == end_id] = -100      # wrong
 
 It removes the padding from the loss. It also removes the one real end token after each answer. In a batch of three answers, {{m:masking-checks:ends_equality}} end tokens were still graded. With a mask built from the true lengths, there were {{m:masking-checks:ends_length}}.
 
-A model trained the first way writes a good answer and then keeps talking, because nothing ever taught it to stop. Build masks from lengths, which you know, not from what a token looks like.
+Masking real stops removes their supervision. Check whether generation actually runs on. Build masks from lengths.
 
 <a id="packing-and-truncation-are-modeling-decisions"></a>
 ## Packing
@@ -138,6 +140,8 @@ There is an exact test: a packed document must get the same scores as it does al
 
 The middle row is the one people miss. The mask is right, and the model still sees a document that begins at position 64. The last row is rounding error.
 
+On supported hardware, PyTorch variable-length attention accepts cumulative sequence boundaries. That can save building the square mask. Still test causality, positions and which targets are graded at each join. [U12](#source-u12)
+
 With rotary positions the middle row would look better, because attention then depends on the distance between two positions, which stays the same. Test your own model and find out. Also check the join: the last token of one document must not be graded on predicting the first token of the next.
 
 <a id="cutting-long-examples"></a>
@@ -150,7 +154,7 @@ A length limit has to drop something. Which end you cut decides which mistake yo
 | The first 128 bytes | {{m:masking-checks:cut_the_end_answer}} | {{m:masking-checks:cut_the_end_evidence}} |
 | The last 128 bytes | {{m:masking-checks:cut_the_start_answer}} | {{m:masking-checks:cut_the_start_evidence}} |
 
-Cut the end, and there is nothing to learn from. Cut the start, and it is worse: the model is graded on an answer it has no way to know. It learns to guess with confidence. You met the same thing in {{ch:mini-language-model}}, where a short window did the cutting.
+Cutting the end can remove every target. Cutting the start can leave the answer without its evidence. Check accuracy and confidence separately before drawing conclusions about guessing. See {{ch:mini-language-model}}.
 
 So count before you train. How many examples exceed the limit? How many graded tokens survive? In how many is the evidence gone? Then drop the examples, split them where it makes sense, or pay for a longer window with the arithmetic of {{ch:memory-and-compute}}.
 
@@ -171,7 +175,7 @@ It takes ten minutes, and it is the cheapest debugging in this book.
 ## Try it
 
 1. Three microbatches have 10, 10 and 980 graded tokens and mean losses 4.0, 4.0 and 1.0. Calculate the average of the means and the average over tokens. Which one would worry you more on a loss curve, and which describes the batch?
-2. In `packing_errors`, swap the two documents, so that the one you compare comes first. Predict all three numbers before you run it.
+2. In `packing_errors`, compare the leading document. Set `alone = model(first[None])[0]` and `tail = slice(0, len(first))`. Predict all three numbers first. Swapping arguments alone still tests the trailing document.
 3. You train on weekly records from many machines: temperature every minute, with a repair marked now and then. You want to predict a failure in the next hour. What is a "document"? What is graded? Name one feature that would leak the future.
 4. A trainer divides by the number of *positions* in the update, ungraded ones included. The gradient still points in the right direction. So what is different, and when would it matter?
 

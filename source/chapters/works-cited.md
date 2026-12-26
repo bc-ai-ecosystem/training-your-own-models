@@ -972,3 +972,36 @@ Checked 2 October 2026 unless a source entry states otherwise. A cited implement
 
 <a id="source-u05"></a>
 - **U05.** [Git commit date options](https://git-scm.com/docs/git-commit).
+
+<a id="source-u06"></a>
+- **U06.** [Training-free context extension](https://arxiv.org/abs/2401.01325).
+
+<a id="source-u07"></a>
+- **U07.** [LLM2Vec](https://arxiv.org/abs/2404.05961).
+
+<a id="source-u08"></a>
+- **U08.** [Transformers KV caches](https://huggingface.co/docs/transformers/en/kv_cache).
+
+<a id="source-u09"></a>
+- **U09.** [Press and Wolf on weight tying](https://arxiv.org/abs/1608.05859).
+
+<a id="source-u10"></a>
+- **U10.** [PyTorch scaled dot product attention](https://docs.pytorch.org/docs/2.15/generated/torch.nn.functional.scaled_dot_product_attention.html).
+
+<a id="source-u11"></a>
+- **U11.** [PyTorch cross-entropy reduction](https://docs.pytorch.org/docs/2.15/generated/torch.nn.CrossEntropyLoss.html).
+
+<a id="source-u12"></a>
+- **U12.** [PyTorch variable-length attention](https://docs.pytorch.org/docs/2.15/nn.attention.varlen.html).
+
+<a id="source-u13"></a>
+- **U13.** [PyTorch linear cross-entropy options](https://docs.pytorch.org/docs/2.15/generated/torch.nn.LinearCrossEntropyOptions.html).
+
+<a id="source-u14"></a>
+- **U14.** [PyTorch AdamW](https://docs.pytorch.org/docs/2.15/generated/torch.optim.AdamW.html).
+
+<a id="source-u15"></a>
+- **U15.** [CUDA memory snapshots](https://docs.pytorch.org/docs/2.15/torch_cuda_memory.html).
+
+<a id="source-u16"></a>
+- **U16.** [Selective activation checkpointing](https://pytorch.org/blog/activation-checkpointing-techniques/).

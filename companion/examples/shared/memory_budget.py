@@ -32,7 +32,7 @@ def activation_bytes(batch, context, width, layers, vocab, value_bytes=4, recomp
 
 
 def peak_bytes(state, activations):
-    """The larger of two moments in an update.
+    """Planning estimate only. Live gradients and saved tensors can overlap between endpoints.
 
     Start of backward: activations are at their largest and gradients do not exist yet (they were
     set to None). Optimizer step: gradients are complete and the activations are gone.

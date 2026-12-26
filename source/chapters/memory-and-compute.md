@@ -3,9 +3,9 @@
 
 You have a model you can run, and you want to know whether you can train it. The size of the download will not tell you. A model that answers questions in 2 GB can need 16 GB before it trains on its first word, and then run out of memory because you made the sentences longer.
 
-Two piles of numbers grow for different reasons. Keep them apart, and you can predict the peak with a pencil, usually to within a tenth, before you start.
+Estimate two parts of the update with a pencil. Then measure a complete step to find the peak.
 
-> **Principle.** Stored state follows the number of *trainable parameters*. Activations follow the *shape of the batch*: how many examples, how long, how wide, how deep. Fix the pile that is too big; shrinking the other one does nothing.
+> **Principle.** Count all stored weights, including frozen ones. Add gradients and optimizer state for trainable parameters. Activations follow the *shape of the batch*: how many examples, how long, how wide, how deep. Fix the pile that is too big; shrinking the other one does nothing.
 >
 > **Use it when** you choose a model, a batch or a context length, or when a run dies with "out of memory". **It misleads when** you forget the third pile: temporary buffers, which belong to the code you happen to be running. Count first, then measure.
 
@@ -47,7 +47,7 @@ In FP32 that is 4 + 4 + 8 = **16 bytes per trainable parameter**. One billion pa
 
 ![Bars of weights, gradients and Adam state for models from 100 million to 3 billion parameters, with a dashed line at 24 GB. The 3 billion bar is far above the line.](assets/memory-states.png)
 
-This table explains most of the choices in this book. Half a billion parameters train comfortably on a 24 GB card. One billion is at the edge, because the batch still needs room. Three billion do not fit this way, and a shorter context cannot help: the 48 GB are there before the first token arrives.
+This table explains most of the choices in this book. Half a billion need 8 GB of state in this recipe and one billion need 16 GB. On a 24 GB card the batch and work buffers still have to fit. Three billion do not fit this way, and a shorter context cannot help: the 48 GB are there before the first token arrives.
 
 "Mixed precision" is not one number. Three common arrangements:
 
@@ -106,19 +106,19 @@ The count follows the shape for every kind of data. Doubling the side of an imag
 Two parts can break the simple rule:
 
 - **Attention scores.** A plain implementation stores B × heads × T² numbers per block. PyTorch's attention function avoids it on most hardware, and can fall back to the plain way when a mask or a format is not supported. [F11](#source-f11)
-- **Scores over a large vocabulary.** The head produces B × T × V numbers. One sequence of 2,048 tokens with a vocabulary of 151,936 gives 311 million scores, 1.24 GB in FP32, for one tensor. A small model with a large vocabulary can spend more here than in its blocks.
+- **Scores over a large vocabulary.** The head produces B × T × V numbers. One sequence of 2,048 tokens with a vocabulary of 151,936 gives 311 million scores, 1.24 GB in FP32, for one tensor. A small model with a large vocabulary can spend more here than in its blocks. For training, try chunked linear cross-entropy to avoid holding all logits. Check for fallback and profile which attention kernel actually ran. [U10](#source-u10) [U13](#source-u13)
 
 <a id="the-peak-is-a-maximum-of-two-moments"></a>
-### The peak is the larger of two moments
+### Estimate two moments in the update
 
-It is tempting to add the two piles. They do not reach their full height at the same time.
+Start with a steady update after Adam has created its state and you have cleared gradients to `None`.
 
 - **As the backward pass begins**, all activations are there and no gradients yet: 12 bytes per parameter plus activations.
 - **At the optimizer step**, the activations are gone and the gradients are complete: 16 bytes per parameter.
 
-The backward pass moves from the first moment to the second, freeing activations while it fills in gradients. The peak is whichever end is higher. On paper, a small batch peaks at the step, and you can make it larger almost for free. A large batch peaks at the start of the backward pass, and every added example costs its full price.
+The worksheet takes the larger endpoint. During backward a large output head can allocate its gradient while most saved tensors are still live. AdamW can also allocate temporary buffers for list operations. Either can put the peak above the estimate. [U14](#source-u14)
 
-This holds when gradients are deleted between updates, which PyTorch does by default. If you accumulate gradients over several microbatches, they are still there when the next one arrives, and you do have to add them.
+Call `optimizer.zero_grad(set_to_none=True)` between updates. A step alone leaves gradients in place. During accumulation, budget for existing gradients alongside the next microbatch. This restores effective batch size without guaranteeing throughput.
 
 <a id="predict-then-measure"></a>
 ## Predict, then measure
@@ -143,7 +143,7 @@ The first command predicts a peak of 2.336 GiB, which is {{m:memory-prediction:b
 | 8 × 1,024 | {{m:memory-prediction:b8_t1024_predicted}} | {{m:memory-prediction:b8_t1024}} | {{m:memory-prediction:b8_t1024_recompute}} |
 | 16 × 1,024 | {{m:memory-prediction:b16_t1024_predicted}} | {{m:memory-prediction:b16_t1024}} | {{m:memory-prediction:b16_t1024_recompute}} |
 
-**Counting works.** Every prediction came out low, by between {{m:memory-prediction:smallest_error}} and {{m:memory-prediction:largest_error}}. The missing part is the third pile, temporary buffers. At the smallest shape it was mostly one 32 MiB work area, requested by a library during the backward pass. At the largest it is probably the gradients of activations, which exist only while the backward pass goes through a block. The larger the batch, the smaller the miss. Leave a margin of a fifth, and the pencil is good enough to plan with.
+Predictions fell short by {{m:memory-prediction:smallest_error}} to {{m:memory-prediction:largest_error}} of measured allocated tensor memory. A fifth extra on the estimate barely covers the worst miss here. This was one FP32 architecture with 256 symbols and no dropout. Capture a CUDA memory snapshot and compare allocator totals with device memory if your estimate misses. Try checkpointing selected operations before recomputing whole blocks. [U15](#source-u15) [U16](#source-u16)
 
 **Shape is what counts, not batch size.** Four examples of 256 positions and one example of 1,024 needed almost the same memory: {{m:memory-prediction:b4_t256}} and {{m:memory-prediction:b1_t1024}}.
 

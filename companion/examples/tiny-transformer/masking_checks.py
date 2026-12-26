@@ -71,6 +71,8 @@ def two_losses(model, data, allowed=None, count=64):
 def gradient(model, batches, denominator):
     """Add up gradients over microbatches. `denominator(count)` divides each summed loss."""
     model.zero_grad()
+    if not any((y != IGNORE).any() for _, y in batches):
+        raise ValueError("update has no graded tokens")
     for x, y in batches:
         summed = F.cross_entropy(model(x).flatten(0, 1), y.flatten(), ignore_index=IGNORE, reduction="sum")
         (summed / denominator(int((y != IGNORE).sum()))).backward()

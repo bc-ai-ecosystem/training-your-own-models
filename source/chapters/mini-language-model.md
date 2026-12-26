@@ -57,13 +57,13 @@ The first edition of this book used 128, warned in general that a context can be
 <a id="why-the-loss-looks-fine"></a>
 ### Why the loss looks fine
 
-Work out what a color is worth. A model that knows there are five colors and guesses pays ln 5 = 1.61 nats for the first letter, more or less. A model that reads the color pays nearly 0. That happens once in a record of about 166 bytes. So the average loss differs by
+Five equally likely colors cost ln 5 = 1.61 nats for the whole word. Blue and black share an initial, so the first letter costs about 1.33 nats and later letters settle the remaining 0.28. Reading the record could save that cost once in about 166 bytes. The average saving per byte is
 
 ```text
 1.61 / 166 ≈ 0.01 nats per byte
 ```
 
-One model answers every color question and the other none, and their losses differ in the second decimal place. The rest of the loss is spelling, and digits that nobody could predict.
+A perfect reader and a uniform guesser differ only in the second decimal place of loss, yet the guesser gets just one color in five right on average.
 
 So the project scores what you want: **whole answers, exactly right, about items it has never seen.**
 
@@ -101,7 +101,7 @@ Training takes random windows from the text. A window may start in the middle of
 <a id="move-the-same-pipeline-to-the-gpu"></a>
 ## Run the experiment
 
-One thing changes: the context. Five lengths, three seeds each, the same number of updates, and the same number of bytes in every update.
+Across five contexts and three seeds each, we hold updates and target bytes per update (3,840) fixed. The number of windows, learned position table and validation reset points change too. For a closer loss comparison, score identical target positions with each context ending just before the target.
 
 ```bash
 python examples/tiny-transformer/context_experiment.py \
@@ -134,7 +134,7 @@ python examples/tiny-transformer/score_answers.py runs/byte/checkpoint.pt
 
 The defaults are the winning setting: context 192. The second command scores the validation split. Next to the model it prints baselines, because a number needs something to stand beside:
 
-- **Counting.** For every byte, or pair, or run of five bytes in the training text, count what comes next, and predict from the counts. No network at all.
+- **Counting.** Count next bytes given zero, one or four previous bytes, then predict from the counts.
 - **The commonest answer.** Say the same color every time.
 
 When you have finished making choices, and only then, score the test split once:
@@ -146,12 +146,12 @@ python examples/tiny-transformer/score_answers.py runs/byte/checkpoint.pt \
 
 {{receipt:byte-model}}
 
-The model answered {{m:byte-model:room_accuracy}} of the room questions and {{m:byte-model:color_accuracy}} of the color questions about items it had never seen. The counting baselines show how much of the loss is mere spelling: four bytes of memory already bring it down to {{m:byte-model:count4_loss}}.
+We skip the first two records for context. That leaves 396 questions per 200-record split, 198 of each kind. The model answered {{m:byte-model:room_accuracy}} of the room questions and {{m:byte-model:color_accuracy}} of the color questions about items it had never seen. The counting baselines show how much of the loss is mere spelling: four bytes of memory already bring it down to {{m:byte-model:count4_loss}}.
 
 <a id="did-it-learn-the-rule-you-meant"></a>
 ### Did it learn the rule you meant?
 
-Look at the last two rows. They come from a test the training text never contained: two records in a row, then a question about the *first* one.
+Look at the last two rows. They come from a test the training text never contained: two records in a row, then a question about the *first* one. Of 200 draws, 156 had different rooms and entered this probe.
 
 In {{m:byte-model:older_nearer}} of the cases the model gave the room of the second. In training, the right record was always the nearest one. "Copy the nearest room" and "find the item, then copy its room" gave the same answers, and nothing told the model which one you meant.
 
@@ -202,7 +202,7 @@ This program calculates the whole window again for every byte. That is simple an
 1. In `make_data.py`, swap the two questions, so that the color is asked first. Work out both distances. Then predict which answers a context of 128 gets right, and train it to check.
 2. Two training runs show each model the same number of bytes. The first uses twice the width. The second uses the normal width and half the batch size, and so makes twice as many updates. Predict which one learns colors sooner, and compare exact answers, time and memory.
 3. You predict tomorrow's river level from the last 48 hourly readings. Rain in the mountains takes three days to arrive. What will your loss look like, what will the model get wrong, and what would you change: the model, the training time, or the input?
-4. Change `make_data.py` so that in half of the cases two records come first and the question is about the older one. Work out the distance and choose a context. Then predict what `score_answers.py` will report for its two-record questions.
+4. In `make_data.py`, put two records before each room question. Ask about either item equally often in the same format. Work out the distance and choose a context. Predict the two-record probe score and test both distances separately.
 
 After that, try a small collection of text you wrote or may use. Split it by document. Before you train, write down one question that a reader of the text could answer, and the distance from its evidence to its answer.
 

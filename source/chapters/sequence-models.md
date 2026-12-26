@@ -47,7 +47,7 @@ The simple way is a second learned table with one row per position, added to the
 
 Many current models use **rotary position embeddings** (RoPE) instead. They turn pairs of numbers inside the attention calculation by an angle that grows with the position. Turning `[1, 0]` by 0 leaves `[1, 0]`; turning it by a quarter circle gives `[0, 1]`. When two turned vectors are compared, the difference between their angles counts, so the comparison depends on how far apart the two positions are. [J07](#source-j07)
 
-Either way, raising a "maximum length" setting in a configuration file does not teach a model to use the extra length. It has to be trained on sequences that long.
+A learned table runs out of rows at its indexing limit. With some relative position schemes you can extend context at inference time. Test retrieval at increasing distances before relying on it. [U06](#source-u06)
 
 <a id="attention-lets-a-position-combine-information"></a>
 <a id="4-attention-a-token-reads-other-tokens"></a>
@@ -126,7 +126,7 @@ A blocked score is set to minus infinity before softmax, so its weight is exactl
 
 A wrong mask rarely crashes. It gives you a beautiful training loss and a model that cannot write. {{Ch:sequence-training}} makes that mistake on purpose and measures it.
 
-Not every sequence model needs a causal mask. If the whole input exists before the model starts, as when you label a finished recording, positions may read in both directions. If you take a pretrained causal model and remove its mask, you have changed the function it learned, and it must be trained again.
+Not every sequence model needs a causal mask. If the whole input exists before the model starts, as when you label a finished recording, positions may read in both directions. If you take a pretrained causal model and remove its mask, you have changed the function it learned, so evaluate it and expect to need adaptation. LLM2Vec gives a worked example. [U07](#source-u07)
 
 <a id="6-mlp-transform-features-at-each-position"></a>
 <a id="7-normalization-and-residual-connections"></a>
@@ -188,7 +188,7 @@ The loop has controls of its own. None of them changes a weight.
 - **Temperature** divides the logits before softmax. Below 1, the favorites gain. Above 1, the long shots do.
 - **Top-k** and **top-p** throw away the unlikely tail before drawing: keep k tokens, or keep the fewest tokens whose probabilities add up to p.
 
-Rerunning the model on the whole text for each token repeats work, because the keys and values of old positions do not change. A **KV cache** stores them. It is fast, and it takes memory that grows with length. Training does not use it, so memory seen while generating tells you nothing about memory for training.
+A **KV cache** saves earlier keys and values so a causal generator can reuse them. Full-history storage grows with length. Sliding and chunked layers can stop adding entries at their limits. Estimate training memory separately. [U08](#source-u08)
 
 <a id="base-models-and-instruction-models"></a>
 ## Base models and instruction models

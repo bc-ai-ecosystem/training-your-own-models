@@ -56,7 +56,8 @@ def two_record_questions(count=200, seed=77):
         near = RECORD.match(second[0])[3]
         if RECORD.match(first[0])[3] == near:
             continue
-        ask, answer = first[1].split("Answer: ")
+        entity, _, room = RECORD.match(first[0]).groups()
+        ask, answer = f"Question: Where is {entity}? ", f"the {room}."
         found.append((Question("room", "\n".join([first[0], second[0], ask + "Answer: "]), answer, 0), f"the {near}."))
     return found
 

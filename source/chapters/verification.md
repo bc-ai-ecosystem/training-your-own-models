@@ -14,7 +14,7 @@ This table is made from the run receipts when the book is built, so it cannot cl
 
 - One machine, one operating system. Nothing was tested on Windows, macOS or an AMD card.
 - The data is mostly generated. That makes a lesson clear and a score flattering. A result on generated data says nothing about your data.
-- A receipt with one seed shows that something can happen. Only the receipts that list several seeds say how often.
+- Identify what each seed changes. Several sampling seeds for one image adapter probe generation variation. To measure variation across training runs, repeat training. Record split and evaluation seeds separately.
 - The first edition ran almost none of its neural projects. Where a chapter still describes a project without a receipt, treat its settings as a starting point nobody has checked.
 
 <a id="your-local-acceptance-checklist"></a>
@@ -26,7 +26,7 @@ Before you trust a project on your machine, take it through five steps, each che
 2. Run the project's tests: `python -m unittest discover examples/<project>`.
 3. Make the data and look at ten examples with your own eyes.
 4. Train for a handful of steps. Save, load the result in a new process, and compare the outputs.
-5. Run the published command and compare your result with the receipt. The numbers will differ a little. The conclusion should not.
+5. Run the published command and compare results. If the ordering reverses, check data, settings and uncertainty across repeats before judging reproducibility.
 
 If step 5 gives a different conclusion, that is worth an [issue](https://github.com/bc-ai-ecosystem/training-your-own-models/issues), with your receipt attached.
 
