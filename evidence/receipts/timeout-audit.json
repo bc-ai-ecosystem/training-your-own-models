@@ -1,6 +1,6 @@
 {
  "date": "2026-12-26",
- "command": "cd examples/llm && python audit_saved.py tools runs/tools/traces.json --out runs/timeout-audit",
+ "command": "python examples/llm/audit_saved.py tools runs/tools-test/traces.json --out runs/timeout-audit",
  "hardware": {
   "device": "x86_64",
   "platform": "Linux"

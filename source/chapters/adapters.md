@@ -46,7 +46,7 @@ The original `correct` score means **passes five automatic checks** for format, 
 
 Jobs are the source. Notes about the kitchen order appear only in the test set, together with names and phrasings that training never shows. The splits follow the rule from {{ch:data}}: 16 jobs for training, 4 for validation, 6 for the final test.
 
-Decide whether to train on validation jobs. Try the rules alone and then four examples. The receipt below is a retrospective look at the frozen test comparison. Save `--final-test` for after all choices are fixed.
+Use validation jobs to decide whether training is worthwhile. Try the rules alone and then four examples. The receipt below is a retrospective look at the frozen test comparison. Save `--final-test` for after all choices are fixed.
 
 ```bash
 cd examples/llm
@@ -235,7 +235,7 @@ python compare_updates.py size --out runs/size --final-test
 
 {{receipt:adapter-data-size}}
 
-Twenty-five examples taught the format. More examples bought the judgment: which number counts, and when to say that nothing was agreed. Most of that came with the first hundred. From 100 to 400 the average rises a little and the seeds overlap, so on this evidence you could not promise that the last 300 were worth writing.
+Twenty-five examples taught the format. With more examples the number set matched more often and missing plans more often stayed missing. Most of that came with the first hundred. From 100 to 400 the average rises a little and the seeds overlap, so on this evidence you could not promise that the last 300 were worth writing.
 
 This is a useful order to know. If your adapter gets the *look* wrong, check the data for contradictions before you collect more of it. If it gets decisions wrong, collect more of exactly those decisions.
 

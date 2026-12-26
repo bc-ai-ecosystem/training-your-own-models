@@ -1,6 +1,6 @@
 {
  "date": "2026-12-26",
- "command": "cd examples/llm && python audit_saved.py notes runs/methods/answers.json --out runs/note-audit",
+ "command": "python examples/llm/audit_saved.py notes runs/methods-test/answers.json --out runs/note-audit",
  "hardware": {
   "device": "x86_64",
   "platform": "Linux"

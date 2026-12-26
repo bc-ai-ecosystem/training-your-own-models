@@ -223,7 +223,7 @@ Right article first, out of 360:
 
 Read the table by column.
 
-**Codes.** Keyword search got every code here. Adding positive keyword scores through rank fusion moved untouched code top-one accuracy from {{m:embedding-adaptation:untouched-code-top1}} to {{m:embedding-adaptation:untouched+keyword-code-top1}}, while plain questions went from {{m:embedding-adaptation:untouched-plain-top1}} to {{m:embedding-adaptation:untouched+keyword-plain-top1}}. Test ambiguous and unfamiliar codes before sending a query to keyword search alone.
+**Codes.** Keyword search got every code here. Combining keyword and embedding ranks, counting only positive scores from each system, moved untouched code top-one accuracy from {{m:embedding-adaptation:untouched-code-top1}} to {{m:embedding-adaptation:untouched+keyword-code-top1}}, while plain questions went from {{m:embedding-adaptation:untouched-plain-top1}} to {{m:embedding-adaptation:untouched+keyword-plain-top1}}. Test ambiguous and unfamiliar codes before sending a query to keyword search alone.
 
 **Plain English.** The untouched embedder does what keyword search cannot, though it is no wizard: {{m:embedding-adaptation:untouched-plain-top1}} first, {{m:embedding-adaptation:untouched-plain-recall@5}} in the first five.
 
