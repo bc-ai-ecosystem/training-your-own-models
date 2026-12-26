@@ -79,7 +79,7 @@ Each test rang for its own mistake and stayed silent for the five others, on eve
 <a id="give-it-something-it-must-not-see"></a>
 ### One more test: change what it must not see
 
-If some information must not reach the model, change that information and look at the output. It must not move, not even in the last decimal. Set the forbidden column to nonsense. Change the patient's name. When a model predicts the next word of a text, change a word that comes *later* and check that the earlier predictions stay the same. A language model that fails this one is reading the answer, and will show a wonderful loss. {{Ch:sequence-models}} explains why, and {{ch:mini-language-model}} runs the test.
+Test forbidden inputs by changing just one. For a causal language model, edit a later token ID, keep the length fixed and disable dropout in evaluation mode. Repeat the unchanged input first to measure numerical variation. An earlier prediction moving beyond that tolerance warrants investigation. A bidirectional encoder can legitimately see both sides. See {{ch:sequence-models}} and {{ch:mini-language-model}}.
 
 <a id="when-loss-does-not-fall"></a>
 ## When the loss does not fall

@@ -68,9 +68,9 @@ python examples/evidence/leaky_split.py --out runs/leaky-split
 
 {{receipt:leaky-split}}
 
-With the random split, nearest neighbor scores {{m:leaky-split:random_nearest}}. It looks like the clear winner. On new machines it scores {{m:leaky-split:new_nearest}}, not much better than a coin. It had not learned what failure looks like. It had learned what each machine looks like, and looked up the answer.
+With random rows, nearest neighbor scores {{m:leaky-split:random_nearest}}. Take those same fits to new machines and the score drops to {{m:leaky-split:random_new_nearest}}. The line scores {{m:leaky-split:random_new_line}} there. Recognizing the machine helped only while familiar machines kept turning up.
 
-The random split did more than flatter the score. It chose the wrong model, in {{m:leaky-split:fooled}} of {{m:leaky-split:datasets}} datasets. The split by machine chose wrongly in {{m:leaky-split:fooled_group}}, because its test sets were small. It was sometimes unlucky. The random split was always wrong.
+For each draw, choose the higher held-out score, taking the line on a tie. Count a mistake only if the other fit wins on fresh machines. Random rows chose wrongly in {{m:leaky-split:fooled}} of {{m:leaky-split:datasets}} draws. Whole machines chose wrongly in {{m:leaky-split:fooled_group}}. Even a well designed split can be unlucky.
 
 One warning sign needs no experiment. If a model that memorizes does best on your test, ask what it is recognizing.
 

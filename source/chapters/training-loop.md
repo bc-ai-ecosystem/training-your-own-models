@@ -123,7 +123,7 @@ A learning rate only means something together with its optimizer. Run the same s
 
 So a recipe that says "learning rate 0.001" without naming the optimizer has told you very little.
 
-**Gradient clipping** shortens the gradient when its total length passes a limit, keeping its direction. It protects a run from one bad batch. Log the length before clipping. If the clip acts on nearly every update, it has become your real learning rate, and something else needs fixing.
+**Gradient clipping** shortens the gradient when its total length passes a limit, keeping its direction. It protects a run from one bad batch. Log the length before clipping. Frequent clipping limits the gradient norm. Check the actual parameter changes too, since AdamW rescales each coordinate using its history.
 
 <a id="batch-size-is-a-statistical-and-systems-choice"></a>
 ## Batch size
@@ -157,7 +157,7 @@ Add one when you see training and validation separate, and not before. None of t
 
 Numbers can be stored in fewer bits to save memory and time. **FP32** uses 32 and is the safe choice. **BF16** uses 16, with the same range as FP32 and much coarser steps. **FP16** also uses 16, with finer steps and a much smaller range, so small gradients can vanish to zero.
 
-**Autocast** keeps the parameters in FP32 and does the heavy arithmetic in the smaller format, operation by operation:
+**Autocast** selects a computation format for each eligible operation. The parameters stay in the format you supplied, here FP32.
 
 ```python
 with torch.autocast("cuda", dtype=torch.bfloat16):
@@ -167,7 +167,7 @@ loss.backward()
 
 Use BF16 on a card that supports it in hardware, which {{title:workspace}} shows you how to check. FP16 also needs **loss scaling**: multiply the loss before the backward pass and divide the gradients after it, before clipping. PyTorch's examples give the exact order. [F12](#source-f12)
 
-If a loss becomes `nan`, run the same step in FP32. That tells you in a minute whether precision is the cause.
+If the loss becomes `nan`, replay the same step in FP32 with the same inputs and starting state. A difference gives you a lead on a precision problem.
 
 <a id="a-controlled-tuning-sequence"></a>
 ## A tuning sequence you can defend

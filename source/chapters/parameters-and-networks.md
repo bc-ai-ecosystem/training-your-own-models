@@ -146,7 +146,7 @@ Set `w1 = 0.5`, `w2 = 3`, `x = 2`, and `target = 1`.
 | `h`, if `a` moves | 1, because `a` is positive | 12 × 1 = 12 |
 | `a`, if `w1` moves | `x` = 2 | 12 × 2 = **24** for `w1` |
 
-Multiplying the local slopes along the path is the **chain rule**. Doing it from the loss backwards, and reusing the running product, is **backpropagation**. There is nothing else in it. A network with a billion parameters does this same walk with bigger tables.
+Multiplying the local slopes along the path is the **chain rule**. Doing it from the loss backwards, and reusing the running product, is **backpropagation**. When several paths reach a parameter, add their contributions. A network with a billion parameters does this same walk with bigger tables.
 
 **Check it without calculus.** Move `w1` a hair each way and look at the loss. At 0.501 it is 4.024036. At 0.499 it is 3.976036. The difference divided by 0.002 is 24. This is a **finite-difference check**. It is far too slow to train with, and it is the best way to find out whether a gradient you wrote yourself is right.
 

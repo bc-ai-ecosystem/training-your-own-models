@@ -95,7 +95,7 @@ It refuses to score the same model twice. If you use the test set to choose betw
 
 Training needs a measure that notices small improvements. That is the **loss**. Here it is **binary cross-entropy**: the negative natural logarithm of the probability given to the correct class. Probability 0.5 costs 0.693. Probability 0.61 costs 0.49. Probability 0.99 costs 0.01, and a confident mistake costs a great deal.
 
-Remember 0.693, which is ln 2. It is the price of knowing nothing about a two-way choice, and a loss stuck there is telling you so.
+Remember 0.693, or ln 2. Giving each side half the probability costs that much. Other predictions can have the same average loss. Inspect a few probabilities and compare with always predicting the training class frequencies.
 
 The loss compares the model with the labels. It knows nothing about the world. Reverse all the labels and the model will learn the reversed task, with an equally good loss.
 

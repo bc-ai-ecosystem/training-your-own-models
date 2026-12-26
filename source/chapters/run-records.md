@@ -54,7 +54,7 @@ Record the hashes of what went in and of what came out. If the output of one ste
 
 Two things happen before a long run.
 
-**Write the decision rule.** {{Ch:evaluation}} explains it: what you compare, by which number, and what you will do for each of the three outcomes. Put it in the experiment plan and commit the file. Then the date on the commit shows that the rule came before the result, to others and to you.
+**Write the decision rule.** {{Ch:evaluation}} explains it: what you compare, by which number, and what you will do for each of the three outcomes. Put it in the experiment plan and commit the file. Git dates can be set by the author. For proof of timing, lodge the plan with an independent timestamping service before the run. [U05](#source-u05)
 
 **Do a preflight.** Spend one minute trying to make the run fail before it spends eight hours. Read all the input files and check their hashes. Run two updates at the largest input size. Save, load and evaluate once. Check the free disk space against the size of all the checkpoints you plan to keep. Most long runs that die do so at the first save or the first evaluation, on something this would have found.
 
@@ -63,7 +63,7 @@ Two things happen before a long run.
 
 Starting weights, the order of the examples, dropout, augmentation and sampling all use random numbers. Set the seed of each generator you use: Python's, NumPy's, PyTorch's, and those in the data-loading processes.
 
-A seed makes a run repeatable on the same machine with the same software. It does not promise the same numbers on another card or in another version, and some GPU operations vary by themselves. PyTorch says so plainly. [F14](#source-f14)
+Set a seed and test replay on the same machine with the same software. It does not promise the same numbers on another card or in another version, and some GPU operations vary by themselves. PyTorch says so plainly. [F14](#source-f14)
 
 A seed also hides something. If model A beats model B with seed 7, seeds 8 and 9 may disagree. Before you believe a small difference, run both with several seeds and look at the spread. If the difference disappears in the spread, report that.
 
@@ -104,7 +104,7 @@ A summary is something a program or a person wrote. The predictions are the evid
 python examples/evidence/recheck.py runs/leaky-split
 ```
 
-`recheck.py` reads `predictions.csv`, computes the accuracy of each model, and compares it with `summary.json`. Now open `summary.json` in an editor, raise one score by three points, and run it again. It objects. It also notices rows that were dropped, rows that appear twice, and predictions that belong to other cases.
+`recheck.py` reads `predictions.csv`, computes the accuracy of each model, and compares it with `summary.json`. Now open `summary.json` in an editor, raise one score by three points, and run it again. It objects. It also notices rows that were dropped, rows that appear twice, and changes to the set of case IDs. Swapping predictions while preserving accuracy can escape this check. Compare saved outputs by ID to catch that.
 
 The last check deserves its own rule. **Matching counts are not matching cases.** Two results on "200 test cases" can be compared only if they are the same 200. A split made again with another seed has the same size and other contents. Compare the list of case IDs, or its hash:
 

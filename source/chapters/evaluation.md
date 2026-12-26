@@ -10,7 +10,7 @@ Your new model scores 78%. The old one scored 53%. That looks settled, and it ma
 <a id="make-the-baseline-answer-first"></a>
 ## Make the baseline answer first
 
-Before training, let the simplest plausible system answer the test cases, and save its answers. A few that cost almost nothing:
+Before training, let the simplest plausible system answer the validation cases, and save its answers. A few that cost almost nothing:
 
 | Task | Simple system |
 |---|---|
@@ -100,7 +100,7 @@ python examples/evidence/bootstrap_compare.py compare runs/leaky-split/predictio
 
 The straight line leads by {{m:bootstrap-comparison:difference}}, a huge margin, on {{m:bootstrap-comparison:cases}} rows, which sounds like plenty. But those rows are {{m:bootstrap-comparison:groups}} machines. Resampled by machine, the interval runs from {{m:bootstrap-comparison:low}} to {{m:bootstrap-comparison:high}}. The honest verdict is *{{m:bootstrap-comparison:verdict}}*. Treat the rows as independent and the interval shrinks to {{m:bootstrap-comparison:row_low}} to {{m:bootstrap-comparison:row_high}}, and you announce a victory.
 
-Because the data is invented, the true answer can be looked up. On a thousand new machines this very pair of models differs by {{m:leaky-split:saved_gain}}. The line is better, and the test had made its lead look more than twice as large as it is.
+On a thousand fresh machines the estimated gap for this same pair is {{m:leaky-split:saved_gain}}. The line still wins, by less than half the first estimate. Even a thousand machines are a sample.
 
 Can the interval itself be trusted? That can be tested too: invent many test sets where the true difference is known, and count how often the interval contains it.
 
@@ -178,7 +178,7 @@ Watch both. Run the task's own test at a few saved points during training, and c
 <a id="open-the-test-set-once"></a>
 ### Open the test set once
 
-Every choice you make by looking at a score teaches *you* something about those cases. After fifty choices, the validation score is flattering, because you kept what suited it. That is what the test set is for. It stays closed until you have stopped choosing, and then it is opened once.
+Freeze the metric, decision rule, baseline and candidate before scoring both systems on the same untouched cases. [U02](#source-u02) Every choice you make by looking at a score teaches *you* something about those cases. After fifty choices, the validation score is flattering, because you kept what suited it. That is what the test set is for. It stays closed until you have stopped choosing, and then it is opened once.
 
 If the test reveals a problem, by all means fix it. But that test has now been used. The next honest claim needs new cases. {{Ch:run-records}} suggests keeping a log of every opening.
 

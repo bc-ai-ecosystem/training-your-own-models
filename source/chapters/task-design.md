@@ -30,7 +30,7 @@ Four of these rows deserve a second look, because each hides a way to fail.
 
 **The prediction time** decides which columns are allowed. Your records contain tomorrow's actual weather, because by now tomorrow has happened. The baker will not have it at 18:00. If you train on the weather that occurred, the model looks good on old data and gets worse the day you use it. For every input column, ask: at what moment does this value exist?
 
-**The target** is what the records call the right answer, and it may not be the thing you want. The bakery recorded *sales*. It wants *demand*. On a day when the shelf was empty by noon, sales say 60 and demand was more. A model trained on sales learns to keep selling out. Mark those days, and either leave them out or treat 60 as "at least 60".
+**The target** is what the records call the right answer. The bakery records sales and wants demand. When the shelf empties at 60 loaves, keep the observation as a lower bound. Dropping sellouts removes busy days. Record requests after the shelf empties or try a larger supply on selected days to learn how much demand went unseen.
 
 **The cost of a mistake** decides what "better" means. Suppose tomorrow's demand is 50.
 
@@ -39,7 +39,7 @@ Four of these rows deserve a second look, because each hides a way to fail.
 | 45 | 5 too few | 5 × $3 = $15 |
 | 55 | 5 too many | 5 × $1 = $5 |
 
-Both forecasts are wrong by five loaves. One costs three times as much. If you score models by average error alone you will call them equal, so write the cost down now and score with it later.
+Both forecasts are wrong by five loaves. One costs three times as much. If you score models by average error alone you will call them equal, so write the cost down now and score with it later. With observed demand, minimizing this cost targets the conditional 75th percentile because 3/(3 + 1) = 0.75. Quantile loss fits that target. It cannot tell you how many people walked away from an empty shelf. [U04](#source-u04)
 
 The last two rows protect you from yourself. The rule you use today is the **baseline**: the score to beat. The giving-up line is easy to write before you have spent a month and hard to write after.
 

@@ -18,22 +18,22 @@ Disk fills faster than people expect. One project can hold a downloaded model, a
 Download the companion from this book's site, unpack it, and open a terminal in its top folder. Commands in the book are written to run from there. Where a chapter works inside one project folder instead, its first command is a `cd`, and the commands after it stay in that folder:
 
 ```bash
-python examples/first-model/train.py --output runs/first
+python3 examples/first-model/train.py --help
 ```
 
 A path such as `runs/first` is relative to the folder you are in. If a script cannot find a file, that is the first thing to check: `pwd` prints where you are, `ls` what is there. Put quotes round a path that contains spaces.
 
-The commands are written for Bash on Linux, which is what they were tested on. On Windows, WSL2 gives you the same shell and access to the GPU.
+The commands were tested in Bash on Linux. On Windows, WSL2 can run them. For CUDA you also need a supported GPU and a compatible Windows driver. [U01](#source-u01)
 
 Ctrl+C asks a running script to stop. What it leaves behind depends on the script, so try stopping a short run before you trust a long one.
 
 <a id="python-files-and-environments"></a>
 ## One environment for the whole book
 
-A **virtual environment** is a private folder of Python packages, so that this book's versions and your other projects' versions do not fight. Make it once:
+A **virtual environment** gives this project its own packages. The first lesson alone works on older Python versions. For the full set of pins, NumPy, SciPy and scikit-learn require at least Python 3.12. Use the tested Python 3.14 interpreter here.
 
 ```bash
-python3 -m venv .venv
+python3.14 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```

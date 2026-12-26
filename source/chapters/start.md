@@ -50,7 +50,7 @@ Before each exercise, write down what you expect. Being wrong on paper is the fa
 <a id="evidence-and-execution-labels"></a>
 ## What the evidence means
 
-A box marked **Run receipt** reports something that was run on a real machine for this edition: the command, the hardware, the time, the peak memory, the result, and one thing that went wrong. The web edition shows the learning curve. Every other number is arithmetic you can check, or comes from a source listed in [Works cited](#works-cited).
+A **Run receipt** records an experiment from this edition. Look for the command, hardware and results. Timing, peak memory, failure notes and learning curves appear where available. Follow the links to [Works cited](#works-cited) for outside claims.
 
 {{Ch:verification}} lists all the runs, and the chapters that have none. The runs are small on purpose. They show that a method works and what to look for. They do not promise you the same speed or the same scores.
 

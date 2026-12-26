@@ -91,11 +91,17 @@ def main():
     for split in SPLITS:
         for name in MODELS:
             print(f"{split:<15} {name:<8} {mean[split, name, 'held out']:>14.3f} {mean[split, name, 'new machines']:>13.3f}")
-    picks = {s: int(sum(a > b for a, b in zip(scores[s, "nearest", "held out"], scores[s, "line", "held out"]))) for s in SPLITS}
-    better = int(sum(a > b for a, b in zip(scores["whole machines", "nearest", "new machines"], scores["whole machines", "line", "new machines"])))
-    for split, n in picks.items():
-        print(f"split by {split}: nearest neighbour looked better in {n} of {args.seeds} datasets")
-    print(f"on new machines nearest neighbour really was better in {better} of {args.seeds}")
+    mistakes = {}
+    wins = {}
+    for split in SPLITS:
+        def margin(sample):
+            return np.subtract(scores[split, "nearest", sample], scores[split, "line", sample])
+
+        held, fresh = margin("held out"), margin("new machines")
+        # Break held-out ties in favor of the line. Neither choice loses a fresh tie.
+        mistakes[split] = int(np.sum(((held > 0) != (fresh > 0)) & (fresh != 0)))
+        wins[split] = int(np.sum(fresh > 0))
+        print(f"{split}: {mistakes[split]} choices lost on fresh machines out of {args.seeds}")
 
     # Everything a later check needs: one row per case, and a summary that can be recomputed from them.
     args.out.mkdir(parents=True)
@@ -111,10 +117,13 @@ def main():
 
     label = {"nearest": "Nearest neighbour", "line": "Straight line"}
     rows = [metric(f"{s.split()[0]}_{m}", f"{label[m]}, split by {s}", mean[s, m, "held out"], "held out") for s in SPLITS for m in MODELS]
-    rows += [metric(f"new_{m}", f"{label[m]}, on machines nobody has seen", mean["whole machines", m, "new machines"], "1,000 new machines") for m in MODELS]
-    rows += [metric("fooled", "Datasets where the random split preferred nearest neighbour", picks["random rows"], "held out"),
-             metric("fooled_group", "Datasets where the machine split preferred it", picks["whole machines"], "held out"),
-             metric("nearest_better", "Datasets where it was better on new machines", better, "1,000 new machines"),
+    for split, prefix in zip(("random rows", "whole machines"), ("random_", "")):
+        rows += [metric(f"{prefix}new_{m}", f"{label[m]} trained by {split}, on fresh machines",
+                        mean[split, m, "new machines"], "1,000 new machines") for m in MODELS]
+        rows.append(metric(prefix + "nearest_better", f"Fresh wins for nearest neighbor trained by {split}",
+                           wins[split], "1,000 new machines"))
+    rows += [metric("fooled", "Random-row choices that lost on fresh machines", mistakes["random rows"], "paired"),
+             metric("fooled_group", "Whole-machine choices that lost on fresh machines", mistakes["whole machines"], "paired"),
              metric("datasets", "Datasets drawn", args.seeds, detail=True),
              metric("saved_gain", "Gain of the line over nearest neighbour for the saved pair of models",
                     float(scores["whole machines", "line", "new machines"][0] - scores["whole machines", "nearest", "new machines"][0]),

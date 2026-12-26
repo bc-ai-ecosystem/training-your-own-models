@@ -957,3 +957,18 @@ Checked 2 October 2026 unless a source entry states otherwise. A cited implement
 
 <a id="source-s75"></a>
 - **S75.** [Qwen3-0.6B model card](https://huggingface.co/Qwen/Qwen3-0.6B), generation interface checked December 26, 2026.
+
+<a id="source-u01"></a>
+- **U01.** [NVIDIA CUDA on WSL](https://docs.nvidia.com/cuda/wsl-user-guide/index.html).
+
+<a id="source-u02"></a>
+- **U02.** [Scikit-learn on cross-validation](https://scikit-learn.org/stable/modules/cross_validation.html).
+
+<a id="source-u03"></a>
+- **U03.** [Scikit-learn average precision](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.average_precision_score.html).
+
+<a id="source-u04"></a>
+- **U04.** [Scikit-learn quantile loss](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_pinball_loss.html).
+
+<a id="source-u05"></a>
+- **U05.** [Git commit date options](https://git-scm.com/docs/git-commit).

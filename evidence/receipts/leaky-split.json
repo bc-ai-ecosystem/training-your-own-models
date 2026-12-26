@@ -3,7 +3,7 @@
  "title": "The same models under two splits",
  "page": "data",
  "question": "Does splitting rows at random, when each machine has several rows, change the score and the choice of model?",
- "date": "2026-12-24",
+ "date": "2026-12-26",
  "command": "python examples/evidence/leaky_split.py --out runs/leaky-split",
  "hardware": {
   "device": "x86_64",
@@ -66,12 +66,12 @@
   49
  ],
  "budget": {
-  "wall_s": 3.551
+  "wall_s": 3.412
  },
  "metrics": [
   {
    "key": "random_nearest",
-   "label": "Nearest neighbor, split by random rows",
+   "label": "Nearest neighbour, split by random rows",
    "value": 0.90515625,
    "split": "held out"
   },
@@ -83,7 +83,7 @@
   },
   {
    "key": "whole_nearest",
-   "label": "Nearest neighbor, split by whole machines",
+   "label": "Nearest neighbour, split by whole machines",
    "value": 0.58828125,
    "split": "held out"
   },
@@ -94,34 +94,52 @@
    "split": "held out"
   },
   {
+   "key": "random_new_nearest",
+   "label": "Nearest neighbour trained by random rows, on fresh machines",
+   "value": 0.5811425,
+   "split": "1,000 new machines"
+  },
+  {
+   "key": "random_new_line",
+   "label": "Straight line trained by random rows, on fresh machines",
+   "value": 0.6656075,
+   "split": "1,000 new machines"
+  },
+  {
+   "key": "random_nearest_better",
+   "label": "Fresh wins for nearest neighbor trained by random rows",
+   "value": 0,
+   "split": "1,000 new machines"
+  },
+  {
    "key": "new_nearest",
-   "label": "Nearest neighbor, on machines nobody has seen",
+   "label": "Nearest neighbour trained by whole machines, on fresh machines",
    "value": 0.577375,
    "split": "1,000 new machines"
   },
   {
    "key": "new_line",
-   "label": "Straight line, on machines nobody has seen",
+   "label": "Straight line trained by whole machines, on fresh machines",
    "value": 0.6612325000000001,
    "split": "1,000 new machines"
   },
   {
+   "key": "nearest_better",
+   "label": "Fresh wins for nearest neighbor trained by whole machines",
+   "value": 0,
+   "split": "1,000 new machines"
+  },
+  {
    "key": "fooled",
-   "label": "Datasets where the random split preferred nearest neighbor",
+   "label": "Random-row choices that lost on fresh machines",
    "value": 50,
-   "split": "held out"
+   "split": "paired"
   },
   {
    "key": "fooled_group",
-   "label": "Datasets where the machine split preferred it",
+   "label": "Whole-machine choices that lost on fresh machines",
    "value": 8,
-   "split": "held out"
-  },
-  {
-   "key": "nearest_better",
-   "label": "Datasets where it was better on new machines",
-   "value": 0,
-   "split": "1,000 new machines"
+   "split": "paired"
   },
   {
    "key": "datasets",
@@ -131,7 +149,7 @@
   },
   {
    "key": "saved_gain",
-   "label": "Gain of the line over nearest neighbor for the saved pair of models",
+   "label": "Gain of the line over nearest neighbour for the saved pair of models",
    "value": 0.09787500000000005,
    "split": "1,000 new machines",
    "detail": true
@@ -141,7 +159,7 @@
  "baseline": "A straight line fitted by least squares.",
  "failure": {
   "what": "Nearest neighbor looked excellent.",
-  "observed": "It scored 0.905 on held-out rows and 0.577 on new machines.",
+  "observed": "The same random-row fits averaged 0.905 on held-out rows and 0.581 on fresh machines.",
   "lesson": "A model that memorizes wins on a test that contains what it memorized."
  },
  "limits": [

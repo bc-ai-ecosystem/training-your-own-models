@@ -76,7 +76,7 @@ python examples/tiny-ml/train_tabular.py --final-test runs/classification
 <a id="read-the-first-result-before-tuning"></a>
 ## Read the first result before tuning
 
-**Average precision** sorts the rows by score and asks how many of the top ones are real faults, averaged over every place you could cut the list. Guessing scores the fault rate, here {{m:sensor-tabular:test_fault_rate}} on the test machines, so read {{m:sensor-tabular:test_ap}} against that and not against zero. {{Ch:evaluation}} has the other metrics.
+**Average precision** weights precision at each score threshold by the gain in recall. Rank three cases fault, healthy, fault with distinct scores. Each fault adds half the recall, so the score is (1 + 2/3)/2 = 5/6. A constant score gives the fault rate, here {{m:sensor-tabular:test_fault_rate}}. A random ordering can differ. Compare {{m:sensor-tabular:test_ap}} with that reference. [U03](#source-u03)
 
 At the chosen threshold the test set gives this table of counts:
 
@@ -106,7 +106,7 @@ python examples/foundations/compare_tabular.py --out runs/compare
 
 The interval from the bootstrap runs from {{m:sensor-comparison:first_low}} to {{m:sensor-comparison:first_high}}. Zero sits comfortably inside it. The 40 machines cannot tell the two models apart, and an honest report of the first run says exactly that.
 
-The repeats show the same thing from outside. On 40 validation machines boosting won {{m:sensor-comparison:val_wins}}, with gaps from {{m:sensor-comparison:val_min}} to {{m:sensor-comparison:val_max}}. On 2,000 machines, where the noise is small enough to see through, it won {{m:sensor-comparison:fresh_wins}}. The first edition of this book reported boosting's 0.703 against 0.681 as a result. It was luck. At this amount of data, logistic regression is slightly the better model.
+The repeats show the same thing from outside. On 40 validation machines boosting won {{m:sensor-comparison:val_wins}}, with gaps from {{m:sensor-comparison:val_min}} to {{m:sensor-comparison:val_max}}. On the same 2,000 fresh machines reused throughout the comparison, it won {{m:sensor-comparison:fresh_wins}}. The first edition of this book reported boosting's 0.703 against 0.681 as a result. It was luck. At this amount of data, logistic regression is slightly the better model.
 
 The difference is also tiny: {{m:sensor-comparison:fresh_mean}} on average. Either model would do. What would not do is a decision, a new system to maintain, or a paragraph in a book, built on a gap that small from 40 machines.
 
@@ -127,9 +127,9 @@ The same script trains both models on more and more machines and scores them on 
 
 Logistic regression is nearly finished learning at 240 machines. It has nine numbers to find (four readings, four "was missing" flags and a bias), and more data does not give it a way to express the jump at load 0.8. Boosting starts well behind, because it has to discover the shape of everything from examples. It catches up somewhere between 240 and 480 machines and then pulls ahead.
 
-So "which model is better?" had no answer without "with how much data?" Plot this curve for your own project by training on a quarter, a half and all of your independent units. A curve that is still climbing says that more data will help. A flat one says it will not, and that you need a better input or a different model.
+Plot a learning curve for your own project with a quarter, half and all of your independent units. A rising curve makes another collection round worth testing. A flat section is evidence only over the range you tried. Check the inputs and model too.
 
-Look at the last line of the receipt too. Even scoring with the true fault probabilities, the ones we used to roll the dice, gives only {{m:sensor-comparison:ceiling}}. The rest is chance. Apart from luck on a small sample, no model gets past that, and on real data nobody will tell you where the ceiling is.
+Look at the last line of the receipt. Ranking by the probabilities that generated the faults scores {{m:sensor-comparison:ceiling}}. That gives us a reference for how much outcomes vary even with the risks in hand. A lucky ranking can still beat it on a finite sample.
 
 <a id="a-probability-is-a-claim-that-needs-checking"></a>
 ## A probability is a claim that needs checking
