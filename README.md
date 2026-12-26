@@ -6,6 +6,8 @@ Vibe Authored by Dr.Puma. Second edition.
 
 **[Read it on the web](https://bc-ai-ecosystem.github.io/training-your-own-models/)**
 
+**In development** · [Modern model expansion plan](plans/modern-models/plan.md) · [Companion projects](https://github.com/MrScripty/training-your-own-models-companion)
+
 A principles-first handbook. It starts with a three-parameter classifier and works up to language, vision, retrieval, speech, sound, image and physics models that train on one card. Each chapter asks a question, states the principle that answers it, works an example by hand, and then runs a project.
 
 ## What is here
