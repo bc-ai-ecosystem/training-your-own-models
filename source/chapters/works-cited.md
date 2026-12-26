@@ -1020,3 +1020,21 @@ Checked 2 October 2026 unless a source entry states otherwise. A cited implement
 
 <a id="source-u21"></a>
 - **U21.** [Qwen4 architecture and parameter accounting](https://huggingface.co/blog/qwen4).
+
+<a id="source-u22"></a>
+- **U22.** [Qwen3-ASR Transformers checkpoint](https://huggingface.co/Qwen/Qwen3-ASR-0.6B-hf/tree/7f1569a48a89f3e3f4dc3a5c9d28bddd903bc76c).
+
+<a id="source-u23"></a>
+- **U23.** [Segment Anything](https://arxiv.org/abs/2304.02643).
+
+<a id="source-u24"></a>
+- **U24.** [SAM 3](https://github.com/facebookresearch/sam3).
+
+<a id="source-u25"></a>
+- **U25.** [Consistency Models](https://arxiv.org/abs/2303.01469).
+
+<a id="source-u26"></a>
+- **U26.** [SD-Turbo model card](https://huggingface.co/stabilityai/sd-turbo).
+
+<a id="source-u27"></a>
+- **U27.** [SciPy conjugate gradient requirements](https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.linalg.cg.html).

@@ -5,7 +5,7 @@
   head       MobileNetV3-Small from ImageNet; only a new output layer is trained
   fine-tune  the same, but every layer may move, the old ones at a tenth of the rate
 
-Every combination makes the same number of updates, so a small training set is seen more often.
+Methods share a budget at each size. Whole epochs and partial batches change the update count across sizes.
 Accuracy is on DATA/val until you add --final-test.
 """
 import argparse
@@ -37,6 +37,7 @@ def main():
     if a.out.exists() and any(a.out.iterdir()):
         p.error(f"{a.out} is not empty; choose a new --out")
     device = pick_device(p, a.device)
+    updates = {}
     run, table, loaded = Run(a.seeds), {}, {}
     split = "test" if a.final_test else "val"
     for name in a.methods:
@@ -56,6 +57,7 @@ def main():
                 model = build(config, pretrained=True).to(device)
                 groups, hook = trainable(model, config["tune"], 0.001)
                 epochs = max(1, round(a.updates * 16 / len(index)))
+                updates[name, n] = epochs * ((len(index) + 15) // 16)
                 every = max(1, epochs // 40)  # validating after each tiny epoch would dominate the time
                 calls = [0]
 
@@ -74,6 +76,8 @@ def main():
     metrics = []
     for (name, n), values in table.items():
         metrics.append(metric(f"{name}_{n}", f"{name}, {n} images per class", float(np.mean(values)), split))
+        metrics.append(metric(f"{name}_{n}_updates", f"{name}, {n} images per class, updates per seed",
+                              updates[name, n], "train", detail=True))
         metrics += [metric(f"{name}_{n}_{k}", f"{name}, {n} per class, {k}imum", f(values), split, detail=True)
                     for k, f in (("min", min), ("max", max))]
     answers = data[split][1]

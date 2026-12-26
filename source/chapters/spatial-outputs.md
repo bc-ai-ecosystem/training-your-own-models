@@ -24,7 +24,7 @@ They look like three grades of the same question. They are three different outpu
 
 *One picture, three targets. These are the labels, not predictions.*
 
-Read the table before you label anything. Labels go down the list cheaply and never up: a mask gives you a box in one line of code, and no code will turn a box into a mask. To count touching parts you need instance masks from the start, because a semantic mask has already merged them.
+A mask gives you an enclosing box, but several outlines can fit the same box. Give a segmentation model the image and a box prompt to propose a mask, then inspect its edges and correct it before training. See Segment Anything and SAM 3. To count touching parts, consider labeled centers or detections. Choose instance masks when you need each outline. [U23](#source-u23) [U24](#source-u24)
 
 <a id="what-detection-adds-to-classification"></a>
 <a id="intersection-over-union"></a>
@@ -224,7 +224,7 @@ The tempting extra steps here are the dangerous ones. "Fill all holes" is wrong 
 
 Put them in the same layout and all the scripts here will read them: `train`, `val` and `test`, each with `images/` and `masks/` holding PNG files of the same name, and a `manifest.json` that says `{"max_objects": 1}` if you want boxes. Masks hold only 0 and 255.
 
-The effort is in the labels, and before you draw the hundredth one, write down where the edge *is*. Does the outline include the shadow, the blurred rim, the part hidden behind a finger? Have two people label the same twenty pictures and score one against the other with `mask_metrics.py`. No model can be shown to be better than that number.
+The effort is in the labels, and before you draw the hundredth one, write down where the edge *is*. Does the outline include the shadow, the blurred rim, the part hidden behind a finger? Have two people label the same twenty pictures and score one against the other with `mask_metrics.py`. Use agreement as a reference. A model matching one annotator exactly would score 1 against that person. Resolve disputed labels together and report how often people disagreed.
 
 - Split by scene or session, then cut into crops, never the other way round. {{Ch:data}} shows what the wrong order does
 - Leave unlabeled pixels out of the loss. Calling them background teaches the network that they are
@@ -234,7 +234,7 @@ The effort is in the labels, and before you draw the hundredth one, write down w
 <a id="when-a-detector-or-pretrained-segmenter-is-the-right-next-step"></a>
 ### When to stop building your own
 
-Our detector finds one object. For several objects per picture, start from a pretrained detector or instance segmenter. The torchvision tutorial fine-tunes one on a small dataset. [M10](#source-m10) Three habits from this chapter carry over: look up the box convention (torchvision's detectors take pixels as `[x0, y0, x1, y1]` and reserve label 0 for the background), pass empty pictures as empty lists of boxes and not as invented ones, and check which score a published number uses. **Average precision** at IoU 0.5 and the average over stricter bars, which the COCO benchmark uses, are different numbers for the same model. The license of the code does not cover the weights. [M11](#source-m11)
+Our detector finds one object. For several objects per picture, start from a pretrained detector or instance segmenter. The torchvision tutorial fine-tunes one on a small dataset. [M10](#source-m10) Three habits from this chapter carry over: look up the box convention (torchvision's detectors take pixels as `[x0, y0, x1, y1]` and reserve label 0 for the background), give empty images a floating-point boxes tensor of shape `(0, 4)` and an empty integer labels tensor of shape `(0,)`, and check which score a published number uses. **Average precision** at IoU 0.5 and the average over stricter bars, which the COCO benchmark uses, are different numbers for the same model. The license of the code does not cover the weights. [M11](#source-m11)
 
 <a id="exercises-spatial-outputs"></a>
 ## Try it

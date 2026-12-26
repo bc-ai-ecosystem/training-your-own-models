@@ -6,6 +6,7 @@ import torch
 from prepare_audio import load_audio
 
 MODEL = "Qwen/Qwen3-ASR-0.6B-hf"
+REVISION = "7f1569a48a89f3e3f4dc3a5c9d28bddd903bc76c"
 
 
 def adapter_folder(path):
@@ -16,10 +17,11 @@ def adapter_folder(path):
 
 def load(model=MODEL, adapter=None, device="cuda"):
     from transformers import AutoProcessor, Qwen3ASRForConditionalGeneration
-    processor = AutoProcessor.from_pretrained(model)
+    options = {"revision": REVISION} if model == MODEL else {}
+    processor = AutoProcessor.from_pretrained(model, **options)
     # Half precision for the frozen model on a GPU. PEFT keeps the adapter itself in 32-bit numbers.
     dtype = torch.bfloat16 if str(device).startswith("cuda") else torch.float32
-    net = Qwen3ASRForConditionalGeneration.from_pretrained(model, dtype=dtype, attn_implementation="sdpa")
+    net = Qwen3ASRForConditionalGeneration.from_pretrained(model, dtype=dtype, attn_implementation="sdpa", **options)
     if adapter:
         from peft import PeftModel
         net = PeftModel.from_pretrained(net, adapter_folder(adapter))

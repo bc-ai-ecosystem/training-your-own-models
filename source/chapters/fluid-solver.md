@@ -25,14 +25,14 @@ pressure    1     0    -1      one unit is pushed across each face
 
 Check it. Across the first face the pressure drops by 1, so one unit leaves the first cell. Across the second face it drops by 1 again, so one unit passes through the middle and arrives in the last cell. Every cell is right.
 
-Now add 5 to all three pressures. The drops do not change, so nothing about the flow does. A constant pushes nothing. This is the **nullspace** of the problem: the part of the answer that has no effect. Compare two pressures only after removing their averages, or you will count a harmless constant as an error.
+Now add 5 to all three pressures. The drops do not change, so nothing about the flow does. A constant pushes nothing. This is the **nullspace** of the problem: the part of the answer that has no effect. Compare two pressures only after removing their averages, or you will count a harmless constant as an error. In a sealed domain, check that sources sum to zero in each connected component. Fix a pressure offset separately in each one.
 
 In a big box the difficulty shows. The rule is local, and its answer is not. A push at one end is felt at the other, because each cell passes it on.
 
 <a id="how-the-classical-solver-works"></a>
 ### How it is done without learning
 
-The classical method is **conjugate gradients**. Guess a pressure, measure how much source is left over, improve the guess, repeat until the leftover is small enough. [Q19](#source-q19) It needs no training, works for boxes of any shape, and can tell you how wrong it still is. It also takes many rounds, because each round passes the news only one cell further.
+**Conjugate gradients** works on the symmetric positive-definite problem left after removing the constant modes. The residual measures mismatch in the equation. Pressure error also depends on how the system amplifies that mismatch. Each matrix application uses neighbors, while the inner products combine information across the box. [Q19](#source-q19) [U27](#source-u27)
 
 A rough, cheap answer can point each round in a better direction. Such a helper is a **preconditioner**, and the method is then written **PCG**. Two common helpers are **Jacobi**, which divides each cell by its own number, and symmetric Gauss-Seidel, **SGS**, which sweeps through the cells in order and back.
 
@@ -92,11 +92,11 @@ There is no optimizer and no learning rate. It is still training: the numbers co
 python examples/fluid-solver/modal_pressure.py --output runs/modal
 ```
 
-You need Python with PyTorch, the same as everywhere in this book. If [Pumas Library](#tools) manages a PyTorch for you, its interpreter works too.
+Use the companion Python environment from {{ch:workspace}}. If you reuse a managed interpreter, check installed packages first. The historical Pumas launcher below has its own requirements.
 
 {{receipt:modal-pressure}}
 
-The model trained on noise alone and never saw a smooth source. It gets smooth sources right to {{m:modal-pressure:learned_blobs}}. (The part after the *e* counts the zeros: 1e-3 is a thousandth, 1e-6 a millionth.) One solve takes {{m:modal-pressure:ms_learned}} where conjugate gradients, stopped at a far looser accuracy, take {{m:modal-pressure:ms_cg}}. If you stopped reading here, you would have a success to report.
+The model trained on noise alone and never saw a smooth source. It gets smooth sources right to {{m:modal-pressure:learned_blobs}}. (The part after the *e* counts the zeros: 1e-3 is a thousandth, 1e-6 a millionth.) One solve takes {{m:modal-pressure:ms_learned}} where conjugate gradients, stopped at a far looser accuracy, take {{m:modal-pressure:ms_cg}}. These are the best of 60 CPU trials against unpreconditioned conjugate gradients. Compare with a preconditioned solver before generalizing the speed difference.
 
 <a id="what-the-model-learned"></a>
 ## Read what it learned

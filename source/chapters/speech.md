@@ -11,7 +11,7 @@ You are building an offline tool for workshop notes. Someone says "replace the O
 <a id="asr-application-patterns"></a>
 ## What the model does, and what it does not
 
-**Automatic speech recognition (ASR)** turns recorded speech into written words. The model here is Qwen3-ASR-0.6B, which its makers publish under Apache-2.0 with a documented training path [S01](#source-s01) [S25](#source-s25). The "0.6B" counts only the language half. With the part that listens, the file holds 782,426,112 parameters. (The first edition said 938 million. That count included one shared table twice.)
+**Automatic speech recognition (ASR)** turns recorded speech into written words. The model here is Qwen3-ASR-0.6B, which its makers publish under Apache-2.0 with a documented training path [S01](#source-s01) [S25](#source-s25). The "0.6B" counts only the language half. With the part that listens, the file holds 782,426,112 parameters. (The first edition said 938 million. That count included one shared table twice.) The companion loads `Qwen/Qwen3-ASR-0.6B-hf`. New downloads pin the processor and weights together at `7f1569a48a89f3e3f4dc3a5c9d28bddd903bc76c`. The archived local copy did not record a revision. [U22](#source-u22)
 
 Several neighboring jobs need other tools:
 
@@ -100,7 +100,7 @@ The eight untrained terms are the interesting column. They show whether the mode
 
 Suppose a two-minute recording holds ten sentences, and you keep the first eight seconds. If the row still carries all ten sentences, the target asks for nine sentences that are not in the sound. The only way for the model to lower its loss is to invent. You have trained the exact failure you will later call a hallucination.
 
-Cut at pauses, keep each piece with its own words, and listen to both ends of the cut. Cutting only where it is quiet loses soft consonants and whispers. For long recordings, forced alignment proposes the cut points and you check the doubtful ones. The project refuses clips longer than 8 seconds; it never shortens one for you.
+Cut at pauses, keep each piece with its own words, and listen to both ends of the cut. Cutting only where it is quiet loses soft consonants and whispers. For long recordings, forced alignment proposes the cut points and you check the doubtful ones. The project refuses clips longer than 8 seconds; it never shortens one for you. Eight seconds is this project’s limit. The publisher also describes long recordings and streaming. Test streaming separately for delay and revisions to earlier words. [S01](#source-s01)
 
 <a id="make-leakage-difficult"></a>
 ### Split by speaker and by session
@@ -166,7 +166,7 @@ clip B: 20 tokens, mean loss 0.4      weighted by tokens:      (5 × 2.0 + 20 ×
 
 Every 24 updates it scores the 72 validation clips in two ways: the loss with the right words handed over, and the error rate of transcripts the model writes itself. It keeps the adapter from every such point. The one with the lowest validation error rate wins, and ties go to the earlier one.
 
-Compare everything on validation, choose, and only then run the test clips once:
+Choose on validation, then open the separate workshop test clips once. Both passes reuse the ordinary speech and nonspeech clips as regression probes. If they influence settings, collect fresh probes before claiming generalization.
 
 ```bash
 python examples/asr/evaluate_asr.py --adapters runs/asr-seed7/best --out runs/asr-validation
@@ -231,7 +231,7 @@ Repeated phrases, or many words for a short clip, are good reasons to send a tra
 <a id="a-realistic-24-gb-planning-budget"></a>
 ### What it cost
 
-Training took about {{m:speech-adaptation:train_minutes}} for each seed on a shared card, much of it spent writing validation transcripts, and held at most {{m:speech-adaptation:train_peak}} of GPU memory. The frozen model needs 2 bytes per number, about 1.6 GB; the adapter with its gradients and optimizer state adds a few tens of megabytes; the rest is activations for one short clip at a time. Training every weight in 32-bit numbers instead would need about 0.78 billion × 16 bytes = 12.5 GB before activations. That would still fit a 24 GB card, and there is no sign here that it is needed.
+Training took about {{m:speech-adaptation:train_minutes}} for each seed on a shared card, much of it spent writing validation transcripts, and held at most {{m:speech-adaptation:train_peak}} of GPU memory. The frozen model needs 2 bytes per number, about 1.6 GB; the adapter with its gradients and optimizer state adds a few tens of megabytes; the rest is activations for one short clip at a time. Training every weight in 32-bit numbers instead would need about 0.78 billion × 16 bytes = 12.5 GB before activations. Measure a complete update and evaluation before deciding whether that fits 24 GB.
 
 The adapter file is about 9 MB. You can keep one for each site or customer beside a single copy of the model.
 

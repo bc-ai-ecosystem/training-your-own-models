@@ -5,7 +5,7 @@
  "date": "2026-12-24",
  "question": "Can the small network learn to see a bend if it gets enough pictures?",
  "command": "python examples/tiny-ml/compare_transfer.py --data data/parts-many --out runs/transfer-parts --methods scratch head --per-class 50 400 3200 --updates 2000 --final-test --device cpu",
- "result": "Not within 2,000 updates. The frozen ImageNet features are far ahead with 50 pictures per class of the small network with 3,200.",
+ "result": "Not in this sweep. The frozen ImageNet features are far ahead with 50 pictures per class of the small network with 3,200.",
  "metrics": [
   {
    "key": "scratch_50",
@@ -132,6 +132,48 @@
    "value": 0.9933333333333333,
    "split": "test",
    "detail": true
+  },
+  {
+   "key": "scratch_50_updates",
+   "label": "scratch, 50 images per class updates per seed",
+   "value": 2130,
+   "split": "train",
+   "detail": true
+  },
+  {
+   "key": "scratch_400_updates",
+   "label": "scratch, 400 images per class updates per seed",
+   "value": 2025,
+   "split": "train",
+   "detail": true
+  },
+  {
+   "key": "scratch_3200_updates",
+   "label": "scratch, 3200 images per class updates per seed",
+   "value": 1800,
+   "split": "train",
+   "detail": true
+  },
+  {
+   "key": "head_50_updates",
+   "label": "head, 50 images per class updates per seed",
+   "value": 2130,
+   "split": "train",
+   "detail": true
+  },
+  {
+   "key": "head_400_updates",
+   "label": "head, 400 images per class updates per seed",
+   "value": 2025,
+   "split": "train",
+   "detail": true
+  },
+  {
+   "key": "head_3200_updates",
+   "label": "head, 3200 images per class updates per seed",
+   "value": 1800,
+   "split": "train",
+   "detail": true
   }
  ],
  "hardware": {
@@ -154,7 +196,7 @@
  ],
  "limits": [
   "Drawn pictures, 600 test pictures, three seeds.",
-  "Every combination makes the same number of updates, so in the larger sets each picture is seen fewer times.",
+  "Methods share an update count within each size. Counts reconstructed from whole epochs and batches of 16 including partial batches.",
   "The graphics card and the processor were shared with other programs, so times are not benchmarks."
  ],
  "curve": "transfer-parts",

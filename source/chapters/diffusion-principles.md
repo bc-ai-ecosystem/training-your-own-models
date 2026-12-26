@@ -51,7 +51,7 @@ The guess with the smallest squared error is the average weighted by those share
 
 The original was never 0.38. The guess is a compromise between two possibilities, and that is why it cannot be the final output. It is still useful. It says "probably the right-hand one, not surely", and it points the right way.
 
-Now look at the ends. With almost no noise, one original explains the mix and the guess is nearly exact. With almost pure noise, every original is equally likely and the guess is the mean of the whole dataset. A single step from noise to data therefore gives the most blurred answer possible.
+At pure noise independent of the original, direct squared-error prediction of the clean example gives the dataset mean in expectation. That explains the blur in this exercise. Distillation and consistency training can produce varied samples in one step. SD-Turbo is one example of a distilled generator. [U25](#source-u25) [U26](#source-u26)
 
 <a id="revisit-the-theory-noise-prediction-score-prediction-and-flow-matching"></a>
 ## Three targets for the same information
@@ -68,9 +68,9 @@ The network does not have to output the original. The mix is known, so any one o
 | Clean data | Near clean data, finding the noise means dividing by a tiny `s` | This chapter's script, with `--target data` |
 | Velocity | Neither end divides by something tiny | {{Ch:sound-generator}} |
 
-They hold the same information, but the loss does not treat them alike. A squared error on the noise counts mistakes near clean data heavily; the same error on the clean data counts mistakes near pure noise heavily. So the choice of target is also a choice of what the network works hardest on.
+These conversions work where the coefficients you divide by are nonzero, but the loss does not treat them alike. A squared error on the noise counts mistakes near clean data heavily; the same error on the clean data counts mistakes near pure noise heavily. So the choice of target is also a choice of what the network works hardest on.
 
-Two more names for the same thing appear in papers. The **score** is the direction in which noisy data becomes more probable. For the best possible predictor it is the predicted noise with its sign flipped, divided by `s` [D02](#source-d02). It has nothing to do with a quality score. **Flow matching** trains the velocity along a chosen path from noise to data, then follows it like a leaf on a stream [D03](#source-d03). On the straight line above, that is our velocity target.
+Two more names for the same thing appear in papers. The **score** is the direction in which noisy data becomes more probable. For the best possible predictor it is the predicted noise with its sign flipped, divided by `s` for nonzero `s` [D02](#source-d02). It has nothing to do with a quality score. **Flow matching** trains the velocity along a chosen path from noise to data, then follows it like a leaf on a stream [D03](#source-d03). On the straight line above, that is our velocity target.
 
 Be careful with the word velocity. In a **v-prediction** model the schedule is a quarter circle (`a² + s² = 1`) and `v = a * noise - s * original`. In a flow model the path is usually the straight line. Some codebases run `t` from noise to data, which flips the sign. Read the code that builds the target. The name will not tell you.
 
@@ -105,9 +105,9 @@ mix the guessed original and the guessed noise again, at the new t
 continue from there
 ```
 
-By hand, one step from `t = 0.5` to `t = 0.25`: `0.75 * 0.38 + 0.25 * 0.02 = 0.29`. The point moved from 0.2 toward +1. At the new, lower noise level the evidence for +1 is stronger, so the next guess is bolder. After enough steps the point arrives at one of the two originals. It never stops in the middle, although every single guess was a compromise.
+By hand, one step from `t = 0.5` to `t = 0.25`: `0.75 * 0.38 + 0.25 * 0.02 = 0.29`. The point moved from 0.2 toward +1. At the new, lower noise level the evidence for +1 is stronger, so the next guess is bolder. This start favors +1. Start exactly at zero and symmetry keeps this deterministic mean update at zero.
 
-The starting noise decides where a point ends. This version adds no more randomness, so the same start always gives the same result. DDPM samplers, like the one in the next chapter, add a little fresh noise after each step. Both are valid for the same network, as long as they read its output correctly.
+The starting noise decides where a point ends. This version adds no more randomness, so the same start always gives the same result. DDPM samplers, like the one in the next chapter, add a little fresh noise after each step. Match the sampler to the path, schedule and prediction target.
 
 Three things are called steps or schedules in such a project. Keep them apart:
 

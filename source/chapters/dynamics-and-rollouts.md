@@ -44,17 +44,17 @@ And the five numbers beat both, at {{m:one-step-vs-rollout:five_free}}. This wav
 <a id="error-size-and-direction"></a>
 ## One error number hides two failures
 
-What does an error of 100% mean here? The error is the size of the mistake divided by the size of the true wave. Predict a flat line, and the mistake is the whole wave: exactly 1, or 100%. So **1 is the score of predicting nothing**. Write that line on every plot.
+What does an error of 100% mean here? The error is the size of the mistake divided by the size of the true wave. Predict zero everywhere, and the mistake is the whole wave: exactly 1, or 100%. So **1 is the score of predicting nothing**. Write that line on every plot.
 
-Now take a perfect wave and put it in the wrong place, shifted by a quarter of a wave. Its overlap with the truth is zero, and its error is √2, about 1.41. The perfect wave in the wrong place scores worse than no wave.
+Take a single sinusoid over a whole period and shift it by a quarter period. Extra harmonics can change this result. Its overlap with the truth is zero, and its error is √2, about 1.41. The perfect wave in the wrong place scores worse than no wave.
 
 So report three numbers.
 
 - **Error**, as above.
 - **Energy ratio**: the squares of the predicted cells added up, divided by the same for the truth. 1 is right. Near 0 the model has gone flat, and above 1 it is inventing motion.
-- **Direction**: a cosine. 1 means the right shape in the right place, 0 means no relation to the truth, whatever the size.
+- **Direction** uses cosine. One means aligned. Zero means orthogonal for nonzero waves, even when one is a predictable phase shift of the other. The code also returns zero for a silent prediction. Check energy to tell them apart.
 
-The three belong together. With *q* the square root of the energy ratio and *c* the direction,
+The identity holds per wave. The program averages each measure separately, so inserting the averages can break it. With *q* the square root of the energy ratio and *c* the direction,
 
 ```text
 error² = (q − 1)² + 2 q (1 − c)

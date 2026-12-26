@@ -174,7 +174,7 @@ python examples/tiny-ml/compare_transfer.py --data data/parts-many --out runs/tr
 
 {{receipt:transfer-parts}}
 
-Not here. It gets to {{m:transfer-parts:scratch_400}} with 400 pictures per class and to {{m:transfer-parts:scratch_3200}} with 3,200. The frozen network needs only 50 to reach {{m:transfer-parts:head_50}}. Be careful with the first half of that. Every run makes the same 2,000 updates, so with 3,200 pictures per class each one is seen about three times. Perhaps the small network would get there with much longer training. We did not try. What we can say is that sixty-four times the labels bought less than ten megabytes of borrowed weights.
+The small network reaches {{m:transfer-parts:scratch_400}} with 400 pictures per class and {{m:transfer-parts:scratch_3200}} with 3,200. Frozen features reach {{m:transfer-parts:head_50}} with just 50. Methods at the same size share a budget. Across sizes the trainer rounds to whole epochs and updates even on the last partial batch. So 50, 400 and 3,200 pictures per class took {{m:transfer-parts:scratch_50_updates}}, {{m:transfer-parts:scratch_400_updates}} and {{m:transfer-parts:scratch_3200_updates}} updates respectively. The largest set got only three passes. Longer training might change the comparison. The leaf runs also varied, from {{m:transfer-beans:scratch_5_updates}} updates at five pictures per class to {{m:transfer-beans:scratch_320_updates}} at 320.
 
 The license of torchvision's code does not cover the weights or the pictures they were trained on. If you sell something, read those terms separately. [M11](#source-m11)
 

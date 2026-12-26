@@ -252,6 +252,90 @@
    "value": 0.9609375,
    "split": "test",
    "detail": true
+  },
+  {
+   "key": "scratch_5_updates",
+   "label": "scratch, 5 images per class updates per seed",
+   "value": 853,
+   "split": "train",
+   "detail": true
+  },
+  {
+   "key": "scratch_20_updates",
+   "label": "scratch, 20 images per class updates per seed",
+   "value": 852,
+   "split": "train",
+   "detail": true
+  },
+  {
+   "key": "scratch_80_updates",
+   "label": "scratch, 80 images per class updates per seed",
+   "value": 795,
+   "split": "train",
+   "detail": true
+  },
+  {
+   "key": "scratch_320_updates",
+   "label": "scratch, 320 images per class updates per seed",
+   "value": 780,
+   "split": "train",
+   "detail": true
+  },
+  {
+   "key": "head_5_updates",
+   "label": "head, 5 images per class updates per seed",
+   "value": 853,
+   "split": "train",
+   "detail": true
+  },
+  {
+   "key": "head_20_updates",
+   "label": "head, 20 images per class updates per seed",
+   "value": 852,
+   "split": "train",
+   "detail": true
+  },
+  {
+   "key": "head_80_updates",
+   "label": "head, 80 images per class updates per seed",
+   "value": 795,
+   "split": "train",
+   "detail": true
+  },
+  {
+   "key": "head_320_updates",
+   "label": "head, 320 images per class updates per seed",
+   "value": 780,
+   "split": "train",
+   "detail": true
+  },
+  {
+   "key": "fine-tune_5_updates",
+   "label": "fine-tune, 5 images per class updates per seed",
+   "value": 853,
+   "split": "train",
+   "detail": true
+  },
+  {
+   "key": "fine-tune_20_updates",
+   "label": "fine-tune, 20 images per class updates per seed",
+   "value": 852,
+   "split": "train",
+   "detail": true
+  },
+  {
+   "key": "fine-tune_80_updates",
+   "label": "fine-tune, 80 images per class updates per seed",
+   "value": 795,
+   "split": "train",
+   "detail": true
+  },
+  {
+   "key": "fine-tune_320_updates",
+   "label": "fine-tune, 320 images per class updates per seed",
+   "value": 780,
+   "split": "train",
+   "detail": true
   }
  ],
  "hardware": {
@@ -278,7 +362,7 @@
  ],
  "limits": [
   "Real photographs, 128 test pictures, so one picture is 0.008. Four seeds. A seed changes the starting weights and which training pictures are used.",
-  "Every combination makes the same number of updates, so in the larger sets each picture is seen fewer times.",
+  "Methods share an update count within each size. Counts reconstructed from whole epochs and batches of 16 including partial batches.",
   "The publisher's split was used as it is. We do not know whether photographs of one plant are in more than one part.",
   "The graphics card and the processor were shared with other programs, so times are not benchmarks."
  ],

@@ -77,7 +77,7 @@ If the base already gives you what you want, stop here. You do not need an adapt
 
 The denoiser never sees pixels. A 512 by 512 color picture has 786,432 numbers. The autoencoder turns it into a 64 by 64 grid with 4 numbers per cell, 16,384 in all: 48 times fewer. The denoiser works on that small grid, called the **latent**.
 
-So encode a real card, decode it, and look: that is the best any adapter could do. The evaluation script below saves four such pairs as `round_trip.jpg`. Here the outlines, colors and stitches survive. The fine grain of the paper does not, and flat areas pick up faint blotches. On average a pixel is off by {{m:image-adapter:round_trip}} of the full brightness range.
+So encode a real card, decode it, and look: this tests the detail this encoder and decoder preserve together. It sets no upper bound on generation. The evaluation script below saves four such pairs as `round_trip.jpg`. Here the outlines, colors and stitches survive. The fine grain of the paper does not, and flat areas pick up faint blotches. On average a pixel is off by {{m:image-adapter:round_trip}} of the full brightness range.
 
 It also gives a cheap speed-up. Pictures and captions never change during training, so the script encodes each pair once and keeps the results. Keep every latent under the same index as its caption. A cache that stores by position while the loader shuffles will quietly pair a mug with "a blue house".
 
@@ -94,7 +94,7 @@ The denoiser here is a **U-Net**. It shrinks the grid step by step to see the wh
 | Schedule | Signal and noise shares whose squares add to 1, read from the model's own scheduler file |
 | Sampler | The model's own Euler sampler, 4 steps, no guidance |
 
-These come with the base model. They are not yours to choose any more.
+SD-Turbo was built by adversarial diffusion distillation. We use its scheduler settings but choose TAESD, uniform noise levels, noise-prediction squared error and four inference steps for this exercise. [U26](#source-u26)
 
 <a id="image-project-step-3-one-small-training-run"></a>
 ## Train the adapter
@@ -184,7 +184,7 @@ A model can pass a style test by handing back its training pictures. So the scri
 
 *The eight closest pairs from the test. Top: generated. Bottom: the nearest training card.*
 
-No copy, then. But look at the pairs. The boat is the card's boat, and the tree is the card's tree. With only eight drawings behind 192 cards, the adapter learned eight templates along with the style. More cards from the same script would not change that. More kinds of object would.
+This screen flagged no copies. It cannot rule out copying. But look at the pairs. The boat is the card's boat, and the tree is the card's tree. With only eight drawings behind 192 cards, the adapter learned eight templates along with the style. More cards from the same script would not change that. More kinds of object would.
 
 If you find real copies in your own project, remove repeated pictures, stop earlier, and add variety. The check cannot prove that a picture is original. It only finds the ones that are plainly not.
 

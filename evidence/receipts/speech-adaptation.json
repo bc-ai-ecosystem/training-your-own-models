@@ -664,7 +664,8 @@
   "Three training seeds on one data set. Eight untrained terms are few, so their percentages move in large steps.",
   "The split of untrained terms into real words and invented names was made after reading the transcripts. Validation showed the same pattern.",
   "Ordinary speech is 73 short clips of read books. A difference of about half a point there is a hint and not a finding.",
-  "The graphics card was shared with other jobs, so times are not benchmarks."
+  "The graphics card was shared with other jobs, so times are not benchmarks.",
+  "Only workshop clips change between validation and test. Ordinary speech and nonspeech are recurring probes. The local checkpoint revision was not recorded."
  ],
  "curve": "speech-adaptation"
 }
