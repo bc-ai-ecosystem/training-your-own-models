@@ -1,9 +1,110 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>32  Connect architecture to data, memory and deployment · Training Your Own Models</title><link rel="canonical" href="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/architecture-costs.html"><meta name="description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:type" content="website"><meta property="og:site_name" content="Training Your Own Models"><meta property="og:title" content="32  Connect architecture to data, memory and deployment · Training Your Own Models"><meta property="og:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:url" content="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/architecture-costs.html"><meta property="og:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Training Your Own Models. On One 24 GB GPU. Vibe Authored by Dr.Puma."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="32  Connect architecture to data, memory and deployment · Training Your Own Models"><meta name="twitter:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta name="twitter:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">→</span><span>Training Your<br>Own Models</span></a><nav aria-label="Main navigation"><a href="../chapters/start.html">Read</a><a href="../labs.html">Labs</a><a href="../runs.html">Runs</a><a href="../search.html">Search</a><a href="../downloads.html">Downloads</a></nav></header><div class="reader"><aside class="sidebar"><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html" aria-current="page"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></aside><main class="prose" id="main"><details class="mobile-toc"><summary>Browse the book</summary><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html" aria-current="page"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></details><div class="chapter-meta"><span class="eyebrow">Scale, ship and continue · Chapter 32 / 33</span><span>13 min read</span></div><article class="manuscript"><a id="connect-architecture-to-data-memory-and-deployment"></a>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>32  Connect architecture to data, memory and deployment · Training Your Own Models</title><link rel="canonical" href="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/architecture-costs.html"><meta name="description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:type" content="website"><meta property="og:site_name" content="Training Your Own Models"><meta property="og:title" content="32  Connect architecture to data, memory and deployment · Training Your Own Models"><meta property="og:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:url" content="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/architecture-costs.html"><meta property="og:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Training Your Own Models. On One 24 GB GPU. Vibe Authored by Dr.Puma."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="32  Connect architecture to data, memory and deployment · Training Your Own Models"><meta name="twitter:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta name="twitter:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">→</span><span>Training Your<br>Own Models</span></a><nav aria-label="Main navigation"><a href="../chapters/start.html">Read</a><a href="../labs.html">Labs</a><a href="../runs.html">Runs</a><a href="../search.html">Search</a><a href="../downloads.html">Downloads</a></nav></header><div class="reader"><aside class="sidebar"><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html" aria-current="page"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></aside><main class="prose" id="main"><details class="mobile-toc"><summary>Browse the book</summary><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html" aria-current="page"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></details><div class="chapter-meta"><span class="eyebrow">Scale, ship and continue · Chapter 32 / 33</span><span>6 min read</span></div><article class="manuscript"><a id="connect-architecture-to-data-memory-and-deployment"></a>
 <h1>32
 Connect architecture to data, memory and deployment</h1>
-<p>A model's useful behavior depends on architecture, data, objective
-and execution together. The following design map turns the case studies
-into decisions for your own projects.</p>
+<p>A model accepts a whole manual. Can its last position read the serial
+number on the first page? The input length alone cannot tell you.</p>
+<blockquote class="box box-principle">
+<p><strong>Principle.</strong> Trace the path from the evidence to the
+answer. Count what the implementation keeps along that path.</p>
+<p><strong>Use it when</strong> comparing two designs for the same job.
+<strong>It misleads when</strong> you count only the operations a clever
+implementation could skip.</p>
+</blockquote>
+<a id="three-bounded-experiments-that-return-you-to-the-small-projects"></a>
+<h2>Count the steps back</h2>
+<p>Number 32 positions from 0 through 31. A window of eight includes the
+reader. Position 31 can read 24 through 31. A second layer can read what
+position 24 picked up from position 17. Each layer buys at most seven
+more steps back.</p>
+<a id="experiment-one-checks-routing-and-memory-arithmetic"></a>
+<h3>Check the arithmetic</h3>
+<p>From the companion directory run
+<code>python examples/architecture_lab/inspect_designs.py</code>. This
+is a calculator. It checks the weighted sum from <a href="architectures.html#understand-larger-models-using-the-parts-you-already-know">chapter
+31</a> and the storage examples below. It loads no weights.</p>
+<a id="experiment-two-compares-local-and-distant-dependencies"></a>
+<a id="distance-experiment"></a>
+<h2>Move the clue</h2>
+<p>Put a single digit, 0 or 1, among random capital letters. End with a
+question mark. Ask the byte transformer to predict the digit after that
+mark. Score only that prediction.</p>
+<pre class="bash"><code>cd examples/local-attention
+python recall.py --out recall</code></pre>
+<p>The transformer has one block. Train it twice per seed with identical
+starting weights and batches. Change only the mask. Both see 120 batches
+of 32 strings with a mixture of distances. At validation the clue is
+either four or 24 places back. Each distance gets 256 strings, half for
+each digit. Near and far report the fraction right. Loss also tells you
+how much probability went to the answer.</p>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: Move the digit, keep the question.</strong> Both
+windows read the nearby digit. Only the full window recovered the
+distant digit reliably.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Window 8 near</td>
+<td>1.000</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Window 8 near-loss</td>
+<td>0.022</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Window 8 far</td>
+<td>0.500</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Window 8 far-loss</td>
+<td>0.747</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Window 32 near</td>
+<td>1.000</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Window 32 near-loss</td>
+<td>0.009</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Window 32 far</td>
+<td>1.000</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Window 32 far-loss</td>
+<td>0.009</td>
+<td>validation</td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 2026-12-26 · x86_64 · 2.71 s. Command:
+<code>python examples/local-attention/recall.py --out recall</code></p>
+<p><strong>What went wrong.</strong> The short window hid the clue.
+Distant accuracy fell to chance while nearby recall stayed perfect. Move
+the evidence before you change the model.</p>
+<p><strong>Limits.</strong> One block, three training seeds and fixed
+generated validation rows. Dense masks measure access, not speed. Shared
+machine. CPU timings describe this run only.</p>
+</blockquote>
+<p>The near case matters. It shows the short-window model learned the
+job when the clue was available. At distance 24 neither digit is
+visible, and the other letters tell you nothing about it. A second block
+would still fall short. This script builds a square mask either way. We
+made no saving claim about memory or time.</p>
 <a id="choose-data-that-tests-the-architectural-claim"></a>
 <h2>Choose data that
 tests the architectural claim</h2>
@@ -59,406 +160,94 @@ tasks</td>
 <td>Student similarity to the teacher is not correctness</td>
 </tr>
 <tr>
-<td>Does interactive RL improve actions?</td>
+<td>Does interactive reinforcement learning improve actions?</td>
 <td>Safe environments, observable outcomes, robust verifiers and failure
 penalties</td>
 <td>An exploitable reward can improve while task success worsens</td>
 </tr>
 </tbody>
 </table></div>
-<p>A tiny model can demonstrate any of these mechanisms. It will not
-establish the scaling behavior of a model trained on trillions of
-tokens. Hold one question fixed at a time: changing the tokenizer, data
-mixture, model size, training duration and attention type simultaneously
-prevents a clean architectural conclusion.</p>
 <a id="pretraining-and-later-objectives"></a>
-<h3>Pretraining and later
-objectives</h3>
-<p><strong>Pretraining</strong> usually supplies broad prediction
-practice. For a causal language model, the target is the next token. A
-multimodal sequence model can condition the same text-prediction loss on
-image or audio features; additional modality objectives depend on the
-design. <strong>Continued pretraining</strong> or
-<strong>mid-training</strong> adds another broad or targeted phase
-before final task adaptation. These names describe stages, not universal
-algorithms.</p>
-<p><strong>Supervised fine-tuning</strong> uses desired responses or
-action traces. <strong>Preference optimization</strong> uses comparisons
-or preference signals. <strong>Reinforcement learning</strong> uses
-outcomes or reward estimates from generated behavior.
-<strong>Distillation</strong> lets a teacher provide targets or feedback
-for a student. An <strong>on-policy</strong> distillation setup trains
-on continuations produced by the student itself, so supervision covers
-mistakes the student is likely to make.</p>
-<p><strong>Multi-token prediction</strong>, or MTP, adds learning
-targets beyond the immediate next token. <strong>Speculative
-decoding</strong> uses a drafter to propose several tokens that a target
-model verifies. They are related in some designs but are not synonyms. A
-training auxiliary head might not ship in a runtime; a separate drafter
-might be trained after the target. Speed depends on proposal acceptance,
-the extra draft work, verification cost, batch size and kernel support.
-No fixed speedup follows from the words “predicts seven tokens.”</p>
-<p>Data quantity is not the only scaling variable. Repeating duplicate
-documents increases processed-token count without proportionally
-increasing useful independent information. A much smaller model may be
-trained longer for economical inference, while another run may
-prioritize capability for a fixed training budget. Do not turn a single
-paper's token-to-parameter ratio into a universal rule for your narrow
-dataset.</p>
-<a id="separate-three-kinds-of-sparsity-and-compression"></a>
-<h2>Separate three
-kinds of sparsity and compression</h2>
-<p><strong>MoE sparsity</strong> skips unselected experts for a token.
-<strong>Attention sparsity</strong> skips some query/key relationships.
-<strong>Weight sparsity</strong> sets or stores some individual weights
-as zeros. They require different algorithms and hardware support.</p>
-<p>Unstructured pruning does not necessarily accelerate an ordinary
-dense matrix multiply: a stored zero still occupies its usual position
-and can still participate in the operation. Structured sparsity uses a
-supported pattern and representation. NVIDIA's cuSPARSELt documentation,
-for example, specifies particular 2:4 patterns for several dtypes, with
-other patterns for some formats. That is a kernel contract, not
-permission to assume any 50% sparse model runs twice as fast. <a href="works-cited.html#source-a23">A23</a></p>
-<p><strong>Quantization</strong> reduces precision. Distinguish weight
-storage, activation precision, arithmetic and accumulation, and cache
-precision. A four-bit weight file can still use higher-precision
-activations and accumulators. Scales, zero points, packing metadata and
-excluded tensors add overhead. <strong>Post-training
-quantization</strong> transforms a trained model;
-<strong>quantization-aware training</strong> exposes training to
-quantization effects. Quality checks must include the cases that already
-worried you, such as rare names, tool arguments and numerical
-values.</p>
-<p>Distillation changes the training signal and can, when the student is
-smaller, change the model's resident size. Quantization changes the
-numerical representation of its parameters. Pruning changes which
-structure remains. None gives a free guarantee of preserved quality.
-Compare the exported result to your unchanged baseline on the same
-held-out cases.</p>
-<a id="compute-weight-memory-before-discussing-a-gpu"></a>
-<h2>Compute weight
-memory before discussing a GPU</h2>
-<p>Here are ideal payload calculations using rounded publisher parameter
-counts. A billion means 10^9, and a decimal GB means 10^9 bytes. These
-are not measured checkpoint sizes or usable VRAM requirements.</p>
-<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
-<thead>
-<tr>
-<th>Study model</th>
-<th style="text-align: right;">Rounded resident count</th>
-<th style="text-align: right;">All BF16 payload</th>
-<th style="text-align: right;">All 8-bit payload</th>
-<th style="text-align: right;">Ideal packed 4-bit payload</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>MiMo V2.6 Flash</td>
-<td style="text-align: right;">310B</td>
-<td style="text-align: right;">620 GB</td>
-<td style="text-align: right;">310 GB</td>
-<td style="text-align: right;">155 GB</td>
-</tr>
-<tr>
-<td>MiMo V2.6 Pro</td>
-<td style="text-align: right;">1,020B</td>
-<td style="text-align: right;">2,040 GB</td>
-<td style="text-align: right;">1,020 GB</td>
-<td style="text-align: right;">510 GB</td>
-</tr>
-<tr>
-<td>GLM 5.3 Flash</td>
-<td style="text-align: right;">320B</td>
-<td style="text-align: right;">640 GB</td>
-<td style="text-align: right;">320 GB</td>
-<td style="text-align: right;">160 GB</td>
-</tr>
-<tr>
-<td>Qwen3.5 397B A17B</td>
-<td style="text-align: right;">397B</td>
-<td style="text-align: right;">794 GB</td>
-<td style="text-align: right;">397 GB</td>
-<td style="text-align: right;">198.5 GB</td>
-</tr>
-</tbody>
-</table></div>
-<p>The formula is parameter count × bits per parameter ÷ 8. Even the
-ideal four-bit columns exceed 24 GB several times over, before overhead
-or cache. The active count cannot replace the resident count in this
-equation. CPU offloading can move part of the storage to system RAM, but
-it also changes the execution system and its data-transfer cost. It does
-not turn the model into an all-resident 24 GB GPU model.</p>
-<p>For full mixed-precision training, an illustrative Adam-style budget
-is two-byte working weights, two-byte gradients, four-byte master
-weights and two four-byte optimizer moments: 16 bytes per parameter
-before activations and temporary buffers. At 310B parameters that is
-4.96 decimal TB. This is a stated-assumption illustration; actual
-optimizers and sharding schemes differ. At one billion it is already 16
-GB, which is why the earlier projects carefully budget sequence length,
-microbatch size and optimizer state. At three billion it is 48 GB, so
-the selection ceiling is not a promise of straightforward full Adam
-training on one card.</p>
-<p>Adapters reduce trainable state, not the requirement to make the
-frozen backbone available for forward and backward computations. The
-earlier QLoRA project works by combining a small base with quantized
-storage and low-rank updates. It should not be extrapolated to hundreds
-of billions of resident parameters simply because the adapter itself is
-small.</p>
-<a id="the-cache-can-become-a-second-large-model-sized-allocation"></a>
-<h2>The
-cache can become a second large model sized allocation</h2>
-<p>Use MiMo's inspected dimensions to make a conditional cache estimate.
-Assume one sequence, BF16 keys and values, an efficient rolling cache
-for each local layer, and no speculative, vision, audio, padding or
-allocator overhead. For Flash, nine global layers each retain four KV
-heads of width 192+128. Thirty-nine local layers each retain up to 128
-tokens with eight KV heads. <a href="works-cited.html#source-a14">A14</a></p>
-<pre class="text"><code>Flash cache bytes ≈ T × 9 × 4 × (192 + 128) × 2
-                    + min(T,128) × 39 × 8 × (192 + 128) × 2</code></pre>
-<p>At 131,072 tokens this is approximately 2.84 GiB. At 1,048,576 tokens
-it is approximately 22.52 GiB. GiB uses 2^30 bytes. Pro's analogous
-calculation is approximately 6.29 GiB and 50.04 GiB, because it has ten
-global layers and eight global KV heads. These values are arithmetic
-predictions for the specified cache layout, not observations from a
-serving engine. <a href="works-cited.html#source-a12">A12</a> <a href="works-cited.html#source-a14">A14</a></p>
-<p>Changing cache precision, sharing prefixes or using a different
-layout changes the result. A reference implementation that retains a
-full history for local layers can consume more. Batch size and
-simultaneous requests multiply working state. The important conclusion
-is robust: supporting a context length architecturally does not mean
-that it is free to serve.</p>
-<p>In a hybrid recurrent model, recurrent state can remain fixed as T
-grows, but the attention layers' history still grows. GLM's 136 MiB
-recurrent-matrix illustration does not imply a 136 MiB total cache. Its
-latent attention cache, selection index state and buffers must also be
-counted. A careful estimator sums the actual state for every layer type
-rather than applying one formula to the entire model.</p>
-<a id="cpu-and-gpu-inference-have-different-bottlenecks"></a>
-<h2>CPU and GPU
-inference have different bottlenecks</h2>
-<p>A CPU often offers more affordable addressable RAM and flexible
-control flow. A GPU usually offers much greater parallel arithmetic and
-memory bandwidth for supported operations. Neither statement alone
-determines latency for your model. The workload, precision, cache
-length, batch size, thread configuration and kernels matter.</p>
-<p>At low-batch decoding, moving weights and cache entries can dominate.
-An illustrative bandwidth lower bound is bytes read per generated step
-divided by sustainable bandwidth. If an imaginary implementation really
-had to read 6 GB for a step and sustained 600 GB/s, memory traffic alone
-would take at least 0.01 seconds, before other work. This is not a
-benchmark for a named GPU. Caches, reuse and overlap can change the
-bytes that are actually read; contention and poor kernels can lower
-achieved bandwidth.</p>
-<p>During prefill or larger batches, matrix multiplication can reuse
-weights across many tokens and become more compute-intensive. Multimodal
-input adds image/audio decoding and encoder work before text generation.
-Recurrent decoding may maintain little history but still execute
-substantial projection matrices. Sparse expert execution can save
-arithmetic while suffering from small per-expert batches or expensive
-data movement.</p>
-<p>Measure at least time to first token, decode tokens per second,
-prompt tokens per second, peak memory and end-to-end task latency.
-Record input length, output length, batch/concurrency, precision and
-exact software revision. Separate cold-start loading from a warm
-request. Compare output quality at the same time. A faster server that
-silently truncates the useful context is not an equivalent result.</p>
-<a id="apply-the-systems-questions-to-each-family"></a>
-<h3>Apply the systems
-questions to each family</h3>
-<p>The following are engineering implications of the inspected
-structures, not measured rankings.</p>
-<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
-<thead>
-<tr>
-<th>Case</th>
-<th>Data or evaluation emphasis</th>
-<th>CPU inference consideration</th>
-<th>GPU inference consideration</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>MiMo V2.6</td>
-<td>Grounded multimodal examples and long tool trajectories; test local
-and distant evidence</td>
-<td>Large expert storage needs substantial RAM; offloaded expert traffic
-can dominate</td>
-<td>Local-window kernels help only part of the stack; global KV and
-expert residency remain</td>
-</tr>
-<tr>
-<td>GLM 5.3 Flash</td>
-<td>Long-range recall plus multimodal grounding; test recurrent
-compression and sparse selection</td>
-<td>Runtime must support KDA state and sparse-index operations, with
-hundreds of GB of weight storage at common precisions</td>
-<td>Efficient recurrent and sparse kernels matter; count recurrent,
-latent and indexer state separately</td>
-</tr>
-<tr>
-<td>Qwen3.5 397B A17B</td>
-<td>Visual grounding and tasks contrasting compressed history with
-direct attention</td>
-<td>A17B does not remove the resident 397B footprint</td>
-<td>Hybrid layers have different state and execution paths; shared
-experts always execute</td>
-</tr>
-<tr>
-<td>DeepSeek V3 reference</td>
-<td>Text prediction and reasoning tasks; verify rare factual and
-structured outputs after compression</td>
-<td>Large expert memory and latent-attention operator support are both
-required</td>
-<td>MLA's cache advantage depends on the actual attention path and
-kernels</td>
-</tr>
-<tr>
-<td>Mamba 2 reference</td>
-<td>Sequence tasks probing what fixed-size state retains and
-forgets</td>
-<td>Small recurrent state is useful, but projections and implementation
-quality still determine speed</td>
-<td>Efficient scan/chunk kernels help training and prefill; single-step
-decode is a different path</td>
-</tr>
-<tr>
-<td>Small Liquid comparison</td>
-<td>The earlier narrow task plus distant-recall controls</td>
-<td>Measure the exact small checkpoint and CPU backend</td>
-<td>Check support for its convolution and attention blocks; do not infer
-speed from parameter count alone</td>
-</tr>
-</tbody>
-</table></div>
-<a id="distributed-memory-introduces-communication"></a>
-<h2>Distributed memory
-introduces communication</h2>
-<p><strong>Data parallelism</strong> runs model replicas on different
-examples. Ordinary replicas do not solve the problem of one replica
-being too large. <strong>Optimizer or parameter sharding</strong>, as in
-ZeRO-style or fully sharded approaches, divides selected training states
-across devices and gathers or communicates them when needed.
-<strong>Tensor parallelism</strong> splits large matrix operations
-across devices. <strong>Pipeline parallelism</strong> assigns successive
-layer groups to stages. <strong>Expert parallelism</strong> places
-different experts on different devices and dispatches token
-representations to them. <strong>Sequence or context
-parallelism</strong> distributes work or state along the sequence
-dimension; its exact meaning varies by framework. <a href="works-cited.html#source-a24">A24</a> <a href="works-cited.html#source-a25">A25</a></p>
-<p>For an MoE model, expert dispatch may involve all-to-all
-communication. A lightly used remote expert can cost more to reach than
-its arithmetic suggests. Training adds backward communication and
-synchronization. Pipeline stages need enough microbatches to keep
-several stages busy. These mechanisms can be combined, but a count of
-“eight GPUs” omits the interconnect, memory per device, placement and
-communication schedule.</p>
-<p>CPU/GPU offload is another placement strategy. A system with a 24 GB
-GPU and hundreds of gigabytes of system RAM is a different hardware
-proposition from a 24 GB card in a modest desktop. Feasibility depends
-on RAM, storage, transfer bandwidth, runtime support and acceptable
-speed. No one-card launch command is offered here for the giant study
-models.</p>
-<a id="three-bounded-experiments-that-return-you-to-the-small-projects"></a>
-<h2>Three
-bounded experiments that return you to the small projects</h2>
-<a id="experiment-one-checks-routing-and-memory-arithmetic"></a>
-<h3>Experiment
-one checks routing and memory arithmetic</h3>
-<p>The companion
-<code>examples/architecture_lab/inspect_designs.py</code> uses only
-Python's standard library. It performs the original top-2 mixture
-example, computes the weight payload table and checks the cache
-calculations. It does not download a model, import a training framework
-or contact a service.</p>
-<pre class="bash"><code>cd examples/architecture_lab
-python inspect_designs.py</code></pre>
-<p>Expected evidence is a passed set of arithmetic assertions, the
-mixture output approximately [1.25, 1.50], and Flash's illustrative
-1,048,576-token cache of approximately 22.52 GiB. These checks were run
-for the book. They verify arithmetic and a routing illustration, not
-model accuracy, VRAM allocation or generation speed.</p>
-<p>Change k from two to one in a copy of the mixture example. Predict
-the new output before running it. Change batch size in the cache
-function and confirm proportional growth. Explain why reducing k does
-not change the full resident-weight payload. This is a useful
-architecture exercise before spending any GPU time.</p>
-<a id="experiment-two-compares-local-and-distant-dependencies"></a>
-<h3>Experiment
-two compares local and distant dependencies</h3>
-<p>Return to your already working miniature transformer. Keep its
-tokenizer, optimizer, train/test split and tiny parameter scale. As a
-proposed extension, compare a full causal mask with a local mask at
-window sizes 16 and 64. Use controlled sequences in which an early
-randomly generated key/value pair must be recalled after distractors.
-Hold out the random keys, values and templates, and vary the distance
-independently of sequence length.</p>
-<p>Begin with a few hundred examples only to verify that the labels and
-masking are correct. Then use a fixed data and compute budget for the
-comparison. Include a task whose answer is near the end so that the
-local model has a fair positive control. Record exact-match recall by
-distance and held-out next-token loss. Inspect whether enough stacked
-local layers could transmit the information indirectly. Do not label a
-failure at one distance as a universal impossibility for every
-local-attention model.</p>
-<p>This is an experiment plan, not a delivered and GPU-tested
-modification. It stays at the miniature project's parameter size, well
-below one billion. A dense attention implementation with a local Boolean
-mask may not save memory or time; use it first to study behavior, and
-study an efficient kernel separately.</p>
-<a id="experiment-three-compares-direct-attention-with-compressed-state"></a>
-<h3>Experiment
-three compares direct attention with compressed state</h3>
-<p>Use the earlier small Liquid comparison and a small dense baseline of
-similar practical size. Keep the real task and evaluation data fixed.
-Add tests for short local patterns, exact distant recall and a long
-sequence with several competing facts. Evaluate the unchanged
-checkpoints first; model size, pretraining data and tokenizer
-differences mean this is a product comparison, not a controlled proof
-about architecture.</p>
-<p>If you need a causal architecture study, build two tiny models from
-the same starting design and change only the mixer, then train both from
-scratch on the same controlled dataset. Do not splice a recurrent block
-into a pretrained transformer and assume the remaining weights will
-preserve its behavior. A from-scratch architecture ablation and a
-comparison of pretrained model families answer different questions.</p>
-<p>For either version, capture CPU and GPU measurements on the hardware
-you actually own. Do not extrapolate a published data-center throughput
-number to your desktop. Stop the study when you can explain the observed
-difference, reproduce the evaluation and identify which parts of the
-result are due to an uncontrolled difference. The goal is a defensible
-design decision, not a new state-of-the-art claim.</p>
-<a id="a-final-checklist-for-unfamiliar-architectures"></a>
-<h2>A final
-checklist for unfamiliar architectures</h2>
-<p>Before adding another family to your project, write a one-page
-inspection record.</p>
+<a id="a-configuration-field-is-not-the-entire-implementation"></a>
+<h2>A configuration field is
+only a lead</h2>
+<p><strong>Multi-token prediction</strong> (MTP) teaches a model to
+predict beyond the next token. <strong>Speculative decoding</strong>
+lets a smaller drafter propose several tokens for the main model to
+check. One is a training objective. The other is a way to generate. To
+estimate the payoff you need to know how often proposals survive and how
+much work checking them takes <a href="works-cited.html#source-a04">A04</a>, <a href="works-cited.html#source-a15">A15</a>.</p>
+<p>Take the <a href="model-table.html#mimo-v2-6-as-a-local-and-global-attention-design">local and
+global design</a> inspected in October 2026. Three things turn up when
+you follow the code.</p>
 <ul>
-<li>Exact repository, revision, date, license and model class</li>
-<li>Actual resident count and the publisher's definition of active
-count</li>
-<li>Tokenizer and processor; input and output modalities</li>
-<li>Layer types, attention heads, experts and residual structure</li>
-<li>Per-layer persistent state and its precision</li>
-<li>Full-training, adapter-training and inference support checked
-separately</li>
-<li>Available data and objective evidence; unknown details clearly
-marked</li>
-<li>Memory arithmetic with units and assumptions</li>
-<li>A relevant quality baseline and a smoke-test plan</li>
-<li>What you measured, what you calculated and what remains
-untested</li>
+<li>Can I train it? The released gate rejects training mode on its
+<code>noaux_tc</code> path. Another trainer may exist. This path will
+not do <a href="works-cited.html#source-a02">A02</a>.</li>
+<li>How many tokens can it draft? The main file has an MTP count. A
+separate <code>dflash/config.json</code> describes five layers and an
+eight-position block. You still need to check which drafter your server
+loads <a href="works-cited.html#source-a15">A15</a>.</li>
+<li>How many bytes? The same configuration says
+<code>quant_method=fp8</code> and <code>store_dtype=mxfp4</code> and
+lists exceptions. Check storage and arithmetic separately <a href="works-cited.html#source-a14">A14</a>.</li>
 </ul>
-<p>Once you can complete this record, model names become much less
-mysterious. You can learn from a trillion-parameter architecture while
-making a practical choice to train a useful tiny model. The core skill
-is matching a mechanism and its data to a job you can evaluate and
-afford.</p>
-</article><nav class="pager" aria-label="Adjacent chapters"><a href="architectures.html"><small>← Previous</small>31  Understand larger models using the parts you already know</a><a href="independent-project.html"><small>Next →</small>33  Design your first independent model</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#choose-data-that-tests-the-architectural-claim">Choose data that
-tests the architectural claim</a><a href="#separate-three-kinds-of-sparsity-and-compression">Separate three
-kinds of sparsity and compression</a><a href="#compute-weight-memory-before-discussing-a-gpu">Compute weight
-memory before discussing a GPU</a><a href="#the-cache-can-become-a-second-large-model-sized-allocation">The
-cache can become a second large model sized allocation</a><a href="#cpu-and-gpu-inference-have-different-bottlenecks">CPU and GPU
-inference have different bottlenecks</a><a href="#distributed-memory-introduces-communication">Distributed memory
-introduces communication</a><a href="#three-bounded-experiments-that-return-you-to-the-small-projects">Three
-bounded experiments that return you to the small projects</a><a href="#a-final-checklist-for-unfamiliar-architectures">A final
-checklist for unfamiliar architectures</a></aside></div><footer class="footer"><div><strong>Training Your Own Models</strong><br>Vibe Authored by Dr.Puma · Second edition</div><div><a href="../chapters/glossary.html">Glossary</a><a href="../chapters/works-cited.html">References</a><a href="https://github.com/bc-ai-ecosystem/training-your-own-models">GitHub →</a></div></footer><script src="../assets/site.js" defer></script></body></html>
+<a id="separate-three-kinds-of-sparsity-and-compression"></a>
+<a id="compute-weight-memory-before-discussing-a-gpu"></a>
+<h2>Count stored weights</h2>
+<p>An expert router skips some networks. A local mask skips some
+connections. Pruning removes weights or sets them to zero. A zero in a
+dense array still occupies its place. Check the pattern your
+multiplication routine can exploit <a href="works-cited.html#source-a23">A23</a>.</p>
+<p>At an ideal four bits each, 310 billion resident parameters take 155
+decimal GB. Selecting only a few experts for one token does not shrink
+that file. For training state see <a href="memory-and-compute.html#the-real-memory-and-compute-budget">chapter 15</a>. For a
+measured conversion see <a href="shipping.html#turn-a-checkpoint-into-a-usable-application">chapter 30</a>.</p>
+<a id="the-cache-can-become-a-second-large-model-sized-allocation"></a>
+<h2>Add the history layer by
+layer</h2>
+<p>Start with the <a href="decisions.html#kv-caching-reuse-computation-without-changing-the-answer">KV
+cache</a>. For one sequence of T tokens, assume two bytes per number,
+192 numbers per key and 128 per value. Nine global layers keep four
+key/value heads. Another 39 keep eight heads and roll off everything
+beyond 128 positions <a href="works-cited.html#source-a14">A14</a>.</p>
+<pre class="text"><code>global bytes = T × 9 × 4 × (192 + 128) × 2
+local bytes  = min(T, 128) × 39 × 8 × (192 + 128) × 2</code></pre>
+<p>At 131,072 tokens the sum is about 2.84 GiB. At 1,048,576 it is 22.52
+GiB. Only the global term grew. A runtime that keeps the whole history
+and masks it later breaks our assumption. Measure before you promise a
+second user a seat.</p>
+<a id="cpu-and-gpu-inference-have-different-bottlenecks"></a>
+<a id="apply-the-systems-questions-to-each-family"></a>
+<h2>Price one request</h2>
+<p>If a device must read 6 GB per step and sustains 600 GB per second,
+the reads alone take at least 0.01 second. A batch may reuse those
+weights. Time the first answer separately from later tokens. Record
+input length, output length, simultaneous users and precision on each
+CPU or GPU you try.</p>
+<a id="distributed-memory-introduces-communication"></a>
+<h3>What if the weights live
+elsewhere?</h3>
+<p>Copies on different devices can read different examples in parallel.
+Each copy still has to fit. Splitting weights across devices lets you
+store more, at the price of moving intermediate results or gathering
+weights. When experts live on different cards, even the route a token
+takes affects traffic <a href="works-cited.html#source-a24">A24</a>, <a href="works-cited.html#source-a25">A25</a>.</p>
+<a id="experiment-three-compares-direct-attention-with-compressed-state"></a>
+<h2>Try it</h2>
+<ol type="1">
+<li>Predict how many eight-position layers would first let the question
+reach the distant digit. Draw the left edge after each layer.</li>
+<li>A speech recognizer summarizes each second in one fixed vector.
+Predict what happens to the vector count if you double recording time.
+Compare with keeping just one running state.</li>
+</ol>
+<a id="a-final-checklist-for-unfamiliar-architectures"></a>
+<h2>Checkpoint</h2>
+<p>You can separate input length, reachable evidence and allocated
+memory. For a new model you can name a test that would expose the
+difference.</p>
+</article><aside class="callout"><span class="eyebrow">Run receipt</span><h2>Move the digit, keep the question</h2><p>Both windows read the nearby digit. Only the full window recovered the distant digit reliably.</p><a href="../runs/local-attention.html">See the curve and the full record →</a></aside><nav class="pager" aria-label="Adjacent chapters"><a href="architectures.html"><small>← Previous</small>31  Understand larger models using the parts you already know</a><a href="independent-project.html"><small>Next →</small>33  Design your first independent model</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#three-bounded-experiments-that-return-you-to-the-small-projects">Count the steps back</a><a href="#distance-experiment">Move the clue</a><a href="#choose-data-that-tests-the-architectural-claim">Choose data that
+tests the architectural claim</a><a href="#a-configuration-field-is-not-the-entire-implementation">A configuration field is
+only a lead</a><a href="#compute-weight-memory-before-discussing-a-gpu">Count stored weights</a><a href="#the-cache-can-become-a-second-large-model-sized-allocation">Add the history layer by
+layer</a><a href="#apply-the-systems-questions-to-each-family">Price one request</a><a href="#experiment-three-compares-direct-attention-with-compressed-state">Try it</a><a href="#a-final-checklist-for-unfamiliar-architectures">Checkpoint</a></aside></div><footer class="footer"><div><strong>Training Your Own Models</strong><br>Vibe Authored by Dr.Puma · Second edition</div><div><a href="../chapters/glossary.html">Glossary</a><a href="../chapters/works-cited.html">References</a><a href="https://github.com/bc-ai-ecosystem/training-your-own-models">GitHub →</a></div></footer><script src="../assets/site.js" defer></script></body></html>

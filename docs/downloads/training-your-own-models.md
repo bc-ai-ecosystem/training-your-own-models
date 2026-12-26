@@ -7397,258 +7397,215 @@ You have succeeded when every frame passes the simulator's own check, when the t
 <a id="scale-a-working-experiment-toward-one-billion-parameters"></a>
 # 29  Scale one question at a time
 
+Your transformer has nearly learned its little book by heart. Would a wider one read the next book any better?
+
+> **Principle.** Change one dimension of capacity and keep the exam and the training budget fixed.
+>
+> **Use it when** deciding where to spend the next hour. **It misleads when** you forget to say whether the budget is hours, updates or examples.
+
 <a id="the-next-experiment-should-answer-one-question"></a>
-## The next experiment should answer one question
+## Give it something it cannot learn
 
-After the tiny transformer works, the tempting next step is to make it a thousand times larger. A better next step asks a specific question: is the small model underpowered for a task whose data and evaluation are already trustworthy? If you cannot show that the task needs more capacity, increasing size mainly increases the cost of uncertainty.
+Read `A A C C F F`. After the first A comes another A. After the second A comes a fresh uniform draw from eight letters. Even a reader who knows the rule gives C only one chance in eight.
 
-A useful scaling experiment keeps data processing, split definitions, and evaluation fixed while changing one capacity dimension. Compare a slightly wider model, a deeper model, or a longer training budget. Measure quality, memory, and throughput. The result should tell you whether another increase is justified.
-
-Before scaling, replace the toy corpus with sufficient lawful material for the intended task. Repeating 133,000 synthetic bytes millions of times does not create the linguistic coverage of a real pretraining corpus. You may obtain a model that memorizes the generator extremely well and generalizes poorly.
-
-<a id="three-different-meanings-of-full-training"></a>
-## Three different meanings of full training
-
-Training from scratch initializes all learned parameters without a pretrained checkpoint and optimizes them on your data. Full-parameter fine-tuning starts from pretrained weights and allows all selected model parameters to change. Continued pretraining starts from pretrained weights and continues a broad self-supervised objective, often on domain text. These can all update every parameter, but their starting capability, data needs, and goals differ.
-
-If you fine-tune a 600-million-parameter pretrained model, you inherit the results of its original large-scale pretraining. A 600-million-parameter model trained from scratch on your small dataset does not inherit that capability. Comparing their parameter counts without their data and training histories is misleading.
-
-Head-only training and adapter training update a subset of parameters. They are valuable techniques, but should not be described as full-parameter training. A model can have a billion total parameters and only a few million trainable parameters. Record both counts.
+With equal numbers of copies and draws, the ideal average loss on new strings is (0 + ln 8) / 2, about 1.04. A model can do better on the strings on your desk. It only has to remember which guesses came true.
 
 <a id="a-realistic-ladder-of-model-sizes"></a>
-## A realistic ladder of model sizes
-
-The educational byte transformer begins below one million parameters. Models in the low millions are suitable for learning mechanics, constrained synthetic tasks, and some genuinely narrow applications. Tens of millions allow more capacity while keeping many experiments relatively manageable. Hundreds of millions become a meaningful systems and data project. Near one billion, full training on 24 GB requires careful numeric, activation, optimizer, and sequence-length choices even when persistent state appears to fit.
-
-Do not read those categories as performance rankings. A compact classifier with the right features may outperform a much larger generative model on a fixed decision task. A pretrained 350-million-parameter encoder or decoder may outperform a randomly initialized billion-parameter network because its representation already contains useful structure.
-
-The companion architecture is intentionally easy to count. With vocabulary V, context T, width d, and L blocks, its tied-embedding parameter count is approximately Vd + Td + L(12d squared + 9d) + 2d. The exact implementation determines the bias terms. The program prints the authoritative count from distinct parameter tensors.
-
-For illustration, width 768, twelve blocks, a 256-byte vocabulary, and context 512 give roughly 86 million parameters. Width 1,792 with twenty-four blocks and the same small vocabulary gives roughly 927 million. These are shape calculations, not recommended pretrained architectures or measured 24 GB training configurations. A real subword vocabulary, different feed-forward ratio, untied output head, or grouped-query attention changes the count.
-
 <a id="do-not-scale-all-costs-at-once"></a>
-## Do not scale all costs at once
+## Widen one block
 
-Increasing width changes many matrices quadratically. Increasing depth adds repeated blocks. Increasing vocabulary enlarges embedding and output layers. Increasing context raises activation and attention costs. Increasing batch raises concurrent activation cost. If you change all of them together, you lose the ability to diagnose the bottleneck.
+```bash
+cd examples/scaling
+python widths.py --out widths
+```
 
-For a larger full-training feasibility test, start with microbatch one and a short but meaningful sequence. Run complete updates, including optimizer-state allocation. Then measure longer sequences and evaluation. Only after the full lifecycle works should you consider accumulation to reach a chosen effective batch.
+We borrow the byte transformer from [chapter 13](#train-a-miniature-language-model-from-random-weights). One block, four heads, no dropout. Each of 16 strings has 17 bytes, so shifting for prediction gives 16 targets. Show the same batch 150 times. That buys 38,400 predictions and precisely 16 strings.
 
-A short sequence can make a model fit while making the task impossible. If the input evidence and target depend on a 2,000-token document, a 128-token feasibility demonstration does not establish that the useful task fits. Resource constraints and task requirements must be reconciled honestly.
+Repeat for three seeds. Each width gets the same training strings for a given seed and the same 256 fresh validation strings throughout. Average the final losses. The rate counts predicted bytes during updates, including the first update.
+
+| Width | Trainable parameters | Training loss | Validation loss | Bytes per second |
+|---:|---:|---:|---:|---:|
+| 16 | 7,600 | 0.739 | 1.635 | 206,107 |
+| 32 | 21,344 | 0.115 | 2.508 | 194,820 |
+| 64 | 67,264 | 0.071 | 3.196 | 125,415 |
+| 128 | 232,832 | 0.065 | 3.809 | 52,567 |
+
+> **Run receipt: Sixteen strings, four widths.** Training loss fell while validation loss rose at each increase in width.
+>
+> | Measured | Value | On |
+> |---|---|---|
+> | Width 16 val | 1.635 |  |
+> | Width 32 val | 2.508 |  |
+> | Width 64 val | 3.196 |  |
+> | Width 128 val | 3.809 |  |
+>
+> Run 2026-12-26 · x86_64 · 5.6 s. Command: `python examples/scaling/widths.py --out widths`
+>
+> **What went wrong.** More capacity hurt generalization. The widest model fit the sample and did worst on fresh strings. Plot both losses.
+>
+> **Limits.** Three training seeds and one shared validation sample. Equal target count, unequal arithmetic. No GPU memory measurement. Shared machine. CPU timings describe this run only.
+
+The extra weights helped answer yesterday's questions. The fresh draws still came from a hat. A confident wrong guess costs more than the honest one in eight. I would try fresh strings before another width. We kept one learning rate and one stopping time. We did not find the best settings for each width or test the fresh-data remedy.
 
 <a id="one-billion-is-a-project-boundary-rather-than-a-magic-number"></a>
-## One billion is a project boundary rather than a magic number
-
-Under the simple FP32 AdamW inventory, one billion trainable parameters require about 16 GB of persistent state before activations. A 24 GB card may have enough remaining capacity for some short-context configurations, but not all. Mixed precision, optimizer implementation, attention kernels, output-logit materialization, and checkpointing determine the real peak.
-
-An efficient optimizer or CPU offload can move the boundary. It also changes numerical behavior, throughput, CPU RAM demand, and failure modes. A memory-saving flag should be accompanied by an explanation of which state it reduces and a new measured smoke test. If the implementation keeps an FP32 master copy, include it in the inventory.
-
-The practical full-training projects in this book stay at or below one billion parameters. The supplied from-scratch model is much smaller so the reader can understand and validate it. The pretrained full-fine-tuning project uses a small published checkpoint to demonstrate a useful adaptation path without pretending to reproduce its original pretraining.
-
 <a id="what-the-three-billion-ceiling-actually-means"></a>
-## What the three billion ceiling actually means
-
-Three billion parameters is within the model-selection discussion, including adapter methods and specialized architectures. It is not a blanket promise of ordinary full-parameter training in 24 GB. In the simple FP32 AdamW case, the persistent training state alone is about 48 GB. Lower-precision and offloaded methods must be assessed individually.
-
-A three-billion-parameter four-bit base may fit for adapter training because the frozen base has compressed storage and only a small subset needs optimizer state. That does not make three-billion-parameter full training equivalent. Likewise, a mixture-of-experts name mentioning three billion active parameters may have far more resident parameters.
-
-Pretraining from scratch adds a compute and data constraint even if memory can be solved. A model that sees too little varied text may never develop useful general language ability. A long run on inadequate data can be less useful than a much shorter adaptation of a well-chosen pretrained model.
-
 <a id="build-a-measured-budget-before-committing"></a>
-## Build a measured budget before committing
+## Three lines in your budget
 
-Measure useful tokens per second over a representative interval after startup. Include a separate end-to-end figure accounting for evaluation and checkpointing. Estimate total token presentations from data size, epochs or sampling plan, and masking. Divide by measured throughput, then add contingency for restarts and preprocessing.
+**Fit.** For this model, vocabulary V, context T, width d and L blocks give `Vd + Td + L(12d² + 9d) + 2d` distinct parameters. The input and output share a table. At V = 256, T = 512, d = 1,792 and L = 24 that is about 927 million. This is arithmetic. Use [chapter 15](#the-real-memory-and-compute-budget) to price a complete update and measure the peak at the needed length. Loading three billion frozen four-bit weights settles a different question.
 
-Write down the quality decision that will justify continuing. For example: after the first fixed budget, the larger model must beat the smaller model on held-out task accuracy without exceeding a latency limit. If it does not, inspect errors before spending more. Scaling can help with capacity; it cannot repair a mislabeled task or a missing input field.
+**Throughput.** Divide planned predictions by measured predictions per second and add evaluation, saving and recovery. At an imaginary 2,000 per second, 20 million take 10,000 seconds before those extras. With masked answers count both processed and supervised tokens.
 
-A sensible project budget also includes human work: reviewing data, defining labels, inspecting failures, and maintaining the resulting artifact. GPU time is only one part of the cost. For many personal projects, a day spent improving data and evaluation is more valuable than a day spent training a larger network.
+**Signal.** Count independent examples too. If the clue comes 2,000 tokens before the answer, a 128-token run can be cheap and quite useless.
+
+<a id="three-different-meanings-of-full-training"></a>
+<a id="compare-scratch-training-with-adapting-a-finished-model"></a>
+<a id="understand-what-a-public-training-process-really-demonstrates"></a>
+## What did you start with?
+
+Full fine-tuning changes all the weights of a model that already learned something. Training from scratch starts with random weights. Continued pretraining starts with learned weights and gives them more prediction practice. Record the starting checkpoint as well as total and trainable counts.
+
+For a rough dense transformer estimate, multiply six times the parameter count times the number of training tokens [L54](#source-l54). A billion parameters and 20 billion tokens give about 1.2 × 10²⁰ operations. Even at an assumed sustained 50 trillion per second that is about 28 days. Attention and repeated computations can change the estimate. See the [script audit](#audit-a-public-fine-tuning-script-before-running-it) before borrowing a public budget.
 
 <a id="a-scaling-experiment-worksheet"></a>
-## A scaling experiment worksheet
+<a id="a-stop-rule-that-matches-the-experiment"></a>
+## Write down what would make you stop
 
-Record the hypothesis, baseline configuration, proposed change, exact parameter count, trainable parameter count, numeric policy, estimated persistent state, measured peak state, sequence or image/audio shape, effective batch, data version, token or sample budget, measured throughput, estimated duration, stopping criteria, and evaluation result.
+In the Rheon lab, going from 256 to 1,024 training simulations at 10,000 updates cut median validation equation error by 15.5% and increased the worst error by 9.9%. One seed. If every proposal has to pass, a better median cannot sign the release [S73](#source-s73).
 
-Keep the first larger run deliberately bounded to feasibility and early learning. Do not interpret a successfully completed ten-step run as evidence of eventual quality. It answers a systems question. Quality needs a separate training budget and held-out evaluation.
+In another pilot, a model with history took longer to cross an error limit than the frozen baseline. In the larger comparison it crossed sooner on average. The cases changed too. This tells you why to repeat a pilot ranking, very little about real water [S74](#source-s74), [H03](#source-h03).
+
+Before the next run, write the change, shapes, data split, budget, peak memory limit, score to beat and worst error you can accept. Stop at the budget. Keep the test set closed until you have picked a candidate.
 
 <a id="exercises-10"></a>
-## Exercises
+## Try it
 
-Using the stated parameter formula, calculate how doubling width differs from doubling depth. Explain why width can make memory grow much faster than expected.
+1. Predict the effect on the block term of doubling width. Compare with doubling depth.
+2. Predict how many new speakers you get by showing each of 30 recordings four times. Which count belongs in the time estimate?
 
-Write two project plans for the same domain: one from-scratch tiny model and one pretrained full fine-tune. List which capability each starts with, what data it needs, and what result would justify its cost.
+<a id="scaling-checkpoint"></a>
+## Checkpoint
 
-A three-billion-parameter checkpoint loads successfully in four-bit inference. List the additional facts you need before claiming full-parameter training will fit: trainable dtypes, master copies, optimizer state, gradients, activations, context, batch, working buffers, and supported training kernels.
-
-<a id="understand-what-a-public-training-process-really-demonstrates"></a>
-## Understand what a public training process really demonstrates
-
-You can learn a great deal from a repository without being able to reproduce its biggest run. The useful habit is to inspect the relationship among code, configuration, data and reported result.
-
-<a id="audit-a-public-fine-tuning-script-before-running-it"></a>
-## Audit a public fine tuning script before running it
-
-Hugging Face’s inspected `smollm/text/finetuning/train.py` is a useful example. It exposes a model, dataset, sequence length, accumulation, LoRA settings and optional NF4 loading. But the inspected file still passes `max_seq_length` to `SFTConfig`, while reviewed TRL 1.14.1 uses `max_length`. It also defaults to Hub upload and Weights & Biases reporting. A reputable repository can contain a script written for an older API and defaults inappropriate for private data. [L52](#source-l52) [L06](#source-l06)
-
-The lesson is not to avoid public examples. Before running one, answer:
-
-1. Which commit and dependency versions does this script expect?
-2. What data does it load, and are you allowed to use it?
-3. Is the loss all-token, completion-only or assistant-only?
-4. What is actually trainable, and how is precision configured?
-5. Does it upload data, weights or logs by default?
-6. Which evaluation produced the reported result?
-7. Can you run one batch, save, reload and generate before the long job?
-
-Our examples use local fixtures, explicit masks and disabled reporting/uploading. The implementation was written independently for this book rather than presented as an unmodified official benchmark recipe.
-
-<a id="compare-scratch-training-with-adapting-a-finished-model"></a>
-## Compare scratch training with adapting a finished model
-
-**Training from scratch** initializes weights randomly and must learn basic token relationships, language patterns and task-relevant structure. **Full fine-tuning** starts from pretrained weights but updates all of them. “Full” answers which weights change; “from scratch” answers where the weights came from. A full fine-tune is not equivalent to recreating the original model.
-
-The inspected SmolLM3 model card reports 11 trillion pretraining tokens and 384 H100 GPUs. Its public pretraining README describes a 2.36-million-token global batch and 24 days on those 384 GPUs, along with training/configuration resources. This is a transparent published process worth studying. It is not a one-consumer-GPU recipe. [L49](#source-l49) [L53](#source-l53)
-
-For your hardware, scratch training a tiny transformer is an excellent learning project. Scaling an educational run to tens or hundreds of millions of parameters is possible only with a matching data, memory and time budget. A sub-billion parameter ceiling does not make general-purpose pretraining cheap. Your tiny model can demonstrate real learning without matching the broad competence of a publicly pretrained checkpoint.
-
-A common dense-transformer planning approximation is `training_FLOPs ≈ 6 N D`, for `N` parameters and `D` training tokens. It omits important architecture, attention and recomputation details, so use it for order-of-magnitude reasoning. The compute-optimal training literature studies data/model allocation under particular budgets; a remembered “tokens per parameter” ratio is not a universal data requirement or a guarantee of useful quality. [L54](#source-l54)
-
-For an explicitly hypothetical example, `N=1e9` and `D=20e9` gives `1.2e20` FLOPs. At an assumed sustained 50 TFLOP/s, division gives about 27.8 days of uninterrupted arithmetic. That throughput is not a measured RTX result and the token count is not a recommendation; data processing, checkpointing, inefficiency and experiments add time. The calculation simply shows why a model that fits in memory can still be expensive to pretrain.
-
-For a real estimate, measure processed training tokens per second on your actual architecture and sequence length, then use `time ≈ planned_tokens / measured_tokens_per_second`, adding evaluation and saving overhead. Separate processed input tokens from supervised target tokens when reporting SFT throughput. An hour with short answers and heavily masked prompts is not directly comparable to an hour of all-token pretraining.
-
-<a id="a-stop-rule-that-matches-the-experiment"></a>
-## A stop rule that matches the experiment
-
-A smoke test stops after establishing finite loss, valid masks, a complete update, saving and reloading. A useful supervised experiment stops when validation no longer improves under the chosen protocol or the pre-agreed token/compute budget is spent. A final held-out test estimates how well the selected configuration transfers.
-
-Keep a simple result record: model and revision, data hashes and split method, trainable count, optimizer/precision assumptions, effective tokens per update, peak memory, throughput, validation trend, held-out task scores and a few representative failures. Report a measured improvement only after making that comparison. Honest small results teach more than an impressive model name attached to an unverified recipe.
+You can price a larger run and name the held-out result that would pay for it.
 
 <a id="turn-a-checkpoint-into-a-usable-application"></a>
 # 30  Turn a checkpoint into a usable application
 
+A handwritten eight goes into your program and a three comes out. The weights are the same ones you tested yesterday. What else did you need to save?
+
+> **Principle.** Deployment must preserve the training contract from raw input through the meaning of the output.
+>
+> **Use it when** moving a model into another process. **It misleads when** you take agreement on old inputs as evidence about new kinds of input.
+
 <a id="the-model-is-one-component-of-the-system"></a>
-## The model is one component of the system
+## Half gray
 
-A useful application validates input, applies the exact preprocessing used in training, runs the model, decodes output, checks constraints, and decides what happens next. A trained checkpoint alone does not perform all of those responsibilities. Deployment is the process of preserving that contract outside the training script.
+A pixel in our pictures runs from 0 to 16. Training divided by 16, so 8 became 0.5. Your picture reader divides by 255. Now 8 becomes about 0.031. Both numbers fit in a float. Neither raises an error.
 
-For a sensor predictor, the contract includes feature names, order, units, missing-value policy, calibration, and alert threshold. For a language model, it includes tokenizer, chat template, context limit, stopping behavior, and generation settings. For image or audio generation, it includes the base model, adapter, conditioning, scheduler, preprocessing, and output conversion.
-
-Keep deterministic checks outside the model when they can be explicit. A tool argument can be checked against a schema. A date can be parsed. A path can be restricted to an allowed directory. A financial or destructive action can require approval. Model confidence is not permission to bypass such boundaries.
+Keep one untouched picture. If you save it after division, your test starts just past the bug.
 
 <a id="package-the-smallest-complete-inference-artifact"></a>
-## Package the smallest complete inference artifact
+## Pack a digit reader
 
-For each project, create an export directory containing the required weights or adapter, architecture configuration, preprocessing or tokenizer files, class mapping or output schema, dependency specification, and a short model card. Include a small known input and expected output or tolerance-based test.
+The companion uses the handwritten digits that come with scikit-learn [S70](#source-s70). Each picture is eight rows of eight numbers, read across each row from the top. Logistic regression gives each digit a score by multiplying those 64 numbers by its own weights, adding them up and adding a bias. Highest score wins.
 
-For an adapter, identify the exact base model and revision. If redistribution of the base is not allowed or not desired, document how the authorized user obtains it. Do not imply that an adapter-only folder is self-contained. A merged model may simplify inference but increases size and must respect the relevant licenses.
+ONNX is a way to write down the operations and their weights. Here the whole network fits in two operations, matrix multiplication and addition. We can write the graph directly. **Quantization** gives numbers fewer possible values. The second graph uses eight-bit weights and chooses a scale for the input at run time [S71](#source-s71).
 
-A classifier saved with joblib or pickle-like serialization should be loaded only from trusted sources because such formats can execute code. Tensor-focused formats can reduce some risks, but preprocessing code and remote model code still need review. Avoid enabling trust_remote_code casually; it permits repository-provided Python to run in your environment.
+```bash
+cd examples/shipping
+python package.py --out digits
+```
 
-<a id="cpu-and-gpu-are-two-deployment-targets"></a>
-## CPU and GPU are two deployment targets
-
-CPU inference is useful for small classifiers, many embedding workloads, low-throughput services, and portability. GPU inference is useful when model size, latency, batch throughput, or generation workload justify it. The same artifact may support both, but the runtime and dtype choices can differ.
-
-Do not assume a GPU-oriented four-bit training configuration has a CPU inference path. A quantization library may require specific hardware kernels. A model can sometimes be exported to a different CPU-supported format, but that is a new conversion with its own quality and compatibility tests. Loading full FP32 weights on CPU may be simpler for a small model, at the cost of RAM and latency.
-
-CPU memory is still finite. One billion FP32 weights alone require about 4 GB before runtime overhead and caches. A larger context, multiple concurrent requests, and tokenizer or preprocessing buffers add more. GPU serving similarly needs headroom for caches and concurrency rather than just the model's weights.
-
-Benchmark the actual request pattern. A batch of 100 classification records measures throughput; one interactive request measures latency. Report startup time separately from steady-state inference. Include preprocessing and decoding in an end-to-end measurement, and distinguish it from model-only time.
+Each of `digits/float` and `digits/int8` holds a `model.onnx` and a `contract.json`. The latter carries the format version, divisor, ordered labels and a picture with its expected scores and label. Take `serve.py` and the companion environment with them. For an adapter you would also need the exact base revision and its input processor.
 
 <a id="test-export-equivalence"></a>
-## Test export equivalence
+<a id="export-quantize-and-verify-instead-of-assuming"></a>
+## Compare one conversion at a time
 
-Choose a fixed small suite of representative inputs. Run the original selected checkpoint and the exported artifact with matching preprocessing and deterministic settings where appropriate. Compare class probabilities or logits within a justified tolerance, generated outputs under fixed decoding, or task-level metrics when small numerical differences are expected.
+First compare every float score on 450 validation pictures with the original. Allow a rounding difference of 0.0001, small enough to catch the scale mistake. Check the winners separately. The receipt counts correct answers out of 450 and changes of winner against the original. Two very close scores can exchange places within that allowance. Then score the smaller graph against the same labels.
 
-For a merged adapter, first compare the unmerged base-plus-adapter path with the merged full-precision path. Then evaluate any quantized conversion. This staged comparison identifies where a regression appears. Converting and quantizing simultaneously can make diagnosis harder.
+> **Run receipt: A digit in two sizes.** The float export kept every winner. The smaller file lost a correct answer.
+>
+> | Measured | Value | On |
+> |---|---|---|
+> | float graph | 2,772 bytes |  |
+> | float per digit | 21.29 μs |  |
+> | float correct | 440 | validation |
+> | float changed winners | 0 | validation |
+> | float largest score change | 0.0000023 |  |
+> | int8 graph | 1,490 bytes |  |
+> | int8 per digit | 22.40 μs |  |
+> | int8 correct | 439 | validation |
+> | int8 changed winners | 1 | validation |
+> | int8 largest score change | 0.0748168 |  |
+>
+> Run 2026-12-26 · x86_64 · 0.342 s. Command: `python examples/shipping/package.py --out digits`
+>
+> **What went wrong.** We supplied the wrong pixel scale. Changing the divisor to 255 stopped startup. Save a raw example and check scores before listening.
+>
+> **Limits.** One split of small handwritten digits. Warm calls exclude HTTP and startup. Shared machine. CPU timings describe this run only.
 
-A model that loads successfully has passed a structural test. It still needs semantic tests. A wrong class-name order can preserve every tensor shape while reversing the application's decisions. A changed chat template can make a language model behave differently without any loading error.
+<a id="cpu-and-gpu-are-two-deployment-targets"></a>
+<a id="from-small-model-to-small-device-product"></a>
+<a id="measure-the-entire-path-on-the-target-device"></a>
+## Would you take the smaller file?
+
+I would keep the float copy here. The graph shrank from 2,772 bytes to 1,490 bytes. The warm call took a little longer in this run and one correct answer became a mistake. The script times nine passes of single pictures and reports the median pass divided by its picture count. It includes checking, division and decoding. It leaves out startup and the network.
+
+On a phone measure the installed program, peak memory, first request and a sustained stream on the phone. Even a small search model can come with a large index. A million 1,024-number vectors at four bytes each take 4.096 decimal GB before indexing. A CPU result here tells you nothing about a phone or GPU kernel.
 
 <a id="keep-the-application-bounded"></a>
-## Keep the application bounded
+## Start a local reader
 
-Specify maximum input sizes and output sizes. Reject malformed data clearly. Decide how to handle empty text, corrupt images, unsupported audio rates, missing fields, and requests outside the trained domain. A silent fallback to an arbitrary default can be more dangerous than an explicit failure.
+In one terminal, still in the project directory, run the following.
 
-For tool use, separate proposal from execution. Let the model propose a structured action. Let deterministic code validate the tool name, argument types, allowed values, permission, and current state. Use a dry-run or sandbox in testing. High-impact actions need the appropriate human or policy approval independent of the model's score.
+```bash
+python serve.py digits/float
+```
 
-For retrieval-assisted generation, preserve source identifiers and permission checks. A model should not retrieve a document merely because an embedding search finds it relevant if the current user lacks access. Fine-tuning does not provide per-document access control.
+From a second terminal in the same directory send the saved picture.
 
-<a id="monitor-without-quietly-changing-the-task"></a>
-## Monitor without quietly changing the task
+```bash
+python -c 'import json; print(json.dumps(json.load(open("digits/float/contract.json"))["sample"]))' | curl --data-binary @- http://127.0.0.1:8765/predict
+```
 
-Track production input distributions, error reports, abstention rates, latency, and relevant outcome metrics. A drift in data does not automatically justify retraining. First determine whether the issue is a changed target, changed population, preprocessing bug, or missing coverage.
-
-Collect feedback with clear provenance. User corrections may be useful labels, but they can also be mistaken, malicious, or inconsistent. Do not automatically train on every interaction. Review, deduplicate, protect privacy, and version the resulting dataset.
-
-Keep a rollback path. A new model should be evaluated against the old one before replacement. Deploy gradually when the application warrants it, and retain enough information to reproduce a reported error. The ability to restore a known-good artifact is part of reliability.
-
-<a id="write-a-model-card-that-makes-honest-claims"></a>
-## Write a model card that makes honest claims
-
-State the model's purpose, architecture and base revision, training method, trainable parameter count, data sources and rights, split methodology, evaluation results, hardware and software used, tested inference targets, known limitations, and unsupported uses. Distinguish measured results from expected behavior.
-
-A personal model card can be short, but it should still answer what changed from the base and how you know. If GPU training was not run during preparation of a recipe, say so. If a result is based only on synthetic data, say so. If a model was tested on one language or one recording condition, do not imply broad coverage.
-
-<a id="exercises-12"></a>
-## Exercises
-
-Package one model so a fresh Python process can load it and predict a provided sample without access to the training notebook's variables. List every required file.
-
-Measure ten cold starts and a sequence of warm predictions on the intended CPU or GPU. Report the conditions and distinguish model-only from end-to-end timing.
-
-For a proposed tool action, write the deterministic validator before asking a model to produce the action. Explain which conditions can be enforced by code and which require human judgment.
-
-<a id="from-small-model-to-small-device-product"></a>
-## From small model to small device product
-
-A 24 GB training GPU and a phone have different constraints. A model that trains comfortably on your workstation may exceed a phone's RAM, run slowly on its supported kernels, or heat the device under continuous use. In embedded practice, **TinyML** often means microcontroller-class deployment with very small memory and power budgets; the examples above are small models, not a claim that every artifact fits every microcontroller.
-
-<a id="measure-the-entire-path-on-the-target-device"></a>
-## Measure the entire path on the target device
-
-Write an acceptance budget before optimizing:
-
-- model file size and installation/download size
-- peak runtime memory, including inputs, activations, buffers, tokenizer, and retrieval index
-- cold-start latency, steady-state median latency, and tail latency
-- sustained throughput, thermal behavior, and battery cost
-- supported operators and data types on the chosen CPU, GPU, or NPU backend
-- input preprocessing, output decoding, and any privacy or offline requirements
-
-Parameter count is only one term. The current project's 1024-dimensional FP32 embedding uses 4,096 bytes before index overhead: one million such document vectors require about 4.096 decimal GB. A tiny encoder plus a huge local index can be a poor phone design. Keep only the required corpus, compress and re-evaluate, or choose a permitted server-side architecture when appropriate.
-
-<a id="export-quantize-and-verify-instead-of-assuming"></a>
-## Export quantize and verify instead of assuming
-
-A typical deployment path is train → choose checkpoint → export with fixed preprocessing contract → optimize for the target backend → validate numerical parity → evaluate the optimized model → benchmark on actual hardware. ExecuTorch is PyTorch's current on-device ecosystem for mobile and edge workloads; follow its version-specific exporter and backend documentation rather than copying an old mobile tutorial blindly. This chapter does not claim a tested phone export. [M19](#source-m19)
-
-Quantization represents some values with fewer bits. Post-training quantization uses a representative calibration set to choose ranges; quantization-aware training simulates the effect during training. Neither guarantees preserved accuracy. Calibration for numeric quantization ranges is different from probability calibration. Test thin segmentation structures, rare classes, long texts, and low-confidence cases after conversion, not just average agreement on easy examples.
-
-For simple models, reducing image resolution, feature channels, sequence length, or index size may matter more than an exotic optimization. Each reduction changes what information remains available. Distillation can train a smaller student to imitate a stronger teacher, but the student still needs representative examples and independent evaluation. A successful export proves format compatibility, not product quality.
+The reply should match `label`. The reader accepts one short JSON array at a time on this computer. Keep it local. Stop your example with Ctrl+C. It has no way to tell that somebody sent a perfectly legal picture of a shoe.
 
 <a id="a-compact-failure-diagnosis-checklist"></a>
-## A compact failure diagnosis checklist
+<a id="monitor-without-quietly-changing-the-task"></a>
+<a id="write-a-model-card-that-makes-honest-claims"></a>
+## When a report comes back
 
-| Symptom | First checks | Next controlled experiment |
-|---|---|---|
-| Training loss never falls | inspect targets, dtypes, non-finite inputs, trainable parameters, gradient flow | overfit a handful of examples |
-| Training improves; validation worsens | leakage-free split, label consistency, sample size, distribution shift | smaller model, stronger justified regularization, earlier checkpoint |
-| All predictions are majority class/background | label counts, loss reduction, missing-label handling, output decoding | foreground/class-aware objective and honest per-class metrics |
-| Good IoU, bad outline | resolution, coordinate mapping, thin features, boundary tolerance | boundary-sensitive evaluation and higher-resolution patches |
-| Good retrieval loss, worse search | false negatives, duplicate positives, too-easy evaluation, index/model mismatch | inspect hard examples and compare the frozen encoder |
-| GPU out of memory | longest input, activation sizes, batch, evaluation buffering, other processes | one representative step at a smaller batch/resolution/length |
-| Export succeeds, output changes | normalization, channel order, padding, unsupported operator fallback, quantization | compare intermediate or final tensors on a saved test bundle |
-| Offline scores good, field behavior poor | subgroup/session/time shift, input acquisition, unseen cases, actual latency | gather rights-cleared field examples and rebuild the evaluation contract |
+Record the package version, input source and error counts. Replay the saved picture first. If that passes, compare the incoming range and row order with training. If those match, look at examples from the new source with permission. Keep the previous complete package available for rollback.
 
-The end-to-end skill is now the same across these projects: define what information is available, represent the target faithfully, start with a cheap baseline, fit only on authorized training data, choose decisions on validation, test once on meaningful held-out cases, and verify the exact deployed pipeline. The architecture follows from that contract.
+Your model card can start with one sentence. “This reads single handwritten digits on the supplied grid, checked on a random split on CPU, with no check on photographs or new writers.” Attach the receipt and split recipe.
+
+<a id="optional-local-serving"></a>
+### Other local models
+
+For an embedding model, the [tools appendix](#tools) describes Pumas Library v0.9.0. Its documented CPU check serves an embedder and compares sentences [S72](#source-s72). Pumas serves models. Training stays in the companion. We have not tested loading a book-trained model into it.
+
+<a id="exercises-12"></a>
+## Try it
+
+1. Predict what happens if you reverse only the labels in a copy of the float contract. Try starting the reader.
+2. For speech, predict which bug escapes if you keep only a processed spectrogram as the startup example. Replace it with a recording.
+
+<a id="shipping-checkpoint"></a>
+## Checkpoint
+
+You can reload the package in a fresh process, check a raw example and tell a conversion error from a change in the input.
 
 <a id="understand-larger-models-using-the-parts-you-already-know"></a>
 # 31  Understand larger models using the parts you already know
 
-You can understand a model that needs a data center without owning that data center. The earlier projects taught the pieces: a classifier turned features into scores; an embedding model learned representations; the tiny transformer mixed information across tokens; the image and audio projects turned signals into tensors; fine-tuning changed a useful behavior. Large architectures reorganize and scale these pieces.
+A model card says that only a third of the weights are active. Can you leave the other two thirds on the shelf? The next word might want a different third.
 
-This final part is an architectural study, after the practical projects. Its purpose is to help you read a model card, follow a configuration file, predict what data a design needs, and recognize the system cost hidden behind a model name. The hands-on training path remains centered on models below one billion parameters, with a broader adaptation and comparison range up to three billion unique parameters; any rounded boundary model must be identified explicitly. The hundreds-of-billions-parameter examples here are not one-card training recipes. No large checkpoint was downloaded or executed for this book.
+> **Principle.** Follow one token through a layer, then ask what the next token needs.
+>
+> **Use it when** reading an unfamiliar model card. **It misleads when** you assume every layer works like the first one.
 
-The case studies were checked against primary model cards, configuration files and implementation code on 2 October 2026. They include the requested MiMo-V2.6 and GLM-5.3-Flash, plus selected reference designs that make their choices easier to understand. “Flash,” “active,” “hybrid” and “open” each need a precise explanation. None is a hardware budget by itself.
+Take three networks with ten weights each. Choose one per word. The words “red bike” could use two different networks, touching twenty weights between them. You still need all thirty available. Now add the parts that every word uses.
 
 <a id="six-questions-that-make-a-model-card-readable"></a>
 ## Six questions that make a model card readable
@@ -7665,13 +7622,13 @@ For any unfamiliar model, ask these questions in order.
 The architecture is a program with learned numbers. The checkpoint is a particular set of those numbers. A training recipe explains how they were obtained. The serving system implements that program efficiently for requests. When one item is public, do not assume that the others are complete.
 
 <a id="the-feed-forward-network-becomes-a-mixture-of-experts"></a>
-## The feed forward network becomes a mixture of experts
+## The feed-forward network becomes a mixture of experts
 
 In the tiny transformer, each token representation passes through the same feed-forward network, or FFN. This is a **dense** model in the usual language-model sense: the same major parameter blocks participate for every token. An embedding lookup still selects rows, so “dense” is a convention about the network, not a claim that every scalar is read on every operation.
 
-A **mixture of experts**, or MoE, replaces some FFNs with several FFNs and a learned **router**. An expert is a neural subnetwork. It is not a separate chatbot, a human specialist or necessarily an interpretable topic module. The router reads a token's current representation, computes expert scores and chooses a small number of experts for that token. The selected outputs are combined. The next token can choose differently. DeepSeek's released inference implementation makes this separation visible in its `Gate`, `Expert` and `MoE` classes. [A01](#source-a01)
+A **mixture of experts**, or MoE, replaces some FFNs with several FFNs and a learned **router**. An expert is a neural subnetwork. It is not a separate chatbot, a human specialist or necessarily an interpretable topic module. The router reads a token's current representation, computes expert scores and chooses a small number of experts for that token. The selected outputs are combined. The next token can choose differently. The reference implementation makes this separation visible in its `Gate`, `Expert` and `MoE` classes. [A01](#source-a01)
 
-An original four-expert example is small enough to do by hand. Suppose the scores for one token are 0.50, 0.30, 0.15 and 0.05. With **top-2 routing**, choose experts 0 and 1. Normalize their selected scores by their sum, 0.80. Their mixing weights become 0.625 and 0.375. If their output vectors are [2, 0] and [0, 4], the result is:
+Suppose the scores for one token are 0.50, 0.30, 0.15 and 0.05. With **top-2 routing**, choose experts 0 and 1. Normalize their selected scores by their sum, 0.80. Their mixing weights become 0.625 and 0.375. If their output vectors are [2, 0] and [0, 4], the result is:
 
 ```text
 0.625 × [2, 0] + 0.375 × [0, 4] = [1.25, 1.50]
@@ -7683,7 +7640,7 @@ token → router → top 2 ──┤                                ├→ sum
 experts 2 and 3 exist, but do not process this token
 ```
 
-This example starts with supplied scores; it does not implement the production router's learned logits, sigmoid, balancing corrections or grouped selection. Those choices differ across models. In MiMo's inspected code, a correction bias affects expert selection, while the combination weights come from the uncorrected selected scores. “Take softmax and select a few experts” is therefore an incomplete description of that checkpoint. [A02](#source-a02)
+Here we supplied the scores. A learned router can use different numbers for choosing and mixing. In one published router, a correction bias affects expert selection, while the combination weights come from the uncorrected selected scores. “Take softmax and select a few experts” is therefore an incomplete description of that checkpoint. [A02](#source-a02)
 
 For a batch with B sequences, T tokens per sequence and representation width D, the input shape is [B, T, D]. Flattening the first two axes gives [B×T, D]. With E experts, routing scores have shape [B×T, E]. Selecting k experts gives expert indices and mixing weights of shape [B×T, k]. A dispatch operation gathers the appropriate token rows for each expert; a combine operation returns their weighted outputs to the original token positions.
 
@@ -7691,7 +7648,7 @@ For a batch with B sequences, T tokens per sequence and representation width D, 
 
 Imagine eight experts with ten million parameters each and a ten-million-parameter shared backbone. Top-2 routing gives 90 million resident parameters and roughly 30 million active parameters for a token. Across many different tokens, every expert can be used. Keeping only the two most recently selected experts on a GPU requires fetching missing experts later; it does not delete the other sixty million expert parameters.
 
-A **shared expert** is used for every token in addition to the routed experts. Some designs include one; MiMo-V2.6's routed FFNs do not. A shared expert can learn broadly useful transformations while routed experts supply extra conditional capacity. This is a design choice to test, not proof that the router has discovered neat human categories.
+A **shared expert** is used for every token in addition to the routed experts. Check for one before counting active weights. A shared expert can learn broadly useful transformations while routed experts supply extra conditional capacity. This is a design choice to test, not proof that the router has discovered neat human categories.
 
 <a id="what-changes-during-moe-training"></a>
 ### What changes during MoE training
@@ -7740,7 +7697,7 @@ Sparse selection does not automatically create a constant-size cache. If a futur
 <a id="latent-attention-and-exact-kernels"></a>
 ### Latent attention and exact kernels
 
-**Multi-head latent attention**, or MLA, stores a compressed representation from which the needed key/value information can be obtained. Think of retaining a shorter learned code instead of a separate full key and value for every head. DeepSeek-V3's official inference code exposes both a direct path and an optimized absorbed path; the latter maintains latent and positional caches. The choice of algebra and kernel is part of whether the memory advantage appears in practice. The `kv_lora_rank` configuration name here describes a low-rank attention projection, not a separately trained user LoRA adapter. [A01](#source-a01) [A04](#source-a04)
+**Multi-head latent attention**, or MLA, stores a compressed representation from which the needed key/value information can be obtained. Think of retaining a shorter learned code instead of a separate full key and value for every head. One published implementation exposes both a direct path and an optimized absorbed path; the latter maintains latent and positional caches. The choice of algebra and kernel is part of whether the memory advantage appears in practice. The `kv_lora_rank` configuration name here describes a low-rank attention projection, not a separately trained user LoRA adapter. [A01](#source-a01) [A04](#source-a04)
 
 **FlashAttention** addresses a different level of the system. It computes exact attention with a more memory-efficient execution order, tiling the work to reduce transfers between memory levels. It does not, merely by being enabled, replace full attention with a local window or a recurrent state, and it does not make the full-attention pair count linear. Numerical rounding can differ between kernels. [A05](#source-a05)
 
@@ -7751,7 +7708,7 @@ This distinction is useful when a model called “Flash” is discussed. A produ
 
 A **recurrent** layer updates a state as tokens arrive. In a simplified notation, the new state is a function of the previous state and current token. The output reads from the new state. Its state can remain fixed in size as the sequence grows. That is a strong inference-memory advantage, but the state must summarize history rather than preserve arbitrary past token vectors separately.
 
-A **state-space model**, or SSM, gives that state update a structured parameterization. Modern selective SSMs make parts of the update depend on the input. Mamba-2 is a useful reference because the original paper relates structured state-space computations to attention and explains efficient sequence algorithms. Its implementation contains convolution state, SSM state and separate sequence-processing and single-step paths. It is not simply a conventional transformer with a smaller KV cache. [A06](#source-a06) [A07](#source-a07)
+A **state-space model**, or SSM, gives that state update a structured parameterization. Modern selective SSMs make parts of the update depend on the input. The paper behind one [reference model](#qwen-and-deepseek-make-the-design-axes-clearer) relates structured state-space computations to attention and explains efficient sequence algorithms. Its implementation contains convolution state, SSM state and separate sequence-processing and single-step paths. It is not simply a conventional transformer with a smaller KV cache. [A06](#source-a06) [A07](#source-a07)
 
 **Linear attention** refers to sequence-mixing formulations whose main sequence cost avoids the usual quadratic attention matrix. Some can be expressed as recurrent matrix updates. A schematic associative state is a matrix S that accumulates associations between key and value vectors; a query reads from S. A delta-rule-style update can correct an existing association rather than only add another one. Gating controls what is retained or forgotten. Kimi Delta Attention, or KDA, develops a finer-grained gated update in this family. [A08](#source-a08)
 
@@ -7759,7 +7716,7 @@ This is a conceptual analogy, not the exact KDA equation. Do not substitute a si
 
 A **short convolution** mixes a token with a fixed number of nearby positions using learned filters. A causal width-four convolution needs only a short recent buffer for incremental operation. A **depthwise** convolution applies a filter independently within each channel rather than combining every channel with every other one at that step. Other projections can still mix channels. Short convolution offers useful local processing; by itself it does not create unbounded long-range recall.
 
-The earlier Liquid LFM comparison belongs here conceptually: its inspected small models mix gated short-convolution blocks with attention blocks. The brand name “Liquid” does not mean that every checkpoint uses the same continuous-time differential-equation architecture. Read the specific LFM version's block list. That small-model chapter supplies the practical comparison; there is no second large-model Liquid training recipe here.
+You can find both short convolutions and attention in a single [small hybrid](#match-the-requested-names-to-exact-releases). Read the list of blocks in order. Mark each layer that can carry a name from the first page to the last.
 
 <a id="why-hybrid-models-keep-some-attention"></a>
 ### Why hybrid models keep some attention
@@ -7800,12 +7757,72 @@ In the tiny transformer, a residual connection added a sublayer's output back to
 
 For intuition, two scalar streams [2, 10] mixed by rows [0.75, 0.25] and [0.25, 0.75] become [4, 8]. Their mean is preserved. That example explains constrained mixing; it does not prove the stability or usefulness of an entire trained network. The sublayers add learned information too, and finite normalization iterations introduce numerical approximation.
 
-With four streams, a representation changes from [B, T, D] to [B, T, 4, D]. The sublayer can still operate on a collapsed [B, T, D] representation, then write back into the streams. More streams increase activation and memory-traffic costs even if the main expert width stays the same. GLM-5.3-Flash provides a concrete inspected implementation below.
+With four streams, a representation changes from [B, T, D] to [B, T, 4, D]. The sublayer can still operate on a collapsed [B, T, D] representation, then write back into the streams. More streams increase activation and memory-traffic costs even if the main expert width stays the same. See the [four-stream example](#two-shape-changes-to-trace).
+
+<a id="architectures-try"></a>
+## Try it
+
+1. Predict the output of the four-expert example if you change only the number selected to one. Which weights can you discard permanently?
+2. Predict the new patch count for the same square photograph if you halve the patch side. Check by counting across and down.
+3. Predict whether the mean of the two residual streams survives if you replace just the second mixing row with the first.
+
+<a id="architectures-checkpoint"></a>
+## Checkpoint
+
+You can draw the parts that read other positions, the parts that work on one position and the state that survives for the next word. You can explain why two tokens can use different weights in the same layer.
 
 <a id="connect-architecture-to-data-memory-and-deployment"></a>
 # 32  Connect architecture to data, memory and deployment
 
-A model's useful behavior depends on architecture, data, objective and execution together. The following design map turns the case studies into decisions for your own projects.
+A model accepts a whole manual. Can its last position read the serial number on the first page? The input length alone cannot tell you.
+
+> **Principle.** Trace the path from the evidence to the answer. Count what the implementation keeps along that path.
+>
+> **Use it when** comparing two designs for the same job. **It misleads when** you count only the operations a clever implementation could skip.
+
+<a id="three-bounded-experiments-that-return-you-to-the-small-projects"></a>
+## Count the steps back
+
+Number 32 positions from 0 through 31. A window of eight includes the reader. Position 31 can read 24 through 31. A second layer can read what position 24 picked up from position 17. Each layer buys at most seven more steps back.
+
+<a id="experiment-one-checks-routing-and-memory-arithmetic"></a>
+### Check the arithmetic
+
+From the companion directory run `python examples/architecture_lab/inspect_designs.py`. This is a calculator. It checks the weighted sum from [chapter 31](#understand-larger-models-using-the-parts-you-already-know) and the storage examples below. It loads no weights.
+
+<a id="experiment-two-compares-local-and-distant-dependencies"></a>
+<a id="distance-experiment"></a>
+## Move the clue
+
+Put a single digit, 0 or 1, among random capital letters. End with a question mark. Ask the byte transformer to predict the digit after that mark. Score only that prediction.
+
+```bash
+cd examples/local-attention
+python recall.py --out recall
+```
+
+The transformer has one block. Train it twice per seed with identical starting weights and batches. Change only the mask. Both see 120 batches of 32 strings with a mixture of distances. At validation the clue is either four or 24 places back. Each distance gets 256 strings, half for each digit. Near and far report the fraction right. Loss also tells you how much probability went to the answer.
+
+> **Run receipt: Move the digit, keep the question.** Both windows read the nearby digit. Only the full window recovered the distant digit reliably.
+>
+> | Measured | Value | On |
+> |---|---|---|
+> | Window 8 near | 1.000 | validation |
+> | Window 8 near-loss | 0.022 | validation |
+> | Window 8 far | 0.500 | validation |
+> | Window 8 far-loss | 0.747 | validation |
+> | Window 32 near | 1.000 | validation |
+> | Window 32 near-loss | 0.009 | validation |
+> | Window 32 far | 1.000 | validation |
+> | Window 32 far-loss | 0.009 | validation |
+>
+> Run 2026-12-26 · x86_64 · 2.71 s. Command: `python examples/local-attention/recall.py --out recall`
+>
+> **What went wrong.** The short window hid the clue. Distant accuracy fell to chance while nearby recall stayed perfect. Move the evidence before you change the model.
+>
+> **Limits.** One block, three training seeds and fixed generated validation rows. Dense masks measure access, not speed. Shared machine. CPU timings describe this run only.
+
+The near case matters. It shows the short-window model learned the job when the clue was available. At distance 24 neither digit is visible, and the other letters tell you nothing about it. A second block would still fall short. This script builds a square mask either way. We made no saving claim about memory or time.
 
 <a id="choose-data-that-tests-the-architectural-claim"></a>
 ## Choose data that tests the architectural claim
@@ -7819,431 +7836,331 @@ A model's useful behavior depends on architecture, data, objective and execution
 | Does a vision bridge learn grounding? | Aligned images and questions, with image swaps and text-only controls | Answers may come from textual shortcuts |
 | Does audio input carry the answer? | Aligned recordings and transcripts or descriptions, split by speaker/source as appropriate | Recording duplicates and caption leakage inflate results |
 | Does distillation transfer useful behavior? | Teacher-generated examples with checks, then independent test tasks | Student similarity to the teacher is not correctness |
-| Does interactive RL improve actions? | Safe environments, observable outcomes, robust verifiers and failure penalties | An exploitable reward can improve while task success worsens |
+| Does interactive reinforcement learning improve actions? | Safe environments, observable outcomes, robust verifiers and failure penalties | An exploitable reward can improve while task success worsens |
 
-A tiny model can demonstrate any of these mechanisms. It will not establish the scaling behavior of a model trained on trillions of tokens. Hold one question fixed at a time: changing the tokenizer, data mixture, model size, training duration and attention type simultaneously prevents a clean architectural conclusion.
 
 <a id="pretraining-and-later-objectives"></a>
-### Pretraining and later objectives
+<a id="a-configuration-field-is-not-the-entire-implementation"></a>
+## A configuration field is only a lead
 
-**Pretraining** usually supplies broad prediction practice. For a causal language model, the target is the next token. A multimodal sequence model can condition the same text-prediction loss on image or audio features; additional modality objectives depend on the design. **Continued pretraining** or **mid-training** adds another broad or targeted phase before final task adaptation. These names describe stages, not universal algorithms.
+**Multi-token prediction** (MTP) teaches a model to predict beyond the next token. **Speculative decoding** lets a smaller drafter propose several tokens for the main model to check. One is a training objective. The other is a way to generate. To estimate the payoff you need to know how often proposals survive and how much work checking them takes [A04](#source-a04), [A15](#source-a15).
 
-**Supervised fine-tuning** uses desired responses or action traces. **Preference optimization** uses comparisons or preference signals. **Reinforcement learning** uses outcomes or reward estimates from generated behavior. **Distillation** lets a teacher provide targets or feedback for a student. An **on-policy** distillation setup trains on continuations produced by the student itself, so supervision covers mistakes the student is likely to make.
+Take the [local and global design](#mimo-v2-6-as-a-local-and-global-attention-design) inspected in October 2026. Three things turn up when you follow the code.
 
-**Multi-token prediction**, or MTP, adds learning targets beyond the immediate next token. **Speculative decoding** uses a drafter to propose several tokens that a target model verifies. They are related in some designs but are not synonyms. A training auxiliary head might not ship in a runtime; a separate drafter might be trained after the target. Speed depends on proposal acceptance, the extra draft work, verification cost, batch size and kernel support. No fixed speedup follows from the words “predicts seven tokens.”
-
-Data quantity is not the only scaling variable. Repeating duplicate documents increases processed-token count without proportionally increasing useful independent information. A much smaller model may be trained longer for economical inference, while another run may prioritize capability for a fixed training budget. Do not turn a single paper's token-to-parameter ratio into a universal rule for your narrow dataset.
+- Can I train it? The released gate rejects training mode on its `noaux_tc` path. Another trainer may exist. This path will not do [A02](#source-a02).
+- How many tokens can it draft? The main file has an MTP count. A separate `dflash/config.json` describes five layers and an eight-position block. You still need to check which drafter your server loads [A15](#source-a15).
+- How many bytes? The same configuration says `quant_method=fp8` and `store_dtype=mxfp4` and lists exceptions. Check storage and arithmetic separately [A14](#source-a14).
 
 <a id="separate-three-kinds-of-sparsity-and-compression"></a>
-## Separate three kinds of sparsity and compression
-
-**MoE sparsity** skips unselected experts for a token. **Attention sparsity** skips some query/key relationships. **Weight sparsity** sets or stores some individual weights as zeros. They require different algorithms and hardware support.
-
-Unstructured pruning does not necessarily accelerate an ordinary dense matrix multiply: a stored zero still occupies its usual position and can still participate in the operation. Structured sparsity uses a supported pattern and representation. NVIDIA's cuSPARSELt documentation, for example, specifies particular 2:4 patterns for several dtypes, with other patterns for some formats. That is a kernel contract, not permission to assume any 50% sparse model runs twice as fast. [A23](#source-a23)
-
-**Quantization** reduces precision. Distinguish weight storage, activation precision, arithmetic and accumulation, and cache precision. A four-bit weight file can still use higher-precision activations and accumulators. Scales, zero points, packing metadata and excluded tensors add overhead. **Post-training quantization** transforms a trained model; **quantization-aware training** exposes training to quantization effects. Quality checks must include the cases that already worried you, such as rare names, tool arguments and numerical values.
-
-Distillation changes the training signal and can, when the student is smaller, change the model's resident size. Quantization changes the numerical representation of its parameters. Pruning changes which structure remains. None gives a free guarantee of preserved quality. Compare the exported result to your unchanged baseline on the same held-out cases.
-
 <a id="compute-weight-memory-before-discussing-a-gpu"></a>
-## Compute weight memory before discussing a GPU
+## Count stored weights
 
-Here are ideal payload calculations using rounded publisher parameter counts. A billion means 10^9, and a decimal GB means 10^9 bytes. These are not measured checkpoint sizes or usable VRAM requirements.
+An expert router skips some networks. A local mask skips some connections. Pruning removes weights or sets them to zero. A zero in a dense array still occupies its place. Check the pattern your multiplication routine can exploit [A23](#source-a23).
 
-| Study model | Rounded resident count | All BF16 payload | All 8-bit payload | Ideal packed 4-bit payload |
-|---|---:|---:|---:|---:|
-| MiMo V2.6 Flash | 310B | 620 GB | 310 GB | 155 GB |
-| MiMo V2.6 Pro | 1,020B | 2,040 GB | 1,020 GB | 510 GB |
-| GLM 5.3 Flash | 320B | 640 GB | 320 GB | 160 GB |
-| Qwen3.5 397B A17B | 397B | 794 GB | 397 GB | 198.5 GB |
-
-The formula is parameter count × bits per parameter ÷ 8. Even the ideal four-bit columns exceed 24 GB several times over, before overhead or cache. The active count cannot replace the resident count in this equation. CPU offloading can move part of the storage to system RAM, but it also changes the execution system and its data-transfer cost. It does not turn the model into an all-resident 24 GB GPU model.
-
-For full mixed-precision training, an illustrative Adam-style budget is two-byte working weights, two-byte gradients, four-byte master weights and two four-byte optimizer moments: 16 bytes per parameter before activations and temporary buffers. At 310B parameters that is 4.96 decimal TB. This is a stated-assumption illustration; actual optimizers and sharding schemes differ. At one billion it is already 16 GB, which is why the earlier projects carefully budget sequence length, microbatch size and optimizer state. At three billion it is 48 GB, so the selection ceiling is not a promise of straightforward full Adam training on one card.
-
-Adapters reduce trainable state, not the requirement to make the frozen backbone available for forward and backward computations. The earlier QLoRA project works by combining a small base with quantized storage and low-rank updates. It should not be extrapolated to hundreds of billions of resident parameters simply because the adapter itself is small.
+At an ideal four bits each, 310 billion resident parameters take 155 decimal GB. Selecting only a few experts for one token does not shrink that file. For training state see [chapter 15](#the-real-memory-and-compute-budget). For a measured conversion see [chapter 30](#turn-a-checkpoint-into-a-usable-application).
 
 <a id="the-cache-can-become-a-second-large-model-sized-allocation"></a>
-## The cache can become a second large model sized allocation
+## Add the history layer by layer
 
-Use MiMo's inspected dimensions to make a conditional cache estimate. Assume one sequence, BF16 keys and values, an efficient rolling cache for each local layer, and no speculative, vision, audio, padding or allocator overhead. For Flash, nine global layers each retain four KV heads of width 192+128. Thirty-nine local layers each retain up to 128 tokens with eight KV heads. [A14](#source-a14)
+Start with the [KV cache](#kv-caching-reuse-computation-without-changing-the-answer). For one sequence of T tokens, assume two bytes per number, 192 numbers per key and 128 per value. Nine global layers keep four key/value heads. Another 39 keep eight heads and roll off everything beyond 128 positions [A14](#source-a14).
 
 ```text
-Flash cache bytes ≈ T × 9 × 4 × (192 + 128) × 2
-                    + min(T,128) × 39 × 8 × (192 + 128) × 2
+global bytes = T × 9 × 4 × (192 + 128) × 2
+local bytes  = min(T, 128) × 39 × 8 × (192 + 128) × 2
 ```
 
-At 131,072 tokens this is approximately 2.84 GiB. At 1,048,576 tokens it is approximately 22.52 GiB. GiB uses 2^30 bytes. Pro's analogous calculation is approximately 6.29 GiB and 50.04 GiB, because it has ten global layers and eight global KV heads. These values are arithmetic predictions for the specified cache layout, not observations from a serving engine. [A12](#source-a12) [A14](#source-a14)
-
-Changing cache precision, sharing prefixes or using a different layout changes the result. A reference implementation that retains a full history for local layers can consume more. Batch size and simultaneous requests multiply working state. The important conclusion is robust: supporting a context length architecturally does not mean that it is free to serve.
-
-In a hybrid recurrent model, recurrent state can remain fixed as T grows, but the attention layers' history still grows. GLM's 136 MiB recurrent-matrix illustration does not imply a 136 MiB total cache. Its latent attention cache, selection index state and buffers must also be counted. A careful estimator sums the actual state for every layer type rather than applying one formula to the entire model.
+At 131,072 tokens the sum is about 2.84 GiB. At 1,048,576 it is 22.52 GiB. Only the global term grew. A runtime that keeps the whole history and masks it later breaks our assumption. Measure before you promise a second user a seat.
 
 <a id="cpu-and-gpu-inference-have-different-bottlenecks"></a>
-## CPU and GPU inference have different bottlenecks
-
-A CPU often offers more affordable addressable RAM and flexible control flow. A GPU usually offers much greater parallel arithmetic and memory bandwidth for supported operations. Neither statement alone determines latency for your model. The workload, precision, cache length, batch size, thread configuration and kernels matter.
-
-At low-batch decoding, moving weights and cache entries can dominate. An illustrative bandwidth lower bound is bytes read per generated step divided by sustainable bandwidth. If an imaginary implementation really had to read 6 GB for a step and sustained 600 GB/s, memory traffic alone would take at least 0.01 seconds, before other work. This is not a benchmark for a named GPU. Caches, reuse and overlap can change the bytes that are actually read; contention and poor kernels can lower achieved bandwidth.
-
-During prefill or larger batches, matrix multiplication can reuse weights across many tokens and become more compute-intensive. Multimodal input adds image/audio decoding and encoder work before text generation. Recurrent decoding may maintain little history but still execute substantial projection matrices. Sparse expert execution can save arithmetic while suffering from small per-expert batches or expensive data movement.
-
-Measure at least time to first token, decode tokens per second, prompt tokens per second, peak memory and end-to-end task latency. Record input length, output length, batch/concurrency, precision and exact software revision. Separate cold-start loading from a warm request. Compare output quality at the same time. A faster server that silently truncates the useful context is not an equivalent result.
-
 <a id="apply-the-systems-questions-to-each-family"></a>
-### Apply the systems questions to each family
+## Price one request
 
-The following are engineering implications of the inspected structures, not measured rankings.
-
-| Case | Data or evaluation emphasis | CPU inference consideration | GPU inference consideration |
-|---|---|---|---|
-| MiMo V2.6 | Grounded multimodal examples and long tool trajectories; test local and distant evidence | Large expert storage needs substantial RAM; offloaded expert traffic can dominate | Local-window kernels help only part of the stack; global KV and expert residency remain |
-| GLM 5.3 Flash | Long-range recall plus multimodal grounding; test recurrent compression and sparse selection | Runtime must support KDA state and sparse-index operations, with hundreds of GB of weight storage at common precisions | Efficient recurrent and sparse kernels matter; count recurrent, latent and indexer state separately |
-| Qwen3.5 397B A17B | Visual grounding and tasks contrasting compressed history with direct attention | A17B does not remove the resident 397B footprint | Hybrid layers have different state and execution paths; shared experts always execute |
-| DeepSeek V3 reference | Text prediction and reasoning tasks; verify rare factual and structured outputs after compression | Large expert memory and latent-attention operator support are both required | MLA's cache advantage depends on the actual attention path and kernels |
-| Mamba 2 reference | Sequence tasks probing what fixed-size state retains and forgets | Small recurrent state is useful, but projections and implementation quality still determine speed | Efficient scan/chunk kernels help training and prefill; single-step decode is a different path |
-| Small Liquid comparison | The earlier narrow task plus distant-recall controls | Measure the exact small checkpoint and CPU backend | Check support for its convolution and attention blocks; do not infer speed from parameter count alone |
+If a device must read 6 GB per step and sustains 600 GB per second, the reads alone take at least 0.01 second. A batch may reuse those weights. Time the first answer separately from later tokens. Record input length, output length, simultaneous users and precision on each CPU or GPU you try.
 
 <a id="distributed-memory-introduces-communication"></a>
-## Distributed memory introduces communication
+### What if the weights live elsewhere?
 
-**Data parallelism** runs model replicas on different examples. Ordinary replicas do not solve the problem of one replica being too large. **Optimizer or parameter sharding**, as in ZeRO-style or fully sharded approaches, divides selected training states across devices and gathers or communicates them when needed. **Tensor parallelism** splits large matrix operations across devices. **Pipeline parallelism** assigns successive layer groups to stages. **Expert parallelism** places different experts on different devices and dispatches token representations to them. **Sequence or context parallelism** distributes work or state along the sequence dimension; its exact meaning varies by framework. [A24](#source-a24) [A25](#source-a25)
-
-For an MoE model, expert dispatch may involve all-to-all communication. A lightly used remote expert can cost more to reach than its arithmetic suggests. Training adds backward communication and synchronization. Pipeline stages need enough microbatches to keep several stages busy. These mechanisms can be combined, but a count of “eight GPUs” omits the interconnect, memory per device, placement and communication schedule.
-
-CPU/GPU offload is another placement strategy. A system with a 24 GB GPU and hundreds of gigabytes of system RAM is a different hardware proposition from a 24 GB card in a modest desktop. Feasibility depends on RAM, storage, transfer bandwidth, runtime support and acceptable speed. No one-card launch command is offered here for the giant study models.
-
-<a id="three-bounded-experiments-that-return-you-to-the-small-projects"></a>
-## Three bounded experiments that return you to the small projects
-
-<a id="experiment-one-checks-routing-and-memory-arithmetic"></a>
-### Experiment one checks routing and memory arithmetic
-
-The companion `examples/architecture_lab/inspect_designs.py` uses only Python's standard library. It performs the original top-2 mixture example, computes the weight payload table and checks the cache calculations. It does not download a model, import a training framework or contact a service.
-
-```bash
-cd examples/architecture_lab
-python inspect_designs.py
-```
-
-Expected evidence is a passed set of arithmetic assertions, the mixture output approximately [1.25, 1.50], and Flash's illustrative 1,048,576-token cache of approximately 22.52 GiB. These checks were run for the book. They verify arithmetic and a routing illustration, not model accuracy, VRAM allocation or generation speed.
-
-Change k from two to one in a copy of the mixture example. Predict the new output before running it. Change batch size in the cache function and confirm proportional growth. Explain why reducing k does not change the full resident-weight payload. This is a useful architecture exercise before spending any GPU time.
-
-<a id="experiment-two-compares-local-and-distant-dependencies"></a>
-### Experiment two compares local and distant dependencies
-
-Return to your already working miniature transformer. Keep its tokenizer, optimizer, train/test split and tiny parameter scale. As a proposed extension, compare a full causal mask with a local mask at window sizes 16 and 64. Use controlled sequences in which an early randomly generated key/value pair must be recalled after distractors. Hold out the random keys, values and templates, and vary the distance independently of sequence length.
-
-Begin with a few hundred examples only to verify that the labels and masking are correct. Then use a fixed data and compute budget for the comparison. Include a task whose answer is near the end so that the local model has a fair positive control. Record exact-match recall by distance and held-out next-token loss. Inspect whether enough stacked local layers could transmit the information indirectly. Do not label a failure at one distance as a universal impossibility for every local-attention model.
-
-This is an experiment plan, not a delivered and GPU-tested modification. It stays at the miniature project's parameter size, well below one billion. A dense attention implementation with a local Boolean mask may not save memory or time; use it first to study behavior, and study an efficient kernel separately.
+Copies on different devices can read different examples in parallel. Each copy still has to fit. Splitting weights across devices lets you store more, at the price of moving intermediate results or gathering weights. When experts live on different cards, even the route a token takes affects traffic [A24](#source-a24), [A25](#source-a25).
 
 <a id="experiment-three-compares-direct-attention-with-compressed-state"></a>
-### Experiment three compares direct attention with compressed state
+## Try it
 
-Use the earlier small Liquid comparison and a small dense baseline of similar practical size. Keep the real task and evaluation data fixed. Add tests for short local patterns, exact distant recall and a long sequence with several competing facts. Evaluate the unchanged checkpoints first; model size, pretraining data and tokenizer differences mean this is a product comparison, not a controlled proof about architecture.
-
-If you need a causal architecture study, build two tiny models from the same starting design and change only the mixer, then train both from scratch on the same controlled dataset. Do not splice a recurrent block into a pretrained transformer and assume the remaining weights will preserve its behavior. A from-scratch architecture ablation and a comparison of pretrained model families answer different questions.
-
-For either version, capture CPU and GPU measurements on the hardware you actually own. Do not extrapolate a published data-center throughput number to your desktop. Stop the study when you can explain the observed difference, reproduce the evaluation and identify which parts of the result are due to an uncontrolled difference. The goal is a defensible design decision, not a new state-of-the-art claim.
+1. Predict how many eight-position layers would first let the question reach the distant digit. Draw the left edge after each layer.
+2. A speech recognizer summarizes each second in one fixed vector. Predict what happens to the vector count if you double recording time. Compare with keeping just one running state.
 
 <a id="a-final-checklist-for-unfamiliar-architectures"></a>
-## A final checklist for unfamiliar architectures
+## Checkpoint
 
-Before adding another family to your project, write a one-page inspection record.
-
-- Exact repository, revision, date, license and model class
-- Actual resident count and the publisher's definition of active count
-- Tokenizer and processor; input and output modalities
-- Layer types, attention heads, experts and residual structure
-- Per-layer persistent state and its precision
-- Full-training, adapter-training and inference support checked separately
-- Available data and objective evidence; unknown details clearly marked
-- Memory arithmetic with units and assumptions
-- A relevant quality baseline and a smoke-test plan
-- What you measured, what you calculated and what remains untested
-
-Once you can complete this record, model names become much less mysterious. You can learn from a trillion-parameter architecture while making a practical choice to train a useful tiny model. The core skill is matching a mechanism and its data to a job you can evaluate and afford.
+You can separate input length, reachable evidence and allocated memory. For a new model you can name a test that would expose the difference.
 
 <a id="design-your-first-independent-model"></a>
 # 33  Design your first independent model
 
+A print shop would like to tell people how long to wait. You can beat the estimate on the sign. Can you take the sign down?
+
+> **Principle.** Decide in advance what would make you keep the old method.
+>
+> **Use it when** you can compare two ways of doing the same job. **It misleads when** you set the limits after you see who wins.
+
 <a id="choose-a-job-small-enough-to-verify"></a>
-## Choose a job small enough to verify
-
-Your first independent project should have a clear input, a limited output, examples you can lawfully use, and a result you can inspect. 'Build my own general assistant' contains too many unresolved tasks. 'Route these five kinds of repair request and abstain when unsure' is a project. 'Answer questions from this manual with a cited passage' is a project. 'Generate short original machine sound effects in three categories' is a project.
-
-Choose a task where you can obtain correct targets and where mistakes are recoverable. Avoid making a first experiment responsible for medical, legal, financial, hiring, or other high-impact decisions. Learning the machinery and establishing real-world validity are separate obligations.
-
 <a id="write-the-prediction-contract"></a>
-## Write the prediction contract
+## Write the order slip
 
-Describe the exact input fields or file format, what is available at prediction time, the output format, the target policy, and the downstream action. State which outputs are valid and what happens when required information is missing. List examples outside the intended domain.
+Use the [four gates](#four-gates) from [chapter 3](#task-design). Here is my whole prediction contract.
 
-Then identify the application pattern. A fixed decision suggests classification or a typed-decision model. A numeric quantity suggests regression. A ranked list suggests retrieval or ranking. A pixel mask suggests segmentation. Flexible text suggests conditional generation. Images or audio synthesized from conditions suggest an appropriate generative model. A deterministic transformation may need ordinary code rather than training.
-
-Do not force a problem into the category whose tutorial you most recently read. The input/output contract is the organizing principle.
+| Question | Print shop |
+|---|---|
+| When? | Just before an idle printer starts a single order |
+| What do I know? | An integer page count from 1 through 20 |
+| What do I owe? | Estimated minutes to completion, before rounding |
+| Which answer teaches me? | Elapsed minutes from start to finish |
+| Who uses it? | The clerk gives an estimate. Missing counts, queues and larger jobs go back to the clerk. |
 
 <a id="build-a-baseline-and-a-small-evaluation-set"></a>
-## Build a baseline and a small evaluation set
+## Set the price of a mistake
 
-Create a baseline with the simplest plausible method. Save its outputs on a carefully selected initial evaluation set. Include common cases, costly errors, missing information, and domain boundaries. Define a primary metric, guardrails, and a stopping rule.
+The sign says two minutes plus one per page. A three-page job takes six minutes. The sign said five, so charge it one minute of absolute error. An estimate of seven would cost the same.
 
-The evaluation set should be large enough to expose important failures and small enough that you can review it. It can expand as the project matures. Preserve a final holdout that does not guide repeated choices. Record sources and grouping units from the beginning so later expansion does not create leakage.
-
-If the baseline already meets the requirement, deployment engineering may be more valuable than training. A model project succeeds when the user's problem is solved, even if the winning method is simpler than expected.
+Average those charges. To replace the sign I want at least 0.2 minute less error per job. People with at most five pages often wait at the counter. Their average error may rise by at most a quarter minute. Write both limits down before running anything.
 
 <a id="select-the-smallest-useful-intervention"></a>
-## Select the smallest useful intervention
-
-Try a better representation or prompt before a major weight update when appropriate. Try retrieval for changing factual knowledge. Try a small head or adapter when the pretrained representation is useful but the task interface differs. Try full fine-tuning when you have a reason to update the whole model and can afford the controlled experiment. Train from scratch when the objective, architecture, data ownership, or narrow task makes that justified.
-
-For every choice, write why the data should teach the architecture. If the model predicts next tokens, show how the desired behavior appears in target sequences. If it scores options, show positive choices and plausible alternatives. If it predicts masks, show aligned pixel labels. If it denoises audio, show consistent waveform preprocessing and conditioning.
-
 <a id="use-four-gates"></a>
-## Use four gates
+## Walk one order through the gates
 
-The data gate requires a valid schema, clear targets, lawful provenance, representative coverage, and protected split boundaries. The correctness gate requires a tiny run, finite gradients, a parameter update, and save/load equivalence. The feasibility gate requires measured peak memory, throughput, storage, and recovery under representative shapes. The quality gate requires a held-out improvement over the baseline without unacceptable regressions.
+```bash
+cd examples/independent-project
+python queue_time.py --out jobs
+```
 
-Do not skip a gate because the previous one was exciting. A clean dataset does not prove a trainer is correct. A working trainer does not prove the useful workload fits. A feasible run does not prove the result is good.
+**Data.** The script makes 200 training orders and 200 validation orders with separate random streams. The shop follows the sign with a random minute either way or no change. Above 15 pages somebody has to fetch another tray. That adds ten minutes. Check a 16-page slip by hand. It should take 27, 28 or 29 minutes. Page counts may repeat because each order gets a fresh draw. If you had several scans of one slip, keep them together.
+
+**Correctness.** Fit one straight line by least squares. This chooses a starting time and a time per page to minimize the sum of squared errors. The script first checks that one page in three minutes and two in four recover the sign exactly. It then fits the orders, writes the two numbers to `line.json`, reloads them and compares every validation prediction. There is no optimizer to resume. You can refit from the seed.
+
+**Feasibility.** My toy budget is one second to fit on CPU, one megabyte of traced Python allocations and a kilobyte for the two numbers. Compare those limits with the receipt. Tracing begins after imports. This would be a poor way to size the whole process for a small device.
+
+**Quality.** Use the reloaded line. Score both methods on the very same slips.
+
+> **Run receipt: A print shop with a second tray.** The line won overall and failed the short-job limit.
+>
+> | Measured | Value | On |
+> |---|---|---|
+> | rule on all | 2.89 min | validation |
+> | rule on short | 0.77 min | validation |
+> | line on all | 2.57 min | validation |
+> | line on short | 1.67 min | validation |
+> | Peak traced allocations | 159,870 bytes |  |
+> | Saved line | 41 bytes |  |
+> | Fit time | 0.171 ms |  |
+>
+> Run 2026-12-26 · x86_64 · 0.004 s. Command: `python examples/independent-project/queue_time.py --out jobs`
+>
+> **What went wrong.** The line failed the quality gate. Short jobs lost more than the allowed quarter minute. Keep the rule and inspect errors by page count.
+>
+> **Limits.** Generated independent orders only. Traced Python allocations exclude interpreter and native memory. Shared machine. CPU timings describe this run only.
+
+The overall saving clears the first limit. For short orders the allowed error was 0.77 min plus a quarter minute. The line costs 1.67 min. Leave the sign up. We stopped on validation, so there is no final test score.
 
 <a id="plan-the-next-experiment-from-errors"></a>
-## Plan the next experiment from errors
+## Find the next experiment
 
-After the first trained comparison, classify the failures. Missing evidence suggests input or retrieval changes. Ambiguous labels suggest annotation work. Format errors suggest target consistency or constrained decoding. Long-input failures suggest truncation or context design. Confident wrong decisions suggest calibration and abstention work. Systematic visual or audio artifacts suggest representation, preprocessing, or training-coverage problems.
-
-Choose one change that addresses the dominant error category. Write the predicted effect and how you will measure it. Preserve the prior artifact so you can compare or roll back. This creates a series of understandable experiments rather than a pile of increasingly complicated configurations.
+Draw the sign on graph paper. Just after page 15 the actual times jump up ten squares. A straight line can tilt to meet those late orders only by moving its estimates elsewhere. Try adding the tray charge to the sign. In this shop you can read the generator. In yours, ask the clerk what happens on page 16.
 
 <a id="a-final-handoff-to-yourself"></a>
-## A final handoff to yourself
+## Leave yourself a decision
 
-At the end, you should have an inference-ready artifact, a readable model card, a data card, a tested CPU or GPU deployment path, an evaluation report, an environment record, and a list of known limitations. You should also have one next decision: deploy within the stated boundary, improve a particular weakness, or stop because the approach is not worth its cost.
+Keep the order policy, generator seeds, saved line and receipt together. Label the line “rejected for short orders, simulated idle printer only.” If a revised rule passes validation, freeze it and collect fresh orders for one final comparison before changing the sign.
 
-The central skill is no longer knowing one command. It is connecting a desired behavior to evidence, representation, architecture, optimization, and evaluation. That skill transfers from three learned numbers to hundreds of millions of parameters, and it lets you read larger-model research without confusing an impressive architecture with a feasible personal project.
+For your project, replace each cell of the order slip, name the group least able to afford a mistake and write down what you will keep if the model loses. A blank cell is a good place to spend tomorrow morning.
+
+<a id="independent-try"></a>
+## Try it
+
+1. Predict the decision if you remove only the short-order limit. Check the subtraction.
+2. A photo sorter saves a minute per album on average and doubles missed portraits. Predict what adding a limit of no extra missed portraits does.
+
+<a id="independent-checkpoint"></a>
+## Checkpoint
+
+You can hand somebody the old method, the candidate and a rule that lets them reach the same decision without you in the room.
 
 <a id="read-mimo-glm-and-other-architecture-families"></a>
 # Appendix A  Models and versions, checked on a date
 
-The following are case studies in design choices. They are not a leaderboard or a claim that these are the newest or best models for every use. DeepSeek-V3 and Mamba-2 are deliberately included as clear reference designs. Newer names do not invalidate the mechanisms they illustrate.
+Two downloads both say “0.6B.” One writes an answer and the other gives you a vector. Which one belongs in a search index?
+
+> **Principle.** Start with the output you need, then record the exact repository, revision and processor.
+>
+> **Use it when** choosing a starting point. **It misleads when** you take a dated card as evidence that a particular trainer works today.
 
 <a id="match-the-requested-names-to-exact-releases"></a>
-## Match the requested names to exact releases
+## Choose by task
 
-| Name in conversation | Verified release or reference | Why it is in this book |
+For a query and ten documents, an embedder can give you eleven vectors. Store ten and compare the query with each. A generator might write a perfectly good answer and leave you without a single comparison.
+
+| Job | Starting point and reason | Evidence date |
 |---|---|---|
-| MiMo 2.6 | `XiaomiMiMo/MiMo-V2.6-Flash-RL` and `MiMo-V2.6-Pro-RL`; newer `Flash-MOPD` and `Pro-MOPD` also listed officially | Local/global attention, MoE, multimodal inputs, post-training and speculative decoding |
-| GLM 5.3 Flash | `zai-org/GLM-5.3-Flash`, with a separate BF16 release listed by Z.ai | Linear plus sparse attention, MoE and mHC |
-| Qwen larger hybrid | `Qwen/Qwen3.5-397B-A17B` | Gated DeltaNet plus attention, routed plus shared experts |
-| DeepSeek reference | `deepseek-ai/DeepSeek-V3` | MLA cache compression and an inspectable MoE inference implementation |
-| Mamba reference | Mamba-2 in `state-spaces/mamba` | Structured recurrent state and hardware-aware scan algorithms |
-| Liquid | The exact small LFM checkpoints in the earlier practical chapter | A small hybrid makes the sequence-mixer comparison accessible |
+| Write text | `Qwen/Qwen3-0.6B` for a causal language model [L03](#source-l03), [S75](#source-s75) | Card checked December 26, 2026 |
+| Rank passages | `Qwen/Qwen3-Embedding-0.6B` for a vector per text [M30](#source-m30) | Card checked December 26, 2026 |
+| Transcribe | Qwen3-ASR-0.6B for a sound input and written output [S01](#source-s01) | December 2026 project, [chapter 23](#speech-recognition-train-a-small-model-to-hear-your-domain) |
+| Draw | SD-Turbo for a short sampling loop [S29](#source-s29) | December 2026 [base check](#image-project-step-2-download-a-fixed-base-and-make-a-baseline) |
+| Generate sound | Stable Audio Open Small for short clips [D20](#source-d20) | As of October 2026, [audio options](#after-the-tiny-project-pretrained-audio-adaptation) |
+| Inspect a small hybrid | LiquidAI/LFM2-350M for short convolution alongside attention [L55](#source-l55) | As of October 2026, [block lists](#liquid-models-offer-a-small-hybrid-comparison) |
 
-The official MiMo Flash card says 309B total, the technical report rounds to 310B, and the Hub's tensor summary shows approximately 311B. These are different displayed counts; this book does not claim to have independently reconciled every auxiliary tensor or counting convention. It uses “about 310B” for rough storage calculations and preserves the exact source labels in the evidence ledger. [A10](#source-a10) [A11](#source-a11)
+For more choices as of October 2026 see the [language models](#models-as-of-october-2026), [decision models](#decision-models-as-of-october-2026) and [speech models](#current-cohere-models-know-which-category-you-are-studying). The runs in this edition use the revisions recorded with their projects. A fresh card check confirms the task, not a fresh run.
 
-The GLM card reports 320B total and 18B active; the MiMo cards report approximately 15B active for Flash and 42B for Pro. These are publisher specifications, not measured resident memory. [A10](#source-a10) [A12](#source-a12) [A13](#source-a13)
+<a id="tested-book-environment"></a>
+## The companion environment, December 2026
+
+Linux, Python 3.14.7, PyTorch 2.15.0+cu134 and torchvision 0.29.2+cu134. The GPU runs used the CUDA 13.4 build. The digit export and both small transformer comparisons in the last part used CPU.
+
+| Work | Packages |
+|---|---|
+| Arrays and fitting | NumPy 2.5.4, scikit-learn 1.10.0, SciPy 1.18.1 |
+| Language | Transformers 5.22.2, datasets 5.2.0, PEFT 0.21.2, TRL 1.20.0 |
+| Retrieval and generation | sentence-transformers 6.3.0, diffusers 0.43.0 |
+| Digit export | ONNX 1.24.0, ONNX Runtime 1.32.0 |
+
+Use `companion/requirements.txt` for the full list of direct dependencies. From the companion directory run `python examples/shared/check_environment.py`. A version match alone does not check a model's output.
 
 <a id="mimo-v2-6-as-a-local-and-global-attention-design"></a>
-## MiMo V2 6 as a local and global attention design
+## Reading long inputs, as of October 2026
 
-Start with the Flash checkpoint's configuration. The text backbone has width 4,096 and 48 layers. Its pattern contains 39 sliding-window layers and 9 global layers. The local window is 128 tokens. Global attention has 64 query heads and 4 KV heads; local attention has 64 query heads and 8 KV heads. Key/query width is 192 per head and value width is 128. There are 256 routed experts, with eight selected per token; the first FFN is dense. The exact context configuration is 1,048,576 positions. [A14](#source-a14)
+The following are reading examples. We did not run these large checkpoints.
 
-These are compact architectural facts, not advice to use a million-token sequence in the earlier training script. You can now reason about them. Frequent narrow-window layers keep many attention operations local. Global layers provide direct access across the sequence. GQA reduces stored key/value heads. MoE increases stored FFN capacity without executing every expert for each token. The representation width need not equal query-head count multiplied by head width: projection matrices can expand the attention space and project back.
-
-Pro scales the same general pattern: the official card lists 70 layers, including 60 local and 10 global, width 6,144, 384 routed experts and top-8 activation. Its global KV head count is eight. The different global-layer count and KV head count substantially change cache cost even before accounting for its roughly 1.02 trillion parameters. [A12](#source-a12)
+`XiaomiMiMo/MiMo-V2.6-Flash-RL` mixes 39 local layers with nine global layers. The local window is 128 positions. Global layers have four key/value heads and local ones eight. Use this to check the [cache calculation](#the-cache-can-become-a-second-large-model-sized-allocation) [A14](#source-a14). The card gives 309 billion parameters and the report rounds to 310 billion [A10](#source-a10), [A11](#source-a11). The Pro variant has ten global layers and eight global key/value heads [A12](#source-a12).
 
 <a id="follow-the-input-and-output-interfaces"></a>
-### Follow the input and output interfaces
+### Follow the input
 
-The Flash release includes a vision configuration, audio configuration and special image, video and audio token identifiers. Its source defines vision patch embedding, a patch merger, an audio encoder and audio tokenization components alongside the text backbone. Those branches explain why a text-only tokenizer call is not a complete multimodal input pipeline. Inspect the processor's resizing, frame sampling and audio sample-rate assumptions with the checkpoint. [A02](#source-a02) [A14](#source-a14)
-
-The model card describes a vision encoder and two-stage audio input path, plus a separate five-layer speculative drafter. This book treats those as input-understanding and inference components rather than assuming native image or waveform output. [A10](#source-a10)
-
-<a id="a-configuration-field-is-not-the-entire-implementation"></a>
-### A configuration field is not the entire implementation
-
-Three inspection details prevent expensive mistakes.
-
-First, the released `MiMoV2MoEGate.forward` rejects training mode for its `noaux_tc` routing path. This is direct evidence that the inspected Hugging Face model implementation is not a ready-made full-training recipe. A separate research training framework can exist without making this particular loader trainable. [A02](#source-a02)
-
-Second, the main configuration contains an MTP-related count, while the separate `dflash/config.json` describes a five-layer drafter and an eight-position block. Read the separate component rather than assuming one legacy field completely specifies speculative decoding. [A15](#source-a15)
-
-Third, the quantization configuration combines `quant_method=fp8` with `store_dtype=mxfp4`, and lists higher-precision exceptions. Storage format, runtime arithmetic and accumulator precision need not match. A filename or Hub dtype badge cannot tell you exactly how many bytes your chosen engine allocates. [A14](#source-a14)
+The vision patch merger and audio encoder explain how pictures and recordings get in. To claim waveform output you would need to find the decoder too [A02](#source-a02). Follow the [configuration check](#a-configuration-field-is-not-the-entire-implementation) before choosing a runtime.
 
 <a id="training-data-and-post-training-implications"></a>
-### Training data and post training implications
+### Check which training stage changed
 
-The MiMo technical report describes text-only pretraining followed by multimodal training. Reported totals are 48T tokens for Flash, split into 26T text-stage and 22T multimodal-stage tokens, and 30T for Pro, split into 27T and 3T. It then describes agent-focused mid-training, context extension, quantization-aware training and mixed-task reinforcement learning. The reported RL setup freezes the router and uses interactive trajectories with verifiers or graders. These are descriptions of that research run, not a public reconstruction of every original training example. [A11](#source-a11)
-
-The practical lesson is about target information. A tool-use trajectory must include the relevant observations and consequences of an action; a code task needs a trustworthy test environment; a visual task needs the actual image. More compute cannot repair a reward that encourages the wrong behavior. The earlier tiny tool project should retain its safe local environment and held-out evaluator rather than reproduce broad autonomous web or security workloads.
-
-The newer MOPD checkpoint is a post-training variant. Its card describes teacher-guided student continuations from several kinds of prefixes and a mitigation for repeated tool calls. It does not describe a new resident-parameter size that would make the model a consumer-card checkpoint. A distillation stage can preserve a student's size; “distilled” does not always mean “small.” [A16](#source-a16)
+The report describes text training followed by multimodal training. The MOPD variant adds teacher guidance. A change in behavior between releases may come from the targets alone [A11](#source-a11), [A16](#source-a16).
 
 <a id="glm-5-3-flash-as-a-recurrent-and-sparse-attention-design"></a>
-## GLM 5 3 Flash as a recurrent and sparse attention design
+## Keeping a summary, as of October 2026
 
-GLM-5.3-Flash is a distinct newly trained base architecture, not merely a cheaper quantization of GLM-5.3. Its official card identifies a multimodal model, a hybrid of sparse and linear attention, mHC, and a 30T-token multimodal pretraining corpus. The broader GLM-5 technical report linked from the card is a family reference; it is not sufficient evidence for every Flash-specific implementation detail. [A13](#source-a13) [A17](#source-a17)
-
-The inspected configuration is more informative for this chapter. It specifies 45 text layers: 34 linear-attention layers and 11 sparse-attention layers. The first three FFNs are dense; the remaining 42 are sparse FFNs. They use 288 routed experts, eight selected experts and one shared expert. The hidden width is 4,096. The mHC stream multiplier is four, and the maximum configured position is 1,048,576. Its vision encoder is a separate 24-layer component. [A18](#source-a18)
-
-The model's Transformers implementation names the linear mixer Kimi-style KDA. It has short convolution, a forget gate, a recurrent-state update for one-token decoding and a chunked path for sequences. The sparse-attention path has a separate indexer and compressed latent KV cache. This makes “hybrid” concrete: some layers carry a bounded recurrent state, while other layers retain growing historical information for selected attention. [A19](#source-a19)
+`zai-org/GLM-5.3-Flash` combines 34 linear attention layers with 11 sparse attention layers. Use it to separate the state that stays the same size from the history that grows [A18](#source-a18), [A19](#source-a19).
 
 <a id="two-shape-changes-to-trace"></a>
-### Two shape changes to trace
+### Trace two shapes
 
-Take a teaching input with B=1, T=16 and D=4,096. The initial text embeddings have shape [1, 16, 4096]. Four mHC streams give [1, 16, 4, 4096]. Before a sublayer, learned mixing collapses the stream axis; afterward, a write operation and constrained residual mixing update all streams. These are not four copies of the entire 320B-parameter model.
-
-For the KDA layers, the config supplies 64 heads with width 128. A recurrent matrix with a 128×128 state per head has 64×128×128 entries per layer and sequence. At four bytes per entry, that is 4 MiB. Across 34 such layers, the illustrative matrix-state payload is 136 MiB for batch size one. This calculation excludes convolution buffers, sparse-layer caches, indexer state, temporary tensors and all weights. The inspected implementation explicitly stores the recurrent state in FP32. [A18](#source-a18) [A19](#source-a19)
+Four residual streams take [1, 16, 4096] to [1, 16, 4, 4096]. The sublayer can read a mixture of them. For one sequence the recurrent matrices alone take 34 × 64 heads × 128 × 128 × 4 bytes = 136 MiB. That leaves out convolution buffers, the other layers and all the weights [A18](#source-a18), [A19](#source-a19).
 
 <a id="sparse-attention-still-needs-a-system"></a>
-### Sparse attention still needs a system
+### Read the index budget
 
-The indexer configuration includes a selection budget of 2,048 and grouping pools of four. That is an index-selection setting, not a 2,048-token context limit. The implementation handles incomplete tail pools and converts selections into a mask for the supported reference attention paths. Its reference path also expands compressed KV representations for the attention computation. Efficient production kernels can avoid costs that remain in such a readable implementation. [A18](#source-a18) [A19](#source-a19)
-
-The source supports cross-layer index reuse, but the inspected checkpoint's `indexer_types` are all `full`. Do not copy a feature advertised for another GLM version and assume it is enabled here. Likewise, the Transformers documentation explicitly says that its implementation omits the MTP layer, despite an MTP-related configuration field. Model support must be checked component by component. [A18](#source-a18) [A20](#source-a20)
-
-For training data, take the card's multimodal-corpus description as the available evidence. Do not invent exact image/text ratios, unpublished filtering thresholds or a full Flash pretraining script. A small architectural experiment can use controlled data to study recurrent versus sparse recall without claiming to reproduce the released model.
+A selection budget of 2,048 limits what the indexer picks. It does not limit the input to 2,048 positions. Check what the runtime retains for tomorrow's query. The documented implementation also omits the multi-token prediction layer despite a related configuration field [A18](#source-a18), [A20](#source-a20).
 
 <a id="qwen-and-deepseek-make-the-design-axes-clearer"></a>
-## Qwen and DeepSeek make the design axes clearer
+## Three reference designs, as of October 2026
 
-Qwen3.5-397B-A17B is an informative comparison because its official card specifies 15 repetitions of three Gated DeltaNet layers followed by one gated-attention layer. Its MoE has 512 routed experts, ten selected experts and one shared expert. The model has visual input capability and roughly 397B total versus 17B active parameters. Its documented native context is 262,144, with a separately described extension to approximately one million; the hosted product's settings should not be assumed to equal the local checkpoint's defaults. [A21](#source-a21) [A22](#source-a22)
+- `Qwen/Qwen3.5-397B-A17B` repeats three Gated DeltaNet layers and one gated attention layer 15 times. Compare the roughly 17 billion active parameters with 397 billion total [A21](#source-a21), [A22](#source-a22).
+- `deepseek-ai/DeepSeek-V3` lets you inspect expert routing and compressed attention separately [A01](#source-a01), [A04](#source-a04).
+- Mamba-2 in `state-spaces/mamba` shows how a state update handles a sequence and a single step [A06](#source-a06), [A07](#source-a07).
 
-Compare the mechanism, not the scores. MiMo allocates many layers to short-window direct attention. Qwen allocates many to a recurrent linear mixer. GLM combines KDA with indexed sparse attention and adds multi-stream residual routing. All still need enough stored parameters and working memory for their chosen implementation. A similar active count does not imply identical compute, cache traffic, vision cost or latency.
+<a id="models-try"></a>
+## Try it
 
-DeepSeek-V3 is the older reference for the separation between MoE and latent attention: one changes which FFN parameters execute; the other changes how attention information is represented and cached. The original report describes 671B total and 37B active parameters, 14.8T pretraining tokens and an MTP objective. Its official inference code provides unusually direct places to inspect those mechanisms. It is included as a documented architectural reference, not as a claim about the latest DeepSeek release. [A01](#source-a01) [A04](#source-a04)
+1. Predict the ideal four-bit storage if you mistakenly use 17 billion instead of 397 billion. Check both.
+2. Replace transcription with sound generation. Predict which end of the model now needs an audio representation.
 
-Mamba-2 supplies the complementary reference: a language model can use structured state updates as its primary sequence mixer. An architecture family is a collection of implementation and modeling choices, not a single point on a “bigger is better” scale. The earlier small Liquid comparison lets you examine one hybrid on practical hardware before studying these much larger combinations. [A06](#source-a06) [A07](#source-a07)
+<a id="models-checkpoint"></a>
+## Checkpoint
+
+You can give a model's job, the date of the evidence and the part you still need to test.
 
 <a id="learn-from-public-training-projects-without-copying-their-assumptions"></a>
 # Appendix B  Learn from public training projects
 
-The most useful tutorial is one you can interrogate. After a small experiment works, open a second implementation and ask why its data, shapes, objective, evaluation, and saved files differ from yours. This makes public repositories and lessons useful throughout the book instead of turning them into a large prerequisite list. Use the book’s current-model recipes for practical work. Older lessons appear here only as small concept exercises or brief comparisons that explain why a current practice matters; their model recommendations and installation commands are not a current shopping list.
+A tutorial trains something very like your model. Can you borrow its training loop? Start with one example and find out what the loop is actually teaching.
 
-The reading path was checked on 2 October 2026 against repository code, configurations, tests, creator-written lesson material, and original YouTube descriptions. The video guidance relies on companion material and author-published chapter markers, not a claim of watching entire recordings or reading their caption transcripts. These sources were reviewed; their GPU workflows were not tested for this book.
+> **Principle.** Follow one example from the loader through the loss and back out of a saved model.
+>
+> **Use it when** borrowing code or comparing results. **It misleads when** the example takes a different path from the data you plan to use.
+
+If a script reads 100 tokens and charges loss on only the last ten, a batch of eight such rows processes 800 positions and scores 80. Another script can show you the same batch shape and score almost every position. Find the labels before you compare the losses.
+
+These readings refer to source, notebooks and creator notes inspected October 2, 2026. The video times come from published chapter markers. We did not run these repositories' GPU recipes. The citations lead to the inspected files.
 
 <a id="stage-1-make-a-gradient-visible"></a>
-## Stage 1 Make a gradient visible
+## 1. Make a gradient visible
 
-Start after the book's first small model and its explanation of [one training step](#what-one-training-step-actually-means). You do not need a GPU to understand an update.
-
-Read the small [micrograd engine](https://github.com/karpathy/micrograd/blob/7bc720e951fe422b8f8814aa5aa1b64121d26b4c/micrograd/engine.py) alongside its [comparison tests](https://github.com/karpathy/micrograd/blob/7bc720e951fe422b8f8814aa5aa1b64121d26b4c/test/test_engine.py). It represents scalar computations as a graph, orders that graph, and accumulates the contribution of every path into each gradient. The tests compare both outputs and gradients with PyTorch. This is a better first autograd exercise than implementing a large model whose wrong gradients can hide behind apparently plausible samples. [T01](#source-t01), [T02](#source-t02)
-
-Use Andrej Karpathy's [micrograd lesson](https://www.youtube.com/watch?v=VMj-3S1tku0) selectively: [08:08](https://www.youtube.com/watch?v=VMj-3S1tku0&t=488s) for the first derivative, [1:22:28](https://www.youtube.com/watch?v=VMj-3S1tku0&t=4948s) for a reused-node bug, and [2:01:12](https://www.youtube.com/watch?v=VMj-3S1tku0&t=7272s) for the parameter-update walkthrough. The companion notebook explicitly corrects an `exp` backward assignment to accumulation. Prefer the corrected written implementation when it differs from a live recording. [T03](#source-t03)
-
-**Original exercise:** evaluate `y = x*x + x` at `x = 3`. Its output is 12 and its derivative is 7. Check the derivative three ways: algebra, a small finite difference, and autograd. Next, deliberately overwrite rather than add a gradient contribution and explain why the answer changes. Then take a small step that reduces `(y - 8)^2`. This introduces derivative, gradient, graph, backward pass, and learning rate exactly when they become useful.
-
-Grant Sanderson's [gradient-descent lesson text](https://www.3blue1brown.com/lessons/gradient-descent/) supplies a visual bridge from one adjustable value to many. It distinguishes the prediction function from the cost function whose inputs are parameters. Use that distinction when a beginner asks whether training changes the input examples or the model. The text is an official adaptation credited to Josh Pullen; it is not a transcript read from the video. [T04](#source-t04)
-
-**Advance when:** you can name which values are data, parameters, predictions, loss, and gradients; explain why gradients are reset between ordinary optimizer steps; and check one derivative independently. Scalar autograd is an educational microscope, not a GPU implementation strategy. “Small ML” here should not be confused with TinyML deployment on a microcontroller.
+Open the micrograd engine beside its tests [T01](#source-t01), [T02](#source-t02). For `x*x + x` at 3, the derivative receives 3 from each side of the multiplication and 1 from the last addition. Look for the line that adds a contribution to the old gradient. Assignment would lose a path. The lesson's reused-node example starts at [1:22:28](https://www.youtube.com/watch?v=VMj-3S1tku0&t=4948s) [T03](#source-t03). Compare [chapter 2](#numbers-tensors-parameters-and-learning).
 
 <a id="stage-2-turn-text-into-supervised-examples"></a>
-## Stage 2 Turn text into supervised examples
+## 2. Turn text into examples
 
-Karpathy's [makemore MLP notebook](https://github.com/karpathy/nn-zero-to-hero/blob/73c3fcc741f0ec104ca850b1fb0df90e7e8d4cde/lectures/makemore/makemore_part2_mlp.ipynb) is valuable because it makes each next-character training pair visible. It shuffles whole names into training, development, and test partitions before producing overlapping context windows. Its embedding lookup, flattening, hidden layer, logits, and cross-entropy can be inspected separately. A shape shown in an exploratory notebook comment can become stale as a later cell changes dimensions: trust the actual tensor shape. [T05](#source-t05)
-
-The [associated MLP lecture](https://www.youtube.com/watch?v=TCH_1BHY58I) is a follow-along companion, not something the beginner must finish before trying the project. The separate [makemore executable repository](https://github.com/karpathy/makemore/tree/988aa59e4d8fefa526d06f3b453ad116258398d4) packages multiple model families in one file and defaults to a tiny transformer. Do not assume that running the repository default reproduces the MLP lecture. [T05](#source-t05), [T06](#source-t06)
-
-**Original exercise:** use a small, permissioned list of invented product names. Split complete names first, build length-three context/next-character pairs, and print ten decoded pairs. Compare a count-based bigram against an MLP. Hold the split and evaluation code constant. Record held-out loss and samples, including malformed outputs and memorized names. This is the right moment to learn token, vocabulary, embedding lookup, context window, logit, cross-entropy, validation, and leakage.
-
-**Advance when:** you can account for every row in a batch, explain what the target means, and explain why windows from the same source item must not casually cross dataset partitions.
+In the makemore multilayer network notebook, find the place where whole names get split [T05](#source-t05). Then trace one name into overlapping windows. Splitting the windows instead could put most of tomorrow's exam into today's lesson. Check the chosen model too. The executable repository defaults to a transformer [T06](#source-t06).
 
 <a id="stage-3-diagnose-a-network-before-enlarging-it"></a>
-## Stage 3 Diagnose a network before enlarging it
+## 3. Find where learning stalls
 
-In the [activation-and-gradient notebook](https://github.com/karpathy/nn-zero-to-hero/blob/73c3fcc741f0ec104ca850b1fb0df90e7e8d4cde/lectures/makemore/makemore_part3_bn.ipynb), the instructive artifacts are the activation histograms, saturation measurements, gradient histograms, and update-to-parameter ratios. Its running normalization statistics also show that a trained artifact can contain buffers as well as learnable parameters. These are reasons to inspect a model's state, not merely count its weights. [T07](#source-t07)
-
-**Original exercise:** make a hidden layer's initial weights ten times larger, keep the data and seed fixed, and inspect the activation distribution and loss. Restore the initialization before testing a different learning rate. Record a hypothesis and one changed variable. Remove expensive debug hooks and retained intermediate gradients after the diagnostic run. Do not teach a numeric saturation percentage or update ratio as a universal pass/fail threshold.
-
-Read normalization only after the experiment makes its purpose concrete. BatchNorm in this MLP lesson does not imply that a GPT should receive BatchNorm; the transformer architecture uses its own normalization design.
+Read the activation and gradient histograms side by side [T07](#source-t07). Where do the outputs bunch up, and does a gradient still get through there? Compare with [chapter 8](#diagnose-failures-before-making-the-model-larger). Look for running normalization statistics too. A saved model may need numbers the optimizer never touched.
 
 <a id="stage-4-replace-fixed-context-with-causal-attention"></a>
-## Stage 4 Replace fixed context with causal attention
+## 4. Check who can read the answer
 
-The corrected [GPT video companion](https://github.com/karpathy/ng-video-lecture/blob/52201428ed7b46804849dea0b3ccf0de9df1a5c3/gpt.py) shows shifted targets, a causal mask, head-sized query/key/value projections, multi-head concatenation, residual paths, and a pre-normalized block. Keep this as a read-only comparison unless its licensing is clarified: no license was reported by GitHub for this repository at inspection. Independently written book code is safer to distribute. [T08](#source-t08)
-
-Karpathy's [GPT lesson](https://www.youtube.com/watch?v=kCc8FmEb1nY) has particularly useful checkpoints at [14:27](https://www.youtube.com/watch?v=kCc8FmEb1nY&t=867s), [47:11](https://www.youtube.com/watch?v=kCc8FmEb1nY&t=2831s), [1:02:00](https://www.youtube.com/watch?v=kCc8FmEb1nY&t=3720s), and [1:26:48](https://www.youtube.com/watch?v=kCc8FmEb1nY&t=5208s). They connect batching, weighted aggregation, learned attention, and residual connections. Its description corrects two mistakes: future tokens must not influence earlier predictions, and attention normalization uses the head dimension. These corrections were read directly on the author's YouTube page. [T09](#source-t09)
-
-**Original exercise:** choose a short token sequence. Print the allowed attention positions as a grid; change only a future token; verify that earlier-position logits do not change in evaluation mode. Then compare a one-head implementation with a vectorized multi-head implementation using matching weights. A numeric equivalence test is stronger evidence than two runs both producing plausible text.
-
-Sanderson's [attention lesson text](https://www.3blue1brown.com/lessons/attention/) is helpful for visualizing a weighted update. It explicitly warns that its column-vector diagrams use a transposed convention relative to the original paper. Write tensor shapes beside every equation before porting it. Its adjective/noun example is an illustrative possible behavior, not a promise that every trained head has a clean human-readable purpose. [T10](#source-t10)
-
-Now read sections 3.2.1-3.2.3 of [Attention Is All You Need](https://arxiv.org/html/1706.03762v7). Identify the scaling, learned projections, and masking in your own code. The original work is an encoder-decoder translation system; a small decoder-only GPT is not an exact reproduction. Save the original training recipe until you can interpret its eight-P100 hardware premise. [T11](#source-t11)
-
-**Advance when:** you can trace `[batch, time, channels]`, explain why targets are shifted once, distinguish self-attention from cross-attention, and pass the causal-leakage test.
+Trace the shifted targets and the triangular mask in the corrected GPT example [T08](#source-t08), [T09](#source-t09). Find the division by the square root of the head width. Draw the shapes beside the attention paper's section 3.2 [T11](#source-t11). If the diagrams in the visual lesson seem backward, check which way a vector is written [T10](#source-t10). Compare the mask with [chapter 12](#how-a-language-model-becomes-a-prediction-machine).
 
 <a id="stage-5-turn-a-notebook-into-a-recoverable-training-run"></a>
-## Stage 5 Turn a notebook into a recoverable training run
+## 5. Recover a run
 
-For a current public process reference, inspect [nanochat’s checkpoint manager](https://github.com/karpathy/nanochat/blob/92d63d4e8bb4df75c3b71618f31ddde2378b2bcd/nanochat/checkpoint_manager.py) together with the checkpoint block in [base_train.py](https://github.com/karpathy/nanochat/blob/92d63d4e8bb4df75c3b71618f31ddde2378b2bcd/scripts/base_train.py). Model weights, optimizer state, model configuration, run arguments, data-loader state, and loop state play different roles. The load path also distinguishes training from evaluation mode and checks tokenizer vocabulary size. This is a process-reading exercise; its default large run is not the book’s one-RTX command. [T25](#source-t25)
-
-One historical comparison is useful: nanoGPT’s smaller checkpoint dictionary did not save every random/data-stream state. Its readable loop remains educational, but the repository is now explicitly deprecated. Do not use its old GPU timings or installation advice to plan a current run. [T12](#source-t12), [T13](#source-t13)
-
-[Raschka's standalone training script](https://github.com/rasbt/LLMs-from-scratch/blob/faa6205602f487c0382295c698ffafe3d635af39/ch05/01_main-chapter-code/gpt_train.py) offers another readable bridge. Its evaluation helper switches to evaluation mode and disables gradients before restoring training mode. It tracks tokens seen as well as optimizer steps. The short-story experiment is suitable for studying the loop and overfitting, not evidence that a small corpus creates a generally capable language model. [T14](#source-t14)
-
-**Original exercise:** stop the same tiny run, reload it, and verify that evaluation logits agree before continuing. Separately test whether the resumed next optimization step matches an uninterrupted run. The first check verifies saved-model fidelity; the second requires optimizer, scheduler, random-state, and data-position accounting. Keep these claims separate in the experiment report.
-
-**Advance when:** a fresh process can reconstruct the tokenizer and model, evaluate held-out data, generate with evaluation-mode settings, and explain the precise resume guarantee it does and does not provide.
+Open the checkpoint dictionary in nanoGPT [T12](#source-t12). Can you reconstruct the next randomly drawn batch from those entries alone? In Raschka's training loop find where evaluation turns off gradients and where training mode returns [T14](#source-t14). Use [chapter 9](#make-a-run-reproducible-and-recoverable) to separate reproducing a prediction from reproducing the next update.
 
 <a id="stage-6-adapt-a-small-pretrained-model-with-auditable-labels"></a>
-## Stage 6 Adapt a small pretrained model with auditable labels
+## 6. Locate the supervised tokens
 
-Read [Raschka's instruction collator](https://github.com/rasbt/LLMs-from-scratch/blob/faa6205602f487c0382295c698ffafe3d635af39/ch07/01_main-chapter-code/gpt_instruction_finetuning.py) before hiding label construction behind a trainer. It shifts targets and masks repeated padding while retaining a terminal token. Its default objective includes the instruction text: padding masking and assistant-only masking are different choices. That distinction is the lesson to transfer. [T15](#source-t15)
+In Raschka's instruction collator, follow the end token through padding [T15](#source-t15). Keeping one end token teaches stopping. Ignoring repeated padding still leaves instruction tokens in the loss. Compare with [chapter 17](#teach-a-small-language-model-one-useful-behavior).
 
-The [Hugging Face smol-course LoRA lesson](https://github.com/huggingface/smol-course/blob/f445ae5d9dd83f355ce6a2b1c6c71b588c8e1541/units/en/unit1/3a.md) makes adapters, loading, and merging concrete. Pair it with the book's fixed small-model SFT recipe; do not import the course's entire changing environment into an already pinned setup. [T16](#source-t16)
-
-**Original exercise:** before training, print one complete rendered conversation, its token IDs, attention mask, and loss mask. Color or label which tokens contribute to loss. Confirm that the answer has not been removed by truncation and that the chosen end-of-turn token remains supervised. Then overfit a tiny training-only slice as a plumbing test; a deliberately memorized slice is not the final evaluation.
-
-The course's [v2 hands-on page](https://github.com/huggingface/smol-course/blob/f445ae5d9dd83f355ce6a2b1c6c71b588c8e1541/units/en/unit1/4.md) deserves a version audit. Its root requirements pin Transformers 4.46.3 and TRL 0.12.1, while the page uses newer SmolLM3-era examples, Trackio, and `SFTConfig(max_length=...)`. The pinned TRL documentation instead uses `max_seq_length`. A later example passes `args=config` after defining `training_config`. Evaluation intervals alone do not create a held-out evaluation dataset. These are reasons to validate the precise chosen recipe, not evidence that the general method is wrong. [T17](#source-t17), [T18](#source-t18)
-
-Read [LoRA](https://arxiv.org/abs/2106.09685) once you can identify frozen weights, trainable weights, and the dimensions of a low-rank update. Its large-model result is evidence about the adaptation method, not proof of your 24 GB configuration's fit. The LLM chapter provides the actual memory and objective discussion.
-
-**Advance when:** you can report trainable parameter count, supervised token count, adapter/base revisions, maximum sequence length, measured peak memory, a baseline comparison, and reload behavior. A tutorial's word “small” is not a memory budget.
+Now put the smol-course exercise beside its pinned requirements [T16](#source-t16), [T17](#source-t17), [T18](#source-t18). The exercise passes `max_length` where the pinned trainer documented `max_seq_length`. A later call passes `config` after defining `training_config`. Trace the object actually handed to the trainer before you copy a command.
 
 <a id="stage-7-train-an-embedding-for-a-real-retrieval-decision"></a>
-## Stage 7 Train an embedding for a real retrieval decision
+## 7. Read the search evaluation
 
-The current [Sentence Transformers NLI training example](https://github.com/huggingface/sentence-transformers/blob/4a3b5cd6ec718e421f57e824a41ed3fd99595df6/examples/sentence_transformer/training/nli/training_nli_v2.py) separates training loss from an embedding-similarity evaluator and evaluates the initial model. The [MS MARCO example](https://github.com/huggingface/sentence-transformers/blob/4a3b5cd6ec718e421f57e824a41ed3fd99595df6/examples/sentence_transformer/training/ms_marco/train_bi_encoder_mnrl.py) adds mined negatives, teacher-score filtering, a no-duplicates sampler, normalized vectors, and cached contrastive loss. The full example has substantial dataset and host-RAM requirements; its mini-batch control only addresses part of memory usage. [T19](#source-t19)
-
-**Original exercise:** begin with your small retrieval corpus and the book's exact-search evaluator. Write ten difficult queries and label all known acceptable documents. Inspect the top errors before mining harder negatives. Verify that a supposedly negative document is not a second valid answer. Compare retrieval metrics before and after adaptation, then rebuild the corpus embeddings using the new encoder. Use the embedding chapter's pinned API rather than mixing its v5 recipe with a newer main-branch import layout.
-
-This is where the meanings of embedding, pooling, bi-encoder, hard negative, false negative, in-batch negative, and Recall@k become operational. Read Sentence-BERT after observing why independently computed document vectors make retrieval possible. Do not require readers to retrain a generic embedding model from random weights before making a useful domain retriever.
+The Sentence Transformers examples compare an initial model with a trained one and show how to choose difficult negatives [T19](#source-t19). Find a question with two valid articles in your own collection. Where would the second one enter the loss as a wrong answer? [Chapter 19](#project-make-related-text-easy-to-retrieve) gives you a small way to check.
 
 <a id="stage-8-learn-denoising-before-adapting-an-image-or-audio-generator"></a>
-## Stage 8 Learn denoising before adapting an image or audio generator
+## 8. Trace the noise
 
-Jonathan Whitaker's [official diffusion lesson](https://johnowhitaker.github.io/tglcourse/dm1.html) links the creator's [video walkthrough](https://www.youtube.com/embed/09o5cv6u76c) and the actual Hugging Face notebooks. The [scratch notebook](https://github.com/huggingface/diffusion-models-class/blob/57b371aea6d477644726653c3318c3f36afe461c/unit1/02_diffusion_models_from_scratch.ipynb) deliberately starts with a tiny uniform-noise denoiser, then compares it with DDPM. Do not relabel the toy corruption rule as the DDPM forward process. Noise distribution, target parameterization, timestep conditioning, and sampler must be named separately. [T20](#source-t20)
-
-**Original exercise:** on the book's synthetic small images, plot one clean example and several noised versions. Print the sampled timestep and target type. Verify the scheduler's forward-noise calculation numerically on one example. Only then compare learned denoising and generated samples on fixed seeds. Change one item at a time: model, target, schedule, or sampling steps.
-
-The [audio notebook](https://github.com/huggingface/diffusion-models-class/blob/57b371aea6d477644726653c3318c3f36afe461c/unit4/02_diffusion_for_audio.ipynb) is useful for tracing waveform → resampling → spectrogram → denoising → audio reconstruction. This particular example diffuses spectrogram images; it is not a general description of every audio diffusion architecture, and it does not teach transcription. Its loop contains `loss.backward(loss)`. For ordinary scalar MSE training, use `loss.backward()`; the extra argument supplies an upstream gradient and multiplies the update signal by the loss value. [T21](#source-t21), [T22](#source-t22)
-
-**Advance when:** you can state what the model predicts, which representation it sees, how a sample is reconstructed, and which held-out checks measure quality beyond a loss plot. Start an audio round-trip test before training: if representation conversion already damages the source substantially, more denoising updates cannot simply erase that limitation. For advanced image/audio architectures and adaptation, follow the image and audio chapters and their primary papers.
+In the diffusion notebook, mark the switch from a teaching example with uniform noise to the diffusion schedule [T20](#source-t20). In the audio notebook, follow the waveform into a spectrogram and back. Look closely at `loss.backward(loss)`. Passing the scalar loss as the incoming gradient scales the gradient by that value. Compare ordinary `loss.backward()` in [chapter 24](#diffusion-principles) [T21](#source-t21), [T22](#source-t22).
 
 <a id="stage-9-study-faster-implementations-as-controlled-experiments"></a>
-## Stage 9 Study faster implementations as controlled experiments
+## 9. Check the faster version
 
-[llm.c's LayerNorm study](https://github.com/karpathy/llm.c/blob/f1e2ace651495b74ae22d45d1723443fd00ecd3a/doc/layernorm/layernorm.py) recomputes a normalized activation in backward and compares manual derivatives with autograd. Its repository also validates C results against a PyTorch reference. The transferable practice is “prove equivalence, then optimize,” not “rewrite everything in CUDA first.” Its CPU starter is a short pretrained GPT-2 fine-tune, and its legacy single-GPU FP32 path is distinct from its modern reproduction process. [T23](#source-t23)
+The llm.c LayerNorm study compares hand-written derivatives with automatic differentiation [T23](#source-t23). Find the reference result before looking at timings. Then compare nanochat's speed run with its educational CPU script [T24](#source-t24). The smaller script changes the model too. Dividing the large run's time by a card count would give you a very tidy wrong answer.
 
-[nanochat](https://github.com/karpathy/nanochat/tree/92d63d4e8bb4df75c3b71618f31ddde2378b2bcd) extends the public process across tokenizer training, pretraining, SFT, evaluation, and inference. Its default speedrun targets an eight-H100 node. The README specifically warns that GPUs below 80 GB need configuration changes. Its [CPU/MPS script](https://github.com/karpathy/nanochat/blob/92d63d4e8bb4df75c3b71618f31ddde2378b2bcd/runs/runcpu.sh) is explicitly educational and shrinks the model. Do not convert either example's reported duration into an RTX estimate. [T24](#source-t24)
-
-**Original exercise:** keep model outputs and evaluation fixed while comparing two attention implementations or precision settings. Report numerical tolerance, peak memory, tokens per second, warm-up policy, and evaluation difference. Decide whether the improvement is worth the added setup and debugging cost. Architecture research, pipeline engineering, and raw-kernel engineering are different next projects; the beginner need not complete all three to become a useful practitioner.
-
+<a id="audit-a-public-fine-tuning-script-before-running-it"></a>
 <a id="a-compact-source-audit-checklist"></a>
-## A compact source audit checklist
+## Audit a script before running it
 
-Before recommending a public command, inspect the actual file that will execute it.
+In the October copy of the SmolLM fine-tuning script, Hub upload and external reporting were on by default [L52](#source-l52). In the retrieval examples a call to `push_to_hub` sits inside a `try` block [T19](#source-t19). That catches a failure. It still tries.
 
-1. Record a commit or released version, not just a default-branch URL
-2. Read the data loader and collator before the optimizer settings
-3. Identify every download, login, telemetry integration, and upload
-4. Check whether “optional” publishing is actually executed: the inspected Sentence Transformers examples attempt `push_to_hub` inside `try` blocks
-5. Separate a source-code license from book artwork, weights, data, and generated-artifact rights
-6. Compare the tutorial's API names with its dependency file and the matching versioned docs
-7. Keep GPU model, GPU count, precision, sequence length, batch size, and token budget beside any runtime claim
-8. Run a tiny smoke test and a reload test before a longer job
-9. Read later corrections and tests as carefully as the tutorial narrative
-10. Mark every unrun GPU workflow honestly; a successful source review is not a benchmark
+| Follow | Write down |
+|---|---|
+| Entry point | Commit, command, dependency pins, matching argument names and later corrections |
+| Side effects | Downloads, remote code, logins, reports, uploads, output paths and overwrite behavior |
+| Rights | Separate terms for code, data, weights and what you intend to share |
+| Loader | Source, split unit, duplicates, transforms and one decoded batch |
+| Loss | Shift, mask, padding, supervised count and which parameters change |
+| Budget | Device and count, precision, longest input, batch, accumulation and updates |
+| Evaluation | Untouched baseline, actual validation loader, selection rule and reserved test |
+| Recovery | One local update, saved files, fresh reload, prediction agreement and resume limits |
+
+If you cannot account for an upload, leave the script closed to private data. Use a made-up example after disabling external reporting and publishing. For an independent check use the companion project closest to the job.
+
+<a id="public-try"></a>
+## Try it
+
+1. Predict the supervised count in the opening batch if each answer grows to 15 tokens at the expense of the prompt.
+2. A sound project cuts recordings into clips before splitting. Predict what moving the split to whole recordings prevents. What can still leak?
+
+<a id="public-checkpoint"></a>
+## Checkpoint
+
+You can name the exact code you read, the example it teaches from, the files it sends away and the evidence you still need before trusting a run.
 
 <a id="exercise-checkpoints-and-worked-answers"></a>
 # Appendix C  Exercise checkpoints and worked answers
@@ -8546,6 +8463,50 @@ Where an exercise asks for a number, the answer gives the arithmetic. Where it a
 
 **Not a fluid.** An amount due is defined by a rule: net amount, minus discount, plus tax, rounded in a prescribed way. Compare the network with that rule, case by case. If they agree, the network has learned the rule, and the rule is what you should run: it is exact, it can be explained to a customer, and it does not drift when the tax rate changes to a value the network never saw. Look closely at the cases where they disagree. Those may be special agreements or mistakes, and they are the only part worth learning from.
 
+### Scale one question at a time
+
+**Width.** The square term quadruples and the linear term doubles. Twice the depth doubles the whole block term. Neither change multiplies every term by four.
+
+**Recordings.** No new speakers. Budget 120 presentations, or their total duration if clips differ. Count distinct speaker identities separately.
+
+### Turn a checkpoint into a usable application
+
+**Labels.** Startup refuses the changed order before inference. Even perfect score agreement would leave the wrong names attached.
+
+**Speech.** A wrong sample rate during conversion can escape. Start from the recording and compare the resulting features as well as the transcription.
+
+### Understand larger models using the parts you already know
+
+**One expert.** The largest score belongs to expert 0. Divide it by itself and the output is [2, 0]. No expert can be discarded on the evidence of one token.
+
+**Patches.** Eight pixels per side gives 28 × 28 = 784 patches, four times as many before merging.
+
+**Streams.** Both rows now return 4. The mean drops from 6 to 4. Each row still sums to one, but the columns no longer do.
+
+### Connect architecture to data, memory and deployment
+
+**Reach.** The left edges are 24, 17, 10 and 3. The digit is at 7. Four layers give it a path. Learning to use it is a separate question.
+
+**Speech.** Twice as many seconds give twice as many stored vectors. One running state stays one size. Test whether it remembers the first name spoken after a long pause.
+
+### Design your first independent model
+
+**One limit.** The sign costs 2.89 min and the line 2.57 min. The saving exceeds 0.2 minute. Without the guardrail the line advances to a final test.
+
+**Portraits.** Stop on validation. Count misses on the same portraits for both systems. Time saved elsewhere cannot pay for extra misses under this rule.
+
+### Models and versions, checked on a date
+
+**Storage.** Half a byte each gives 8.5 GB against 198.5 GB. Price all the weights you must keep.
+
+**Sound.** The output must now make audio or something a decoder can turn into audio. A speech input encoder alone cannot do that.
+
+### Learn from public training projects
+
+**Longer answers.** Eight times 15 gives 120 supervised positions. The total stays at 800. That changes the amount of teaching per update.
+
+**Recordings.** Adjacent clips of the same recording stay together. The same speaker or room can recur in other recordings. Group by speaker if you claim to handle new speakers.
+
 <a id="the-final-independent-project"></a>
 ## The final independent project
 
@@ -8562,7 +8523,7 @@ When you can explain your model's input, target, learned values, loss, update, e
 <a id="what-was-actually-executed"></a>
 ## What was run
 
-This table is made from the run receipts when the book is built, so it cannot claim more than they do. Each receipt holds the command, the versions, the seeds and the limits. The times are from a laptop card that was doing other work too, so read them as "minutes, not hours" and not as a benchmark.
+This table is made from the run receipts when the book is built, so it cannot claim more than they do. Each receipt holds the command, the versions, the seeds and the limits. The CPU and GPU runs shared the machine with other work, so read them as "minutes, not hours" and not as a benchmark.
 
 | Run | Where it is used | Date | Machine | Time |
 |---|---|---|---|---|
@@ -8633,15 +8594,15 @@ This table is made from the run receipts when the book is built, so it cannot cl
 | The October 2026 fluid model, read again | [chapter 28](#project-train-a-3d-fluid-pressure-solver) | 2026-12-24 | x86_64 | 0.322 s |
 | Where one gain per pattern stops working | [chapter 28](#project-train-a-3d-fluid-pressure-solver) | 2026-12-24 | x86_64 | 2.2 min |
 | A network that cannot see far enough | [chapter 28](#project-train-a-3d-fluid-pressure-solver) | 2026-12-24 | x86_64 | 2.6 min |
+| Sixteen strings, four widths | [chapter 29](#scale-a-working-experiment-toward-one-billion-parameters) | 2026-12-26 | x86_64 | 5.6 s |
+| A digit in two sizes | [chapter 30](#turn-a-checkpoint-into-a-usable-application) | 2026-12-26 | x86_64 | 0.342 s |
+| Move the digit, keep the question | [chapter 32](#connect-architecture-to-data-memory-and-deployment) | 2026-12-26 | x86_64 | 2.71 s |
+| A print shop with a second tray | [chapter 33](#design-your-first-independent-model) | 2026-12-26 | x86_64 | 0.004 s |
 
 These chapters have no run behind them in this edition:
 
 - [12  How a sequence model becomes a prediction machine](#how-a-language-model-becomes-a-prediction-machine)
-- [29  Scale one question at a time](#scale-a-working-experiment-toward-one-billion-parameters)
-- [30  Turn a checkpoint into a usable application](#turn-a-checkpoint-into-a-usable-application)
 - [31  Understand larger models using the parts you already know](#understand-larger-models-using-the-parts-you-already-know)
-- [32  Connect architecture to data, memory and deployment](#connect-architecture-to-data-memory-and-deployment)
-- [33  Design your first independent model](#design-your-first-independent-model)
 
 <a id="what-was-not-executed"></a>
 ## What the runs do not show
@@ -8650,7 +8611,6 @@ These chapters have no run behind them in this edition:
 - The data is mostly generated. That makes a lesson clear and a score flattering. A result on generated data says nothing about your data.
 - A receipt with one seed shows that something can happen. Only the receipts that list several seeds say how often.
 - The first edition ran almost none of its neural projects. Where a chapter still describes a project without a receipt, treat its settings as a starting point nobody has checked.
-- Seven pages still carry the first edition's text, apart from links and numbering: [chapter 29](#scale-a-working-experiment-toward-one-billion-parameters), [chapter 30](#turn-a-checkpoint-into-a-usable-application), [chapter 31](#understand-larger-models-using-the-parts-you-already-know), [chapter 32](#connect-architecture-to-data-memory-and-deployment), [chapter 33](#design-your-first-independent-model), [appendix A](#read-mimo-glm-and-other-architecture-families) and [appendix B](#learn-from-public-training-projects-without-copying-their-assumptions). Their figures and model names were last checked in October 2026 or earlier.
 
 <a id="your-local-acceptance-checklist"></a>
 ## Check your own copy
@@ -9997,3 +9957,21 @@ Checked 2 October 2026 unless a source entry states otherwise. A cited implement
 
 <a id="source-p01"></a>
 - **P01.** [Rheon Surrogate Lab](https://github.com/MrScripty/rheon-surrogate-lab), water and air results, `projects/surrogate-lab/notes/water-air/results.md` and `training.md`. Read in the author's copy, 24 December 2026: summary, per-run scores and training notes. Not yet public, as H01.
+
+<a id="source-s70"></a>
+- **S70.** [Scikit-learn digits](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html), pixel range and layout.
+
+<a id="source-s71"></a>
+- **S71.** [ONNX Runtime quantization](https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html), dynamic quantization.
+
+<a id="source-s72"></a>
+- **S72.** [Pumas Library v0.9.0 development guide](https://github.com/MrScripty/Pumas-Library/blob/v0.9.0/docs/DEVELOPMENT.md), Torch native acceptance check.
+
+<a id="source-s73"></a>
+- **S73.** Rheon Surrogate Lab, parent of `7731d172d`, `docs/plans/water-learning-sequence-v1/results.md`, equal-update pressure trials. Author's local copy, unpublished.
+
+<a id="source-s74"></a>
+- **S74.** Same lab, `projects/surrogate-lab/notes/water-air-screen/screen.md`, first failure on five evaluation scenes. Author's local copy, unpublished.
+
+<a id="source-s75"></a>
+- **S75.** [Qwen3-0.6B model card](https://huggingface.co/Qwen/Qwen3-0.6B), generation interface checked December 26, 2026.

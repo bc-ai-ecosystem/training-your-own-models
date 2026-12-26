@@ -1,116 +1,178 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>33  Design your first independent model · Training Your Own Models</title><link rel="canonical" href="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/independent-project.html"><meta name="description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:type" content="website"><meta property="og:site_name" content="Training Your Own Models"><meta property="og:title" content="33  Design your first independent model · Training Your Own Models"><meta property="og:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:url" content="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/independent-project.html"><meta property="og:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Training Your Own Models. On One 24 GB GPU. Vibe Authored by Dr.Puma."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="33  Design your first independent model · Training Your Own Models"><meta name="twitter:description" content="A principles-first, project-led handbook by Dr.Puma: 33 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta name="twitter:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">→</span><span>Training Your<br>Own Models</span></a><nav aria-label="Main navigation"><a href="../chapters/start.html">Read</a><a href="../labs.html">Labs</a><a href="../runs.html">Runs</a><a href="../search.html">Search</a><a href="../downloads.html">Downloads</a></nav></header><div class="reader"><aside class="sidebar"><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html" aria-current="page"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></aside><main class="prose" id="main"><details class="mobile-toc"><summary>Browse the book</summary><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="independent-project.html" aria-current="page"><span>33</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></details><div class="chapter-meta"><span class="eyebrow">Scale, ship and continue · Chapter 33 / 33</span><span>4 min read</span></div><article class="manuscript"><a id="design-your-first-independent-model"></a>
 <h1>33 Design your first
 independent model</h1>
+<p>A print shop would like to tell people how long to wait. You can beat
+the estimate on the sign. Can you take the sign down?</p>
+<blockquote class="box box-principle">
+<p><strong>Principle.</strong> Decide in advance what would make you
+keep the old method.</p>
+<p><strong>Use it when</strong> you can compare two ways of doing the
+same job. <strong>It misleads when</strong> you set the limits after you
+see who wins.</p>
+</blockquote>
 <a id="choose-a-job-small-enough-to-verify"></a>
-<h2>Choose a job small enough
-to verify</h2>
-<p>Your first independent project should have a clear input, a limited
-output, examples you can lawfully use, and a result you can inspect.
-'Build my own general assistant' contains too many unresolved tasks.
-'Route these five kinds of repair request and abstain when unsure' is a
-project. 'Answer questions from this manual with a cited passage' is a
-project. 'Generate short original machine sound effects in three
-categories' is a project.</p>
-<p>Choose a task where you can obtain correct targets and where mistakes
-are recoverable. Avoid making a first experiment responsible for
-medical, legal, financial, hiring, or other high-impact decisions.
-Learning the machinery and establishing real-world validity are separate
-obligations.</p>
 <a id="write-the-prediction-contract"></a>
-<h2>Write the prediction
-contract</h2>
-<p>Describe the exact input fields or file format, what is available at
-prediction time, the output format, the target policy, and the
-downstream action. State which outputs are valid and what happens when
-required information is missing. List examples outside the intended
-domain.</p>
-<p>Then identify the application pattern. A fixed decision suggests
-classification or a typed-decision model. A numeric quantity suggests
-regression. A ranked list suggests retrieval or ranking. A pixel mask
-suggests segmentation. Flexible text suggests conditional generation.
-Images or audio synthesized from conditions suggest an appropriate
-generative model. A deterministic transformation may need ordinary code
-rather than training.</p>
-<p>Do not force a problem into the category whose tutorial you most
-recently read. The input/output contract is the organizing
-principle.</p>
+<h2>Write the order slip</h2>
+<p>Use the <a href="task-design.html#four-gates">four gates</a> from <a href="task-design.html#task-design">chapter 3</a>. Here is my whole prediction
+contract.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Print shop</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>When?</td>
+<td>Just before an idle printer starts a single order</td>
+</tr>
+<tr>
+<td>What do I know?</td>
+<td>An integer page count from 1 through 20</td>
+</tr>
+<tr>
+<td>What do I owe?</td>
+<td>Estimated minutes to completion, before rounding</td>
+</tr>
+<tr>
+<td>Which answer teaches me?</td>
+<td>Elapsed minutes from start to finish</td>
+</tr>
+<tr>
+<td>Who uses it?</td>
+<td>The clerk gives an estimate. Missing counts, queues and larger jobs
+go back to the clerk.</td>
+</tr>
+</tbody>
+</table></div>
 <a id="build-a-baseline-and-a-small-evaluation-set"></a>
-<h2>Build a baseline
-and a small evaluation set</h2>
-<p>Create a baseline with the simplest plausible method. Save its
-outputs on a carefully selected initial evaluation set. Include common
-cases, costly errors, missing information, and domain boundaries. Define
-a primary metric, guardrails, and a stopping rule.</p>
-<p>The evaluation set should be large enough to expose important
-failures and small enough that you can review it. It can expand as the
-project matures. Preserve a final holdout that does not guide repeated
-choices. Record sources and grouping units from the beginning so later
-expansion does not create leakage.</p>
-<p>If the baseline already meets the requirement, deployment engineering
-may be more valuable than training. A model project succeeds when the
-user's problem is solved, even if the winning method is simpler than
-expected.</p>
+<h2>Set the price of a mistake</h2>
+<p>The sign says two minutes plus one per page. A three-page job takes
+six minutes. The sign said five, so charge it one minute of absolute
+error. An estimate of seven would cost the same.</p>
+<p>Average those charges. To replace the sign I want at least 0.2 minute
+less error per job. People with at most five pages often wait at the
+counter. Their average error may rise by at most a quarter minute. Write
+both limits down before running anything.</p>
 <a id="select-the-smallest-useful-intervention"></a>
-<h2>Select the smallest
-useful intervention</h2>
-<p>Try a better representation or prompt before a major weight update
-when appropriate. Try retrieval for changing factual knowledge. Try a
-small head or adapter when the pretrained representation is useful but
-the task interface differs. Try full fine-tuning when you have a reason
-to update the whole model and can afford the controlled experiment.
-Train from scratch when the objective, architecture, data ownership, or
-narrow task makes that justified.</p>
-<p>For every choice, write why the data should teach the architecture.
-If the model predicts next tokens, show how the desired behavior appears
-in target sequences. If it scores options, show positive choices and
-plausible alternatives. If it predicts masks, show aligned pixel labels.
-If it denoises audio, show consistent waveform preprocessing and
-conditioning.</p>
 <a id="use-four-gates"></a>
-<h2>Use four gates</h2>
-<p>The data gate requires a valid schema, clear targets, lawful
-provenance, representative coverage, and protected split boundaries. The
-correctness gate requires a tiny run, finite gradients, a parameter
-update, and save/load equivalence. The feasibility gate requires
-measured peak memory, throughput, storage, and recovery under
-representative shapes. The quality gate requires a held-out improvement
-over the baseline without unacceptable regressions.</p>
-<p>Do not skip a gate because the previous one was exciting. A clean
-dataset does not prove a trainer is correct. A working trainer does not
-prove the useful workload fits. A feasible run does not prove the result
-is good.</p>
+<h2>Walk one order through the
+gates</h2>
+<pre class="bash"><code>cd examples/independent-project
+python queue_time.py --out jobs</code></pre>
+<p><strong>Data.</strong> The script makes 200 training orders and 200
+validation orders with separate random streams. The shop follows the
+sign with a random minute either way or no change. Above 15 pages
+somebody has to fetch another tray. That adds ten minutes. Check a
+16-page slip by hand. It should take 27, 28 or 29 minutes. Page counts
+may repeat because each order gets a fresh draw. If you had several
+scans of one slip, keep them together.</p>
+<p><strong>Correctness.</strong> Fit one straight line by least squares.
+This chooses a starting time and a time per page to minimize the sum of
+squared errors. The script first checks that one page in three minutes
+and two in four recover the sign exactly. It then fits the orders,
+writes the two numbers to <code>line.json</code>, reloads them and
+compares every validation prediction. There is no optimizer to resume.
+You can refit from the seed.</p>
+<p><strong>Feasibility.</strong> My toy budget is one second to fit on
+CPU, one megabyte of traced Python allocations and a kilobyte for the
+two numbers. Compare those limits with the receipt. Tracing begins after
+imports. This would be a poor way to size the whole process for a small
+device.</p>
+<p><strong>Quality.</strong> Use the reloaded line. Score both methods
+on the very same slips.</p>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: A print shop with a second tray.</strong> The
+line won overall and failed the short-job limit.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>rule on all</td>
+<td>2.89 min</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>rule on short</td>
+<td>0.77 min</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>line on all</td>
+<td>2.57 min</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>line on short</td>
+<td>1.67 min</td>
+<td>validation</td>
+</tr>
+<tr>
+<td>Peak traced allocations</td>
+<td>159,870 bytes</td>
+<td></td>
+</tr>
+<tr>
+<td>Saved line</td>
+<td>41 bytes</td>
+<td></td>
+</tr>
+<tr>
+<td>Fit time</td>
+<td>0.171 ms</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 2026-12-26 · x86_64 · 0.004 s. Command:
+<code>python examples/independent-project/queue_time.py --out jobs</code></p>
+<p><strong>What went wrong.</strong> The line failed the quality gate.
+Short jobs lost more than the allowed quarter minute. Keep the rule and
+inspect errors by page count.</p>
+<p><strong>Limits.</strong> Generated independent orders only. Traced
+Python allocations exclude interpreter and native memory. Shared
+machine. CPU timings describe this run only.</p>
+</blockquote>
+<p>The overall saving clears the first limit. For short orders the
+allowed error was 0.77 min plus a quarter minute. The line costs 1.67
+min. Leave the sign up. We stopped on validation, so there is no final
+test score.</p>
 <a id="plan-the-next-experiment-from-errors"></a>
-<h2>Plan the next experiment
-from errors</h2>
-<p>After the first trained comparison, classify the failures. Missing
-evidence suggests input or retrieval changes. Ambiguous labels suggest
-annotation work. Format errors suggest target consistency or constrained
-decoding. Long-input failures suggest truncation or context design.
-Confident wrong decisions suggest calibration and abstention work.
-Systematic visual or audio artifacts suggest representation,
-preprocessing, or training-coverage problems.</p>
-<p>Choose one change that addresses the dominant error category. Write
-the predicted effect and how you will measure it. Preserve the prior
-artifact so you can compare or roll back. This creates a series of
-understandable experiments rather than a pile of increasingly
-complicated configurations.</p>
+<h2>Find the next experiment</h2>
+<p>Draw the sign on graph paper. Just after page 15 the actual times
+jump up ten squares. A straight line can tilt to meet those late orders
+only by moving its estimates elsewhere. Try adding the tray charge to
+the sign. In this shop you can read the generator. In yours, ask the
+clerk what happens on page 16.</p>
 <a id="a-final-handoff-to-yourself"></a>
-<h2>A final handoff to yourself</h2>
-<p>At the end, you should have an inference-ready artifact, a readable
-model card, a data card, a tested CPU or GPU deployment path, an
-evaluation report, an environment record, and a list of known
-limitations. You should also have one next decision: deploy within the
-stated boundary, improve a particular weakness, or stop because the
-approach is not worth its cost.</p>
-<p>The central skill is no longer knowing one command. It is connecting
-a desired behavior to evidence, representation, architecture,
-optimization, and evaluation. That skill transfers from three learned
-numbers to hundreds of millions of parameters, and it lets you read
-larger-model research without confusing an impressive architecture with
-a feasible personal project.</p>
-</article><nav class="pager" aria-label="Adjacent chapters"><a href="architecture-costs.html"><small>← Previous</small>32  Connect architecture to data, memory and deployment</a><a href="model-table.html"><small>Next →</small>Appendix A  Models and versions, checked on a date</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#choose-a-job-small-enough-to-verify">Choose a job small enough
-to verify</a><a href="#write-the-prediction-contract">Write the prediction
-contract</a><a href="#build-a-baseline-and-a-small-evaluation-set">Build a baseline
-and a small evaluation set</a><a href="#select-the-smallest-useful-intervention">Select the smallest
-useful intervention</a><a href="#use-four-gates">Use four gates</a><a href="#plan-the-next-experiment-from-errors">Plan the next experiment
-from errors</a><a href="#a-final-handoff-to-yourself">A final handoff to yourself</a></aside></div><footer class="footer"><div><strong>Training Your Own Models</strong><br>Vibe Authored by Dr.Puma · Second edition</div><div><a href="../chapters/glossary.html">Glossary</a><a href="../chapters/works-cited.html">References</a><a href="https://github.com/bc-ai-ecosystem/training-your-own-models">GitHub →</a></div></footer><script src="../assets/site.js" defer></script></body></html>
+<h2>Leave yourself a decision</h2>
+<p>Keep the order policy, generator seeds, saved line and receipt
+together. Label the line “rejected for short orders, simulated idle
+printer only.” If a revised rule passes validation, freeze it and
+collect fresh orders for one final comparison before changing the
+sign.</p>
+<p>For your project, replace each cell of the order slip, name the group
+least able to afford a mistake and write down what you will keep if the
+model loses. A blank cell is a good place to spend tomorrow morning.</p>
+<a id="independent-try"></a>
+<h2>Try it</h2>
+<ol type="1">
+<li>Predict the decision if you remove only the short-order limit. Check
+the subtraction.</li>
+<li>A photo sorter saves a minute per album on average and doubles
+missed portraits. Predict what adding a limit of no extra missed
+portraits does.</li>
+</ol>
+<a id="independent-checkpoint"></a>
+<h2>Checkpoint</h2>
+<p>You can hand somebody the old method, the candidate and a rule that
+lets them reach the same decision without you in the room.</p>
+</article><aside class="callout"><span class="eyebrow">Run receipt</span><h2>A print shop with a second tray</h2><p>The line won overall and failed the short-job limit.</p><a href="../runs/print-times.html">See the curve and the full record →</a></aside><nav class="pager" aria-label="Adjacent chapters"><a href="architecture-costs.html"><small>← Previous</small>32  Connect architecture to data, memory and deployment</a><a href="model-table.html"><small>Next →</small>Appendix A  Models and versions, checked on a date</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#write-the-prediction-contract">Write the order slip</a><a href="#build-a-baseline-and-a-small-evaluation-set">Set the price of a mistake</a><a href="#use-four-gates">Walk one order through the
+gates</a><a href="#plan-the-next-experiment-from-errors">Find the next experiment</a><a href="#a-final-handoff-to-yourself">Leave yourself a decision</a><a href="#independent-try">Try it</a><a href="#independent-checkpoint">Checkpoint</a></aside></div><footer class="footer"><div><strong>Training Your Own Models</strong><br>Vibe Authored by Dr.Puma · Second edition</div><div><a href="../chapters/glossary.html">Glossary</a><a href="../chapters/works-cited.html">References</a><a href="https://github.com/bc-ai-ecosystem/training-your-own-models">GitHub →</a></div></footer><script src="../assets/site.js" defer></script></body></html>

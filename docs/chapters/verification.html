@@ -6,9 +6,9 @@ run, and what was not</h1>
 <h2>What was run</h2>
 <p>This table is made from the run receipts when the book is built, so
 it cannot claim more than they do. Each receipt holds the command, the
-versions, the seeds and the limits. The times are from a laptop card
-that was doing other work too, so read them as "minutes, not hours" and
-not as a benchmark.</p>
+versions, the seeds and the limits. The CPU and GPU runs shared the
+machine with other work, so read them as "minutes, not hours" and not as
+a benchmark.</p>
 <div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -534,22 +534,45 @@ not as a benchmark.</p>
 <td>x86_64</td>
 <td>2.6 min</td>
 </tr>
+<tr>
+<td>Sixteen strings, four widths</td>
+<td><a href="scaling.html#scale-a-working-experiment-toward-one-billion-parameters">chapter
+29</a></td>
+<td>2026-12-26</td>
+<td>x86_64</td>
+<td>5.6 s</td>
+</tr>
+<tr>
+<td>A digit in two sizes</td>
+<td><a href="shipping.html#turn-a-checkpoint-into-a-usable-application">chapter
+30</a></td>
+<td>2026-12-26</td>
+<td>x86_64</td>
+<td>0.342 s</td>
+</tr>
+<tr>
+<td>Move the digit, keep the question</td>
+<td><a href="architecture-costs.html#connect-architecture-to-data-memory-and-deployment">chapter
+32</a></td>
+<td>2026-12-26</td>
+<td>x86_64</td>
+<td>2.71 s</td>
+</tr>
+<tr>
+<td>A print shop with a second tray</td>
+<td><a href="independent-project.html#design-your-first-independent-model">chapter 33</a></td>
+<td>2026-12-26</td>
+<td>x86_64</td>
+<td>0.004 s</td>
+</tr>
 </tbody>
 </table></div>
 <p>These chapters have no run behind them in this edition:</p>
 <ul>
 <li><a href="sequence-models.html#how-a-language-model-becomes-a-prediction-machine">12 How
 a sequence model becomes a prediction machine</a></li>
-<li><a href="scaling.html#scale-a-working-experiment-toward-one-billion-parameters">29
-Scale one question at a time</a></li>
-<li><a href="shipping.html#turn-a-checkpoint-into-a-usable-application">30 Turn a
-checkpoint into a usable application</a></li>
 <li><a href="architectures.html#understand-larger-models-using-the-parts-you-already-know">31
 Understand larger models using the parts you already know</a></li>
-<li><a href="architecture-costs.html#connect-architecture-to-data-memory-and-deployment">32
-Connect architecture to data, memory and deployment</a></li>
-<li><a href="independent-project.html#design-your-first-independent-model">33 Design your first
-independent model</a></li>
 </ul>
 <a id="what-was-not-executed"></a>
 <h2>What the runs do not show</h2>
@@ -564,16 +587,6 @@ receipts that list several seeds say how often.</li>
 <li>The first edition ran almost none of its neural projects. Where a
 chapter still describes a project without a receipt, treat its settings
 as a starting point nobody has checked.</li>
-<li>Seven pages still carry the first edition's text, apart from links
-and numbering: <a href="scaling.html#scale-a-working-experiment-toward-one-billion-parameters">chapter
-29</a>, <a href="shipping.html#turn-a-checkpoint-into-a-usable-application">chapter
-30</a>, <a href="architectures.html#understand-larger-models-using-the-parts-you-already-know">chapter
-31</a>, <a href="architecture-costs.html#connect-architecture-to-data-memory-and-deployment">chapter
-32</a>, <a href="independent-project.html#design-your-first-independent-model">chapter 33</a>,
-<a href="model-table.html#read-mimo-glm-and-other-architecture-families">appendix A</a>
-and <a href="public-projects.html#learn-from-public-training-projects-without-copying-their-assumptions">appendix
-B</a>. Their figures and model names were last checked in October 2026
-or earlier.</li>
 </ul>
 <a id="your-local-acceptance-checklist"></a>
 <h2>Check your own copy</h2>
