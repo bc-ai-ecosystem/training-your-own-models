@@ -939,3 +939,10 @@ Checked 2 October 2026 unless a source entry states otherwise. A cited implement
 
 <a id="source-p01"></a>
 - **P01.** [Rheon Surrogate Lab](https://github.com/MrScripty/rheon-surrogate-lab), water and air results, `projects/surrogate-lab/notes/water-air/results.md` and `training.md`. Read in the author's copy, 24 December 2026: summary, per-run scores and training notes. Not yet public, as H01.
+
+<a id="source-s70"></a>
+- **S70.** [Scikit-learn digits](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html), pixel range and layout.
+<a id="source-s71"></a>
+- **S71.** [ONNX Runtime quantization](https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html), dynamic quantization.
+<a id="source-s72"></a>
+- **S72.** [Pumas Library v0.9.0 development guide](https://github.com/MrScripty/Pumas-Library/blob/v0.9.0/docs/DEVELOPMENT.md), Torch native acceptance check.

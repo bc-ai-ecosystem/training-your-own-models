@@ -1,0 +1,100 @@
+{
+ "date": "2026-12-26",
+ "command": "python examples/shipping/package.py --out digits",
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "scikit-learn": "1.10.0",
+  "numpy": "2.5.4"
+ },
+ "seeds": [
+  7
+ ],
+ "budget": {
+  "wall_s": 0.342
+ },
+ "metrics": [
+  {
+   "key": "float-size",
+   "label": "float graph",
+   "value": 2772,
+   "unit": "bytes"
+  },
+  {
+   "key": "float-us",
+   "label": "float per digit",
+   "value": 21.288966656559044,
+   "unit": "\u03bcs",
+   "digits": 2
+  },
+  {
+   "key": "float-correct",
+   "label": "float correct",
+   "value": 440,
+   "split": "validation"
+  },
+  {
+   "key": "float-changes",
+   "label": "float changed winners",
+   "value": 0,
+   "split": "validation"
+  },
+  {
+   "key": "float-error",
+   "label": "float largest score change",
+   "value": 2.3135674496188585e-06,
+   "digits": 7
+  },
+  {
+   "key": "int8-size",
+   "label": "int8 graph",
+   "value": 1490,
+   "unit": "bytes"
+  },
+  {
+   "key": "int8-us",
+   "label": "int8 per digit",
+   "value": 22.403766633942723,
+   "unit": "\u03bcs",
+   "digits": 2
+  },
+  {
+   "key": "int8-correct",
+   "label": "int8 correct",
+   "value": 439,
+   "split": "validation"
+  },
+  {
+   "key": "int8-changes",
+   "label": "int8 changed winners",
+   "value": 1,
+   "split": "validation"
+  },
+  {
+   "key": "int8-error",
+   "label": "int8 largest score change",
+   "value": 0.07481680887917141,
+   "digits": 7
+  }
+ ],
+ "runtime": "1.32.0",
+ "exporter": "1.24.0",
+ "id": "packaged-model",
+ "page": "shipping",
+ "title": "A digit in two sizes",
+ "question": "Does a smaller export preserve decisions?",
+ "result": "The float export kept every winner. The smaller file lost a correct answer.",
+ "baseline": "Original logistic regression on the same validation images.",
+ "failure": {
+  "what": "Wrong pixel scale",
+  "observed": "Changing the divisor to 255 stopped startup.",
+  "lesson": "Save a raw example and check scores before listening."
+ },
+ "limits": [
+  "One split of small handwritten digits. Warm calls exclude HTTP and startup.",
+  "Shared machine. CPU timings describe this run only."
+ ]
+}

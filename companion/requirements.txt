@@ -22,3 +22,4 @@ pillow==13.0.0
 soundfile==0.14.0
 jiwer==4.0.0
 onnxruntime==1.32.0
+onnx==1.24.0
