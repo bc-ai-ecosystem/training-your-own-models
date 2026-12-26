@@ -665,7 +665,7 @@
   "The split of untrained terms into real words and invented names was made after reading the transcripts. Validation showed the same pattern.",
   "Ordinary speech is 73 short clips of read books. A difference of about half a point there is a hint and not a finding.",
   "The graphics card was shared with other jobs, so times are not benchmarks.",
-  "Only workshop clips change between validation and test. Ordinary speech and nonspeech are recurring probes. The original command used a local folder. A December 26 file check matched weights, tokenizer, configuration and template to Qwen/Qwen3-ASR-0.6B-hf revision 7f1569a48a89f3e3f4dc3a5c9d28bddd903bc76c."
+  "Only workshop clips change between validation and test. Ordinary speech and nonspeech are recurring probes. The original command used a local folder. A December 26 file check matched weights, tokenizer, configuration and template to the Qwen3-ASR snapshot 7f1569a4. The speech chapter gives the full revision."
  ],
  "curve": "speech-adaptation"
 }
