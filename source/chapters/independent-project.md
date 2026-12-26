@@ -1,55 +1,73 @@
 <a id="design-your-first-independent-model"></a>
 # Design your first independent model
 
+A print shop would like to tell people how long to wait. You can beat the estimate on the sign. Can you take the sign down?
+
+> **Principle.** Decide in advance what would make you keep the old method.
+>
+> **Use it when** you can compare two ways of doing the same job. **It misleads when** you set the limits after you see who wins.
+
 <a id="choose-a-job-small-enough-to-verify"></a>
-## Choose a job small enough to verify
-
-Your first independent project should have a clear input, a limited output, examples you can lawfully use, and a result you can inspect. 'Build my own general assistant' contains too many unresolved tasks. 'Route these five kinds of repair request and abstain when unsure' is a project. 'Answer questions from this manual with a cited passage' is a project. 'Generate short original machine sound effects in three categories' is a project.
-
-Choose a task where you can obtain correct targets and where mistakes are recoverable. Avoid making a first experiment responsible for medical, legal, financial, hiring, or other high-impact decisions. Learning the machinery and establishing real-world validity are separate obligations.
-
 <a id="write-the-prediction-contract"></a>
-## Write the prediction contract
+## Write the order slip
 
-Describe the exact input fields or file format, what is available at prediction time, the output format, the target policy, and the downstream action. State which outputs are valid and what happens when required information is missing. List examples outside the intended domain.
+Use the [four gates](#four-gates) from {{ch:task-design}}. Here is my whole prediction contract.
 
-Then identify the application pattern. A fixed decision suggests classification or a typed-decision model. A numeric quantity suggests regression. A ranked list suggests retrieval or ranking. A pixel mask suggests segmentation. Flexible text suggests conditional generation. Images or audio synthesized from conditions suggest an appropriate generative model. A deterministic transformation may need ordinary code rather than training.
-
-Do not force a problem into the category whose tutorial you most recently read. The input/output contract is the organizing principle.
+| Question | Print shop |
+|---|---|
+| When? | Just before an idle printer starts a single order |
+| What do I know? | An integer page count from 1 through 20 |
+| What do I owe? | Estimated minutes to completion, before rounding |
+| Which answer teaches me? | Elapsed minutes from start to finish |
+| Who uses it? | The clerk gives an estimate. Missing counts, queues and larger jobs go back to the clerk. |
 
 <a id="build-a-baseline-and-a-small-evaluation-set"></a>
-## Build a baseline and a small evaluation set
+## Set the price of a mistake
 
-Create a baseline with the simplest plausible method. Save its outputs on a carefully selected initial evaluation set. Include common cases, costly errors, missing information, and domain boundaries. Define a primary metric, guardrails, and a stopping rule.
+The sign says two minutes plus one per page. A three-page job takes six minutes. The sign said five, so charge it one minute of absolute error. An estimate of seven would cost the same.
 
-The evaluation set should be large enough to expose important failures and small enough that you can review it. It can expand as the project matures. Preserve a final holdout that does not guide repeated choices. Record sources and grouping units from the beginning so later expansion does not create leakage.
-
-If the baseline already meets the requirement, deployment engineering may be more valuable than training. A model project succeeds when the user's problem is solved, even if the winning method is simpler than expected.
+Average those charges. To replace the sign I want at least 0.2 minute less error per job. People with at most five pages often wait at the counter. Their average error may rise by at most a quarter minute. Write both limits down before running anything.
 
 <a id="select-the-smallest-useful-intervention"></a>
-## Select the smallest useful intervention
-
-Try a better representation or prompt before a major weight update when appropriate. Try retrieval for changing factual knowledge. Try a small head or adapter when the pretrained representation is useful but the task interface differs. Try full fine-tuning when you have a reason to update the whole model and can afford the controlled experiment. Train from scratch when the objective, architecture, data ownership, or narrow task makes that justified.
-
-For every choice, write why the data should teach the architecture. If the model predicts next tokens, show how the desired behavior appears in target sequences. If it scores options, show positive choices and plausible alternatives. If it predicts masks, show aligned pixel labels. If it denoises audio, show consistent waveform preprocessing and conditioning.
-
 <a id="use-four-gates"></a>
-## Use four gates
+## Walk one order through the gates
 
-The data gate requires a valid schema, clear targets, lawful provenance, representative coverage, and protected split boundaries. The correctness gate requires a tiny run, finite gradients, a parameter update, and save/load equivalence. The feasibility gate requires measured peak memory, throughput, storage, and recovery under representative shapes. The quality gate requires a held-out improvement over the baseline without unacceptable regressions.
+```bash
+cd examples/independent-project
+python queue_time.py --out jobs
+```
 
-Do not skip a gate because the previous one was exciting. A clean dataset does not prove a trainer is correct. A working trainer does not prove the useful workload fits. A feasible run does not prove the result is good.
+**Data.** The script makes 200 training orders and 200 validation orders with separate random streams. The shop follows the sign with a random minute either way or no change. Above 15 pages somebody has to fetch another tray. That adds ten minutes. Check a 16-page slip by hand. It should take 27, 28 or 29 minutes. Page counts may repeat because each order gets a fresh draw. If you had several scans of one slip, keep them together.
+
+**Correctness.** Fit one straight line by least squares. This chooses a starting time and a time per page to minimize the sum of squared errors. The script first checks that one page in three minutes and two in four recover the sign exactly. It then fits the orders, writes the two numbers to `line.json`, reloads them and compares every validation prediction. There is no optimizer to resume. You can refit from the seed.
+
+**Feasibility.** My toy budget is one second to fit on CPU, one megabyte of traced Python allocations and a kilobyte for the two numbers. Compare those limits with the receipt. Tracing begins after imports. This would be a poor way to size the whole process for a small device.
+
+**Quality.** Use the reloaded line. Score both methods on the very same slips.
+
+{{receipt:print-times}}
+
+The overall saving clears the first limit. For short orders the allowed error was {{m:print-times:ruleshort}} plus a quarter minute. The line costs {{m:print-times:lineshort}}. Leave the sign up. We stopped on validation, so there is no final test score.
 
 <a id="plan-the-next-experiment-from-errors"></a>
-## Plan the next experiment from errors
+## Find the next experiment
 
-After the first trained comparison, classify the failures. Missing evidence suggests input or retrieval changes. Ambiguous labels suggest annotation work. Format errors suggest target consistency or constrained decoding. Long-input failures suggest truncation or context design. Confident wrong decisions suggest calibration and abstention work. Systematic visual or audio artifacts suggest representation, preprocessing, or training-coverage problems.
-
-Choose one change that addresses the dominant error category. Write the predicted effect and how you will measure it. Preserve the prior artifact so you can compare or roll back. This creates a series of understandable experiments rather than a pile of increasingly complicated configurations.
+Draw the sign on graph paper. Just after page 15 the actual times jump up ten squares. A straight line can tilt to meet those late orders only by moving its estimates elsewhere. Try adding the tray charge to the sign. In this shop you can read the generator. In yours, ask the clerk what happens on page 16.
 
 <a id="a-final-handoff-to-yourself"></a>
-## A final handoff to yourself
+## Leave yourself a decision
 
-At the end, you should have an inference-ready artifact, a readable model card, a data card, a tested CPU or GPU deployment path, an evaluation report, an environment record, and a list of known limitations. You should also have one next decision: deploy within the stated boundary, improve a particular weakness, or stop because the approach is not worth its cost.
+Keep the order policy, generator seeds, saved line and receipt together. Label the line “rejected for short orders, simulated idle printer only.” If a revised rule passes validation, freeze it and collect fresh orders for one final comparison before changing the sign.
 
-The central skill is no longer knowing one command. It is connecting a desired behavior to evidence, representation, architecture, optimization, and evaluation. That skill transfers from three learned numbers to hundreds of millions of parameters, and it lets you read larger-model research without confusing an impressive architecture with a feasible personal project.
+For your project, replace each cell of the order slip, name the group least able to afford a mistake and write down what you will keep if the model loses. A blank cell is a good place to spend tomorrow morning.
+
+<a id="independent-try"></a>
+## Try it
+
+1. Predict the decision if you remove only the short-order limit. Check the subtraction.
+2. A photo sorter saves a minute per album on average and doubles missed portraits. Predict what adding a limit of no extra missed portraits does.
+
+<a id="independent-checkpoint"></a>
+## Checkpoint
+
+You can hand somebody the old method, the candidate and a rule that lets them reach the same decision without you in the room.

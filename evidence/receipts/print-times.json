@@ -1,0 +1,87 @@
+{
+ "date": "2026-12-26",
+ "command": "python examples/independent-project/queue_time.py --out jobs",
+ "hardware": {
+  "device": "x86_64",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7"
+ },
+ "seeds": [
+  7,
+  8
+ ],
+ "budget": {
+  "wall_s": 0.004
+ },
+ "metrics": [
+  {
+   "key": "ruleall",
+   "label": "rule on all",
+   "value": 2.89,
+   "split": "validation",
+   "unit": "min",
+   "digits": 2
+  },
+  {
+   "key": "ruleshort",
+   "label": "rule on short",
+   "value": 0.7678571428571429,
+   "split": "validation",
+   "unit": "min",
+   "digits": 2
+  },
+  {
+   "key": "lineall",
+   "label": "line on all",
+   "value": 2.566475974260719,
+   "split": "validation",
+   "unit": "min",
+   "digits": 2
+  },
+  {
+   "key": "lineshort",
+   "label": "line on short",
+   "value": 1.6680557649999463,
+   "split": "validation",
+   "unit": "min",
+   "digits": 2
+  },
+  {
+   "key": "peak",
+   "label": "Peak traced allocations",
+   "value": 159870,
+   "unit": "bytes"
+  },
+  {
+   "key": "file",
+   "label": "Saved line",
+   "value": 41,
+   "unit": "bytes"
+  },
+  {
+   "key": "fit",
+   "label": "Fit time",
+   "value": 0.17146199934359174,
+   "unit": "ms",
+   "digits": 3
+  }
+ ],
+ "accepted": false,
+ "id": "print-times",
+ "page": "independent-project",
+ "title": "A print shop with a second tray",
+ "question": "Should a fitted line replace the counter rule?",
+ "result": "The line won overall and failed the short-job limit.",
+ "baseline": "Two minutes plus one per page.",
+ "failure": {
+  "what": "Quality gate",
+  "observed": "Short jobs lost more than the allowed quarter minute.",
+  "lesson": "Keep the rule and inspect errors by page count."
+ },
+ "limits": [
+  "Generated independent orders only. Traced Python allocations exclude interpreter and native memory.",
+  "Shared machine. CPU timings describe this run only."
+ ]
+}
