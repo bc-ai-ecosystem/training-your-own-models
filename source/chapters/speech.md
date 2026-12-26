@@ -11,7 +11,7 @@ You are building an offline tool for workshop notes. Someone says "replace the O
 <a id="asr-application-patterns"></a>
 ## What the model does, and what it does not
 
-**Automatic speech recognition (ASR)** turns recorded speech into written words. The model here is Qwen3-ASR-0.6B, which its makers publish under Apache-2.0 with a documented training path [S01](#source-s01) [S25](#source-s25). The "0.6B" counts only the language half. With the part that listens, the file holds 782,426,112 parameters. (The first edition said 938 million. That count included one shared table twice.) The companion loads `Qwen/Qwen3-ASR-0.6B-hf`. New downloads pin the processor and weights together at `7f1569a48a89f3e3f4dc3a5c9d28bddd903bc76c`. The archived local copy did not record a revision. [U22](#source-u22)
+**Automatic speech recognition (ASR)** turns recorded speech into written words. The model here is Qwen3-ASR-0.6B, which its makers publish under Apache-2.0 with a documented training path [S01](#source-s01) [S25](#source-s25). The "0.6B" counts only the language half. With the part that listens, the file holds 782,426,112 parameters. (The first edition said 938 million. That count included one shared table twice.) The companion loads `Qwen/Qwen3-ASR-0.6B-hf`. New downloads pin the processor and weights together at `7f1569a48a89f3e3f4dc3a5c9d28bddd903bc76c`. The archived weights, tokenizer, configuration files and chat template match that snapshot by file hash. [U22](#source-u22)
 
 Several neighboring jobs need other tools:
 

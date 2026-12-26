@@ -210,4 +210,4 @@ Predict first, then run.
 <a id="checkpoint-diffusion-principles"></a>
 ## Checkpoint
 
-You can explain why one step from noise gives a blur and many steps do not. For any generative model you meet, you can name its data, target, loss, schedule and sampler, and say which of them you may change after training.
+You can explain why predicting a clean example directly from independent noise with squared error gives the mean, and how a series of smaller steps can preserve detail. For any generative model you meet, you can name its data, target, loss, schedule and sampler, and say which of them you may change after training.
