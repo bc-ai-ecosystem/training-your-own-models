@@ -61,6 +61,8 @@ Look at the ends of the bright line around the rim. Both reports failed on the s
 
 A missing image should stop a real inspection before the model runs. For a fixed list of conditions and actions, try a classifier followed by a lookup table. Ask for a generative report when you can name a useful field that the table cannot supply.
 
+For two cameras and a decision about when to ask for another picture, see {{ch:workshop-inspection}}.
+
 <a id="washer-report-try"></a>
 ## Try it
 

@@ -1,0 +1,938 @@
+{
+ "id": "workshop-inspection",
+ "page": "workshop-inspection",
+ "title": "A second look at a pass",
+ "date": "2026-12-26",
+ "question": "Can a selective rescan prevent release of damaged parts?",
+ "command": "python examples/workshops/walk.py inspection --final-test",
+ "result": "The rescan cleared the rule on both seeds while confusing two kinds of damage on one part.",
+ "baseline": "Original dim camera and simulated 32-pixel feed",
+ "budget": {
+  "parts": 48,
+  "training_gallery": 192,
+  "adapter_steps": 96
+ },
+ "limits": [
+  "Both views were available for every part. A simulated missing pair tests a branch, outside the scored panel."
+ ],
+ "failure": {
+  "what": "A sharp looking enlarged picture",
+  "observed": "The reduced feed passed damaged parts on both seeds.",
+  "lesson": "A second read needs a source with more information."
+ },
+ "metrics": [
+  {
+   "key": "v1_right_7",
+   "label": "Round 1, seed 7, right",
+   "value": 48,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v1_false_7",
+   "label": "Round 1, seed 7, false",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v1_miss_7",
+   "label": "Round 1, seed 7, miss",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v1_review_7",
+   "label": "Round 1, seed 7, review",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v1_right_19",
+   "label": "Round 1, seed 19, right",
+   "value": 48,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v1_false_19",
+   "label": "Round 1, seed 19, false",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v1_miss_19",
+   "label": "Round 1, seed 19, miss",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v1_review_19",
+   "label": "Round 1, seed 19, review",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v2_right_7",
+   "label": "Round 2, seed 7, right",
+   "value": 48,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v2_false_7",
+   "label": "Round 2, seed 7, false",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v2_miss_7",
+   "label": "Round 2, seed 7, miss",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v2_review_7",
+   "label": "Round 2, seed 7, review",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v2_right_19",
+   "label": "Round 2, seed 19, right",
+   "value": 48,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v2_false_19",
+   "label": "Round 2, seed 19, false",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v2_miss_19",
+   "label": "Round 2, seed 19, miss",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v2_review_19",
+   "label": "Round 2, seed 19, review",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v3_right_7",
+   "label": "Round 3, seed 7, right",
+   "value": 48,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v3_false_7",
+   "label": "Round 3, seed 7, false",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v3_miss_7",
+   "label": "Round 3, seed 7, miss",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v3_review_7",
+   "label": "Round 3, seed 7, review",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v3_right_19",
+   "label": "Round 3, seed 19, right",
+   "value": 48,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v3_false_19",
+   "label": "Round 3, seed 19, false",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v3_miss_19",
+   "label": "Round 3, seed 19, miss",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v3_review_19",
+   "label": "Round 3, seed 19, review",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v4_right_7",
+   "label": "Round 4, seed 7, right",
+   "value": 44,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v4_false_7",
+   "label": "Round 4, seed 7, false",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v4_miss_7",
+   "label": "Round 4, seed 7, miss",
+   "value": 4,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v4_review_7",
+   "label": "Round 4, seed 7, review",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v4_right_19",
+   "label": "Round 4, seed 19, right",
+   "value": 41,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v4_false_19",
+   "label": "Round 4, seed 19, false",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v4_miss_19",
+   "label": "Round 4, seed 19, miss",
+   "value": 6,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v4_review_19",
+   "label": "Round 4, seed 19, review",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v5_right_7",
+   "label": "Round 5, seed 7, right",
+   "value": 44,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v5_false_7",
+   "label": "Round 5, seed 7, false",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v5_miss_7",
+   "label": "Round 5, seed 7, miss",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v5_review_7",
+   "label": "Round 5, seed 7, review",
+   "value": 4,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v5_right_19",
+   "label": "Round 5, seed 19, right",
+   "value": 41,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v5_false_19",
+   "label": "Round 5, seed 19, false",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v5_miss_19",
+   "label": "Round 5, seed 19, miss",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v5_review_19",
+   "label": "Round 5, seed 19, review",
+   "value": 7,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v6_right_7",
+   "label": "Round 6, seed 7, right",
+   "value": 28,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v6_false_7",
+   "label": "Round 6, seed 7, false",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v6_miss_7",
+   "label": "Round 6, seed 7, miss",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v6_review_7",
+   "label": "Round 6, seed 7, review",
+   "value": 20,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v6_right_19",
+   "label": "Round 6, seed 19, right",
+   "value": 25,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v6_false_19",
+   "label": "Round 6, seed 19, false",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v6_miss_19",
+   "label": "Round 6, seed 19, miss",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v6_review_19",
+   "label": "Round 6, seed 19, review",
+   "value": 23,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v7_right_7",
+   "label": "Round 7, seed 7, right",
+   "value": 30,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v7_false_7",
+   "label": "Round 7, seed 7, false",
+   "value": 13,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v7_miss_7",
+   "label": "Round 7, seed 7, miss",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v7_review_7",
+   "label": "Round 7, seed 7, review",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v7_right_19",
+   "label": "Round 7, seed 19, right",
+   "value": 30,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v7_false_19",
+   "label": "Round 7, seed 19, false",
+   "value": 13,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v7_miss_19",
+   "label": "Round 7, seed 19, miss",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v7_review_19",
+   "label": "Round 7, seed 19, review",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v8_right_7",
+   "label": "Round 8, seed 7, right",
+   "value": 46,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v8_false_7",
+   "label": "Round 8, seed 7, false",
+   "value": 2,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v8_miss_7",
+   "label": "Round 8, seed 7, miss",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v8_review_7",
+   "label": "Round 8, seed 7, review",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v8_right_19",
+   "label": "Round 8, seed 19, right",
+   "value": 46,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v8_false_19",
+   "label": "Round 8, seed 19, false",
+   "value": 2,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v8_miss_19",
+   "label": "Round 8, seed 19, miss",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v8_review_19",
+   "label": "Round 8, seed 19, review",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v9_right_7",
+   "label": "Round 9, seed 7, right",
+   "value": 48,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v9_false_7",
+   "label": "Round 9, seed 7, false",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v9_miss_7",
+   "label": "Round 9, seed 7, miss",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v9_review_7",
+   "label": "Round 9, seed 7, review",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v9_rescans_7",
+   "label": "Round 9, seed 7, rescans",
+   "value": 20,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v9_right_19",
+   "label": "Round 9, seed 19, right",
+   "value": 47,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v9_false_19",
+   "label": "Round 9, seed 19, false",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v9_miss_19",
+   "label": "Round 9, seed 19, miss",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v9_review_19",
+   "label": "Round 9, seed 19, review",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v9_rescans_19",
+   "label": "Round 9, seed 19, rescans",
+   "value": 22,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v10_right_7",
+   "label": "Round 10, seed 7, right",
+   "value": 46,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v10_false_7",
+   "label": "Round 10, seed 7, false",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v10_miss_7",
+   "label": "Round 10, seed 7, miss",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v10_review_7",
+   "label": "Round 10, seed 7, review",
+   "value": 2,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v10_right_19",
+   "label": "Round 10, seed 19, right",
+   "value": 46,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v10_false_19",
+   "label": "Round 10, seed 19, false",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v10_miss_19",
+   "label": "Round 10, seed 19, miss",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v10_review_19",
+   "label": "Round 10, seed 19, review",
+   "value": 2,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "t1_right_7",
+   "label": "Round 1, seed 7, right",
+   "value": 48,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t1_false_7",
+   "label": "Round 1, seed 7, false",
+   "value": 0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t1_miss_7",
+   "label": "Round 1, seed 7, miss",
+   "value": 0,
+   "split": "test",
+   "detail": false
+  },
+  {
+   "key": "t1_review_7",
+   "label": "Round 1, seed 7, review",
+   "value": 0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t1_right_19",
+   "label": "Round 1, seed 19, right",
+   "value": 47,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t1_false_19",
+   "label": "Round 1, seed 19, false",
+   "value": 0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t1_miss_19",
+   "label": "Round 1, seed 19, miss",
+   "value": 1,
+   "split": "test",
+   "detail": false
+  },
+  {
+   "key": "t1_review_19",
+   "label": "Round 1, seed 19, review",
+   "value": 0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t4_right_7",
+   "label": "Round 4, seed 7, right",
+   "value": 42,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t4_false_7",
+   "label": "Round 4, seed 7, false",
+   "value": 0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t4_miss_7",
+   "label": "Round 4, seed 7, miss",
+   "value": 6,
+   "split": "test",
+   "detail": false
+  },
+  {
+   "key": "t4_review_7",
+   "label": "Round 4, seed 7, review",
+   "value": 0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t4_right_19",
+   "label": "Round 4, seed 19, right",
+   "value": 41,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t4_false_19",
+   "label": "Round 4, seed 19, false",
+   "value": 0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t4_miss_19",
+   "label": "Round 4, seed 19, miss",
+   "value": 6,
+   "split": "test",
+   "detail": false
+  },
+  {
+   "key": "t4_review_19",
+   "label": "Round 4, seed 19, review",
+   "value": 0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t9_right_7",
+   "label": "Round 9, seed 7, right",
+   "value": 48,
+   "split": "test",
+   "detail": false
+  },
+  {
+   "key": "t9_false_7",
+   "label": "Round 9, seed 7, false",
+   "value": 0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t9_miss_7",
+   "label": "Round 9, seed 7, miss",
+   "value": 0,
+   "split": "test",
+   "detail": false
+  },
+  {
+   "key": "t9_review_7",
+   "label": "Round 9, seed 7, review",
+   "value": 0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t9_rescans_7",
+   "label": "Round 9, seed 7, rescans",
+   "value": 22,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t9_right_19",
+   "label": "Round 9, seed 19, right",
+   "value": 47,
+   "split": "test",
+   "detail": false
+  },
+  {
+   "key": "t9_false_19",
+   "label": "Round 9, seed 19, false",
+   "value": 0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t9_miss_19",
+   "label": "Round 9, seed 19, miss",
+   "value": 0,
+   "split": "test",
+   "detail": false
+  },
+  {
+   "key": "t9_review_19",
+   "label": "Round 9, seed 19, review",
+   "value": 0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t9_rescans_19",
+   "label": "Round 9, seed 19, rescans",
+   "value": 22,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "repeat_decisions",
+   "label": "Repeat decisions",
+   "value": 960,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "repeat_changed",
+   "label": "Repeat changed",
+   "value": 29,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "repeat1_right_7",
+   "label": "Repeat 1, seed 7, right",
+   "value": 48,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "repeat1_miss_7",
+   "label": "Repeat 1, seed 7, miss",
+   "value": 0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "repeat1_false_7",
+   "label": "Repeat 1, seed 7, false",
+   "value": 0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "repeat1_right_19",
+   "label": "Repeat 1, seed 19, right",
+   "value": 42,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "repeat1_miss_19",
+   "label": "Repeat 1, seed 19, miss",
+   "value": 4,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "repeat1_false_19",
+   "label": "Repeat 1, seed 19, false",
+   "value": 0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "repeat4_right_7",
+   "label": "Repeat 4, seed 7, right",
+   "value": 42,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "repeat4_miss_7",
+   "label": "Repeat 4, seed 7, miss",
+   "value": 6,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "repeat4_false_7",
+   "label": "Repeat 4, seed 7, false",
+   "value": 0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "repeat4_right_19",
+   "label": "Repeat 4, seed 19, right",
+   "value": 40,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "repeat4_miss_19",
+   "label": "Repeat 4, seed 19, miss",
+   "value": 6,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "repeat4_false_19",
+   "label": "Repeat 4, seed 19, false",
+   "value": 0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "repeat9_right_7",
+   "label": "Repeat 9, seed 7, right",
+   "value": 48,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "repeat9_miss_7",
+   "label": "Repeat 9, seed 7, miss",
+   "value": 0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "repeat9_false_7",
+   "label": "Repeat 9, seed 7, false",
+   "value": 0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "repeat9_right_19",
+   "label": "Repeat 9, seed 19, right",
+   "value": 46,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "repeat9_miss_19",
+   "label": "Repeat 9, seed 19, miss",
+   "value": 0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "repeat9_false_19",
+   "label": "Repeat 9, seed 19, false",
+   "value": 0,
+   "split": "test",
+   "detail": true
+  }
+ ],
+ "seeds": [
+  7,
+  19
+ ],
+ "curve": "workshop-inspection",
+ "hardware": {
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "transformers": "5.22.2",
+  "pillow": "13.0.0",
+  "numpy": "2.5.4",
+  "peft": "0.21.2"
+ }
+}

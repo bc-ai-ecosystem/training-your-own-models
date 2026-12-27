@@ -259,6 +259,12 @@
    "anchor": "who-got-more-labels"
   },
   {
+   "slug": "workshop-inspection",
+   "kind": "chapter",
+   "part": "Experimental Workshop",
+   "anchor": "a-second-look-at-a-pass"
+  },
+  {
    "slug": "independent-project",
    "kind": "chapter",
    "part": "Experimental Workshop",
