@@ -1,0 +1,14 @@
+[
+ {"hypothesis": "The deployed cutoff will suggest an unrelated desk at least once.", "settings": {"threshold": 0.6}},
+ {"hypothesis": "A higher threshold may remove unsafe suggestions, at the expense of too many valid ones.", "settings": {"threshold": 0.8}},
+ {"hypothesis": "Teach a fifth review class. It may catch unrelated requests, but mixtures will still look familiar.", "settings": {"threshold": 0.6, "reject": true}},
+ {"hypothesis": "The shop-hours message shares common words with delivery. Removing English stop words should suppress that error.", "settings": {"threshold": 0.6, "stop": true}},
+ {"hypothesis": "Character fragments may recover unfamiliar word endings that word search dropped.", "settings": {"threshold": 0.6, "chars": true}},
+ {"hypothesis": "With a review class, reject narrow top-two margins as possible mixed intent.", "settings": {"threshold": 0.6, "reject": true, "margin": 0.4}},
+ {"hypothesis": "The fifth class missed a compound request. Intercept requests joined by and before suggesting a desk.", "settings": {"threshold": 0.6, "reject": true, "conjunction": true}},
+ {"hypothesis": "Use stop words and the fifth class together with the conjunction guard. Expect better coverage without the newsletter error.", "settings": {"reject": true, "threshold": 0.6, "stop": true, "conjunction": true}},
+ {"hypothesis": "Can a small desk vocabulary solve it without fitting anything? A courier job may look like delivery.", "settings": {"threshold": 0, "cues": "only"}},
+ {"hypothesis": "Require the desk vocabulary and the five-class model to agree. Predict too many abstentions at 0.60.", "settings": {"threshold": 0.6, "reject": true, "cues": "agree"}},
+ {"hypothesis": "Relax only that cutoff to 0.40 when the cue confirms the prediction. Expect recovered coverage.", "settings": {"threshold": 0.4, "reject": true, "cues": "agree"}},
+ {"hypothesis": "The desk list only failed on a hiring question. Exclude employment language first. Expect high coverage, but work is ambiguous.", "settings": {"threshold": 0, "cues": "only", "exclude_jobs": true}}
+]

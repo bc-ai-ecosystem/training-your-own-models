@@ -1,0 +1,53 @@
+{
+  "vision": {
+    "rounds": [
+      1,
+      4
+    ],
+    "recipes": "15c628c813278a729b9aa584bbe0a86b05d429e597e23d8420057a9345038432",
+    "reason": "Select the 48-step update with fixed normalization. It ties 96 steps while costing fewer updates. Compare with a frozen head."
+  },
+  "distill": {
+    "rounds": [
+      1,
+      10,
+      11
+    ],
+    "recipes": "a94a6747330fed63f09947fac23da14b597d704d91f4b28f2a68492af5c821b9",
+    "reason": "The 896-label teacher leads imitation with fewer labels than the bigger teacher. Compare to the original student and direct access to the same extra labels. Only claim a benefit from imitation if it beats both by two points and loses on no seed."
+  },
+  "routing": {
+    "rounds": [
+      1,
+      12
+    ],
+    "recipes": "7f018c22c5282867f984f3116f9d5e252306b562091a002c74feaf22540f3bb2",
+    "reason": "Both round 7 and 11 qualify, but the desk list with a hiring check covers 21 correct requests against 11 and 14. Lock the standard-library rule alongside the original classifier. Retain review as the fallback."
+  },
+  "inspection": {
+    "rounds": [
+      1,
+      4,
+      9
+    ],
+    "recipes": "0d4f44a7e926c4c5f7f2286d7cadf209298f22199c43a001ca28f09848f056c0",
+    "reason": "Keep native resolution when available. For the reduced feed, round 9 removes all missed damage on both seeds with more correct automatic calls than the agreement rule. Compare with native and reduced single views."
+  },
+  "language": {
+    "rounds": [
+      1,
+      4
+    ],
+    "recipes": "a310b7aefa8b4bccbbcc1238a37007f60298b3432c23dd79528f46e7e2d9bb6f",
+    "reason": "Round 4 ties the best worst-seed score across both formats at the shortest successful duration. It needs no replay examples. Check it against the unchanged adapter."
+  },
+  "search": {
+    "rounds": [
+      1,
+      8,
+      9
+    ],
+    "recipes": "366d96303be1dccdbc9131179ba1ce62aa226abeeb6d2f5731b44e6c97b0f5e6",
+    "reason": "Round 9 wins by one first-place hit over 8. Freeze it as the candidate. Retain 8 as the simpler lookup control to isolate the added lexical vote. Both must preserve plain first-place hits and meet each top-three floor."
+  }
+}

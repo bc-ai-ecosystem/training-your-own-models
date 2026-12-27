@@ -1,0 +1,11 @@
+[
+  "The head learned on a frozen backbone. One seed missed damage, the other invented it. Let the backbone learn too.",
+  "Every view came back intact. Remove the backbone gradients while keeping the training mode.",
+  "The same collapse survived. Gradients alone cannot explain it. Reverse the two switches.",
+  "One miss remains per seed. Keep this candidate and ask whether a late refresh can save round 3.",
+  "Refreshing helped, yet too many defects still passed. Test whether smaller weight changes help round 4.",
+  "No misses, but false alarms rose sharply. Try cutting time instead of rate.",
+  "Every intact view triggered a false alarm. Restore the duration and restrict which layers move.",
+  "Updating the final block brought back the split between seeds. Try giving all layers longer.",
+  "Twice the work ties round 4. Stop at the shorter fit and inspect the shared miss."
+]

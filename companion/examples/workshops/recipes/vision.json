@@ -1,0 +1,11 @@
+[
+ {"hypothesis": "A frozen head should correctly classify three quarters of the new views.", "settings": {"tune": false}},
+ {"hypothesis": "Reproduce collapse on a fresh batch by allowing all MobileNet layers to update.", "settings": {"tune": true}},
+ {"hypothesis": "If updating weights alone caused the collapse, removing backbone gradients but keeping batch statistics live should rescue it.", "settings": {"tune": false, "statistics": true}},
+ {"hypothesis": "Round 3 collapsed without weight updates. Keep statistics fixed and restore gradients. Expect to beat the frozen head.", "settings": {"tune": true, "statistics": false}},
+ {"hypothesis": "Perhaps the running statistics just lag behind. Repeat 3 and refresh them on all 192 training views once after fitting.", "settings": {"tune": false, "statistics": true, "recalibrate": true}},
+ {"hypothesis": "If round 4 moves pretrained features too fast, a tenfold smaller backbone step with fixed statistics should reduce misses.", "settings": {"tune": true, "statistics": false, "rate": 3e-06}},
+ {"hypothesis": "Round 4 lost one view per seed. Try half the steps to check if a shorter fit keeps its safety margin.", "settings": {"tune": true, "statistics": false, "steps": 24}},
+ {"hypothesis": "Only update the last feature block. If earlier layers did the useful work, missed defects will return.", "settings": {"tune": true, "statistics": false, "last_only": true}},
+ {"hypothesis": "Give round 4 twice the updates to test whether the remaining miss comes from stopping too soon.", "settings": {"tune": true, "statistics": false, "steps": 96}}
+]

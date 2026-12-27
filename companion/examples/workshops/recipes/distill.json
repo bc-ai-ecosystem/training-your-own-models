@@ -1,0 +1,13 @@
+[
+ {"hypothesis": "The direct student should reach at least three quarters correct with 256 labels.", "settings": {"method": "direct"}},
+ {"hypothesis": "Teacher mistakes may hurt the student. Try hard imitation first and expect little gain.", "settings": {"method": "hard"}},
+ {"hypothesis": "Soft answers at temperature two may rescue close calls with the same examples and teacher.", "settings": {"method": "soft", "temperature": 2}},
+ {"hypothesis": "Hard labels lost two cases for seed 7. Give the teacher only a quarter of the loss to reduce damage.", "settings": {"method": "hard", "weight": 0.25}},
+ {"hypothesis": "Soft targets hurt two seeds. Sharpen them from temperature two to one and check the weaker seed again.", "settings": {"method": "soft", "temperature": 1}},
+ {"hypothesis": "If novel labels are the missing ingredient, give the teacher 1792 additional labeled readings. Keep the student batch unchanged.", "settings": {"method": "hard", "extra_labels": 1792}},
+ {"hypothesis": "Give those same additional labels directly to the student. Expect this simpler option to erase the advantage.", "settings": {"method": "direct", "extra_labels": 1792}},
+ {"hypothesis": "Hard imitation with extra labels came close to the student with all labels. Try softened targets from the better teacher.", "settings": {"method": "soft", "extra_labels": 1792, "temperature": 2}},
+ {"hypothesis": "Give the better teacher three quarters of the loss instead of half. If it supplies useful information, all seeds should improve on direct training.", "settings": {"method": "hard", "extra_labels": 1792, "weight": 0.75}},
+ {"hypothesis": "Can half the additional labels buy the same gain? Hold the hard target mix fixed at one half.", "settings": {"method": "hard", "extra_labels": 896}},
+ {"hypothesis": "Round 10 wins with 896 extra labels. Give those labels straight to the student. Expect the gap to shrink below two points.", "settings": {"method": "direct", "extra_labels": 896}}
+]

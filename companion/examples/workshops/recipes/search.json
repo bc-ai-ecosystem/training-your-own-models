@@ -1,0 +1,11 @@
+[
+ {"hypothesis": "MiniLM should handle new paraphrases better than short codes.", "settings": {"method": "mini"}},
+ {"hypothesis": "Exact word overlap should rescue hyphenated tickets but fail when the dash goes missing.", "settings": {"method": "words"}},
+ {"hypothesis": "Equal reciprocal rank votes should help codes while hurting plain questions, as in the earlier study.", "settings": {"method": "fusion"}},
+ {"hypothesis": "A quarter vote from word similarity should break ties without undoing most plain matches.", "settings": {"method": "boost", "weight": 0.25}},
+ {"hypothesis": "Give raw similarities equal weight to lift tickets further. Check plain losses.", "settings": {"method": "boost", "weight": 1}},
+ {"hypothesis": "Use word scores only for strong matches. Weak lexical evidence may be hurting compact tickets.", "settings": {"method": "switch", "minimum": 0.3}},
+ {"hypothesis": "Promote the one recognized catalog number, keeping MiniLM for the rest. Expect only dashed tickets to improve.", "settings": {"method": "lookup", "compact": false}},
+ {"hypothesis": "Accept the same three digits without the dash. Expect compact tickets to catch up without affecting plain requests.", "settings": {"method": "lookup", "compact": true}},
+ {"hypothesis": "Keep normalized lookup and reuse the quarter vote only on uncoded questions. Will the extra plain first survive without losing too many third-place saves?", "settings": {"method": "lookup", "compact": true, "weight": 0.25}}
+]
