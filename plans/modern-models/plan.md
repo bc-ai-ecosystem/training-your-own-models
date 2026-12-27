@@ -1,20 +1,31 @@
 # Choosing, comparing and deploying modern models
 
-**Status — Active.** The model-selection chapter, answers, downloadable replay and five CPU runs are complete on the expansion branches. The language and vision validation grids are locked. The live edition remains separate.
+**Status — M4 integration.** Companion candidate `c29d0478332e045e2b05e6bbe8c133602a5233fa` contains the seven projects, independent package and worksheet. Both expansion branches are local work in progress. No expansion release has been authorized.
 
 **Objective.** Give readers a repeatable way to choose a model on one 24 GB GPU. Start with the cheapest credible method, measure the benefit of each change and explain when to keep the simpler system.
 
-**Current phase — M2.** The [companion repository](https://github.com/MrScripty/training-your-own-models-companion) holds the training scripts. M1 uses revision `b444bff`. See [the chapter](../../source/chapters/model-selection.md), [receipt](../../evidence/receipts/routing-comparison.json) and [paired predictions](../../companion/examples/model-selection/predictions.csv). LFM2 won validation. Its test gain of 0.048909 missed the promised 0.05. Retain TF-IDF for this exercise. The test winner is a candidate for a fresh study.
+**Original comparison.** The [companion repository](https://github.com/MrScripty/training-your-own-models-companion) holds the training scripts. M1 uses revision `b444bff`. See [the chapter](../../source/chapters/model-selection.md), [receipt](../../evidence/receipts/routing-comparison.json) and [paired predictions](../../companion/examples/model-selection/predictions.csv). LFM2 won validation. Its test gain of 0.048909 missed the promised 0.05. Retain TF-IDF for this exercise. The test winner is a candidate for a fresh study.
 
 **Language probes.** Companion revision `6e44b6e` contains `projects/language-adaptation/receipts/templates.json`. All twelve teacher-forced examples preserved their answer and stop under the 256-token limit. The 128-token check rejected SmolLM2. An isolated CPU installation reproduced the audit. Both Tuldok projects passed definition checks. Companion `c0a1245` records a separate managed router replay. Three steps ran, all three were reused, and editing the tracked preparation helper rebuilt all three. Both builds matched every saved validation probability.
 
-**M2 evidence in the companion.** The language grid at `e07f600` covers 240 notes from 30 separate jobs, three adapter families, four baselines and the Qwen full and four-bit comparisons. All ten trained settings matched every validation note. This synthetic task has a ceiling. Inspect retention and costs before drawing conclusions. Vision validation at `929bb0a` favored tuning only for ViT with four objects per class. Replaying those weights on test gave a smaller gain than promised. Keep the frozen head.
+**Completed experiments.** Revisions below belong to the companion. The book includes smaller offline replays in `companion/examples/studies`. They recompute scores from saved predictions. They do not rerun training.
 
-**In progress.** Close out held-out language scoring, audit the seven retrieval rankings and check the multimodal processor against the washer images. Image generation, distillation, direct versus served inference, the independent package, lesson integration and clean-reader verification remain open.
+| Study | Evidence | Decision |
+|---|---|---|
+| Language | Validation `e07f600`, test `1013c70` | Every adapted fit matched all 48 test notes. Same templates, six held-out jobs. Use costs and fresh writers to break the tie. The three planned families were accessible. No additional Gemma trial. |
+| Vision | Validation `929bb0a`, test `f69ef59` | Only the small-label ViT comparison cleared validation. Its test improvement fell below five F1 points. |
+| Reports | Validation `a75c855`, test `d9abf76` | Both seeds falsely held the same intact washer. Require a photo and retain the classifier as the cheap alternative. |
+| Retrieval | `12dd0c0` | MiniLM and Qwen passed all floors. Code lookup remains separate. Every fusion lost plain-language hits. |
+| Drawing | Shuffled sheet `ad67b14`, marks `dd75ead` | Z-Image-Turbo passed the cutout rule. One AI review and CPU offload limit interpretation. No transfer of SD weights or training code to Z. |
+| Efficiency | Validation `718a16c`, test `240e242` | Different budgets favored different adapters. All Qwen fits fit the shared card. Neither imitation recipe improved on direct CPU training. |
+| Serving | `1a9055d` | Three MiniLM vectors matched at every coordinate through the private Pumas v0.9.1 CPU sidecar. No public gateway or desktop validation. |
+| Independent | Package `d17d825`, decision `5fba7c7` | The exported router sent an unrelated job question to delivery. Retain manual review. |
+
+**In progress.** Complete the evidence and lessons for efficiency, tracking, serving and release decisions. Verify from clean local clones. Build the downloads and site and record checks. Publication requires making the cited companion revision available first.
 
 ## Where the lessons fit
 
-Keep the introductory sequence and current companion download working. Add a practical comparison section after the architecture lessons and before the independent project. Extend existing chapters where they already teach the method. Each row names the proposed source file under `source/chapters/` and the matching directory under [companion projects](https://github.com/MrScripty/training-your-own-models-companion/tree/main/projects). Model names are candidates until verified.
+Keep the introductory sequence and current companion download working. Add a practical comparison section after the architecture lessons and before the independent project. Extend existing chapters where they already teach the method. Each row names the source file under `source/chapters/` and the matching directory under [companion projects](https://github.com/MrScripty/training-your-own-models-companion/tree/expansion/modern-models/projects). The table below preserves the original brief.
 
 | Proposed lesson or revision | Companion project and files to create | Reader’s decision and evidence |
 |---|---|---|
@@ -37,7 +48,7 @@ The book owns exposition, exercise answers, curated receipts and figures. Follow
 
 ## Milestones and acceptance
 
-M1 is satisfied for this CPU teaching study. M2 is active. M3 and M4 are pending. Check that pinned companion revisions are available to readers before merging the book expansion.
+M1 through M3 have experimental evidence. M4 is active. Check that pinned companion revisions are available to readers before merging the book expansion.
 
 | Claim | Deliverable | Verification and environment |
 |---|---|---|
@@ -46,4 +57,4 @@ M1 is satisfied for this CPU teaching study. M2 is active. M3 and M4 are pending
 | M3 | Efficiency, tracking and serving | Profile on one card. Run a managed Tuldok replay and a supported Pumas comparison separately. Compare case IDs and outputs within predetermined tolerances. |
 | M4 | Integrated lessons and independent project | Follow the reader instructions from a clean checkout. Build book, PDF and site. Run link, unit, lab and browser checks at 320, 375 and 1280 pixels. Verify the companion pin and download checksums. |
 
-No blocker prevents M2 preparation. Revisit scope if access, redistribution, hardware capacity or runtime compatibility prevents a fair comparison. Keep the simplest runnable baseline and document the limitation. Track decisions in [issues](issues.md).
+Use the clean checkout results to distinguish new runs from archived replays. Track decisions in [issues](issues.md).
