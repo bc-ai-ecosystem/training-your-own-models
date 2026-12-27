@@ -1,0 +1,461 @@
+{
+ "id": "washer-features",
+ "page": "image-classifier",
+ "title": "Two views of each washer",
+ "date": "2026-12-26",
+ "question": "Does updating the backbone gain five macro F1 points without more missed defects?",
+ "command": "python examples/studies/recheck.py vision",
+ "result": "Only ViT with four objects per class cleared validation. Its gain shrank on test.",
+ "baseline": "Frozen features and a fitted head",
+ "hardware": {
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "transformers": "5.22.2"
+ },
+ "budget": {
+  "steps": 48,
+  "batch": 8
+ },
+ "seeds": [
+  3,
+  11
+ ],
+ "metrics": [
+  {
+   "key": "vit_4_frozen_validation",
+   "label": "ViT frozen macro F1",
+   "value": 0.9163078737242023,
+   "detail": false,
+   "digits": 3,
+   "split": "validation"
+  },
+  {
+   "key": "vit_4_tuned_validation",
+   "label": "ViT tuned macro F1",
+   "value": 1.0,
+   "detail": false,
+   "digits": 3,
+   "split": "validation"
+  },
+  {
+   "key": "vit_4_frozen_test",
+   "label": "ViT frozen macro F1",
+   "value": 0.9651930630408192,
+   "detail": false,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "vit_4_tuned_test",
+   "label": "ViT tuned macro F1",
+   "value": 0.9930525401650021,
+   "detail": false,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "mobile_4_frozen_validation",
+   "label": "mobile 4 frozen validation",
+   "value": 0.842063667494702,
+   "detail": true,
+   "digits": 3,
+   "split": "validation"
+  },
+  {
+   "key": "mobile_4_frozen_miss_validation",
+   "label": "mobile 4 frozen miss validation",
+   "value": 4.5,
+   "detail": true,
+   "digits": 3,
+   "split": "validation"
+  },
+  {
+   "key": "mobile_4_tuned_validation",
+   "label": "mobile 4 tuned validation",
+   "value": 0.19043887147335423,
+   "detail": true,
+   "digits": 3,
+   "split": "validation"
+  },
+  {
+   "key": "mobile_4_tuned_miss_validation",
+   "label": "mobile 4 tuned miss validation",
+   "value": 18.5,
+   "detail": true,
+   "digits": 3,
+   "split": "validation"
+  },
+  {
+   "key": "mobile_32_frozen_validation",
+   "label": "mobile 32 frozen validation",
+   "value": 0.8651743697720709,
+   "detail": true,
+   "digits": 3,
+   "split": "validation"
+  },
+  {
+   "key": "mobile_32_frozen_miss_validation",
+   "label": "mobile 32 frozen miss validation",
+   "value": 4,
+   "detail": true,
+   "digits": 3,
+   "split": "validation"
+  },
+  {
+   "key": "mobile_32_tuned_validation",
+   "label": "mobile 32 tuned validation",
+   "value": 0.16666666666666666,
+   "detail": true,
+   "digits": 3,
+   "split": "validation"
+  },
+  {
+   "key": "mobile_32_tuned_miss_validation",
+   "label": "mobile 32 tuned miss validation",
+   "value": 32,
+   "detail": true,
+   "digits": 3,
+   "split": "validation"
+  },
+  {
+   "key": "vit_4_frozen_miss_validation",
+   "label": "vit 4 frozen miss validation",
+   "value": 2.5,
+   "detail": true,
+   "digits": 3,
+   "split": "validation"
+  },
+  {
+   "key": "vit_4_tuned_miss_validation",
+   "label": "vit 4 tuned miss validation",
+   "value": 0,
+   "detail": true,
+   "digits": 3,
+   "split": "validation"
+  },
+  {
+   "key": "vit_32_frozen_validation",
+   "label": "vit 32 frozen validation",
+   "value": 0.9791463017269469,
+   "detail": true,
+   "digits": 3,
+   "split": "validation"
+  },
+  {
+   "key": "vit_32_frozen_miss_validation",
+   "label": "vit 32 frozen miss validation",
+   "value": 1,
+   "detail": true,
+   "digits": 3,
+   "split": "validation"
+  },
+  {
+   "key": "vit_32_tuned_validation",
+   "label": "vit 32 tuned validation",
+   "value": 1.0,
+   "detail": true,
+   "digits": 3,
+   "split": "validation"
+  },
+  {
+   "key": "vit_32_tuned_miss_validation",
+   "label": "vit 32 tuned miss validation",
+   "value": 0,
+   "detail": true,
+   "digits": 3,
+   "split": "validation"
+  },
+  {
+   "key": "dino_4_frozen_validation",
+   "label": "dino 4 frozen validation",
+   "value": 1.0,
+   "detail": true,
+   "digits": 3,
+   "split": "validation"
+  },
+  {
+   "key": "dino_4_frozen_miss_validation",
+   "label": "dino 4 frozen miss validation",
+   "value": 0,
+   "detail": true,
+   "digits": 3,
+   "split": "validation"
+  },
+  {
+   "key": "dino_4_tuned_validation",
+   "label": "dino 4 tuned validation",
+   "value": 0.5496165938194923,
+   "detail": true,
+   "digits": 3,
+   "split": "validation"
+  },
+  {
+   "key": "dino_4_tuned_miss_validation",
+   "label": "dino 4 tuned miss validation",
+   "value": 11.5,
+   "detail": true,
+   "digits": 3,
+   "split": "validation"
+  },
+  {
+   "key": "dino_32_frozen_validation",
+   "label": "dino 32 frozen validation",
+   "value": 1.0,
+   "detail": true,
+   "digits": 3,
+   "split": "validation"
+  },
+  {
+   "key": "dino_32_frozen_miss_validation",
+   "label": "dino 32 frozen miss validation",
+   "value": 0,
+   "detail": true,
+   "digits": 3,
+   "split": "validation"
+  },
+  {
+   "key": "dino_32_tuned_validation",
+   "label": "dino 32 tuned validation",
+   "value": 0.3611111111111111,
+   "detail": true,
+   "digits": 3,
+   "split": "validation"
+  },
+  {
+   "key": "dino_32_tuned_miss_validation",
+   "label": "dino 32 tuned miss validation",
+   "value": 0,
+   "detail": true,
+   "digits": 3,
+   "split": "validation"
+  },
+  {
+   "key": "mobile_4_frozen_test",
+   "label": "mobile 4 frozen test",
+   "value": 0.8590086989566494,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "mobile_4_frozen_miss_test",
+   "label": "mobile 4 frozen miss test",
+   "value": 5,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "mobile_4_tuned_test",
+   "label": "mobile 4 tuned test",
+   "value": 0.19472635012685754,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "mobile_4_tuned_miss_test",
+   "label": "mobile 4 tuned miss test",
+   "value": 26.5,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "mobile_32_frozen_test",
+   "label": "mobile 32 frozen test",
+   "value": 0.8065064012709092,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "mobile_32_frozen_miss_test",
+   "label": "mobile 32 frozen miss test",
+   "value": 6,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "mobile_32_tuned_test",
+   "label": "mobile 32 tuned test",
+   "value": 0.16666666666666666,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "mobile_32_tuned_miss_test",
+   "label": "mobile 32 tuned miss test",
+   "value": 48,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "vit_4_frozen_miss_test",
+   "label": "vit 4 frozen miss test",
+   "value": 1,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "vit_4_tuned_miss_test",
+   "label": "vit 4 tuned miss test",
+   "value": 0.5,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "vit_32_frozen_test",
+   "label": "vit 32 frozen test",
+   "value": 0.9723280912735122,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "vit_32_frozen_miss_test",
+   "label": "vit 32 frozen miss test",
+   "value": 2,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "vit_32_tuned_test",
+   "label": "vit 32 tuned test",
+   "value": 1.0,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "vit_32_tuned_miss_test",
+   "label": "vit 32 tuned miss test",
+   "value": 0,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "dino_4_frozen_test",
+   "label": "dino 4 frozen test",
+   "value": 1.0,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "dino_4_frozen_miss_test",
+   "label": "dino 4 frozen miss test",
+   "value": 0,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "dino_4_tuned_test",
+   "label": "dino 4 tuned test",
+   "value": 0.629176614939519,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "dino_4_tuned_miss_test",
+   "label": "dino 4 tuned miss test",
+   "value": 14.5,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "dino_32_frozen_test",
+   "label": "dino 32 frozen test",
+   "value": 0.9930525401650021,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "dino_32_frozen_miss_test",
+   "label": "dino 32 frozen miss test",
+   "value": 0.5,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "dino_32_tuned_test",
+   "label": "dino 32 tuned test",
+   "value": 0.3508617312965139,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "dino_32_tuned_miss_test",
+   "label": "dino 32 tuned miss test",
+   "value": 0,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  }
+ ],
+ "failure": {
+  "what": "Updating MobileNet on the larger set collapsed.",
+  "observed": "Both fits passed every defective view as intact.",
+  "lesson": "Inspect errors by class before averaging."
+ },
+ "limits": [
+  "These are synthetic views. Two seeds share evaluation objects. All methods received the same number of updates."
+ ],
+ "study": {
+  "companion_revision": "d9abf7637175d5e39ec9702082b41e1d346aa2f4",
+  "project": "vision-transfer",
+  "config": {
+   "models": {
+    "mobile": [
+     "torchvision/mobilenet_v3_small",
+     "IMAGENET1K_V1"
+    ],
+    "dino": [
+     "facebook/dinov2-small",
+     "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+    ],
+    "vit": [
+     "google/vit-base-patch16-224",
+     "3f49326eb077187dfe1c2a2bb15fbd74e6ab91e3"
+    ]
+   },
+   "objects_per_class": {
+    "train": 32,
+    "validation": 8,
+    "test": 12
+   },
+   "views": 2,
+   "budgets": [
+    4,
+    32
+   ],
+   "seeds": [
+    3,
+    11
+   ],
+   "steps": 48,
+   "batch": 8,
+   "head_lr": 0.003,
+   "backbone_lr": 3e-05
+  },
+  "replay_sha256": "a678de36089b7d442423f726a0554c1651366928fcafe6900d8a222aada1257b"
+ },
+ "curve": "washer-features"
+}

@@ -1,0 +1,281 @@
+{
+ "id": "work-orders",
+ "page": "cross-family-adaptation",
+ "title": "A familiar form under a new job title",
+ "date": "2026-12-26",
+ "question": "Can the same adapter recipe preserve corrected numbers and commitments?",
+ "command": "python examples/studies/recheck.py notes",
+ "result": "Each adapted fit matched every reference. Counts below are complete notes out of 48.",
+ "baseline": "Untouched instruction checkpoints",
+ "hardware": {
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "transformers": "5.22.2"
+ },
+ "budget": {
+  "steps": 72,
+  "batch": 6,
+  "rank": 8
+ },
+ "seeds": [
+  7,
+  19
+ ],
+ "metrics": [
+  {
+   "key": "qwen_base_exact",
+   "label": "Qwen3, untouched",
+   "value": 0,
+   "detail": false,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "qwen_7_exact",
+   "label": "Qwen3, seed 7",
+   "value": 48,
+   "detail": false,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "qwen_19_exact",
+   "label": "Qwen3, seed 19",
+   "value": 48,
+   "detail": false,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "lfm_base_exact",
+   "label": "LFM2, untouched",
+   "value": 0,
+   "detail": false,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "lfm_7_exact",
+   "label": "LFM2, seed 7",
+   "value": 48,
+   "detail": false,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "lfm_19_exact",
+   "label": "LFM2, seed 19",
+   "value": 48,
+   "detail": false,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "smol_base_exact",
+   "label": "SmolLM2, untouched",
+   "value": 0,
+   "detail": false,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "smol_7_exact",
+   "label": "SmolLM2, seed 7",
+   "value": 48,
+   "detail": false,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "smol_19_exact",
+   "label": "SmolLM2, seed 19",
+   "value": 48,
+   "detail": false,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "full_19_exact",
+   "label": "full 19 exact",
+   "value": 48,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "full_19_kept",
+   "label": "full 19 kept",
+   "value": 12,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "full_7_exact",
+   "label": "full 7 exact",
+   "value": 48,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "full_7_kept",
+   "label": "full 7 kept",
+   "value": 11,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "lfm_19_kept",
+   "label": "lfm 19 kept",
+   "value": 8,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "lfm_7_kept",
+   "label": "lfm 7 kept",
+   "value": 8,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "lfm_base_kept",
+   "label": "lfm base kept",
+   "value": 7,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "qlora_19_exact",
+   "label": "qlora 19 exact",
+   "value": 48,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "qlora_19_kept",
+   "label": "qlora 19 kept",
+   "value": 8,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "qlora_7_exact",
+   "label": "qlora 7 exact",
+   "value": 48,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "qlora_7_kept",
+   "label": "qlora 7 kept",
+   "value": 10,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "qwen_19_kept",
+   "label": "qwen 19 kept",
+   "value": 10,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "qwen_7_kept",
+   "label": "qwen 7 kept",
+   "value": 9,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "qwen_base_kept",
+   "label": "qwen base kept",
+   "value": 8,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "qwen_base4_exact",
+   "label": "qwen base4 exact",
+   "value": 0,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "qwen_base4_kept",
+   "label": "qwen base4 kept",
+   "value": 6,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "smol_19_kept",
+   "label": "smol 19 kept",
+   "value": 6,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "smol_7_kept",
+   "label": "smol 7 kept",
+   "value": 6,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "smol_base_kept",
+   "label": "smol base kept",
+   "value": 6,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  }
+ ],
+ "failure": {
+  "what": "The original Qwen answer repeated both counts.",
+  "observed": "It left the job placeholder in place.",
+  "lesson": "Read the raw answer before blaming arithmetic."
+ },
+ "limits": [
+  "Six test jobs share templates with training. The two seeds reuse the same jobs."
+ ],
+ "study": {
+  "companion_revision": "d9abf7637175d5e39ec9702082b41e1d346aa2f4",
+  "project": "language-adaptation",
+  "config": {
+   "qwen": [
+    "Qwen/Qwen3-0.6B",
+    "c1899de289a04d12100db370d81485cdf75e47ca"
+   ],
+   "lfm": [
+    "LiquidAI/LFM2-350M",
+    "f37d3f5c8c5484bc01dad379a595cf4c68c4e70e"
+   ],
+   "smol": [
+    "HuggingFaceTB/SmolLM2-360M-Instruct",
+    "a10cc1512eabd3dde888204e902eca88bddb4951"
+   ]
+  },
+  "replay_sha256": "2eafb211279b022f3bca3dd29476d718fe5f1fec797acc6d3e37149fd4e778a7"
+ }
+}

@@ -1,0 +1,504 @@
+{
+ "id": "help-search",
+ "page": "retrieval",
+ "title": "A query with the device name removed",
+ "date": "2026-12-26",
+ "question": "Which search clears 90 percent recall at five for each question type?",
+ "command": "python examples/studies/recheck.py search",
+ "result": "Only MiniLM and Qwen clear every floor. Counts below use the 24 questions without a device name.",
+ "baseline": "Word TF-IDF",
+ "hardware": {
+  "device": "Intel Core Ultra 9 275HX CPU",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "scikit-learn": "1.10.0",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "torch": "2.15.0+cu134",
+  "transformers": "5.22.2"
+ },
+ "budget": {
+  "cpu_threads": 3,
+  "repetitions": 3
+ },
+ "seeds": [],
+ "metrics": [
+  {
+   "key": "lexical_plain",
+   "label": "Words in top five",
+   "value": 3,
+   "detail": false,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "mini_plain",
+   "label": "MiniLM in top five",
+   "value": 23,
+   "detail": false,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "mini_hybrid_plain",
+   "label": "MiniLM with words in top five",
+   "value": 18,
+   "detail": false,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "bge_plain",
+   "label": "BGE in top five",
+   "value": 19,
+   "detail": false,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "bge_hybrid_plain",
+   "label": "BGE with words in top five",
+   "value": 15,
+   "detail": false,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "qwen_plain",
+   "label": "Qwen in top five",
+   "value": 23,
+   "detail": false,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "qwen_hybrid_plain",
+   "label": "Qwen with words in top five",
+   "value": 17,
+   "detail": false,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "bge_bytes",
+   "label": "bge bytes",
+   "value": 36864,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "bge_ms",
+   "label": "bge ms",
+   "value": 10.311071999240085,
+   "detail": true,
+   "digits": 2,
+   "split": "test"
+  },
+  {
+   "key": "bge_code",
+   "label": "bge code",
+   "value": 24,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "bge_code_first",
+   "label": "bge code first",
+   "value": 22,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "bge_named",
+   "label": "bge named",
+   "value": 22,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "bge_named_first",
+   "label": "bge named first",
+   "value": 14,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "bge_plain_first",
+   "label": "bge plain first",
+   "value": 11,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "bge_hybrid_bytes",
+   "label": "bge hybrid bytes",
+   "value": 40756,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "bge_hybrid_ms",
+   "label": "bge hybrid ms",
+   "value": 10.366856500695576,
+   "detail": true,
+   "digits": 2,
+   "split": "test"
+  },
+  {
+   "key": "bge_hybrid_code",
+   "label": "bge hybrid code",
+   "value": 24,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "bge_hybrid_code_first",
+   "label": "bge hybrid code first",
+   "value": 24,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "bge_hybrid_named",
+   "label": "bge hybrid named",
+   "value": 23,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "bge_hybrid_named_first",
+   "label": "bge hybrid named first",
+   "value": 12,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "bge_hybrid_plain_first",
+   "label": "bge hybrid plain first",
+   "value": 4,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "lexical_bytes",
+   "label": "lexical bytes",
+   "value": 3892,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "lexical_ms",
+   "label": "lexical ms",
+   "value": 0.3731795004568994,
+   "detail": true,
+   "digits": 2,
+   "split": "test"
+  },
+  {
+   "key": "lexical_code",
+   "label": "lexical code",
+   "value": 24,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "lexical_code_first",
+   "label": "lexical code first",
+   "value": 24,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "lexical_named",
+   "label": "lexical named",
+   "value": 17,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "lexical_named_first",
+   "label": "lexical named first",
+   "value": 6,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "lexical_plain_first",
+   "label": "lexical plain first",
+   "value": 1,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "mini_bytes",
+   "label": "mini bytes",
+   "value": 36864,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "mini_ms",
+   "label": "mini ms",
+   "value": 4.265580000719638,
+   "detail": true,
+   "digits": 2,
+   "split": "test"
+  },
+  {
+   "key": "mini_code",
+   "label": "mini code",
+   "value": 23,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "mini_code_first",
+   "label": "mini code first",
+   "value": 16,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "mini_named",
+   "label": "mini named",
+   "value": 24,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "mini_named_first",
+   "label": "mini named first",
+   "value": 19,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "mini_plain_first",
+   "label": "mini plain first",
+   "value": 16,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "mini_hybrid_bytes",
+   "label": "mini hybrid bytes",
+   "value": 40756,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "mini_hybrid_ms",
+   "label": "mini hybrid ms",
+   "value": 5.022848499720567,
+   "detail": true,
+   "digits": 2,
+   "split": "test"
+  },
+  {
+   "key": "mini_hybrid_code",
+   "label": "mini hybrid code",
+   "value": 24,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "mini_hybrid_code_first",
+   "label": "mini hybrid code first",
+   "value": 24,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "mini_hybrid_named",
+   "label": "mini hybrid named",
+   "value": 24,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "mini_hybrid_named_first",
+   "label": "mini hybrid named first",
+   "value": 11,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "mini_hybrid_plain_first",
+   "label": "mini hybrid plain first",
+   "value": 5,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "qwen_bytes",
+   "label": "qwen bytes",
+   "value": 98304,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "qwen_ms",
+   "label": "qwen ms",
+   "value": 181.21415550012898,
+   "detail": true,
+   "digits": 2,
+   "split": "test"
+  },
+  {
+   "key": "qwen_code",
+   "label": "qwen code",
+   "value": 24,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "qwen_code_first",
+   "label": "qwen code first",
+   "value": 15,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "qwen_named",
+   "label": "qwen named",
+   "value": 24,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "qwen_named_first",
+   "label": "qwen named first",
+   "value": 17,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "qwen_plain_first",
+   "label": "qwen plain first",
+   "value": 17,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "qwen_hybrid_bytes",
+   "label": "qwen hybrid bytes",
+   "value": 102196,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "qwen_hybrid_ms",
+   "label": "qwen hybrid ms",
+   "value": 183.06990250130184,
+   "detail": true,
+   "digits": 2,
+   "split": "test"
+  },
+  {
+   "key": "qwen_hybrid_code",
+   "label": "qwen hybrid code",
+   "value": 24,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "qwen_hybrid_code_first",
+   "label": "qwen hybrid code first",
+   "value": 24,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "qwen_hybrid_named",
+   "label": "qwen hybrid named",
+   "value": 24,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "qwen_hybrid_named_first",
+   "label": "qwen hybrid named first",
+   "value": 10,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "qwen_hybrid_plain_first",
+   "label": "qwen hybrid plain first",
+   "value": 5,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  }
+ ],
+ "failure": {
+  "what": "Adding word ranks lost useful hits.",
+  "observed": "Each fused system missed more plain questions than its dense partner.",
+  "lesson": "Keep the per-query ranks."
+ },
+ "limits": [
+  "One authored query family per article. CPU timing includes encoding. Storage counts arrays alone."
+ ],
+ "study": {
+  "companion_revision": "d9abf7637175d5e39ec9702082b41e1d346aa2f4",
+  "project": "retrieval",
+  "config": {
+   "mini": [
+    "sentence-transformers/all-MiniLM-L6-v2",
+    "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+   ],
+   "bge": [
+    "BAAI/bge-small-en-v1.5",
+    "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+   ],
+   "qwen": [
+    "Qwen/Qwen3-Embedding-0.6B",
+    "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3"
+   ]
+  },
+  "replay_sha256": "5037faf9925c2fd5699b48e2863e9b5a5e4ac9b0c9acfa4b95292a33eb16314e"
+ }
+}

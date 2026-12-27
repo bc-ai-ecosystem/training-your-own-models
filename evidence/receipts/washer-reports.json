@@ -1,0 +1,345 @@
+{
+ "id": "washer-reports",
+ "page": "multimodal-training",
+ "title": "A valid report for a missing picture",
+ "date": "2026-12-26",
+ "question": "Does the report follow the washer?",
+ "command": "python examples/studies/recheck.py reports",
+ "result": "Both fits cleared validation. Both falsely held the same intact test washer. Counts are complete matches to the original target out of 72.",
+ "baseline": "Untouched Qwen3.5-0.8B",
+ "hardware": {
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "transformers": "5.22.2"
+ },
+ "budget": {
+  "steps": 96,
+  "batch": 6,
+  "rank": 16
+ },
+ "seeds": [
+  7,
+  19
+ ],
+ "metrics": [
+  {
+   "key": "sbase_paired_exact",
+   "label": "base, paired",
+   "value": 0,
+   "detail": false,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "sbase_missing_exact",
+   "label": "base, missing",
+   "value": 24,
+   "detail": false,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "sbase_swapped_exact",
+   "label": "base, swapped",
+   "value": 0,
+   "detail": false,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "s7_paired_exact",
+   "label": "7, paired",
+   "value": 71,
+   "detail": false,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "s7_missing_exact",
+   "label": "7, missing",
+   "value": 24,
+   "detail": false,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "s7_swapped_exact",
+   "label": "7, swapped",
+   "value": 0,
+   "detail": false,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "s19_paired_exact",
+   "label": "19, paired",
+   "value": 69,
+   "detail": false,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "s19_missing_exact",
+   "label": "19, missing",
+   "value": 24,
+   "detail": false,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "s19_swapped_exact",
+   "label": "19, swapped",
+   "value": 0,
+   "detail": false,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "sbase_paired_valid",
+   "label": "sbase paired valid",
+   "value": 0,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "sbase_paired_follows",
+   "label": "sbase paired follows",
+   "value": 0,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "sbase_paired_alarms",
+   "label": "sbase paired alarms",
+   "value": 0,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "sbase_missing_valid",
+   "label": "sbase missing valid",
+   "value": 72,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "sbase_missing_follows",
+   "label": "sbase missing follows",
+   "value": 0,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "sbase_missing_alarms",
+   "label": "sbase missing alarms",
+   "value": 0,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "sbase_swapped_valid",
+   "label": "sbase swapped valid",
+   "value": 0,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "sbase_swapped_follows",
+   "label": "sbase swapped follows",
+   "value": 0,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "sbase_swapped_alarms",
+   "label": "sbase swapped alarms",
+   "value": 0,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "s7_paired_valid",
+   "label": "s7 paired valid",
+   "value": 72,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "s7_paired_follows",
+   "label": "s7 paired follows",
+   "value": 71,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "s7_paired_alarms",
+   "label": "s7 paired alarms",
+   "value": 1,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "s7_missing_valid",
+   "label": "s7 missing valid",
+   "value": 72,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "s7_missing_follows",
+   "label": "s7 missing follows",
+   "value": 0,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "s7_missing_alarms",
+   "label": "s7 missing alarms",
+   "value": 24,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "s7_swapped_valid",
+   "label": "s7 swapped valid",
+   "value": 72,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "s7_swapped_follows",
+   "label": "s7 swapped follows",
+   "value": 71,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "s7_swapped_alarms",
+   "label": "s7 swapped alarms",
+   "value": 24,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "s19_paired_valid",
+   "label": "s19 paired valid",
+   "value": 72,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "s19_paired_follows",
+   "label": "s19 paired follows",
+   "value": 69,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "s19_paired_alarms",
+   "label": "s19 paired alarms",
+   "value": 1,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "s19_missing_valid",
+   "label": "s19 missing valid",
+   "value": 72,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "s19_missing_follows",
+   "label": "s19 missing follows",
+   "value": 0,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "s19_missing_alarms",
+   "label": "s19 missing alarms",
+   "value": 0,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "s19_swapped_valid",
+   "label": "s19 swapped valid",
+   "value": 72,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "s19_swapped_follows",
+   "label": "s19 swapped follows",
+   "value": 69,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  },
+  {
+   "key": "s19_swapped_alarms",
+   "label": "s19 swapped alarms",
+   "value": 24,
+   "detail": true,
+   "digits": 3,
+   "split": "test"
+  }
+ ],
+ "failure": {
+  "what": "Taking the image away still produced a decision.",
+  "observed": "One fit always passed the part.",
+  "lesson": "Check for missing input before generation."
+ },
+ "limits": [
+  "Three conditions determine two actions. These are repeated views of 36 synthetic parts. Neither control is a deployment estimate."
+ ],
+ "study": {
+  "companion_revision": "d9abf7637175d5e39ec9702082b41e1d346aa2f4",
+  "project": "multimodal-training",
+  "config": {
+   "repo": "Qwen/Qwen3.5-0.8B",
+   "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+   "manifest": "e5a2f19fb446b61bf32ce35c436cfb916b4ddef39850dc3730351a667e4aa48e",
+   "seeds": [
+    7,
+    19
+   ],
+   "steps": 96,
+   "batch": 6,
+   "rate": 0.0003,
+   "rank": 16,
+   "alpha": 32
+  },
+  "replay_sha256": "56db99f9cc768fc697d224f2cd8c77ac1b2adc5a4628405f6e83ea863222f59f"
+ }
+}
