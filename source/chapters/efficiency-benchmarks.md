@@ -67,6 +67,8 @@ Hard targets won the comparison between imitation methods. They still missed the
 
 The imitation students also saw fewer human-style labels per batch. We cannot tell how much of the loss came from replacing those labels. Keep the direct student. If a teacher is already paid for, cross out the teacher fit on the bill and keep the labeling line.
 
+To follow the teacher through several attempts and a stricter control, see {{ch:workshop-distill}}.
+
 <a id="efficiency-budget-try"></a>
 ## Try it
 

@@ -253,6 +253,12 @@
    "anchor": "read-the-ticket"
   },
   {
+   "slug": "workshop-distill",
+   "kind": "chapter",
+   "part": "Experimental Workshop",
+   "anchor": "who-got-more-labels"
+  },
+  {
    "slug": "independent-project",
    "kind": "chapter",
    "part": "Experimental Workshop",
