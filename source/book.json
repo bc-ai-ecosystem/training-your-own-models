@@ -247,6 +247,12 @@
    "anchor": "earn-the-suggestion"
   },
   {
+   "slug": "workshop-search",
+   "kind": "chapter",
+   "part": "Experimental Workshop",
+   "anchor": "read-the-ticket"
+  },
+  {
    "slug": "independent-project",
    "kind": "chapter",
    "part": "Experimental Workshop",

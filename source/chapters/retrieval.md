@@ -304,6 +304,8 @@ These are exact scans of a tiny index on one CPU. The bytes exclude model weight
 
 Match a known code directly. If two different codes appear or one is unknown, ask for clarification. The project's separate lookup check covers those cases. It leaves the raw rankings alone so that a good dictionary cannot hide a bad search.
 
+To test the same catalog on new questions and damaged identifiers, see {{ch:workshop-search}}.
+
 <a id="reserve-the-test-set-for-one-final-comparison"></a>
 ## Try it
 

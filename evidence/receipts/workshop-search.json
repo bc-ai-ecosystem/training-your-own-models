@@ -1,0 +1,629 @@
+{
+ "id": "workshop-search",
+ "page": "workshop-search",
+ "title": "The missing dash",
+ "date": "2026-12-26",
+ "question": "Does normalized lookup need a lexical vote as well?",
+ "command": "python examples/workshops/walk.py search --final-test",
+ "result": "Both lookup variants cleared the floors and tied on fresh first-place hits.",
+ "baseline": "MiniLM exact vector scan",
+ "budget": {
+  "articles": 24,
+  "queries": 72,
+  "depth": 3
+ },
+ "limits": [
+  "One deterministic ranking per method. Seed zero marks a single run. Valid codes always identify the intended article here."
+ ],
+ "failure": {
+  "what": "Voting diluted a good result",
+  "observed": "Equal rank fusion lost plain firsts relative to MiniLM.",
+  "lesson": "Measure each kind of question separately."
+ },
+ "metrics": [
+  {
+   "key": "v1_right",
+   "label": "Round 1, right",
+   "value": 27,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v1_plain1",
+   "label": "Round 1, plain1",
+   "value": 17,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v1_plain3",
+   "label": "Round 1, plain3",
+   "value": 23,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v1_compact1",
+   "label": "Round 1, compact1",
+   "value": 5,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v1_compact3",
+   "label": "Round 1, compact3",
+   "value": 14,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v1_ticket1",
+   "label": "Round 1, ticket1",
+   "value": 5,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v1_ticket3",
+   "label": "Round 1, ticket3",
+   "value": 16,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v2_right",
+   "label": "Round 2, right",
+   "value": 12,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v2_plain1",
+   "label": "Round 2, plain1",
+   "value": 6,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v2_plain3",
+   "label": "Round 2, plain3",
+   "value": 12,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v2_compact1",
+   "label": "Round 2, compact1",
+   "value": 1,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v2_compact3",
+   "label": "Round 2, compact3",
+   "value": 3,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v2_ticket1",
+   "label": "Round 2, ticket1",
+   "value": 5,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v2_ticket3",
+   "label": "Round 2, ticket3",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v3_right",
+   "label": "Round 3, right",
+   "value": 18,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v3_plain1",
+   "label": "Round 3, plain1",
+   "value": 14,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v3_plain3",
+   "label": "Round 3, plain3",
+   "value": 18,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v3_compact1",
+   "label": "Round 3, compact1",
+   "value": 1,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v3_compact3",
+   "label": "Round 3, compact3",
+   "value": 12,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v3_ticket1",
+   "label": "Round 3, ticket1",
+   "value": 3,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v3_ticket3",
+   "label": "Round 3, ticket3",
+   "value": 22,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v4_right",
+   "label": "Round 4, right",
+   "value": 29,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v4_plain1",
+   "label": "Round 4, plain1",
+   "value": 18,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v4_plain3",
+   "label": "Round 4, plain3",
+   "value": 22,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v4_compact1",
+   "label": "Round 4, compact1",
+   "value": 6,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v4_compact3",
+   "label": "Round 4, compact3",
+   "value": 15,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v4_ticket1",
+   "label": "Round 4, ticket1",
+   "value": 5,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v4_ticket3",
+   "label": "Round 4, ticket3",
+   "value": 19,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v5_right",
+   "label": "Round 5, right",
+   "value": 20,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v5_plain1",
+   "label": "Round 5, plain1",
+   "value": 15,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v5_plain3",
+   "label": "Round 5, plain3",
+   "value": 20,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v5_compact1",
+   "label": "Round 5, compact1",
+   "value": 1,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v5_compact3",
+   "label": "Round 5, compact3",
+   "value": 12,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v5_ticket1",
+   "label": "Round 5, ticket1",
+   "value": 4,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v5_ticket3",
+   "label": "Round 5, ticket3",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v6_right",
+   "label": "Round 6, right",
+   "value": 27,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v6_plain1",
+   "label": "Round 6, plain1",
+   "value": 17,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v6_plain3",
+   "label": "Round 6, plain3",
+   "value": 23,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v6_compact1",
+   "label": "Round 6, compact1",
+   "value": 5,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v6_compact3",
+   "label": "Round 6, compact3",
+   "value": 14,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v6_ticket1",
+   "label": "Round 6, ticket1",
+   "value": 5,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v6_ticket3",
+   "label": "Round 6, ticket3",
+   "value": 16,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v7_right",
+   "label": "Round 7, right",
+   "value": 46,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v7_plain1",
+   "label": "Round 7, plain1",
+   "value": 17,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v7_plain3",
+   "label": "Round 7, plain3",
+   "value": 23,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v7_compact1",
+   "label": "Round 7, compact1",
+   "value": 5,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v7_compact3",
+   "label": "Round 7, compact3",
+   "value": 14,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v7_ticket1",
+   "label": "Round 7, ticket1",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v7_ticket3",
+   "label": "Round 7, ticket3",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v8_right",
+   "label": "Round 8, right",
+   "value": 65,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v8_plain1",
+   "label": "Round 8, plain1",
+   "value": 17,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v8_plain3",
+   "label": "Round 8, plain3",
+   "value": 23,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v8_compact1",
+   "label": "Round 8, compact1",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v8_compact3",
+   "label": "Round 8, compact3",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v8_ticket1",
+   "label": "Round 8, ticket1",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v8_ticket3",
+   "label": "Round 8, ticket3",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v9_right",
+   "label": "Round 9, right",
+   "value": 66,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v9_plain1",
+   "label": "Round 9, plain1",
+   "value": 18,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v9_plain3",
+   "label": "Round 9, plain3",
+   "value": 22,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v9_compact1",
+   "label": "Round 9, compact1",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v9_compact3",
+   "label": "Round 9, compact3",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v9_ticket1",
+   "label": "Round 9, ticket1",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v9_ticket3",
+   "label": "Round 9, ticket3",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "t1_right",
+   "label": "Round 1, right",
+   "value": 33,
+   "split": "test",
+   "detail": false
+  },
+  {
+   "key": "t1_plain1",
+   "label": "Round 1, plain1",
+   "value": 17,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t1_plain3",
+   "label": "Round 1, plain3",
+   "value": 22,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t1_compact1",
+   "label": "Round 1, compact1",
+   "value": 3,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t1_compact3",
+   "label": "Round 1, compact3",
+   "value": 11,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t1_ticket1",
+   "label": "Round 1, ticket1",
+   "value": 13,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t1_ticket3",
+   "label": "Round 1, ticket3",
+   "value": 20,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t8_right",
+   "label": "Round 8, right",
+   "value": 65,
+   "split": "test",
+   "detail": false
+  },
+  {
+   "key": "t8_plain1",
+   "label": "Round 8, plain1",
+   "value": 17,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t8_plain3",
+   "label": "Round 8, plain3",
+   "value": 22,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t8_compact1",
+   "label": "Round 8, compact1",
+   "value": 24,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t8_compact3",
+   "label": "Round 8, compact3",
+   "value": 24,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t8_ticket1",
+   "label": "Round 8, ticket1",
+   "value": 24,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t8_ticket3",
+   "label": "Round 8, ticket3",
+   "value": 24,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t9_right",
+   "label": "Round 9, right",
+   "value": 65,
+   "split": "test",
+   "detail": false
+  },
+  {
+   "key": "t9_plain1",
+   "label": "Round 9, plain1",
+   "value": 17,
+   "split": "test",
+   "detail": false
+  },
+  {
+   "key": "t9_plain3",
+   "label": "Round 9, plain3",
+   "value": 22,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t9_compact1",
+   "label": "Round 9, compact1",
+   "value": 24,
+   "split": "test",
+   "detail": false
+  },
+  {
+   "key": "t9_compact3",
+   "label": "Round 9, compact3",
+   "value": 24,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t9_ticket1",
+   "label": "Round 9, ticket1",
+   "value": 24,
+   "split": "test",
+   "detail": false
+  },
+  {
+   "key": "t9_ticket3",
+   "label": "Round 9, ticket3",
+   "value": 24,
+   "split": "test",
+   "detail": true
+  }
+ ],
+ "seeds": [
+  0
+ ],
+ "curve": "workshop-search",
+ "hardware": {
+  "device": "cpu",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "transformers": "5.22.2",
+  "numpy": "2.5.4",
+  "scikit-learn": "1.10.0",
+  "scipy": "1.18.1"
+ }
+}
