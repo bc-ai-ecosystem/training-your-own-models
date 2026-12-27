@@ -7,7 +7,11 @@
 
 This table is made from the run receipts when the book is built, so it cannot claim more than they do. Each receipt holds the command, the versions, the seeds and the limits. The CPU and GPU runs shared the machine with other work, so read them as "minutes, not hours" and not as a benchmark.
 
-The {{ch:model-selection}} receipt rechecks archived decisions. The separate project repository includes the original CPU fits and probability files.
+The book download includes small checks under `examples/model-selection` and `examples/studies`. Their commands recompute scores or compare recorded outputs. For the original training commands, use the [separate companion](https://github.com/MrScripty/training-your-own-models-companion) at revision `c29d0478332e045e2b05e6bbe8c133602a5233fa`. Each project names its own environment. The revision includes the earlier runs cited in the individual chapters.
+
+The December 26 comparison used a shared Linux laptop. A clean companion clone passed the seven projects’ test suites and Tuldok definition checks. We repeated the five CPU router fits, rankings, teacher and student experiment, exported application and private MiniLM serving check. The GPU projects were trained or sampled in the working checkout. The clean replay checked their saved cases. It did not train those models again.
+
+The managed Tuldok trial covers the two classical routers and their split. The Pumas check covers only the pinned private CPU embedding route. The image panel was judged once by an AI reviewer. The worksheet and fallback are in `docs/independent-project.md` and `docs/decision-worksheet.md` in the separate companion.
 
 {{runs}}
 

@@ -20,6 +20,11 @@ For two newer examples, compare the bounded and global history in LFM3 and count
 | Write text | `Qwen/Qwen3-0.6B` for a causal language model [L03](#source-l03), [S75](#source-s75) | Card checked December 26, 2026 |
 | Route messages | ModernBERT-base, Qwen3-0.6B and LFM2-350M as frozen feature extractors, compared with TF-IDF | CPU comparison in {{ch:model-selection}}, December 26, 2026 |
 | Rank passages | `Qwen/Qwen3-Embedding-0.6B` for a vector per text [M30](#source-m30) | Card checked December 26, 2026 |
+| Fill work orders | Qwen3-0.6B, SmolLM2-360M-Instruct and LFM2-350M with their own templates | December 2026 [adapter trial](#the-same-job-in-three-languages) |
+| Classify washers | MobileNetV3-Small, DINOv2 small and ViT base at two label budgets | December 2026 [paired views](#two-views-one-washer) |
+| Write a defect report | Qwen3.5-0.8B with fixed visual features [U34](#source-u34) | December 2026 [picture controls](#rotate-the-pictures) |
+| Find an article | Word search, MiniLM, BGE small English v1.5 and Qwen3-Embedding-0.6B | December 2026 [query types](#take-the-device-name-away) |
+| Draw paper cutouts | SD-Turbo with TAESD and Z-Image-Turbo with component offload | December 2026 [shuffled panel](#before-you-train-a-second-drawing-model) |
 | Transcribe | Qwen3-ASR-0.6B for a sound input and written output [S01](#source-s01) | December 2026 project, {{ch:speech}} |
 | Draw | SD-Turbo for a short sampling loop [S29](#source-s29) | December 2026 [base check](#image-project-step-2-download-a-fixed-base-and-make-a-baseline) |
 | Generate sound | Stable Audio Open Small for short clips [D20](#source-d20) | As of October 2026, [audio options](#after-the-tiny-project-pretrained-audio-adaptation) |

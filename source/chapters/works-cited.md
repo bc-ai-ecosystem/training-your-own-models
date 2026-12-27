@@ -1077,3 +1077,6 @@ Original source checks date to October 2, 2026 unless an entry gives another dat
 
 <a id="source-u40"></a>
 - **U40.** Tongyi-MAI, [Z-Image-Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo/tree/f332072aa78be7aecdf3ee76d5c247082da564a6), pipeline components and sampling recipe checked December 26, 2026.
+
+<a id="source-u41"></a>
+- **U41.** Pumas Library v0.9.1, [Torch text encoder loader](https://github.com/MrScripty/Pumas-Library/blob/7f3720049237920478267afbae144fa582a7d096/torch-server/loaders/text_encoder_loader.py) and [load control](https://github.com/MrScripty/Pumas-Library/blob/7f3720049237920478267afbae144fa582a7d096/torch-server/control_api.py). CPU safetensors embedding operation checked December 26, 2026.

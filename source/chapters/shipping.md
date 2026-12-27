@@ -72,15 +72,26 @@ Record the package version, input source and error counts. Replay the saved pict
 Your model card can start with one sentence. “This reads single handwritten digits on the supplied grid, checked on a random split on CPU, with no check on photographs or new writers.” Attach the receipt and split recipe.
 
 <a id="optional-local-serving"></a>
-### Other local models
+### One private embedding check
 
-For an embedding model, the [tools appendix](#tools) describes Pumas Library v0.9.0. Its documented CPU check serves an embedder and compares sentences [S72](#source-s72). Pumas serves models. Training stays in the companion. We have not tested loading a book-trained model into it.
+Take MiniLM from {{ch:retrieval}}. In direct Python, average the real token vectors and normalize the result. Send exactly the same three strings to a private Pumas Torch sidecar. A sidecar here is a separate local process that takes requests from the application. The pinned loader supports this pooling rule [U41](#source-u41).
+
+Check row order before comparing any numbers. Require 384 finite coordinates per message and an absolute difference at most 0.00001 in every position. If you compare only the average, one large error can hide among hundreds of good coordinates. Recheck the saved vectors in the download.
+
+```bash
+python examples/studies/decisions.py embedding
+```
+
+{{receipt:audit-embedding}}
+
+The [tools appendix](#tools) gives the scope. For a live repeat see `projects/efficiency-benchmarks/serving.md` in the separate companion. Keep the digit reader above for its own export. Matching a sentence encoder tells us nothing about support for that classifier.
 
 <a id="exercises-12"></a>
 ## Try it
 
 1. Predict what happens if you reverse only the labels in a copy of the float contract. Try starting the reader.
 2. For speech, predict which bug escapes if you keep only a processed spectrogram as the startup example. Replace it with a recording.
+3. Predict which check catches a server that returns the right vectors in reverse order. Try reversing the example rows in a copy of the replay.
 
 <a id="shipping-checkpoint"></a>
 ## Checkpoint

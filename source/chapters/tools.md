@@ -38,7 +38,7 @@ Know these limits before you plan around it:
 - The announced 0.10.0 change concerns local Ollama support. Move compatible GGUF files to llama.cpp. Ollama Cloud is separate.
 - An optional feature shares your models with other people over a network. It is off until you turn it on.
 
-We have not yet taken a model trained in one of this book's projects and served it through Pumas 0.9.0. If you do, run your evaluation again on the served model, as {{ch:shipping}} says for any export.
+We checked the v0.9.1 Torch sidecar directly, using a dedicated loopback port and a temporary token. The runner loaded the pinned MiniLM snapshot through `/api/load`, then used the private `/api/text/embeddings` route [U31](#source-u31) [U41](#source-u41). See {{ch:shipping}} for the measured comparison. It does not cover desktop installation, the public gateway or a book-trained classifier.
 
 <a id="tools-tuldok"></a>
 ## Tuldok
@@ -61,6 +61,23 @@ Its habits are the ones from {{ch:run-records}}:
 - **Split by group first.** Project `freeze` orders eligible records by seeded content hash with an ID fallback and divides that order by shares. A speaker can cross splits. Preserve externally assigned groups in downstream steps rather than splitting the records again. [U32](#source-u32)
 - Built-in CPU classification covers images, text and audio intervals. You can also run your own GPU training script.
 - It runs the commands you give it. Look at a project from somebody else before you say yes.
+
+<a id="rebuild-the-two-routers"></a>
+### Rebuild the two routers
+
+Take a spare clone of the [companion](https://github.com/MrScripty/training-your-own-models-companion) at `de1c051`. Use a disposable branch for your edit. Open `projects/model-selection`. The full commands are in its README. With Tuldok at `1b3d8952` and its local database ready, ask for a plan before starting a build [U32](#source-u32).
+
+```bash
+python -m tuldok_project plan project steps/tfidf steps/majority --json
+```
+
+Find the preparation step. It supplies the same split to both the word model and the majority rule. Connect the Python 3.12 CPU environment and the Python 3.14 environment with the classical packages, one binding at a time. Build, then ask for the same plan again. Predict which steps it wants to run.
+
+Now add a comment to `prepare.py` and commit the edit in your spare clone. Plan and build again. Tuldok tracks the file as a source. A comment changes its fingerprint without changing the examples. If our predictions change, we have something to investigate.
+
+{{receipt:audit-managed}}
+
+From the book download, run `python examples/studies/decisions.py managed`. It checks the saved plans and matches the ordered validation probabilities to the recorded digests. The comment made both downstream fits run again. Their probabilities still agreed exactly on {{m:audit-managed:tfidf_cases}} messages. An unlisted helper would escape this check. Compare the imports with the source lists before trusting a reused result.
 
 <a id="tools-rheon"></a>
 ## Rheon and the surrogate lab

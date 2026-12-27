@@ -37,6 +37,7 @@ The top of `requirements.txt` says how to pick a PyTorch build for your card. Th
 | `diffusion` | Points, sounds and images from noise |
 | `dynamics` | Models that run on their own predictions |
 | `fluid-solver` | A learned pressure solver, and the formula it rediscovers |
+| `studies` | Replay the comparison chapters without model downloads. See [the guide](examples/studies/README.md) |
 | `architecture_lab` | Arithmetic for routing and memory in large models |
 | `shared` | Environment check, memory budget, run receipts |
 
