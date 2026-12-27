@@ -1,0 +1,162 @@
+{
+ "id": "audit-students",
+ "page": "efficiency-benchmarks",
+ "title": "A teacher costs a fit too",
+ "date": "2026-12-26",
+ "question": "Can imitation beat the directly trained student by two accuracy points?",
+ "command": "python examples/studies/decisions.py students",
+ "result": "The direct student beat both imitation recipes. Values are mean accuracies across three seeds.",
+ "metrics": [
+  {
+   "key": "teacher_validation",
+   "label": "Teacher",
+   "value": 0.8697916666666666,
+   "digits": 3,
+   "detail": false,
+   "split": "validation"
+  },
+  {
+   "key": "direct_validation",
+   "label": "Direct student",
+   "value": 0.765625,
+   "digits": 3,
+   "detail": false,
+   "split": "validation"
+  },
+  {
+   "key": "hard_validation",
+   "label": "Hard targets",
+   "value": 0.7569444444444444,
+   "digits": 3,
+   "detail": false,
+   "split": "validation"
+  },
+  {
+   "key": "soft_validation",
+   "label": "Soft targets",
+   "value": 0.75,
+   "digits": 3,
+   "detail": false,
+   "split": "validation"
+  },
+  {
+   "key": "teacher_test",
+   "label": "Teacher",
+   "value": 0.890625,
+   "digits": 3,
+   "detail": false,
+   "split": "test"
+  },
+  {
+   "key": "direct_test",
+   "label": "Direct student",
+   "value": 0.796875,
+   "digits": 3,
+   "detail": false,
+   "split": "test"
+  },
+  {
+   "key": "hard_test",
+   "label": "Hard targets",
+   "value": 0.7864583333333334,
+   "digits": 3,
+   "detail": false,
+   "split": "test"
+  },
+  {
+   "key": "soft_test",
+   "label": "Soft targets",
+   "value": 0.7690972222222222,
+   "digits": 3,
+   "detail": false,
+   "split": "test"
+  },
+  {
+   "key": "teacher_fit",
+   "label": "teacher fit",
+   "value": 0.175477506666842,
+   "digits": 3,
+   "detail": true,
+   "split": ""
+  },
+  {
+   "key": "label",
+   "label": "label",
+   "value": 0.0004858579995925538,
+   "digits": 6,
+   "detail": true,
+   "split": ""
+  },
+  {
+   "key": "direct_fit",
+   "label": "direct fit",
+   "value": 0.06149930033279816,
+   "digits": 3,
+   "detail": true,
+   "split": ""
+  },
+  {
+   "key": "hard_fit",
+   "label": "hard fit",
+   "value": 0.08338089600025948,
+   "digits": 3,
+   "detail": true,
+   "split": ""
+  },
+  {
+   "key": "hard_total",
+   "label": "hard total",
+   "value": 0.259344260666694,
+   "digits": 3,
+   "detail": true,
+   "split": ""
+  },
+  {
+   "key": "soft_fit",
+   "label": "soft fit",
+   "value": 0.09354460566828493,
+   "digits": 3,
+   "detail": true,
+   "split": ""
+  },
+  {
+   "key": "soft_total",
+   "label": "soft total",
+   "value": 0.2695079703347195,
+   "digits": 3,
+   "detail": true,
+   "split": ""
+  }
+ ],
+ "hardware": {
+  "device": "Intel Core Ultra 9 275HX CPU",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134"
+ },
+ "budget": {
+  "teacher_steps": 300,
+  "student_steps": 200,
+  "batch": 32
+ },
+ "seeds": [
+  7,
+  19,
+  31
+ ],
+ "limits": [
+  "One synthetic rule and one small student. Each seed sees the same evaluation readings."
+ ],
+ "study": {
+  "companion_revision": "c29d0478332e045e2b05e6bbe8c133602a5233fa",
+  "replay_sha256": "200cc2c1cf3115e3b2c0fdc76fc15dd74dc3d72186ece414b642bdc357307a7f"
+ },
+ "baseline": "Direct student",
+ "failure": {
+  "what": "The teacher was more accurate.",
+  "observed": "The students imitating it still lost ground.",
+  "lesson": "Keep a student trained on labels alone."
+ }
+}

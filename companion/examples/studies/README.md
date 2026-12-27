@@ -12,3 +12,5 @@ The cases come from [the companion repository](https://github.com/MrScripty/trai
 Replaying a measurement does not repeat training. The full projects include the other checks, including retention, manifest digests and split membership.
 
 For the image panel at companion revision `dd75ead`, run `python examples/studies/recheck.py cutouts`. Each numbered row retains its individual marks, nearest reference, timing and image hash. The pairwise distances come from the full-size samples before the display sheet was made.
+
+At companion revision `c29d047`, run `python examples/studies/decisions.py profiles` to compare Qwen peaks and warm timing. Substitute `students` for the distillation decision, `desk` for the packaged application, `managed` for Tuldok plan counts and validation output digests, or `embedding` to compare every MiniLM coordinate. These commands check saved records. They start no services.

@@ -1,0 +1,314 @@
+{
+ "full": [
+  {
+   "fit": {
+    "tokens": 53577,
+    "graded": 10560,
+    "seed": 7,
+    "steps": 72,
+    "seconds": 20.305206321998412,
+    "peak_mib": 10303.44091796875,
+    "trainable": 596049920,
+    "batch": 6
+   },
+   "generation": {
+    "solo_ms": [
+     526.0810539984959,
+     528.5882210009731,
+     487.9969739995431,
+     550.1734209974529,
+     536.9310019996192,
+     1330.997657001717
+    ],
+    "peak_mib": 1297.75048828125,
+    "scores": {
+     "exact": 1,
+     "format": 1,
+     "extra": 0,
+     "job": 1,
+     "status": 1,
+     "result": 1,
+     "plan": 1,
+     "uncertain_plan": 1,
+     "corrected_result": 1
+    },
+    "retention": {
+     "choices": [
+      "A",
+      "B",
+      "B",
+      "A",
+      "A",
+      "A",
+      "A",
+      "B",
+      "B",
+      "A",
+      "A",
+      "B"
+     ],
+     "correct": 11
+    }
+   }
+  },
+  {
+   "fit": {
+    "tokens": 53577,
+    "graded": 10560,
+    "seed": 19,
+    "steps": 72,
+    "seconds": 17.736938068999734,
+    "peak_mib": 10302.3291015625,
+    "trainable": 596049920,
+    "batch": 6
+   },
+   "generation": {
+    "solo_ms": [
+     396.69277999928454,
+     388.7384289992042,
+     371.96737400154234,
+     420.54550900138565,
+     374.09406100050546,
+     387.8866150007525
+    ],
+    "peak_mib": 1297.75048828125,
+    "scores": {
+     "exact": 1,
+     "format": 1,
+     "extra": 0,
+     "job": 1,
+     "status": 1,
+     "result": 1,
+     "plan": 1,
+     "uncertain_plan": 1,
+     "corrected_result": 1
+    },
+    "retention": {
+     "choices": [
+      "A",
+      "B",
+      "B",
+      "A",
+      "A",
+      "B",
+      "A",
+      "B",
+      "B",
+      "A",
+      "A",
+      "B"
+     ],
+     "correct": 12
+    }
+   }
+  }
+ ],
+ "lora": [
+  {
+   "fit": {
+    "tokens": 53577,
+    "graded": 10560,
+    "seed": 7,
+    "steps": 72,
+    "seconds": 15.95720123999854,
+    "peak_mib": 4333.82861328125,
+    "trainable": 5046272,
+    "batch": 6
+   },
+   "generation": {
+    "solo_ms": [
+     805.0396020007611,
+     787.5653459996101,
+     746.8317940001725,
+     840.4105390000041,
+     745.037130000128,
+     767.8794530002051
+    ],
+    "peak_mib": 1318.13330078125,
+    "scores": {
+     "exact": 1,
+     "format": 1,
+     "extra": 0,
+     "job": 1,
+     "status": 1,
+     "result": 1,
+     "plan": 1,
+     "uncertain_plan": 1,
+     "corrected_result": 1
+    },
+    "retention": {
+     "choices": [
+      "A",
+      "B",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "B",
+      "A",
+      "A",
+      "A",
+      "B"
+     ],
+     "correct": 9
+    }
+   }
+  },
+  {
+   "fit": {
+    "tokens": 53577,
+    "graded": 10560,
+    "seed": 19,
+    "steps": 72,
+    "seconds": 16.908010120001563,
+    "peak_mib": 4333.82861328125,
+    "trainable": 5046272,
+    "batch": 6
+   },
+   "generation": {
+    "solo_ms": [
+     782.8474330017343,
+     784.8376359979738,
+     746.8686180000077,
+     842.9989370015392,
+     741.100187999109,
+     774.4585059990641
+    ],
+    "peak_mib": 1318.13330078125,
+    "scores": {
+     "exact": 1,
+     "format": 1,
+     "extra": 0,
+     "job": 1,
+     "status": 1,
+     "result": 1,
+     "plan": 1,
+     "uncertain_plan": 1,
+     "corrected_result": 1
+    },
+    "retention": {
+     "choices": [
+      "A",
+      "B",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "B",
+      "B",
+      "A",
+      "A",
+      "B"
+     ],
+     "correct": 10
+    }
+   }
+  }
+ ],
+ "qlora": [
+  {
+   "fit": {
+    "tokens": 53577,
+    "graded": 10560,
+    "seed": 7,
+    "steps": 72,
+    "seconds": 18.727685462999943,
+    "peak_mib": 3522.06494140625,
+    "trainable": 5046272,
+    "batch": 6
+   },
+   "generation": {
+    "solo_ms": [
+     1036.9578190002358,
+     1023.6670480007888,
+     978.168972000276,
+     1107.4357310026244,
+     975.4812630017113,
+     1015.4312269987713
+    ],
+    "peak_mib": 713.13134765625,
+    "scores": {
+     "exact": 1,
+     "format": 1,
+     "extra": 0,
+     "job": 1,
+     "status": 1,
+     "result": 1,
+     "plan": 1,
+     "uncertain_plan": 1,
+     "corrected_result": 1
+    },
+    "retention": {
+     "choices": [
+      "A",
+      "B",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "B",
+      "B",
+      "A",
+      "A",
+      "B"
+     ],
+     "correct": 10
+    }
+   }
+  },
+  {
+   "fit": {
+    "tokens": 53577,
+    "graded": 10560,
+    "seed": 19,
+    "steps": 72,
+    "seconds": 13.328006223000557,
+    "peak_mib": 3522.06494140625,
+    "trainable": 5046272,
+    "batch": 6
+   },
+   "generation": {
+    "solo_ms": [
+     1053.884750999714,
+     1044.6248799999012,
+     1003.5709399999178,
+     1131.3363230001414,
+     998.3747209989815,
+     1045.0230900023598
+    ],
+    "peak_mib": 713.13134765625,
+    "scores": {
+     "exact": 1,
+     "format": 1,
+     "extra": 0,
+     "job": 1,
+     "status": 1,
+     "result": 1,
+     "plan": 1,
+     "uncertain_plan": 1,
+     "corrected_result": 1
+    },
+    "retention": {
+     "choices": [
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "B",
+      "A",
+      "A",
+      "A",
+      "B"
+     ],
+     "correct": 8
+    }
+   }
+  }
+ ]
+}

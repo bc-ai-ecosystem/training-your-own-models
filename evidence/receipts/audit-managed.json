@@ -1,0 +1,78 @@
+{
+ "id": "audit-managed",
+ "page": "tools",
+ "title": "Rebuild only the affected steps",
+ "date": "2026-12-26",
+ "question": "Did changing a tracked helper trigger new results?",
+ "command": "python examples/studies/decisions.py managed",
+ "result": "Both builds matched the archived probabilities for both baselines. The rows count steps marked for building.",
+ "metrics": [
+  {
+   "key": "initial",
+   "label": "Initial plan",
+   "value": 3,
+   "digits": 3,
+   "detail": false,
+   "split": ""
+  },
+  {
+   "key": "unchanged",
+   "label": "No changes",
+   "value": 0,
+   "digits": 3,
+   "detail": false,
+   "split": ""
+  },
+  {
+   "key": "changed",
+   "label": "Helper edited",
+   "value": 3,
+   "digits": 3,
+   "detail": false,
+   "split": ""
+  },
+  {
+   "key": "tfidf_cases",
+   "label": "tfidf cases",
+   "value": 24,
+   "digits": 3,
+   "detail": true,
+   "split": ""
+  },
+  {
+   "key": "majority_cases",
+   "label": "majority cases",
+   "value": 24,
+   "digits": 3,
+   "detail": true,
+   "split": ""
+  }
+ ],
+ "hardware": {
+  "device": "Intel Core Ultra 9 275HX CPU",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.12.3 and 3.14.7",
+  "postgresql": "16",
+  "tuldok": "1b3d8952"
+ },
+ "budget": {
+  "steps": 3
+ },
+ "seeds": [
+  7341
+ ],
+ "limits": [
+  "One managed installation and one source change. The replay checks recorded plans and output digests."
+ ],
+ "study": {
+  "companion_revision": "c29d0478332e045e2b05e6bbe8c133602a5233fa",
+  "replay_sha256": "35cfa744e5fac500207e0ec874d98733819456f8bd98c06880e266fd557b7874"
+ },
+ "failure": {
+  "what": "The first host interpreter lacked os.pidfd_open.",
+  "observed": "The local runner could not use it.",
+  "lesson": "Check the host interpreter before provisioning the step environments."
+ }
+}
