@@ -1059,3 +1059,18 @@ Original source checks date to October 2, 2026 unless an entry gives another dat
 
 <a id="source-u34"></a>
 - **U34.** Qwen team, [Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B/tree/2fc06364715b967f1860aea9cf38778875588b17). Image and text inputs, processor and conversation template checked December 26, 2026.
+
+<a id="source-u35"></a>
+- **U35.** Meta, [DINOv2 small](https://huggingface.co/facebook/dinov2-small/tree/ed25f3a31f01632728cabb09d1542f84ab7b0056), washer backbone and normalization.
+
+<a id="source-u36"></a>
+- **U36.** Google, [ViT base, 16-pixel patches](https://huggingface.co/google/vit-base-patch16-224/tree/3f49326eb077187dfe1c2a2bb15fbd74e6ab91e3), supervised checkpoint and processor.
+
+<a id="source-u37"></a>
+- **U37.** Sentence Transformers, [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41), masked mean pooling.
+
+<a id="source-u38"></a>
+- **U38.** BAAI, [BGE small English v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5/tree/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a), short query instruction and first token.
+
+<a id="source-u39"></a>
+- **U39.** Qwen team, [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/tree/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3), task instruction and last-token pooling.

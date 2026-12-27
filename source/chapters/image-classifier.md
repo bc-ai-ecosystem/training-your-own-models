@@ -218,12 +218,40 @@ python examples/tiny-ml/predict_image_classifier.py runs/classifier data/parts/f
 
 The run folder remembers the class names, the image size and the scaling, so the photograph is prepared exactly as in training. Keep the folder together: `best.pt` by itself is a list of numbers. The answer always adds up to 1 over your three classes, also for a photograph of a cat. The network has no way to say "none of these" unless you teach it one.
 
+<a id="two-views-one-washer"></a>
+## Two photographs buy one object
+
+A washer can look damaged when the light stops catching its rim. Photograph the same washer twice and you have two chances to learn that lighting trick. You still have only one washer. Hold out both views together.
+
+The [companion](https://github.com/MrScripty/training-your-own-models-companion) at `d9abf76` supplies a second comparison in `projects/vision-transfer`. Open the crop sheet before you train.
+
+![Training crops in rows of intact, chipped and scratched washers. All the rims fit inside the crop.](assets/figures/washer-crops.png)
+
+The pictures are generated. A centered 224-pixel crop leaves 112 pixels on either side. A radius of 94 and a center shift of 12 still leave six pixels to spare. Repeat that calculation before you borrow the crop for a larger part.
+
+Try four washers from each of three classes. With two views apiece you have 24 images. A batch of eight takes three updates to finish a pass. Give the learner 48 updates and it sees each picture 16 times. Increase the budget to 32 washers per class and the same 48 updates buy two passes. We are asking what more labels buy at a fixed training budget.
+
+Compare MobileNetV3 [M06](#source-m06), DINOv2 [U35](#source-u35) and a supervised vision transformer, ViT [U36](#source-u36). Use the same objects and batch order within each seed. Fit a small classification head on frozen features, then let the backbone move too. Average the three class F1 scores, then average the two seeds. Count a defective view called intact separately.
+
+From the book download run `python examples/studies/recheck.py vision`. Require an improvement of 0.05 in mean macro F1 with no more missed defects. Check validation before opening the test comparison.
+
+{{receipt:washer-features}}
+
+| Frozen backbone | Four objects per class, test F1 | 32 objects per class, test F1 |
+|---|---:|---:|
+| MobileNetV3 | {{m:washer-features:mobile_4_frozen_test}} | {{m:washer-features:mobile_32_frozen_test}} |
+| DINOv2 | {{m:washer-features:dino_4_frozen_test}} | {{m:washer-features:dino_32_frozen_test}} |
+| ViT | {{m:washer-features:vit_4_frozen_test}} | {{m:washer-features:vit_32_frozen_test}} |
+
+Keep the frozen ViT head under that rule. A high score for DINOv2 makes it worth trying on new parts. It cannot isolate the effect of how it was pretrained. Several things changed together, including the architecture and the original pictures. To see what happens when the answer must be a written inspection report, try {{ch:multimodal-training}}.
+
 <a id="exercises-image-classifier"></a>
 ## Try it
 
 1. Train the small network with `--size 48`. Before you run it, say which class will suffer most, and why.
 2. Train it with `--augment`. The flips and turns are harmless for this part. Do you expect better accuracy? Write down a number.
 3. Three other datasets: recordings with a door knock somewhere in a minute of sound; the table of temperature, vibration, load and age from {{ch:sensor-project}}; a year of hourly power use, where the same peak means one thing at 3 in the morning and another at noon. For each, say whether the assumption of a convolution holds along the row, and what you would do where it does not.
+4. Predict whether doubling the views per washer will double the number of updates per pass. Keep the batch size and the number of parts fixed.
 
 <a id="checkpoint-image-classifier"></a>
 ## Checkpoint
