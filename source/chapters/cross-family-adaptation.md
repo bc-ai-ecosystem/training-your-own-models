@@ -60,6 +60,8 @@ SmolLM2 got {{m:work-orders:smol_base_kept}} of the twelve questions right befor
 
 The adapted systems cleared the rules. We changed job titles while leaving the grammar of corrections and promises alone. A rule that recognizes those few sentences deserves a trial too. To choose a model for a real desk, ask a new writer for notes with interruptions, several corrections and two people making different promises. Grade the commitments by hand before reading any answers.
 
+Once the work orders are right, teach the same adapter a second form in {{ch:workshop-language}}.
+
 <a id="adaptation-transfer-try"></a>
 ## Try it
 

@@ -235,6 +235,12 @@
    "anchor": "did-the-weights-do-it"
   },
   {
+   "slug": "workshop-language",
+   "kind": "chapter",
+   "part": "Experimental Workshop",
+   "anchor": "keep-the-first-form"
+  },
+  {
    "slug": "independent-project",
    "kind": "chapter",
    "part": "Experimental Workshop",
