@@ -1,0 +1,177 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>34  Will your adapter recipe travel? · Training Your Own Models</title><link rel="canonical" href="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/cross-family-adaptation.html"><meta name="description" content="A principles-first, project-led handbook by Dr.Puma: 37 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:type" content="website"><meta property="og:site_name" content="Training Your Own Models"><meta property="og:title" content="34  Will your adapter recipe travel? · Training Your Own Models"><meta property="og:description" content="A principles-first, project-led handbook by Dr.Puma: 37 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:url" content="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/cross-family-adaptation.html"><meta property="og:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Training Your Own Models. On One 24 GB GPU. Vibe Authored by Dr.Puma."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="34  Will your adapter recipe travel? · Training Your Own Models"><meta name="twitter:description" content="A principles-first, project-led handbook by Dr.Puma: 37 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta name="twitter:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">→</span><span>Training Your<br>Own Models</span></a><nav aria-label="Main navigation"><a href="../chapters/start.html">Read</a><a href="../labs.html">Labs</a><a href="../runs.html">Runs</a><a href="../search.html">Search</a><a href="../downloads.html">Downloads</a></nav></header><div class="reader"><aside class="sidebar"><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="model-selection.html"><span>33</span>Which model earned the job?</a><a class="chapter-link" href="cross-family-adaptation.html" aria-current="page"><span>34</span>Will your adapter recipe travel?</a><a class="chapter-link" href="multimodal-training.html"><span>35</span>Did the report follow the picture?</a><a class="chapter-link" href="efficiency-benchmarks.html"><span>36</span>What does the cheaper model cost?</a><a class="chapter-link" href="independent-project.html"><span>37</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></aside><main class="prose" id="main"><details class="mobile-toc"><summary>Browse the book</summary><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="model-selection.html"><span>33</span>Which model earned the job?</a><a class="chapter-link" href="cross-family-adaptation.html" aria-current="page"><span>34</span>Will your adapter recipe travel?</a><a class="chapter-link" href="multimodal-training.html"><span>35</span>Did the report follow the picture?</a><a class="chapter-link" href="efficiency-benchmarks.html"><span>36</span>What does the cheaper model cost?</a><a class="chapter-link" href="independent-project.html"><span>37</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></details><div class="chapter-meta"><span class="eyebrow">Scale, ship and continue · Chapter 34 / 37</span><span>5 min read</span></div><article class="manuscript"><a id="the-same-job-in-three-languages"></a>
+<h1>34 Will your adapter recipe
+travel?</h1>
+<p>The work order says “We counted 25 units. Correction, 134 units.”
+Your assistant writes both numbers into the finished report. You can
+change the instructions, teach it the form, or try another assistant.
+How will you know which change helped?</p>
+<blockquote class="box box-principle">
+<p><strong>Principle.</strong> Keep the work and the grading rule fixed.
+Check what each model actually reads and which answer tokens get a
+grade.</p>
+<p><strong>Use it when</strong> moving a training recipe between
+families. <strong>It misleads when</strong> you treat one shared recipe
+as the best possible setting for each model.</p>
+</blockquote>
+<a id="a-number-and-a-promise"></a>
+<h2>A number and a promise</h2>
+<p>Finish the note yourself. “Poster framing. We counted 25 units.
+Correction, 134 units. Inspection found 5 damaged. Dina might file the
+report on Monday, but has not committed.”</p>
+<p>Our form wants this line.</p>
+<pre class="text"><code>Poster framing: partly done. 134 units inspected, 5 damaged. Next step: not agreed.</code></pre>
+<p>Two decisions matter. The corrected count replaces the old one. A
+possible job for Monday is still nobody's promise. Writing “Dina will
+file the report on Monday” invents a commitment even though every name
+and date came from the message. A check for unfamiliar words would miss
+it.</p>
+<a id="where-each-answer-starts"></a>
+<h2>Where each answer starts</h2>
+<p>Use the three instruction models in the <a href="https://github.com/MrScripty/training-your-own-models-companion">companion</a>
+at revision <code>d9abf76</code>. Qwen3 <a href="works-cited.html#source-l02">L02</a>
+and SmolLM2 <a href="works-cited.html#source-l46">L46</a> give us two transformer
+recipes. LFM2 <a href="works-cited.html#source-l55">L55</a> mixes attention with short
+convolutions. Start in <code>projects/language-adaptation</code> in a
+fresh Python 3.14 environment.</p>
+<pre class="bash"><code>python -m pip install -r requirements.txt
+python render.py runs/probes.json
+python prepare.py runs/data --templates</code></pre>
+<p>The first script tries four practice messages. For each model, render
+the conversation up to the start of the answer. Render it again with the
+answer attached. The first list of token IDs must be the exact beginning
+of the second. If it takes five tokens to start and eight to finish,
+mask the first five labels with −100. Grade the remaining three,
+including the stop. The model shifts the labels internally. Shifting
+again would ask it to skip a word.</p>
+<p>Before you fit anything, try
+<code>python render.py runs/short.json --offline --limit 128</code>. The
+short limit rejects SmolLM2 on the practice messages. The shared limit
+is 256. A cut answer would quietly change the task. The second script
+checks every training and evaluation example and keeps entire jobs
+together. It never asks a model to answer the test questions.</p>
+<a id="the-same-order-different-layers"></a>
+<h2>The same order, different
+layers</h2>
+<p>Use the low-rank updates from <a href="adapters.html#teach-a-small-language-model-one-useful-behavior">chapter 17</a>.
+Set rank eight on the linear layers inside the model. Leave the
+vocabulary head alone. Look at <code>targets</code> in a training
+receipt. LFM2 includes projections named <code>in_proj</code> and
+<code>out_proj</code>. A list copied from another family might skip
+them. Matching rank does not match the number of trainable weights.</p>
+<p>Each fit sees 18 jobs with eight notes apiece. A batch of six makes
+24 updates per pass. Three passes give 72 updates. Shuffle by seed and
+reuse that order for every model. Disable thinking where supported,
+preserve each native conversation format and decode greedily. The
+complete CUDA commands are in the project README. For a CPU replay of
+both splits run these instead.</p>
+<pre class="bash"><code>python study.py receipts/work-orders
+python study.py receipts/work-orders --final-test</code></pre>
+<p>Require at least 80% exact notes, at most 5% with extra mentions and
+no more than one additional mistake on a dozen two-choice questions.
+Apply each rule to each seed. Extra mentions here mean numbers, names or
+weekdays in a small vocabulary that are absent from the reference. Read
+the plan field separately. The two-choice check compares the first-token
+scores for A and B. It can catch a regression on these particular
+questions.</p>
+<a id="a-form-can-be-too-easy"></a>
+<h2>A form can be too easy</h2>
+<p>From the root of the book download,
+<code>python examples/studies/recheck.py notes</code> counts complete
+matches and rechecks the two-choice answers.</p>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: A familiar form under a new job title.</strong>
+Each adapted fit matched every reference. Counts below are complete
+notes out of 48.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen3, untouched</td>
+<td>0.000</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Qwen3, seed 7</td>
+<td>48.000</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Qwen3, seed 19</td>
+<td>48.000</td>
+<td>test</td>
+</tr>
+<tr>
+<td>LFM2, untouched</td>
+<td>0.000</td>
+<td>test</td>
+</tr>
+<tr>
+<td>LFM2, seed 7</td>
+<td>48.000</td>
+<td>test</td>
+</tr>
+<tr>
+<td>LFM2, seed 19</td>
+<td>48.000</td>
+<td>test</td>
+</tr>
+<tr>
+<td>SmolLM2, untouched</td>
+<td>0.000</td>
+<td>test</td>
+</tr>
+<tr>
+<td>SmolLM2, seed 7</td>
+<td>48.000</td>
+<td>test</td>
+</tr>
+<tr>
+<td>SmolLM2, seed 19</td>
+<td>48.000</td>
+<td>test</td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 2026-12-26 · NVIDIA GeForce RTX 5090 Laptop GPU. Command:
+<code>python examples/studies/recheck.py notes</code></p>
+<p><strong>What went wrong.</strong> The original Qwen answer repeated
+both counts. It left the job placeholder in place. Read the raw answer
+before blaming arithmetic.</p>
+<p><strong>Limits.</strong> Six test jobs share templates with training.
+The two seeds reuse the same jobs.</p>
+</blockquote>
+<p>SmolLM2 got 6.000 of the twelve questions right before training and
+6.000 and 6.000 afterwards. The guard lets a model keep a modest score.
+It makes no promise about the score you started with.</p>
+<p>The adapted systems cleared the rules. We changed job titles while
+leaving the grammar of corrections and promises alone. A rule that
+recognizes those few sentences deserves a trial too. To choose a model
+for a real desk, ask a new writer for notes with interruptions, several
+corrections and two people making different promises. Grade the
+commitments by hand before reading any answers.</p>
+<a id="adaptation-transfer-try"></a>
+<h2>Try it</h2>
+<ol type="1">
+<li>Predict whether the answer stop gets a grade when the prompt takes
+126 tokens and the answer takes three including its stop. Try a limit of
+128.</li>
+<li>Predict whether a model that falls from eight correct checks to
+seven passes the retention rule. Change only the starting score to
+nine.</li>
+<li>A technician dictates the same report twice. Predict what happens to
+a speech recognizer's test score if you split by recording. Change only
+the grouping rule.</li>
+</ol>
+<a id="adaptation-transfer-checkpoint"></a>
+<h2>Checkpoint</h2>
+<p>You can find the first graded token in two different chat templates.
+You can explain why perfect form filling and a passed regression check
+still leave a hiring decision open.</p>
+</article><aside class="callout"><span class="eyebrow">Run receipt</span><h2>A familiar form under a new job title</h2><p>Each adapted fit matched every reference. Counts below are complete notes out of 48.</p><a href="../runs/work-orders.html">See the curve and the full record →</a></aside><nav class="pager" aria-label="Adjacent chapters"><a href="model-selection.html"><small>← Previous</small>33  Which model earned the job?</a><a href="multimodal-training.html"><small>Next →</small>35  Did the report follow the picture?</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#a-number-and-a-promise">A number and a promise</a><a href="#where-each-answer-starts">Where each answer starts</a><a href="#the-same-order-different-layers">The same order, different
+layers</a><a href="#a-form-can-be-too-easy">A form can be too easy</a><a href="#adaptation-transfer-try">Try it</a><a href="#adaptation-transfer-checkpoint">Checkpoint</a></aside></div><footer class="footer"><div><strong>Training Your Own Models</strong><br>Vibe Authored by Dr.Puma · Second edition</div><div><a href="../chapters/glossary.html">Glossary</a><a href="../chapters/works-cited.html">References</a><a href="https://github.com/bc-ai-ecosystem/training-your-own-models">GitHub →</a></div></footer><script src="../assets/site.js" defer></script></body></html>
