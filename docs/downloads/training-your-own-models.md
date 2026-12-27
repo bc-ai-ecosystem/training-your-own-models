@@ -123,7 +123,8 @@ This is the second edition. The first edition, from October 2026, had many proje
 - [30  Turn a checkpoint into a usable application](#turn-a-checkpoint-into-a-usable-application)
 - [31  Understand larger models using the parts you already know](#understand-larger-models-using-the-parts-you-already-know)
 - [32  Connect architecture to data, memory and deployment](#connect-architecture-to-data-memory-and-deployment)
-- [33  Design your first independent model](#design-your-first-independent-model)
+- [33  Which model earned the job?](#which-router-earned-the-job)
+- [34  Design your first independent model](#design-your-first-independent-model)
 
 **Appendices**
 
@@ -759,7 +760,7 @@ The last two rows protect you from yourself. The rule you use today is the **bas
 <a id="the-prediction-contract"></a>
 ## Put it on one page
 
-Those answers, written down, are the **prediction contract**. The companion has a form for it in `templates/prediction-contract.md`. It is a contract in a plain sense: the training code, the test and the program that uses the model must all agree with it, and a change to it is a change to the project. You will write one for your own idea in [chapter 33](#design-your-first-independent-model).
+Those answers, written down, are the **prediction contract**. The companion has a form for it in `templates/prediction-contract.md`. It is a contract in a plain sense: the training code, the test and the program that uses the model must all agree with it, and a change to it is a change to the project. You will write one for your own idea in [chapter 34](#design-your-first-independent-model).
 
 A quick test of whether it is finished: give the page and one input to a careful friend. If they cannot say what a correct answer would look like, a model cannot either.
 
@@ -865,7 +866,7 @@ A project can fail in four separate places. Passing one gate says nothing about 
 3. **Feasibility.** The real run fits in memory, time and disk, measured and not guessed. [Chapter 15](#the-real-memory-and-compute-budget).
 4. **Quality.** On held-out cases the model beats the baseline by enough to matter. [Chapter 5](#decide-whether-the-model-actually-improved).
 
-They are ordered by cost. An unclear label found at gate 1 costs an afternoon. Found at gate 4, it costs everything in between. [Chapter 33](#design-your-first-independent-model) walks your own project through all four.
+They are ordered by cost. An unclear label found at gate 1 costs an afternoon. Found at gate 4, it costs everything in between. [Chapter 34](#design-your-first-independent-model) walks your own project through all four.
 
 <a id="exercises-task-design"></a>
 ## Try it
@@ -5444,6 +5445,8 @@ An application lab called Ten Levels of Jev shows decisions entering ordinary co
 
 You can take the text head off a language model and say what to put in its place, for fixed labels and for options that change. You fit a temperature and a threshold on data that trained nothing, and report how many decisions you kept along with how many of those were wrong. And your program would still refuse a forbidden action if the model were certain.
 
+For a comparison of four ways to turn a message into features for the same kind of head, see [chapter 33](#which-router-earned-the-job).
+
 <a id="add-preferences-and-distillation-only-after-supervised-learning-works"></a>
 # 22  Learn from preferences and from other models
 
@@ -7936,8 +7939,131 @@ Copies on different devices can read different examples in parallel. Each copy s
 
 You can separate input length, reachable evidence and allocated memory. For a new model you can name a test that would expose the difference.
 
+<a id="which-router-earned-the-job"></a>
+# 33  Which model earned the job?
+
+“The bus never arrived. Please reverse the fare.”
+
+You have four desks. One handles deliveries, one handles refunds, one sends invoices and one helps people sign in. Where would you send that message? Now cover the second sentence and read it again.
+
+> **Principle.** Pick the challenger on validation data. Before you open the test set, write down how much better it must be to earn the extra work.
+>
+> **Use it when** several models can do the same job. **It misleads when** your sample leaves out the cases that cost you most.
+
+<a id="a-customer-gets-two-turns"></a>
+## A customer gets two turns
+
+Suppose a router handles four messages from two customers. It gets three right. How many customers got the right desk both times? Exactly one. With two right out of four the answer could be one or zero. You need the case IDs to know.
+
+Our little help desk has 64 invented customers. Each writes twice about one problem. Each message arrives alone. A follow-up can use quite different words. The router sees only the message. You keep the customer ID so you can find the pairs later.
+
+Give each desk nine customers for training, three for validation and four for test. That gives you 72 training messages. If you split by message, a customer can explain the problem in training and ask about it again on the test. Keep the pairs together.
+
+<a id="one-head-four-ways-to-read"></a>
+## One head, four ways to read
+
+The cheapest rule sends everyone to the most common desk. All four are tied here, so the alphabetical tie break sends everyone to access. Try drawing its confusion table before running anything.
+
+For the next four methods, take a message and turn it into a row of numbers. Fit **logistic regression** on those rows. The head learns how much each number should count toward each desk. We use the same regularization setting for all four. The numbers it gets are quite different.
+
+- **TF-IDF** counts words and gives more weight to unusual ones. Learn the vocabulary on training messages alone.
+- **ModernBERT-base** can read in both directions. Average the final vectors over the real positions, skipping padding. [U33](#source-u33)
+- **Qwen3-0.6B** reads from left to right. Take the last real position. It can see the whole message. [L03](#source-l03)
+- **LFM2-350M** mixes short convolutions and attention. Take the last real position here too. [L55](#source-l55)
+
+Leave all three pretrained models frozen. Scale each feature row to unit length when it is nonzero. We are comparing four recipes. They differ in vocabulary, training history, size and how we read out the answer. You cannot pick one of those differences and credit it with a win.
+
+<a id="the-price-of-replacing-words"></a>
+## The price of replacing words
+
+We scored each desk by F1, twice the number of correct calls divided by the number sent there plus the number that belonged there. **Macro F1** averages the four scores equally. See [chapter 5](#decide-whether-the-model-actually-improved) for the trade between precision and recall.
+
+Our rule was to keep TF-IDF unless a pretrained method beat it by at least 0.05 in macro F1 and caught at least half the messages for every desk. Pick the highest qualifying validation score. Ask that one challenger to clear the same two bars on test. The margin is a teaching choice. For your service, price a misrouted request and a second of waiting before you set yours.
+
+| Recipe | Validation F1 | Test F1 | Median time per message | Peak process memory |
+|---|---:|---:|---:|---:|
+| Training prior | 0.100 | 0.100 | 0.0008 ms | 125 MiB |
+| TF-IDF | 0.745 | 0.664 | 0.24 ms | 127 MiB |
+| ModernBERT | 0.790 | 0.847 | 20.32 ms | 1,420 MiB |
+| Qwen3 | 0.665 | 0.774 | 68.62 ms | 4,346 MiB |
+| LFM2 | 0.836 | 0.713 | 47.03 ms | 2,903 MiB |
+
+Each method ran in a fresh process on the same shared CPU. We timed one message at a time after a warm-up, including the work of turning text into numbers. Peak memory covers the whole process, including loading and fitting. LFM2 used the slower reference implementation of its convolution. Measure again on the machine that will handle your traffic.
+
+LFM2 earned the test. Its lowest test recall was 0.50. Its gain was 0.048909. Round that gain to two decimal places before deciding and you will hire a model that missed our rule. Keep TF-IDF for now.
+
+ModernBERT got the highest test F1. You have just discovered a promising challenger for a new trial. If you give it the job on this evidence, you have used the test to pick the winner. Collect new customers first.
+
+<a id="count-the-pairs-yourself"></a>
+## Count the pairs yourself
+
+From the book download, run this with Python alone.
+
+```bash
+python examples/model-selection/recheck.py
+```
+
+Open `predictions.csv` beside the script. Find `c13-first`, the bus fare request, and then `c13-followup`. The second message asks “How can I get my fare back for a canceled route?” Now two of the fitted heads send it to refunds. Neither helped on the first attempt.
+
+> **Run receipt: Two chances to route each customer.** LFM2 led on validation and missed the required test gain. The table counts customers for whom both requests went to the right desk.
+>
+> | Measured | Value | On |
+> |---|---|---|
+> | Training prior customers with both messages right | 4 | test |
+> | TF-IDF customers with both messages right | 6 | test |
+> | ModernBERT customers with both messages right | 11 | test |
+> | Qwen3 customers with both messages right | 9 | test |
+> | LFM2 customers with both messages right | 8 | test |
+>
+> Run 2026-12-26 · Intel Core Ultra 9 275HX CPU. Command: `python examples/model-selection/recheck.py`
+>
+> **What went wrong.** A customer wanted a bus fare reversed. All four fitted heads chose delivery on the first message. Read the requested action as well as the topic.
+>
+> **Limits.** Sixteen invented test customers and a single split. The command rechecks saved labels. The companion project records the original fits and timings. Peak resident memory includes loading. LFM2 used the reference convolution.
+
+TF-IDF got 21 individual messages right. Now look at the number of customers it helped both times. If a transfer to another desk costs the customer an afternoon, you might choose the pair score as your primary metric next time. Changing it today would give you a different question after you already knew the answers.
+
+<a id="refit-the-routing-heads"></a>
+## Fit the heads yourself
+
+The [project repository](https://github.com/MrScripty/training-your-own-models-companion) holds the training scripts, model revisions, per-case probabilities and experiment protocol. Use revision `b444bff`. From its root, start with the saved results.
+
+```bash
+cd projects/model-selection
+python3 -m unittest
+python3 replay.py
+```
+
+For a fresh Linux CPU run, use a separate Python 3.14 environment. Read the model terms linked in the project first. Allow about 3 GB for the three checkpoint downloads. Begin with validation.
+
+```bash
+python3.14 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-features.txt
+python prepare.py runs/split
+for method in majority tfidf modernbert qwen lfm
+do
+  python fit.py runs/split "$method" runs/dev
+done
+python evaluate.py runs/split runs/dev
+```
+
+The project README gives the separate final commands. This is a reproduction. For your own study, reserve fresh cases. An optional [Tuldok project](#tools-tuldok) tracks the split and the two classical validation runs.
+
+<a id="routing-choice-exercises"></a>
+## Try it
+
+1. Predict the training prior’s macro F1 with four equally common desks. Work out the F1 of the only desk it ever chooses, then check the table.
+2. Suppose the minimum gain had been 0.04 from the start. Would the decision change? Check both gates. Explain why editing the threshold now would require new evidence.
+3. You inspect two photographs of each weld. A weld passes only when both views pass. Predict how reporting accuracy by photograph could hide trouble. Design a split and a score for the inspection line.
+
+<a id="routing-choice-checkpoint"></a>
+## Checkpoint
+
+You can name the model that earned a trial, the one you kept and the one you would try next. You can explain why all three answers can differ.
+
 <a id="design-your-first-independent-model"></a>
-# 33  Design your first independent model
+# 34  Design your first independent model
 
 A print shop would like to tell people how long to wait. You can beat the estimate on the sign. Can you take the sign down?
 
@@ -8046,6 +8172,7 @@ For two newer examples, compare the bounded and global history in LFM3 and count
 | Job | Starting point and reason | Evidence date |
 |---|---|---|
 | Write text | `Qwen/Qwen3-0.6B` for a causal language model [L03](#source-l03), [S75](#source-s75) | Card checked December 26, 2026 |
+| Route messages | ModernBERT-base, Qwen3-0.6B and LFM2-350M as frozen feature extractors, compared with TF-IDF | CPU comparison in [chapter 33](#which-router-earned-the-job), December 26, 2026 |
 | Rank passages | `Qwen/Qwen3-Embedding-0.6B` for a vector per text [M30](#source-m30) | Card checked December 26, 2026 |
 | Transcribe | Qwen3-ASR-0.6B for a sound input and written output [S01](#source-s01) | December 2026 project, [chapter 23](#speech-recognition-train-a-small-model-to-hear-your-domain) |
 | Draw | SD-Turbo for a short sampling loop [S29](#source-s29) | December 2026 [base check](#image-project-step-2-download-a-fixed-base-and-make-a-baseline) |
@@ -8535,6 +8662,14 @@ Where an exercise asks for a number, the answer gives the arithmetic. Where it a
 
 **Speech.** Twice as many seconds give twice as many stored vectors. One running state stays one size. Test whether it remembers the first name spoken after a long pause.
 
+### Which model earned the job?
+
+**1. The tied prior.** For each group of four messages, one belongs to access and four are sent there. Its F1 is 2 × 1 / (4 + 1) = 0.4. The three other desks each score zero. The average is 0.1. Accuracy is one in four.
+
+**2. Lowering the bar.** LFM2 still wins validation. The test gain of 0.048909 clears 0.04 and the weakest recall of 0.50 meets the inclusive floor. The revised rule would accept it. Choosing that margin after reading the result spends the test set. Decide what an improvement is worth and try the new rule on new customers.
+
+**3. Welds.** Two mistakes among four photographs can spoil one good weld or two, depending on the pairing. Put both views in the same split. If the line must work on new production lots, hold out whole lots too. Apply the two-view rule first, then count defective welds accepted and sound welds rejected. Set a limit on missed defects before comparing the cost of reinspection.
+
 ### Design your first independent model
 
 **One limit.** The sign costs 2.89 min and the line 2.57 min. The saving exceeds 0.2 minute. Without the guardrail the line advances to a final test.
@@ -8570,6 +8705,8 @@ When you can explain your model's input, target, learned values, loss, update, e
 ## What was run
 
 This table is made from the run receipts when the book is built, so it cannot claim more than they do. Each receipt holds the command, the versions, the seeds and the limits. The CPU and GPU runs shared the machine with other work, so read them as "minutes, not hours" and not as a benchmark.
+
+The [chapter 33](#which-router-earned-the-job) receipt rechecks archived decisions. The separate project repository includes the original CPU fits and probability files.
 
 | Run | Where it is used | Date | Machine | Time |
 |---|---|---|---|---|
@@ -8645,7 +8782,8 @@ This table is made from the run receipts when the book is built, so it cannot cl
 | Sixteen strings, four widths | [chapter 29](#scale-a-working-experiment-toward-one-billion-parameters) | 2026-12-26 | x86_64 | 5.6 s |
 | A digit in two sizes | [chapter 30](#turn-a-checkpoint-into-a-usable-application) | 2026-12-26 | x86_64 | 0.342 s |
 | Move the digit, keep the question | [chapter 32](#connect-architecture-to-data-memory-and-deployment) | 2026-12-26 | x86_64 | 2.71 s |
-| A print shop with a second tray | [chapter 33](#design-your-first-independent-model) | 2026-12-26 | x86_64 | 0.004 s |
+| Two chances to route each customer | [chapter 33](#which-router-earned-the-job) | 2026-12-26 | Intel Core Ultra 9 275HX CPU |  |
+| A print shop with a second tray | [chapter 34](#design-your-first-independent-model) | 2026-12-26 | x86_64 | 0.004 s |
 
 These chapters have no run behind them in this edition:
 
@@ -10121,3 +10259,6 @@ Original source checks date to October 2, 2026 unless an entry gives another dat
 
 <a id="source-u32"></a>
 - **U32.** [Tuldok project folder contract](https://github.com/MrScripty/Tuldok/blob/1b3d8952/docs/contracts/project-folder.md).
+
+<a id="source-u33"></a>
+- **U33.** [ModernBERT-base model card](https://huggingface.co/answerdotai/ModernBERT-base/tree/8949b909ec900327062f0ebf497f51aef5e6f0c8), routing project checkpoint checked December 26, 2026.
