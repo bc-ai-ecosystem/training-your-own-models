@@ -1,14 +1,16 @@
 # Choosing, comparing and deploying modern models
 
-**Status — Active.** The model-selection chapter, answers, downloadable replay and five CPU runs are complete on the expansion branches. Language adaptation is in the input-checking phase. The live edition remains separate.
+**Status — Active.** The model-selection chapter, answers, downloadable replay and five CPU runs are complete on the expansion branches. The language and vision validation grids are locked. The live edition remains separate.
 
 **Objective.** Give readers a repeatable way to choose a model on one 24 GB GPU. Start with the cheapest credible method, measure the benefit of each change and explain when to keep the simpler system.
 
 **Current phase — M2.** The [companion repository](https://github.com/MrScripty/training-your-own-models-companion) holds the training scripts. M1 uses revision `b444bff`. See [the chapter](../../source/chapters/model-selection.md), [receipt](../../evidence/receipts/routing-comparison.json) and [paired predictions](../../companion/examples/model-selection/predictions.csv). LFM2 won validation. Its test gain of 0.048909 missed the promised 0.05. Retain TF-IDF for this exercise. The test winner is a candidate for a fresh study.
 
-**Language probes.** Companion revision `6e44b6e` contains `projects/language-adaptation/receipts/templates.json`. All twelve teacher-forced examples preserved their answer and stop under the 256-token limit. The 128-token check rejected SmolLM2. An isolated CPU installation reproduced the audit. Both Tuldok projects passed definition checks. Managed execution remains open.
+**Language probes.** Companion revision `6e44b6e` contains `projects/language-adaptation/receipts/templates.json`. All twelve teacher-forced examples preserved their answer and stop under the 256-token limit. The 128-token check rejected SmolLM2. An isolated CPU installation reproduced the audit. Both Tuldok projects passed definition checks. Companion `c0a1245` records a separate managed router replay. Three steps ran, all three were reused, and editing the tracked preparation helper rebuilt all three. Both builds matched every saved validation probability.
 
-**Next slice — check the language training data.** In the companion's `projects/language-adaptation/`, add `prepare.py`, `test_prepare.py`, `configs/split.json` and `data/README.md`. Generate independent jobs with corrected counts, blockers, uncertainty and explicit agreements. Keep the four template probes for development only. Verify disjoint jobs and duplicate-free messages, exact structured targets, equal case IDs across all families and answer spans that fit. Stop and revise the budget if one family's template would truncate a target. Freeze metrics and sampling before any test inference.
+**M2 evidence in the companion.** The language grid at `e07f600` covers 240 notes from 30 separate jobs, three adapter families, four baselines and the Qwen full and four-bit comparisons. All ten trained settings matched every validation note. This synthetic task has a ceiling. Inspect retention and costs before drawing conclusions. Vision validation at `929bb0a` favored tuning only for ViT with four objects per class. Replaying those weights on test gave a smaller gain than promised. Keep the frozen head.
+
+**In progress.** Close out held-out language scoring, audit the seven retrieval rankings and check the multimodal processor against the washer images. Image generation, distillation, direct versus served inference, the independent package, lesson integration and clean-reader verification remain open.
 
 ## Where the lessons fit
 
