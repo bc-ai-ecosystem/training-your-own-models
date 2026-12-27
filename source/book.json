@@ -205,6 +205,12 @@
    "anchor": "connect-architecture-to-data-memory-and-deployment"
   },
   {
+   "slug": "model-selection",
+   "kind": "chapter",
+   "part": "Scale, ship and continue",
+   "anchor": "which-router-earned-the-job"
+  },
+  {
    "slug": "independent-project",
    "kind": "chapter",
    "part": "Scale, ship and continue",

@@ -1053,3 +1053,6 @@ Original source checks date to October 2, 2026 unless an entry gives another dat
 
 <a id="source-u32"></a>
 - **U32.** [Tuldok project folder contract](https://github.com/MrScripty/Tuldok/blob/1b3d8952/docs/contracts/project-folder.md).
+
+<a id="source-u33"></a>
+- **U33.** [ModernBERT-base model card](https://huggingface.co/answerdotai/ModernBERT-base/tree/8949b909ec900327062f0ebf497f51aef5e6f0c8), routing project checkpoint checked December 26, 2026.

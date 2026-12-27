@@ -7,6 +7,8 @@
 
 This table is made from the run receipts when the book is built, so it cannot claim more than they do. Each receipt holds the command, the versions, the seeds and the limits. The CPU and GPU runs shared the machine with other work, so read them as "minutes, not hours" and not as a benchmark.
 
+The {{ch:model-selection}} receipt rechecks archived decisions. The separate project repository includes the original CPU fits and probability files.
+
 {{runs}}
 
 <a id="what-was-not-executed"></a>
