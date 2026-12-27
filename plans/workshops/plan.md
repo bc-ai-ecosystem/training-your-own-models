@@ -1,6 +1,6 @@
 # Experimental Workshop
 
-Completed locally on December 26, 2026. Six investigations follow a prediction into a fit or policy change, use errors to choose the next trial and check a locked comparison on fresh cases. The log keeps failed directions.
+Completed on December 26, 2026. Six investigations follow a prediction into a fit or policy change, use errors to choose the next trial and check a locked comparison on fresh cases. The log keeps failed directions.
 
 | Milestone | Changes and acceptance | State |
 |---|---|---|
@@ -27,4 +27,4 @@ Five candidates cleared their rules. The teacher helped relative to the original
 - A fresh clone of the built book at `15e49af` passed 9,314 internal link checks, the evidence check, nine download checksum and size checks, ZIP integrity and a byte comparison of all 305 code archive files. Chromium's intermediate PDF produced an object count warning. Strict parsing of the finished PDF read all 513 page streams. All six workshop destinations were checked. The extracted reader passed its tests and ran all six comparisons.
 - We did not reinstall dependencies, repeat unrelated historical training or serving experiments, check every external URL or run on other machines. The managed definitions replay saved predictions, so fitting new weights still needs the companion's training commands.
 
-Both repositories stay on expansion/modern-models. Use the shared GPU queue. Keep weights, credentials and raw working directories out of commits. No publishing, merging or changes to other running applications. See [the original studies](../modern-models/plan.md).
+Both repositories used `expansion/modern-models` for development. The [companion merge](https://github.com/MrScripty/training-your-own-models-companion/pull/1) preserves the revisions referenced by the book. The updated second edition uses the existing GitHub Pages site and download paths. The archive includes the offline reader. Full training projects remain in the companion repository. See [the original studies](../modern-models/plan.md).

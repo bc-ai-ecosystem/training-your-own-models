@@ -1,6 +1,6 @@
 # Choosing, comparing and deploying modern models
 
-**Status — M1 through M4 verified locally.** Companion revision `c29d0478332e045e2b05e6bbe8c133602a5233fa` contains the seven projects, independent package and worksheet. Book build `535d235` contains the rebuilt site, PDF, manuscript and ZIP. Both expansion branches remain unmerged. No expansion release has been authorized.
+**Status — M1 through M4 verified locally.** Companion revision `c29d0478332e045e2b05e6bbe8c133602a5233fa` contains the seven projects, independent package and worksheet. Book build `535d235` contains the rebuilt site, PDF, manuscript and ZIP. The later [Experimental Workshop](../workshops/plan.md) adds six investigations and updates the book build.
 
 **Objective.** Give readers a repeatable way to choose a model on one 24 GB GPU. Start with the cheapest credible method, measure the benefit of each change and explain when to keep the simpler system.
 
@@ -21,7 +21,7 @@
 | Serving | `1a9055d` | Three MiniLM vectors matched at every coordinate through the private Pumas v0.9.1 CPU sidecar. No public gateway or desktop validation. |
 | Independent | Package `d17d825`, decision `5fba7c7` | The exported router sent an unrelated job question to delivery. Retain manual review. |
 
-**Publication boundary.** The book cites local companion commits. Publication requires making that history available to readers first. Check the cited revisions before merging. No pushes, pull requests, merges or releases were part of this goal.
+**Publication order.** [Companion PR 1](https://github.com/MrScripty/training-your-own-models-companion/pull/1) preserved the individual experiment commits. The cited companion revisions were verified on its main branch before submitting the book. GitHub Pages serves the expanded second edition from the book’s main branch under `docs/`.
 
 ## Where the lessons fit
 
