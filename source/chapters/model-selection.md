@@ -95,6 +95,8 @@ python evaluate.py runs/split runs/dev
 
 The project README gives the separate final commands. This is a reproduction. For your own study, reserve fresh cases. An optional [Tuldok project](#tools-tuldok) tracks the split and the two classical validation runs.
 
+Follow a second attempt, including an approach with no fitted weights, in {{ch:workshop-routing}}.
+
 <a id="routing-choice-exercises"></a>
 ## Try it
 

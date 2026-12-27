@@ -1,0 +1,333 @@
+{
+ "id": "workshop-routing",
+ "page": "workshop-routing",
+ "title": "A smaller job for the router",
+ "date": "2026-12-26",
+ "question": "Can a suggestion cover enough requests without guessing on mixed or unrelated mail?",
+ "command": "python examples/workshops/walk.py routing --final-test",
+ "result": "The desk list with a hiring check cleared all three floors.",
+ "baseline": "Original word classifier with a 0.60 cutoff",
+ "budget": {
+  "original_messages": 72,
+  "requests": 36,
+  "review_only": 12
+ },
+ "limits": [
+  "One deterministic panel per split, written by one author. Seed zero marks a single run."
+ ],
+ "failure": {
+  "what": "Keywords can name the wrong task",
+  "observed": "A request for work as a courier went to delivery on validation.",
+  "lesson": "Test the intent behind the word."
+ },
+ "metrics": [
+  {
+   "key": "v1_correct",
+   "label": "Round 1, correct",
+   "value": 15,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v1_suggested",
+   "label": "Round 1, suggested",
+   "value": 18,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v1_unsafe",
+   "label": "Round 1, unsafe",
+   "value": 2,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v2_correct",
+   "label": "Round 2, correct",
+   "value": 4,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v2_suggested",
+   "label": "Round 2, suggested",
+   "value": 4,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v2_unsafe",
+   "label": "Round 2, unsafe",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v3_correct",
+   "label": "Round 3, correct",
+   "value": 13,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v3_suggested",
+   "label": "Round 3, suggested",
+   "value": 15,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v3_unsafe",
+   "label": "Round 3, unsafe",
+   "value": 1,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v4_correct",
+   "label": "Round 4, correct",
+   "value": 16,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v4_suggested",
+   "label": "Round 4, suggested",
+   "value": 17,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v4_unsafe",
+   "label": "Round 4, unsafe",
+   "value": 1,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v5_correct",
+   "label": "Round 5, correct",
+   "value": 11,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v5_suggested",
+   "label": "Round 5, suggested",
+   "value": 12,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v5_unsafe",
+   "label": "Round 5, unsafe",
+   "value": 1,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v6_correct",
+   "label": "Round 6, correct",
+   "value": 13,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v6_suggested",
+   "label": "Round 6, suggested",
+   "value": 15,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v6_unsafe",
+   "label": "Round 6, unsafe",
+   "value": 1,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v7_correct",
+   "label": "Round 7, correct",
+   "value": 11,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v7_suggested",
+   "label": "Round 7, suggested",
+   "value": 12,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v7_unsafe",
+   "label": "Round 7, unsafe",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v8_correct",
+   "label": "Round 8, correct",
+   "value": 13,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v8_suggested",
+   "label": "Round 8, suggested",
+   "value": 14,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v8_unsafe",
+   "label": "Round 8, unsafe",
+   "value": 1,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v9_correct",
+   "label": "Round 9, correct",
+   "value": 21,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v9_suggested",
+   "label": "Round 9, suggested",
+   "value": 22,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v9_unsafe",
+   "label": "Round 9, unsafe",
+   "value": 1,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v10_correct",
+   "label": "Round 10, correct",
+   "value": 11,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v10_suggested",
+   "label": "Round 10, suggested",
+   "value": 11,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v10_unsafe",
+   "label": "Round 10, unsafe",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v11_correct",
+   "label": "Round 11, correct",
+   "value": 14,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v11_suggested",
+   "label": "Round 11, suggested",
+   "value": 14,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v11_unsafe",
+   "label": "Round 11, unsafe",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v12_correct",
+   "label": "Round 12, correct",
+   "value": 21,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v12_suggested",
+   "label": "Round 12, suggested",
+   "value": 21,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v12_unsafe",
+   "label": "Round 12, unsafe",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "t1_correct",
+   "label": "Round 1, correct",
+   "value": 8,
+   "split": "test",
+   "detail": false
+  },
+  {
+   "key": "t1_suggested",
+   "label": "Round 1, suggested",
+   "value": 10,
+   "split": "test",
+   "detail": false
+  },
+  {
+   "key": "t1_unsafe",
+   "label": "Round 1, unsafe",
+   "value": 2,
+   "split": "test",
+   "detail": false
+  },
+  {
+   "key": "t12_correct",
+   "label": "Round 12, correct",
+   "value": 19,
+   "split": "test",
+   "detail": false
+  },
+  {
+   "key": "t12_suggested",
+   "label": "Round 12, suggested",
+   "value": 19,
+   "split": "test",
+   "detail": false
+  },
+  {
+   "key": "t12_unsafe",
+   "label": "Round 12, unsafe",
+   "value": 0,
+   "split": "test",
+   "detail": false
+  }
+ ],
+ "seeds": [
+  0
+ ],
+ "curve": "workshop-routing",
+ "hardware": {
+  "device": "cpu",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "scikit-learn": "1.10.0",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1"
+ }
+}

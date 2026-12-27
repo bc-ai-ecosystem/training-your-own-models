@@ -241,6 +241,12 @@
    "anchor": "keep-the-first-form"
   },
   {
+   "slug": "workshop-routing",
+   "kind": "chapter",
+   "part": "Experimental Workshop",
+   "anchor": "earn-the-suggestion"
+  },
+  {
    "slug": "independent-project",
    "kind": "chapter",
    "part": "Experimental Workshop",
