@@ -95,7 +95,27 @@ def search(data):
     return results
 
 
-STUDIES = {"notes": notes, "vision": vision, "reports": reports, "search": search}
+def cutouts(data):
+    results = {}
+    if [r["id"] for r in data["rows"]] != [str(i) for i in range(1, 25)]:
+        raise ValueError("wrong sheet order")
+    for name in ("sd", "z"):
+        panel = [r for r in data["rows"] if r["model"] == name]
+        expected = [f"{p}-{s}.png" for p in ("boot", "pears", "pair", "star") for s in (17, 29, 41)]
+        if sorted(r["file"] for r in panel) != sorted(expected):
+            raise ValueError("wrong sample grid")
+        for axis in ("content", "presentation"):
+            if any(r[axis] not in ("0", "1") for r in panel):
+                raise ValueError("invalid mark")
+            results[name + "_" + axis] = sum(int(r[axis]) for r in panel)
+        results[name + "_both"] = sum(r["content"] == r["presentation"] == "1" for r in panel)
+        results[name + "_seconds"] = median(r["seconds"] for r in panel)
+        results[name + "_gap"] = min(r["distance"] for r in panel)
+        results[name + "_variation"] = mean(data["pairs"][name])
+    return results
+
+
+STUDIES = {"cutouts": cutouts, "notes": notes, "vision": vision, "reports": reports, "search": search}
 
 
 def replay(study):

@@ -1074,3 +1074,6 @@ Original source checks date to October 2, 2026 unless an entry gives another dat
 
 <a id="source-u39"></a>
 - **U39.** Qwen team, [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/tree/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3), task instruction and last-token pooling.
+
+<a id="source-u40"></a>
+- **U40.** Tongyi-MAI, [Z-Image-Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo/tree/f332072aa78be7aecdf3ee76d5c247082da564a6), pipeline components and sampling recipe checked December 26, 2026.

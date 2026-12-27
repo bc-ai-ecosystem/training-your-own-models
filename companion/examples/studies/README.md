@@ -10,3 +10,5 @@ The cases come from [the companion repository](https://github.com/MrScripty/trai
 * `retrieval` supplies the one-based position of the gold article in each complete ranking plus index array bytes and warm timings.
 
 Replaying a measurement does not repeat training. The full projects include the other checks, including retention, manifest digests and split membership.
+
+For the image panel at companion revision `dd75ead`, run `python examples/studies/recheck.py cutouts`. Each numbered row retains its individual marks, nearest reference, timing and image hash. The pairwise distances come from the full-size samples before the display sheet was made.

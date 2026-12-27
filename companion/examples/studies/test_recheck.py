@@ -7,7 +7,8 @@ import recheck
 
 class Evidence(unittest.TestCase):
     def test_replay(self):
-        for study, receipt in [("reports", "washer-reports"), ("search", "help-search"),
+        for study, receipt in [("cutouts", "paper-panel"),
+                               ("reports", "washer-reports"), ("search", "help-search"),
                                ("vision", "washer-features"), ("notes", "work-orders")]:
             result = recheck.replay(study)
             self.assertTrue(result)

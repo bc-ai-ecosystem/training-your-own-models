@@ -1,0 +1,155 @@
+{
+ "id": "paper-panel",
+ "page": "image-adapter",
+ "title": "Order the cutouts before you train",
+ "date": "2026-12-26",
+ "question": "Can either unchanged recipe draw the requested shapes in the requested style?",
+ "command": "python examples/studies/recheck.py cutouts",
+ "result": "Only Z met both requirements on at least nine images and covered all four requests.",
+ "baseline": "SD-Turbo with the tiny decoder",
+ "hardware": {
+  "platform": "Linux",
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "diffusers": "0.43.0",
+  "transformers": "5.22.2",
+  "accelerate": "1.15.0"
+ },
+ "budget": {
+  "samples": 24,
+  "steps": [
+   4,
+   9
+  ],
+  "guidance": 0
+ },
+ "seeds": [
+  17,
+  29,
+  41
+ ],
+ "study": {
+  "project": "image-generation",
+  "companion_revision": "dd75ead8bec6cd5a68258f538a3c09d6dc456d95",
+  "config": {
+   "sd": [
+    "stabilityai/sd-turbo",
+    "b261bac6fd2cf515557d5d0707481eafa0485ec2",
+    4
+   ],
+   "vae": [
+    "madebyollin/taesd",
+    "614f76814bbe30edbe2e627ace1c2234c81a2c0e"
+   ],
+   "z": [
+    "Tongyi-MAI/Z-Image-Turbo",
+    "f332072aa78be7aecdf3ee76d5c247082da564a6",
+    9
+   ],
+   "seeds": [
+    17,
+    29,
+    41
+   ],
+   "size": 512
+  },
+  "replay_sha256": "5089170648eaa3c34390c2ac4d303eb130df8be7d12849391800e2c8d204b579"
+ },
+ "metrics": [
+  {
+   "key": "sd_content",
+   "label": "SD content",
+   "value": 4,
+   "detail": false,
+   "split": "test"
+  },
+  {
+   "key": "sd_presentation",
+   "label": "SD presentation",
+   "value": 0,
+   "detail": false,
+   "split": "test"
+  },
+  {
+   "key": "sd_both",
+   "label": "SD both",
+   "value": 0,
+   "detail": false,
+   "split": "test"
+  },
+  {
+   "key": "sd_seconds",
+   "label": "SD seconds",
+   "value": 0.10703883250062063,
+   "detail": true,
+   "split": "test"
+  },
+  {
+   "key": "sd_gap",
+   "label": "SD gap",
+   "value": 0.23040156066417694,
+   "detail": true,
+   "split": "test"
+  },
+  {
+   "key": "sd_variation",
+   "label": "SD variation",
+   "value": 0.2530238690475623,
+   "detail": true,
+   "split": "test"
+  },
+  {
+   "key": "z_content",
+   "label": "Z content",
+   "value": 11,
+   "detail": false,
+   "split": "test"
+  },
+  {
+   "key": "z_presentation",
+   "label": "Z presentation",
+   "value": 12,
+   "detail": false,
+   "split": "test"
+  },
+  {
+   "key": "z_both",
+   "label": "Z both",
+   "value": 11,
+   "detail": false,
+   "split": "test"
+  },
+  {
+   "key": "z_seconds",
+   "label": "Z seconds",
+   "value": 13.969264165500135,
+   "detail": true,
+   "split": "test"
+  },
+  {
+   "key": "z_gap",
+   "label": "Z gap",
+   "value": 0.14643099904060364,
+   "detail": true,
+   "split": "test"
+  },
+  {
+   "key": "z_variation",
+   "label": "Z variation",
+   "value": 0.12780491262674332,
+   "detail": true,
+   "split": "test"
+  }
+ ],
+ "failure": {
+  "what": "One boot became two.",
+  "observed": "Sample 11 has the right color and the wrong count.",
+  "lesson": "Save the failures beside the successes."
+ },
+ "limits": [
+  "One AI reviewer on a shuffled sheet. The styles are recognizable. Timing includes component transfers on a shared laptop."
+ ]
+}

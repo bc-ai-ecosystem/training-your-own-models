@@ -216,12 +216,33 @@ Most image generators have a guidance setting that pushes the picture harder tow
 
 On 24 GB you have room to climb, one rung at a time. This project is the first rung: small base, small adapter. Next comes a larger or slower base with the same cards and the same grid. Read its card for the target it predicts and for its license, because both can differ. Training all weights of the denoiser is the last rung, and it needs a reason. Building a general text-to-image model from nothing on one card is not a rung at all.
 
+<a id="before-you-train-a-second-drawing-model"></a>
+## Before you train another adapter
+
+Suppose the customer wants a paper star with a round hole. They do not care about our stitches. Could another unchanged generator do the job?
+
+Use the [companion](https://github.com/MrScripty/training-your-own-models-companion) at `dd75ead`, directory `projects/image-generation`. Keep the four new prompts and three seeds fixed. SD-Turbo uses the tiny decoder above and four sampling steps. Z-Image-Turbo [U40](#source-u40) uses its own decoder and nine scheduler steps. We move its components onto the GPU as needed. Both draw at 512 square with guidance set to zero. The same seed labels a trial. Different samplers and latent grids need not start with the same noise.
+
+Before you read the tally, give each picture two marks. One for the requested shape, count, color and arrangement together. One for a paper cutout on cream without lettering. Ask for one blue boot, two green pears, a red square left of a blue circle or a yellow five-pointed star with a round hole. Require both marks on nine of twelve pictures and at least one success on every prompt.
+
+![Numbered results shuffled across generators. Look for a single boot, two pears, the ordered pair of shapes and a pierced star.](assets/figures/generator-panel.jpg)
+
+From the book download run `python examples/studies/recheck.py cutouts`. The full project keeps a score sheet you can copy and mark for yourself.
+
+{{receipt:paper-panel}}
+
+Number 03 hides the right edge of the square. Give it credit if you think that edge is there. One mark cannot reverse this decision. The price of the better match was a warm median of {{m:paper-panel:z_seconds}} seconds per image against {{m:paper-panel:sd_seconds}}. That includes moving components. We changed entire recipes.
+
+Shrink each picture to 64 square and measure the root mean squared difference of the color values on a zero-to-one scale. Across seeds for the same prompt, the SD recipe varied more, {{m:paper-panel:sd_variation}} against {{m:paper-panel:z_variation}}. A missing square makes quite a difference.
+
+The smallest gaps to the adapter's training cards were {{m:paper-panel:sd_gap}} and {{m:paper-panel:z_gap}} respectively. Neither crossed our inspection threshold of 0.05. This checks only the local cards. We have no such check against everything either generator saw before we got it. We also have no evidence that the SD adapter or its training objective transfers to the other generator.
+
 <a id="exercises-image-adapter"></a>
 ## Try it
 
 1. A 1,024 by 1,024 color picture goes through the same autoencoder, which makes the grid 8 times smaller on each side with 4 numbers per cell. How many numbers go in, and how many reach the denoiser? How does that compare with the 512 by 512 cards?
 2. Remove ", rivetpaper style" from every caption in a copy of the training folder and train again. Predict what happens to "a photo of a mountain lake", then draw it with the same seed.
-3. Every card has one object, in the middle, on cream paper. Choose one of these three and change the card script so that it varies and the captions say so. Which row of the grid should improve, and which should stay the same?
+3. Predict whether giving number 03 the content point changes the release decision. Then consider the training set. Every card has one object, in the middle, on cream paper. Choose one of these three and change the card script so that it varies and the captions say so. Which row of the grid should improve, and which should stay the same?
 4. The principle does not need pictures. A company trains a text adapter on 200 friendly letters so that its assistant sounds friendly. All 200 were written to one customer, about late deliveries. What may the adapter have learned? Write three test prompts that would show it.
 
 **Checkpoint.** You can say what each of the three networks does and which one you changed, choose between saved adapters without looking at the test prompts, and name something your adapter learned that you did not ask for.
