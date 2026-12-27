@@ -16,7 +16,7 @@
   "One deterministic panel per split, written by one author. Seed zero marks a single run."
  ],
  "failure": {
-  "what": "Keywords can name the wrong task",
+  "what": "Keywords can name the wrong task.",
   "observed": "A request for work as a courier went to delivery on validation.",
   "lesson": "Test the intent behind the word."
  },

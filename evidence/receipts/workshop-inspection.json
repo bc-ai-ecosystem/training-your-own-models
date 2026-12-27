@@ -16,7 +16,7 @@
   "Both views were available for every part. A simulated missing pair tests a branch, outside the scored panel."
  ],
  "failure": {
-  "what": "A sharp looking enlarged picture",
+  "what": "A sharp looking enlarged picture.",
   "observed": "The reduced feed passed damaged parts on both seeds.",
   "lesson": "A second read needs a source with more information."
  },

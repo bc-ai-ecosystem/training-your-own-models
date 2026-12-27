@@ -16,7 +16,7 @@
   "One deterministic ranking per method. Seed zero marks a single run. Valid codes always identify the intended article here."
  ],
  "failure": {
-  "what": "Voting diluted a good result",
+  "what": "Voting diluted a good result.",
   "observed": "Equal rank fusion lost plain firsts relative to MiniLM.",
   "lesson": "Measure each kind of question separately."
  },

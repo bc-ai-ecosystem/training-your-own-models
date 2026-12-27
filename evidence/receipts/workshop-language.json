@@ -17,7 +17,7 @@
   "Generated forms with familiar wording. Exact formatting and content are graded together."
  ],
  "failure": {
-  "what": "Old format lost",
+  "what": "Old format lost.",
   "observed": "The large step size largely erased the original answers while general probes held up.",
   "lesson": "Ask for both jobs after each change."
  },

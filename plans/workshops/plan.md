@@ -9,7 +9,7 @@ Active. We are adding six investigations alongside the fixed studies. The reader
 | W3 | Book chapters, answers, evidence, figures, download and links to the companion pin. | Active |
 | W4 | Clean replay, definitions, tests, build, checksums and browser checks. Record unsupported claims here. | Planned |
 
-Validation locks, recipes, predictions and decisions are in the [companion](https://github.com/MrScripty/training-your-own-models-companion) at `bee76a4b1d9928a1fce1f24b0ccccd1b9f73bce2`. There are 62 validation rounds and 15 locked comparisons of individual methods on six fresh panels. Inspection added a resolution stress test when the original cameras hit the ceiling. Distillation failed the equal-label comparison. Preserve both outcomes.
+Validation locks, recipes, predictions and decisions are in the [companion](https://github.com/MrScripty/training-your-own-models-companion) at `7d62adeb0d6900d65ce4b275d553c1fb0c5df4f2`. There are 62 validation rounds and 15 locked comparisons of individual methods on six fresh panels. Inspection added a resolution stress test when the original cameras hit the ceiling. Distillation failed the equal-label comparison. Preserve both outcomes.
 
 All 68 managed CPU steps at `079a744` matched direct Python. The unchanged plan had zero steps to build. These steps rescore saved cases. They do not run training. The companion records the run IDs, file hashes and protocols. Next, finish the chapters and verify the book against the archived cases.
 

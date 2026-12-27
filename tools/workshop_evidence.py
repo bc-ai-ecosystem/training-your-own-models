@@ -10,6 +10,7 @@ BOOK = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BOOK / "companion/examples/workshops"))
 from audit import ROOT, SEEDS, filename, load
 from walk import walk
+from replicate import compare
 
 
 def results(name, visible):
@@ -76,6 +77,20 @@ def results(name, visible):
                     100 * mean(x["accuracy"] for x in row["scores"]),
                     split,
                 )
+    if name == "inspection":
+        repeated = ROOT / "repeat"
+        changed = compare(name, repeated)
+        for key in ("decisions", "changed"):
+            metric("repeat_" + key, "Repeat " + key, changed[key], "validation")
+        for number, row in walk(name, final=True, root=repeated)["rounds"].items():
+            for seed, stats in zip(SEEDS[name], row["scores"], strict=True):
+                for field in ("right", "miss", "false"):
+                    metric(
+                        f"repeat{number}_{field}_{seed}",
+                        f"Repeat {number}, seed {seed}, {field}",
+                        stats[field],
+                        "test",
+                    )
     if visible - {x["key"] for x in metrics}:
         raise ValueError("unknown visible metric")
     curve = dict(

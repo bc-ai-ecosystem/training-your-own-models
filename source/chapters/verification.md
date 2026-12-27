@@ -13,6 +13,18 @@ The December 26 comparison used a shared Linux laptop. A clean companion clone p
 
 The managed Tuldok trial covers the two classical routers and their split. The Pumas check covers only the pinned private CPU embedding route. The image panel was judged once by an AI reviewer. The worksheet and fallback are in `docs/independent-project.md` and `docs/decision-worksheet.md` in the separate companion.
 
+<a id="workshop-record"></a>
+## Repeat an investigation
+
+For the Experimental Workshop, use the [training companion](https://github.com/MrScripty/training-your-own-models-companion) at revision `7d62adeb0d6900d65ce4b275d553c1fb0c5df4f2`. Start in `workshops/`. The book download includes a copy of the walkthroughs in `examples/workshops`. They run offline on standard Python. Each validation curve connects distinct experiments in the order we tried them. A point represents a decision, not an epoch.
+
+We ran all six investigations and saved the cases before writing the chapters. Each comparison was locked in Git before its test run. A clean checkout repeated every validation round, including training the starting adapters. Five investigations reproduced every validation decision. The inspection fits differed. See {ch:workshop-inspection} for both sets of results on the same parts. Only inspection had a second test pass.
+
+Tuldok ran the individual validation replays and the six locked comparisons on CPU. The [tools appendix](#tools-tuldok) explains the optional setup. The jobs recompute results from saved outputs. They do not fit the models.
+
+<a id="all-book-runs"></a>
+## Run index
+
 {{runs}}
 
 <a id="what-was-not-executed"></a>

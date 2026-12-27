@@ -17,7 +17,7 @@
   "Two correlated views per generated part. No factory images."
  ],
  "failure": {
-  "what": "All views called intact",
+  "what": "All views called intact.",
   "observed": "Both ordinary tuning and updating batch statistics alone missed every damaged validation view.",
   "lesson": "Separate gradient updates from module mode."
  },

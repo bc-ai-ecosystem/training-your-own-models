@@ -25,7 +25,7 @@ The Experimental Workshop follows actual attempts, including guesses that went n
 python examples/workshops/walk.py vision --pause
 ```
 
-Use the 192 training views from {{ch:image-classifier}}. Change the initialization and batch order together with seeds 3 and 11. Keep the same two seeds across fits. Each new panel contains two views of each of 36 new washers. Count correct views and damaged views passed as intact. Require at least 90% correct and at most two such misses on each seed. A second photograph of a washer is still the same washer.
+Use the 192 training views from {{ch:image-classifier}}. Change the initialization and batch order together with seeds 3 and 11. Keep the same two seeds across fits. Each new panel contains two views of each of 36 new washers. Count correct views and damaged views passed as intact. Require at least 90% correct and at most two such misses on each seed. Two views of a washer count twice here, though they share a defect.
 
 | Round | Backbone weights | Running estimates | Correct views, by seed |
 |---|---|---|---|

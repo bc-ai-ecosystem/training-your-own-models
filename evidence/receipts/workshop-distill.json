@@ -18,7 +18,7 @@
   "Three paired seeds on one invented rule. Teacher computation and unlabeled data are extra."
  ],
  "failure": {
-  "what": "The lead shrank",
+  "what": "The lead shrank.",
   "observed": "One seed lost to the equal-label student and the mean gain fell short.",
   "lesson": "Budget the labels as well as the student updates."
  },

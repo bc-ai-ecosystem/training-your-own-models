@@ -145,3 +145,12 @@ class Score(unittest.TestCase):
         self.assertTrue(walk("inspection", final=True)["passed"])
         with self.assertRaises(ValueError):
             walk("vision", 2, final=True)
+
+    def test_replication_separates_changed_decisions_from_the_rule(self):
+        from audit import ROOT
+        from replicate import compare
+        from walk import walk
+
+        result = compare("inspection", ROOT / "repeat")
+        self.assertGreater(result["changed"], 0)
+        self.assertTrue(walk("inspection", final=True, root=ROOT / "repeat")["passed"])

@@ -11,6 +11,10 @@ python examples/first-model/predict.py runs/first/model.json 0.8 -0.4
 
 That trains a model with three parameters, saves it, and uses it on a new input.
 
+## Follow the Experimental Workshop
+
+Run `python examples/workshops/walk.py vision --pause` and predict what happens when you freeze the weights. The [walkthrough guide](examples/workshops/README.md) covers six investigations. All six work offline with standard Python.
+
 ## Then install one environment
 
 ```bash

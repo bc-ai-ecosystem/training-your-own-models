@@ -44,7 +44,7 @@ Our twelve general checks ask for the first token of an answer. Round 6 still go
 <a id="when-to-rehearse"></a>
 ## When to rehearse
 
-Return to the ordinary rate. One update produced {{m:workshop-language:v7_new_7}} and {{m:workshop-language:v7_new_19}} exact returns. Two produced {{m:workshop-language:v8_new_7}} and {{m:workshop-language:v8_new_19}}. Both clear the return floor at two updates. Four had the best score at the lowest tested cost in updates. We skipped three. You cannot call four the minimum.
+Return to the ordinary rate. One update produced {{m:workshop-language:v7_new_7}} and {{m:workshop-language:v7_new_19}} exact returns. Two produced {{m:workshop-language:v8_new_7}} and {{m:workshop-language:v8_new_19}}. Both seeds clear the return floor at two updates. Four had the best score at the lowest tested cost in updates. We skipped three. You cannot call four the minimum.
 
 **Rehearsal** means mixing old practice into the new batches. Replacing two returns in each batch of six bought nothing at four steps. At the high rate, replacing half brought old answers back to {{m:workshop-language:v10_old_7}} and {{m:workshop-language:v10_old_19}}. One seed now got only {{m:workshop-language:v10_new_7}} returns right. An intermediate rate worked without rehearsal. Equal batches need not contain equal numbers of tokens.
 
