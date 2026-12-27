@@ -229,9 +229,15 @@
    "anchor": "what-is-the-cheaper-model"
   },
   {
+   "slug": "workshop-vision",
+   "kind": "chapter",
+   "part": "Experimental Workshop",
+   "anchor": "did-the-weights-do-it"
+  },
+  {
    "slug": "independent-project",
    "kind": "chapter",
-   "part": "Scale, ship and continue",
+   "part": "Experimental Workshop",
    "anchor": "design-your-first-independent-model"
   },
   {

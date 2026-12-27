@@ -245,6 +245,8 @@ From the book download run `python examples/studies/recheck.py vision`. Require 
 
 Keep the frozen ViT head under that rule. A high score for DINOv2 makes it worth trying on new parts. It cannot isolate the effect of how it was pretrained. Several things changed together, including the architecture and the original pictures. To see what happens when the answer must be a written inspection report, try {{ch:multimodal-training}}.
 
+To find out why the small network collapsed, change the two switches separately in {{ch:workshop-vision}}.
+
 <a id="exercises-image-classifier"></a>
 ## Try it
 
