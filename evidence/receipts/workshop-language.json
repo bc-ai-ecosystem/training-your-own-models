@@ -1,0 +1,588 @@
+{
+ "id": "workshop-language",
+ "page": "workshop-language",
+ "title": "One adapter, two forms",
+ "date": "2026-12-26",
+ "question": "How few additional updates preserve the old form and fill the new one?",
+ "command": "python examples/workshops/walk.py language --final-test",
+ "result": "Both selected adapters produced exact answers on both fresh forms.",
+ "baseline": "Qwen3 work order LoRA before continued training",
+ "budget": {
+  "parent_steps": 72,
+  "selected_steps": 4,
+  "batch": 6,
+  "messages_per_form": 24
+ },
+ "limits": [
+  "Generated forms with familiar wording. Exact formatting and content are graded together."
+ ],
+ "failure": {
+  "what": "Old format lost.",
+  "observed": "The large step size largely erased the original answers while general probes held up.",
+  "lesson": "Ask for both jobs after each change."
+ },
+ "metrics": [
+  {
+   "key": "v1_old_7",
+   "label": "Round 1, seed 7, old",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v1_new_7",
+   "label": "Round 1, seed 7, new",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v1_probes_7",
+   "label": "Round 1, seed 7, probes",
+   "value": 9,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v1_old_19",
+   "label": "Round 1, seed 19, old",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v1_new_19",
+   "label": "Round 1, seed 19, new",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v1_probes_19",
+   "label": "Round 1, seed 19, probes",
+   "value": 10,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v2_old_7",
+   "label": "Round 2, seed 7, old",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v2_new_7",
+   "label": "Round 2, seed 7, new",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v2_probes_7",
+   "label": "Round 2, seed 7, probes",
+   "value": 9,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v2_old_19",
+   "label": "Round 2, seed 19, old",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v2_new_19",
+   "label": "Round 2, seed 19, new",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v2_probes_19",
+   "label": "Round 2, seed 19, probes",
+   "value": 8,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v3_old_7",
+   "label": "Round 3, seed 7, old",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v3_new_7",
+   "label": "Round 3, seed 7, new",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v3_probes_7",
+   "label": "Round 3, seed 7, probes",
+   "value": 9,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v3_old_19",
+   "label": "Round 3, seed 19, old",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v3_new_19",
+   "label": "Round 3, seed 19, new",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v3_probes_19",
+   "label": "Round 3, seed 19, probes",
+   "value": 8,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v4_old_7",
+   "label": "Round 4, seed 7, old",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v4_new_7",
+   "label": "Round 4, seed 7, new",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v4_probes_7",
+   "label": "Round 4, seed 7, probes",
+   "value": 9,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v4_old_19",
+   "label": "Round 4, seed 19, old",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v4_new_19",
+   "label": "Round 4, seed 19, new",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v4_probes_19",
+   "label": "Round 4, seed 19, probes",
+   "value": 9,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v5_old_7",
+   "label": "Round 5, seed 7, old",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v5_new_7",
+   "label": "Round 5, seed 7, new",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v5_probes_7",
+   "label": "Round 5, seed 7, probes",
+   "value": 9,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v5_old_19",
+   "label": "Round 5, seed 19, old",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v5_new_19",
+   "label": "Round 5, seed 19, new",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v5_probes_19",
+   "label": "Round 5, seed 19, probes",
+   "value": 9,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v6_old_7",
+   "label": "Round 6, seed 7, old",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v6_new_7",
+   "label": "Round 6, seed 7, new",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v6_probes_7",
+   "label": "Round 6, seed 7, probes",
+   "value": 11,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v6_old_19",
+   "label": "Round 6, seed 19, old",
+   "value": 3,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v6_new_19",
+   "label": "Round 6, seed 19, new",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v6_probes_19",
+   "label": "Round 6, seed 19, probes",
+   "value": 10,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v7_old_7",
+   "label": "Round 7, seed 7, old",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v7_new_7",
+   "label": "Round 7, seed 7, new",
+   "value": 12,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v7_probes_7",
+   "label": "Round 7, seed 7, probes",
+   "value": 9,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v7_old_19",
+   "label": "Round 7, seed 19, old",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v7_new_19",
+   "label": "Round 7, seed 19, new",
+   "value": 5,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v7_probes_19",
+   "label": "Round 7, seed 19, probes",
+   "value": 10,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v8_old_7",
+   "label": "Round 8, seed 7, old",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v8_new_7",
+   "label": "Round 8, seed 7, new",
+   "value": 22,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v8_probes_7",
+   "label": "Round 8, seed 7, probes",
+   "value": 9,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v8_old_19",
+   "label": "Round 8, seed 19, old",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v8_new_19",
+   "label": "Round 8, seed 19, new",
+   "value": 22,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v8_probes_19",
+   "label": "Round 8, seed 19, probes",
+   "value": 10,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v9_old_7",
+   "label": "Round 9, seed 7, old",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v9_new_7",
+   "label": "Round 9, seed 7, new",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v9_probes_7",
+   "label": "Round 9, seed 7, probes",
+   "value": 9,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v9_old_19",
+   "label": "Round 9, seed 19, old",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v9_new_19",
+   "label": "Round 9, seed 19, new",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v9_probes_19",
+   "label": "Round 9, seed 19, probes",
+   "value": 9,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v10_old_7",
+   "label": "Round 10, seed 7, old",
+   "value": 21,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v10_new_7",
+   "label": "Round 10, seed 7, new",
+   "value": 12,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v10_probes_7",
+   "label": "Round 10, seed 7, probes",
+   "value": 6,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v10_old_19",
+   "label": "Round 10, seed 19, old",
+   "value": 22,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v10_new_19",
+   "label": "Round 10, seed 19, new",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v10_probes_19",
+   "label": "Round 10, seed 19, probes",
+   "value": 8,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v11_old_7",
+   "label": "Round 11, seed 7, old",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v11_new_7",
+   "label": "Round 11, seed 7, new",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v11_probes_7",
+   "label": "Round 11, seed 7, probes",
+   "value": 8,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v11_old_19",
+   "label": "Round 11, seed 19, old",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v11_new_19",
+   "label": "Round 11, seed 19, new",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v11_probes_19",
+   "label": "Round 11, seed 19, probes",
+   "value": 9,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "t1_old_7",
+   "label": "Round 1, seed 7, old",
+   "value": 24,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t1_new_7",
+   "label": "Round 1, seed 7, new",
+   "value": 0,
+   "split": "test",
+   "detail": false
+  },
+  {
+   "key": "t1_probes_7",
+   "label": "Round 1, seed 7, probes",
+   "value": 9,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t1_old_19",
+   "label": "Round 1, seed 19, old",
+   "value": 24,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t1_new_19",
+   "label": "Round 1, seed 19, new",
+   "value": 0,
+   "split": "test",
+   "detail": false
+  },
+  {
+   "key": "t1_probes_19",
+   "label": "Round 1, seed 19, probes",
+   "value": 10,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t4_old_7",
+   "label": "Round 4, seed 7, old",
+   "value": 24,
+   "split": "test",
+   "detail": false
+  },
+  {
+   "key": "t4_new_7",
+   "label": "Round 4, seed 7, new",
+   "value": 24,
+   "split": "test",
+   "detail": false
+  },
+  {
+   "key": "t4_probes_7",
+   "label": "Round 4, seed 7, probes",
+   "value": 9,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t4_old_19",
+   "label": "Round 4, seed 19, old",
+   "value": 24,
+   "split": "test",
+   "detail": false
+  },
+  {
+   "key": "t4_new_19",
+   "label": "Round 4, seed 19, new",
+   "value": 24,
+   "split": "test",
+   "detail": false
+  },
+  {
+   "key": "t4_probes_19",
+   "label": "Round 4, seed 19, probes",
+   "value": 9,
+   "split": "test",
+   "detail": true
+  }
+ ],
+ "seeds": [
+  7,
+  19
+ ],
+ "curve": "workshop-language",
+ "hardware": {
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "transformers": "5.22.2",
+  "peft": "0.21.2",
+  "accelerate": "1.15.0"
+ }
+}

@@ -11,6 +11,10 @@ python examples/first-model/predict.py runs/first/model.json 0.8 -0.4
 
 That trains a model with three parameters, saves it, and uses it on a new input.
 
+## Follow the Experimental Workshop
+
+Run `python examples/workshops/walk.py vision --pause` and predict what happens when you freeze the weights. The [walkthrough guide](examples/workshops/README.md) covers six investigations. All six work offline with standard Python.
+
 ## Then install one environment
 
 ```bash
@@ -37,6 +41,7 @@ The top of `requirements.txt` says how to pick a PyTorch build for your card. Th
 | `diffusion` | Points, sounds and images from noise |
 | `dynamics` | Models that run on their own predictions |
 | `fluid-solver` | A learned pressure solver, and the formula it rediscovers |
+| `studies` | Replay the comparison chapters without model downloads. See [the guide](examples/studies/README.md) |
 | `architecture_lab` | Arithmetic for routing and memory in large models |
 | `shared` | Environment check, memory budget, run receipts |
 

@@ -1,0 +1,11 @@
+[
+  "Plain questions fare better. Both ticket styles lose many answers. Try exact words.",
+  "Dashed tickets reach the first three, usually below first. Combine both ranks.",
+  "Equal votes sacrifice plain matches. Try a smaller vote using raw word similarity.",
+  "Plain firsts improve but too many tickets remain outside the shortlist. Increase the word weight.",
+  "Dashed shortlists recover. Compact tickets still fail. Switch only on stronger word evidence.",
+  "The totals match MiniLM. Read the catalog key directly.",
+  "Dashed tickets now rank first. Teach the lookup one more spelling.",
+  "Both ticket kinds are solved here. Can the small word vote add another plain hit?",
+  "One extra first costs a shortlist hit. Lock this candidate and carry the simpler lookup as a control."
+]

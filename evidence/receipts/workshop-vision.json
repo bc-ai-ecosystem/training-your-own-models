@@ -1,0 +1,504 @@
+{
+ "id": "workshop-vision",
+ "page": "workshop-vision",
+ "title": "Two switches in one training loop",
+ "date": "2026-12-26",
+ "question": "Can the backbone learn while the normalization statistics stay fixed?",
+ "command": "python examples/workshops/walk.py vision --final-test",
+ "result": "The shorter fixed-statistics fit cleared both limits on new views.",
+ "baseline": "Head trained on frozen MobileNetV3 features",
+ "budget": {
+  "train_views": 192,
+  "batch": 8,
+  "selected_steps": 48,
+  "views_per_split": 72
+ },
+ "limits": [
+  "Two correlated views per generated part. No factory images."
+ ],
+ "failure": {
+  "what": "All views called intact.",
+  "observed": "Both ordinary tuning and updating batch statistics alone missed every damaged validation view.",
+  "lesson": "Separate gradient updates from module mode."
+ },
+ "metrics": [
+  {
+   "key": "v1_right_3",
+   "label": "Round 1, seed 3, right",
+   "value": 56,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v1_false_3",
+   "label": "Round 1, seed 3, false",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v1_miss_3",
+   "label": "Round 1, seed 3, miss",
+   "value": 16,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v1_right_11",
+   "label": "Round 1, seed 11, right",
+   "value": 57,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v1_false_11",
+   "label": "Round 1, seed 11, false",
+   "value": 15,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v1_miss_11",
+   "label": "Round 1, seed 11, miss",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v2_right_3",
+   "label": "Round 2, seed 3, right",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v2_false_3",
+   "label": "Round 2, seed 3, false",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v2_miss_3",
+   "label": "Round 2, seed 3, miss",
+   "value": 48,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v2_right_11",
+   "label": "Round 2, seed 11, right",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v2_false_11",
+   "label": "Round 2, seed 11, false",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v2_miss_11",
+   "label": "Round 2, seed 11, miss",
+   "value": 48,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v3_right_3",
+   "label": "Round 3, seed 3, right",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v3_false_3",
+   "label": "Round 3, seed 3, false",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v3_miss_3",
+   "label": "Round 3, seed 3, miss",
+   "value": 48,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v3_right_11",
+   "label": "Round 3, seed 11, right",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v3_false_11",
+   "label": "Round 3, seed 11, false",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v3_miss_11",
+   "label": "Round 3, seed 11, miss",
+   "value": 48,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v4_right_3",
+   "label": "Round 4, seed 3, right",
+   "value": 71,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v4_false_3",
+   "label": "Round 4, seed 3, false",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v4_miss_3",
+   "label": "Round 4, seed 3, miss",
+   "value": 1,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v4_right_11",
+   "label": "Round 4, seed 11, right",
+   "value": 71,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v4_false_11",
+   "label": "Round 4, seed 11, false",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v4_miss_11",
+   "label": "Round 4, seed 11, miss",
+   "value": 1,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v5_right_3",
+   "label": "Round 5, seed 3, right",
+   "value": 61,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v5_false_3",
+   "label": "Round 5, seed 3, false",
+   "value": 5,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v5_miss_3",
+   "label": "Round 5, seed 3, miss",
+   "value": 5,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v5_right_11",
+   "label": "Round 5, seed 11, right",
+   "value": 61,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v5_false_11",
+   "label": "Round 5, seed 11, false",
+   "value": 3,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v5_miss_11",
+   "label": "Round 5, seed 11, miss",
+   "value": 7,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v6_right_3",
+   "label": "Round 6, seed 3, right",
+   "value": 62,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v6_false_3",
+   "label": "Round 6, seed 3, false",
+   "value": 10,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v6_miss_3",
+   "label": "Round 6, seed 3, miss",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v6_right_11",
+   "label": "Round 6, seed 11, right",
+   "value": 53,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v6_false_11",
+   "label": "Round 6, seed 11, false",
+   "value": 19,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v6_miss_11",
+   "label": "Round 6, seed 11, miss",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v7_right_3",
+   "label": "Round 7, seed 3, right",
+   "value": 47,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v7_false_3",
+   "label": "Round 7, seed 3, false",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v7_miss_3",
+   "label": "Round 7, seed 3, miss",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v7_right_11",
+   "label": "Round 7, seed 11, right",
+   "value": 46,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v7_false_11",
+   "label": "Round 7, seed 11, false",
+   "value": 24,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v7_miss_11",
+   "label": "Round 7, seed 11, miss",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v8_right_3",
+   "label": "Round 8, seed 3, right",
+   "value": 56,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v8_false_3",
+   "label": "Round 8, seed 3, false",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v8_miss_3",
+   "label": "Round 8, seed 3, miss",
+   "value": 16,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v8_right_11",
+   "label": "Round 8, seed 11, right",
+   "value": 59,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v8_false_11",
+   "label": "Round 8, seed 11, false",
+   "value": 13,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v8_miss_11",
+   "label": "Round 8, seed 11, miss",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v9_right_3",
+   "label": "Round 9, seed 3, right",
+   "value": 71,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v9_false_3",
+   "label": "Round 9, seed 3, false",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v9_miss_3",
+   "label": "Round 9, seed 3, miss",
+   "value": 1,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v9_right_11",
+   "label": "Round 9, seed 11, right",
+   "value": 71,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v9_false_11",
+   "label": "Round 9, seed 11, false",
+   "value": 0,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "v9_miss_11",
+   "label": "Round 9, seed 11, miss",
+   "value": 1,
+   "split": "validation",
+   "detail": true
+  },
+  {
+   "key": "t1_right_3",
+   "label": "Round 1, seed 3, right",
+   "value": 56,
+   "split": "test",
+   "detail": false
+  },
+  {
+   "key": "t1_false_3",
+   "label": "Round 1, seed 3, false",
+   "value": 0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t1_miss_3",
+   "label": "Round 1, seed 3, miss",
+   "value": 14,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t1_right_11",
+   "label": "Round 1, seed 11, right",
+   "value": 61,
+   "split": "test",
+   "detail": false
+  },
+  {
+   "key": "t1_false_11",
+   "label": "Round 1, seed 11, false",
+   "value": 11,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t1_miss_11",
+   "label": "Round 1, seed 11, miss",
+   "value": 0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t4_right_3",
+   "label": "Round 4, seed 3, right",
+   "value": 71,
+   "split": "test",
+   "detail": false
+  },
+  {
+   "key": "t4_false_3",
+   "label": "Round 4, seed 3, false",
+   "value": 0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t4_miss_3",
+   "label": "Round 4, seed 3, miss",
+   "value": 1,
+   "split": "test",
+   "detail": false
+  },
+  {
+   "key": "t4_right_11",
+   "label": "Round 4, seed 11, right",
+   "value": 72,
+   "split": "test",
+   "detail": false
+  },
+  {
+   "key": "t4_false_11",
+   "label": "Round 4, seed 11, false",
+   "value": 0,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "t4_miss_11",
+   "label": "Round 4, seed 11, miss",
+   "value": 0,
+   "split": "test",
+   "detail": false
+  }
+ ],
+ "seeds": [
+  3,
+  11
+ ],
+ "curve": "workshop-vision",
+ "hardware": {
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "torchvision": "0.29.2+cu134",
+  "numpy": "2.5.4",
+  "pillow": "13.0.0"
+ }
+}

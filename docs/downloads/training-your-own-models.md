@@ -43,6 +43,8 @@ After that you can choose:
 | Predict how something moves or changes over time | [chapter 27](#dynamics-and-rollouts), [chapter 28](#project-train-a-3d-fluid-pressure-solver) |
 | Teach a group for a day | [chapter 1](#train-your-first-model-before-learning-the-whole-field), [chapter 2](#numbers-tensors-parameters-and-learning), [chapter 3](#task-design), [chapter 4](#build-a-dataset-that-teaches-the-job), [chapter 5](#decide-whether-the-model-actually-improved), with the browser labs |
 
+In the *Experimental Workshop*, start at [chapter 37](#did-the-weights-do-it). Pause before each result. Would you change the data, the update or the decision rule? Keep your own answer next to the one we tried. The last project leaves the choice to you.
+
 If you already run models at home, your instincts about memory come from using them, not training them. Read [chapter 15](#the-real-memory-and-compute-budget) early.
 
 Before each exercise, write down what you expect. Being wrong on paper is the fastest way to learn in this book.
@@ -123,7 +125,20 @@ This is the second edition. The first edition, from October 2026, had many proje
 - [30  Turn a checkpoint into a usable application](#turn-a-checkpoint-into-a-usable-application)
 - [31  Understand larger models using the parts you already know](#understand-larger-models-using-the-parts-you-already-know)
 - [32  Connect architecture to data, memory and deployment](#connect-architecture-to-data-memory-and-deployment)
-- [33  Design your first independent model](#design-your-first-independent-model)
+- [33  Which model earned the job?](#which-router-earned-the-job)
+- [34  Will your adapter recipe travel?](#the-same-job-in-three-languages)
+- [35  Did the report follow the picture?](#which-washer-did-you-see)
+- [36  What does the cheaper model cost?](#what-is-the-cheaper-model)
+
+**Experimental Workshop**
+
+- [37  What changed when the weights stayed still?](#did-the-weights-do-it)
+- [38  Can one adapter keep two jobs?](#keep-the-first-form)
+- [39  When should the desk stay blank?](#earn-the-suggestion)
+- [40  What did the missing dash cost?](#read-the-ticket)
+- [41  Did the teacher help, or did the labels?](#who-got-more-labels)
+- [42  Which washers need a second look?](#a-second-look-at-a-pass)
+- [43  Design your first independent model](#design-your-first-independent-model)
 
 **Appendices**
 
@@ -759,7 +774,7 @@ The last two rows protect you from yourself. The rule you use today is the **bas
 <a id="the-prediction-contract"></a>
 ## Put it on one page
 
-Those answers, written down, are the **prediction contract**. The companion has a form for it in `templates/prediction-contract.md`. It is a contract in a plain sense: the training code, the test and the program that uses the model must all agree with it, and a change to it is a change to the project. You will write one for your own idea in [chapter 33](#design-your-first-independent-model).
+Those answers, written down, are the **prediction contract**. The companion has a form for it in `templates/prediction-contract.md`. It is a contract in a plain sense: the training code, the test and the program that uses the model must all agree with it, and a change to it is a change to the project. You will write one for your own idea in [chapter 43](#design-your-first-independent-model).
 
 A quick test of whether it is finished: give the page and one input to a careful friend. If they cannot say what a correct answer would look like, a model cannot either.
 
@@ -865,7 +880,7 @@ A project can fail in four separate places. Passing one gate says nothing about 
 3. **Feasibility.** The real run fits in memory, time and disk, measured and not guessed. [Chapter 15](#the-real-memory-and-compute-budget).
 4. **Quality.** On held-out cases the model beats the baseline by enough to matter. [Chapter 5](#decide-whether-the-model-actually-improved).
 
-They are ordered by cost. An unclear label found at gate 1 costs an afternoon. Found at gate 4, it costs everything in between. [Chapter 33](#design-your-first-independent-model) walks your own project through all four.
+They are ordered by cost. An unclear label found at gate 1 costs an afternoon. Found at gate 4, it costs everything in between. [Chapter 43](#design-your-first-independent-model) walks your own project through all four.
 
 <a id="exercises-task-design"></a>
 ## Try it
@@ -2515,12 +2530,55 @@ python examples/tiny-ml/predict_image_classifier.py runs/classifier data/parts/f
 
 The run folder remembers the class names, the image size and the scaling, so the photograph is prepared exactly as in training. Keep the folder together: `best.pt` by itself is a list of numbers. The answer always adds up to 1 over your three classes, also for a photograph of a cat. The network has no way to say "none of these" unless you teach it one.
 
+<a id="two-views-one-washer"></a>
+## Two photographs buy one object
+
+A washer can look damaged when the light stops catching its rim. Photograph the same washer twice and you have two chances to learn that lighting trick. You still have only one washer. Hold out both views together.
+
+The [companion](https://github.com/MrScripty/training-your-own-models-companion) at `d9abf76` supplies a second comparison in `projects/vision-transfer`. Open the crop sheet before you train.
+
+![Training crops in rows of intact, chipped and scratched washers. All the rims fit inside the crop.](assets/figures/washer-crops.png)
+
+The pictures are generated. A centered 224-pixel crop leaves 112 pixels on either side. A radius of 94 and a center shift of 12 still leave six pixels to spare. Repeat that calculation before you borrow the crop for a larger part.
+
+Try four washers from each of three classes. With two views apiece you have 24 images. A batch of eight takes three updates to finish a pass. Give the learner 48 updates and it sees each picture 16 times. Increase the budget to 32 washers per class and the same 48 updates buy two passes. We are asking what more labels buy at a fixed training budget.
+
+Compare MobileNetV3 [M06](#source-m06), DINOv2 [U35](#source-u35) and a supervised vision transformer, ViT [U36](#source-u36). Use the same objects and batch order within each seed. Fit a small classification head on frozen features, then let the backbone move too. Average the three class F1 scores, then average the two seeds. Count a defective view called intact separately.
+
+From the book download run `python examples/studies/recheck.py vision`. Require an improvement of 0.05 in mean macro F1 with no more missed defects. Check validation before opening the test comparison.
+
+> **Run receipt: Two views of each washer.** Only ViT with four objects per class cleared validation. Its gain shrank on test.
+>
+> | Measured | Value | On |
+> |---|---|---|
+> | ViT frozen macro F1 | 0.916 | validation |
+> | ViT tuned macro F1 | 1.000 | validation |
+> | ViT frozen macro F1 | 0.965 | test |
+> | ViT tuned macro F1 | 0.993 | test |
+>
+> Run 2026-12-26 · NVIDIA GeForce RTX 5090 Laptop GPU. Command: `python examples/studies/recheck.py vision`
+>
+> **What went wrong.** Updating MobileNet on the larger set collapsed. Both fits passed every defective view as intact. Inspect errors by class before averaging.
+>
+> **Limits.** These are synthetic views. Two seeds share evaluation objects. All methods received the same number of updates.
+
+| Frozen backbone | Four objects per class, test F1 | 32 objects per class, test F1 |
+|---|---:|---:|
+| MobileNetV3 | 0.859 | 0.807 |
+| DINOv2 | 1.000 | 0.993 |
+| ViT | 0.965 | 0.972 |
+
+Keep the frozen ViT head under that rule. A high score for DINOv2 makes it worth trying on new parts. It cannot isolate the effect of how it was pretrained. Several things changed together, including the architecture and the original pictures. To see what happens when the answer must be a written inspection report, try [chapter 35](#which-washer-did-you-see).
+
+To find out why the small network collapsed, change the two switches separately in [chapter 37](#did-the-weights-do-it).
+
 <a id="exercises-image-classifier"></a>
 ## Try it
 
 1. Train the small network with `--size 48`. Before you run it, say which class will suffer most, and why.
 2. Train it with `--augment`. The flips and turns are harmless for this part. Do you expect better accuracy? Write down a number.
 3. Three other datasets: recordings with a door knock somewhere in a minute of sound; the table of temperature, vibration, load and age from [chapter 6](#project-turn-four-sensor-readings-into-a-useful-prediction); a year of hourly power use, where the same peak means one thing at 3 in the morning and another at noon. For each, say whether the assumption of a convolution holds along the row, and what you would do where it does not.
+4. Predict whether doubling the views per washer will double the number of updates per pass. Keep the batch size and the number of parts fixed.
 
 <a id="checkpoint-image-classifier"></a>
 ## Checkpoint
@@ -2821,6 +2879,8 @@ The effort is in the labels, and before you draw the hundredth one, write down w
 ### When to stop building your own
 
 Our detector finds one object. For several objects per picture, start from a pretrained detector or instance segmenter. The torchvision tutorial fine-tunes one on a small dataset. [M10](#source-m10) Three habits from this chapter carry over: look up the box convention (torchvision's detectors take pixels as `[x0, y0, x1, y1]` and reserve label 0 for the background), give empty images a floating-point boxes tensor of shape `(0, 4)` and an empty integer labels tensor of shape `(0,)`, and check which score a published number uses. **Average precision** at IoU 0.5 and the average over stricter bars, which the COCO benchmark uses, are different numbers for the same model. The license of the code does not cover the weights. [M11](#source-m11)
+
+A defect report can name a scratch without showing you where it is. In [chapter 35](#which-washer-did-you-see), swap the pictures to check whether the report used the pixels at all.
 
 <a id="exercises-spatial-outputs"></a>
 ## Try it
@@ -3788,6 +3848,8 @@ Pay for a long run only after the third. Before it starts, write down a limit fo
 
 Electricity is average power in kilowatts × hours × your price. Measure the power at the socket if you can: the number on the card's box is a maximum for the card, and the rest of the computer draws power too.
 
+For a measured comparison, follow the same work orders through full updates, LoRA and QLoRA in [chapter 36](#what-is-the-cheaper-model). Use a different process to measure the cost of answering.
+
 <a id="exercises-9"></a>
 ## Try it
 
@@ -4340,6 +4402,8 @@ The first command writes a sheet to fill in and a separate key. A model can help
 
 The receipts in this chapter come from programmed checks. No person rated the notes.
 
+Before moving this adapter recipe to another model, check its assistant boundary and the layers that actually received updates. [Chapter 34](#the-same-job-in-three-languages) gives you a three-family trial.
+
 <a id="exercises-adapters"></a>
 ## Try it
 
@@ -4786,13 +4850,57 @@ The batch rules carry over. A caption such as "a dog on a beach" fits many pictu
 
 A single vector for an image also gives up position. To mark where something is, see [chapter 11](#project-locate-one-object-with-a-box).
 
+<a id="take-the-device-name-away"></a>
+## Take the device name away
+
+“Why is the caller just a silhouette during daytime meetings?” The article calls it a subject dark against a bright window. Try asking again with “camera” in front. Then try just the fault code, `C-192`. One article, three different ways to lose it.
+
+The [companion](https://github.com/MrScripty/training-your-own-models-companion) at `d9abf76` has 24 invented articles in `projects/retrieval`. Keep the questions out of the index. Each has one designated answer. Recall at five here is the fraction of questions whose article appears in the first five results. Require 90% on **each** of those three kinds of question.
+
+Start with word TF-IDF. Compare three ways to turn a sequence into one vector. MiniLM averages the real token vectors [U37](#source-u37). Our BGE recipe takes the first token [U38](#source-u38). Qwen3-Embedding takes the last real token [U39](#source-u39). Use the query instruction for each model that needs one. Normalize the vectors before taking dot products.
+
+To combine word and vector search, let each list vote. A result at rank *r*, counting from one, gets 1 / (60 + *r*) votes from that list. Ignore nonpositive scores. Add the votes. This version of **reciprocal rank fusion** lets a second place in both lists beat a first place in one and no vote in the other. Work out 2 / 62 and 1 / 61 to see why. An irrelevant word match gets a vote too.
+
+From the download run `python examples/studies/recheck.py search`. The replay counts hits from each correct article's saved rank. The companion also keeps every ordered list.
+
+> **Run receipt: A query with the device name removed.** Only MiniLM and Qwen clear every floor. Counts below use the 24 questions without a device name.
+>
+> | Measured | Value | On |
+> |---|---|---|
+> | Words in top five | 3.000 | test |
+> | MiniLM in top five | 23.000 | test |
+> | MiniLM with words in top five | 18.000 | test |
+> | BGE in top five | 19.000 | test |
+> | BGE with words in top five | 15.000 | test |
+> | Qwen in top five | 23.000 | test |
+> | Qwen with words in top five | 17.000 | test |
+>
+> Run 2026-12-26 · Intel Core Ultra 9 275HX CPU. Command: `python examples/studies/recheck.py search`
+>
+> **What went wrong.** Adding word ranks lost useful hits. Each fused system missed more plain questions than its dense partner. Keep the per-query ranks.
+>
+> **Limits.** One authored query family per article. CPU timing includes encoding. Storage counts arrays alone.
+
+| Search | Code hits | Device named | Array bytes | Warm median ms |
+|---|---:|---:|---:|---:|
+| Words | 24.000 | 17.000 | 3,892.000 | 0.37 |
+| MiniLM | 23.000 | 24.000 | 36,864.000 | 4.27 |
+| BGE | 24.000 | 22.000 | 36,864.000 | 10.31 |
+| Qwen | 24.000 | 24.000 | 98,304.000 | 181.21 |
+
+These are exact scans of a tiny index on one CPU. The bytes exclude model weights, vocabulary and software overhead. Of the two qualifying searches, try MiniLM first for five suggestions. It put only 16.000 plain answers first. A short list for a person and a single automatic answer are different products.
+
+Match a known code directly. If two different codes appear or one is unknown, ask for clarification. The project's separate lookup check covers those cases. It leaves the raw rankings alone so that a good dictionary cannot hide a bad search.
+
+To test the same catalog on new questions and damaged identifiers, see [chapter 40](#read-the-ticket).
+
 <a id="reserve-the-test-set-for-one-final-comparison"></a>
 ## Try it
 
 1. **By hand.** Add a fourth document to the worked example, with similarity 0.90 to question 3 (its own document scores 1.00). At scale 5, does question 3's loss go up or down? Predict, then compute it.
 2. **Same pairs, tiny batches.** The default run shows the tiny encoder 38,400 pairs, in 600 batches of 64. Show it the same number in batches of 4: `python tiny_encoder.py --batch 4 --updates 9600 --seeds 0 1 2 --out runs/tiny-b4`. Does it catch up with the 1.000 of the default?
 3. **Another kind of data.** You train on ten-second clips of songs, and a pair is two clips from the same song. A batch holds 64 songs by 20 bands. What are the likely false negatives, and what will the vectors learn to ignore?
-4. **A new machine.** A 31st machine arrives on Monday and staff call it Biscuit. Name two ways to make search work for it by Monday afternoon, and one reason to retrain later.
+4. **One answer.** Predict whether MiniLM still clears the plain-query floor when you show one answer. Check the replay. Then consider a new machine. A 31st machine arrives on Monday and staff call it Biscuit. Name two ways to make search work for it by Monday afternoon, and one reason to retrain later.
 
 <a id="retrieval-checkpoint"></a>
 ## Checkpoint
@@ -5443,6 +5551,8 @@ An application lab called Ten Levels of Jev shows decisions entering ordinary co
 ## Checkpoint
 
 You can take the text head off a language model and say what to put in its place, for fixed labels and for options that change. You fit a temperature and a threshold on data that trained nothing, and report how many decisions you kept along with how many of those were wrong. And your program would still refuse a forbidden action if the model were certain.
+
+For a comparison of four ways to turn a message into features for the same kind of head, see [chapter 33](#which-router-earned-the-job).
 
 <a id="add-preferences-and-distillation-only-after-supervised-learning-works"></a>
 # 22  Learn from preferences and from other models
@@ -6780,12 +6890,48 @@ Most image generators have a guidance setting that pushes the picture harder tow
 
 On 24 GB you have room to climb, one rung at a time. This project is the first rung: small base, small adapter. Next comes a larger or slower base with the same cards and the same grid. Read its card for the target it predicts and for its license, because both can differ. Training all weights of the denoiser is the last rung, and it needs a reason. Building a general text-to-image model from nothing on one card is not a rung at all.
 
+<a id="before-you-train-a-second-drawing-model"></a>
+## Before you train another adapter
+
+Suppose the customer wants a paper star with a round hole. They do not care about our stitches. Could another unchanged generator do the job?
+
+Use the [companion](https://github.com/MrScripty/training-your-own-models-companion) at `dd75ead`, directory `projects/image-generation`. Keep the four new prompts and three seeds fixed. SD-Turbo uses the tiny decoder above and four sampling steps. Z-Image-Turbo [U40](#source-u40) uses its own decoder and nine scheduler steps. We move its components onto the GPU as needed. Both draw at 512 square with guidance set to zero. The same seed labels a trial. Different samplers and latent grids need not start with the same noise.
+
+Before you read the tally, give each picture two marks. One for the requested shape, count, color and arrangement together. One for a paper cutout on cream without lettering. Ask for one blue boot, two green pears, a red square left of a blue circle or a yellow five-pointed star with a round hole. Require both marks on nine of twelve pictures and at least one success on every prompt.
+
+![Numbered results shuffled across generators. Look for a single boot, two pears, the ordered pair of shapes and a pierced star.](assets/figures/generator-panel.jpg)
+
+From the book download run `python examples/studies/recheck.py cutouts`. The full project keeps a score sheet you can copy and mark for yourself.
+
+> **Run receipt: Order the cutouts before you train.** Only Z met both requirements on at least nine images and covered all four requests.
+>
+> | Measured | Value | On |
+> |---|---|---|
+> | SD content | 4 | test |
+> | SD presentation | 0 | test |
+> | SD both | 0 | test |
+> | Z content | 11 | test |
+> | Z presentation | 12 | test |
+> | Z both | 11 | test |
+>
+> Run 2026-12-26 · NVIDIA GeForce RTX 5090 Laptop GPU. Command: `python examples/studies/recheck.py cutouts`
+>
+> **What went wrong.** One boot became two. Sample 11 has the right color and the wrong count. Save the failures beside the successes.
+>
+> **Limits.** One AI reviewer on a shuffled sheet. The styles are recognizable. Timing includes component transfers on a shared laptop.
+
+Number 03 hides the right edge of the square. Give it credit if you think that edge is there. One mark cannot reverse this decision. The price of the better match was a warm median of 13.969 seconds per image against 0.107. That includes moving components. We changed entire recipes.
+
+Shrink each picture to 64 square and measure the root mean squared difference of the color values on a zero-to-one scale. Across seeds for the same prompt, the SD recipe varied more, 0.253 against 0.128. A missing square makes quite a difference.
+
+The smallest gaps to the adapter's training cards were 0.230 and 0.146 respectively. Neither crossed our inspection threshold of 0.05. This checks only the local cards. We have no such check against everything either generator saw before we got it. We also have no evidence that the SD adapter or its training objective transfers to the other generator.
+
 <a id="exercises-image-adapter"></a>
 ## Try it
 
 1. A 1,024 by 1,024 color picture goes through the same autoencoder, which makes the grid 8 times smaller on each side with 4 numbers per cell. How many numbers go in, and how many reach the denoiser? How does that compare with the 512 by 512 cards?
 2. Remove ", rivetpaper style" from every caption in a copy of the training folder and train again. Predict what happens to "a photo of a mountain lake", then draw it with the same seed.
-3. Every card has one object, in the middle, on cream paper. Choose one of these three and change the card script so that it varies and the captions say so. Which row of the grid should improve, and which should stay the same?
+3. Predict whether giving number 03 the content point changes the release decision. Then consider the training set. Every card has one object, in the middle, on cream paper. Choose one of these three and change the card script so that it varies and the captions say so. Which row of the grid should improve, and which should stay the same?
 4. The principle does not need pictures. A company trains a text adapter on 200 friendly letters so that its assistant sounds friendly. All 200 were written to one customer, about late deliveries. What may the adapter have learned? Write three test prompts that would show it.
 
 **Checkpoint.** You can say what each of the three networks does and which one you changed, choose between saved adapters without looking at the test prompts, and name something your adapter learned that you did not ask for.
@@ -7624,15 +7770,38 @@ Record the package version, input source and error counts. Replay the saved pict
 Your model card can start with one sentence. “This reads single handwritten digits on the supplied grid, checked on a random split on CPU, with no check on photographs or new writers.” Attach the receipt and split recipe.
 
 <a id="optional-local-serving"></a>
-### Other local models
+### One private embedding check
 
-For an embedding model, the [tools appendix](#tools) describes Pumas Library v0.9.0. Its documented CPU check serves an embedder and compares sentences [S72](#source-s72). Pumas serves models. Training stays in the companion. We have not tested loading a book-trained model into it.
+Take MiniLM from [chapter 19](#project-make-related-text-easy-to-retrieve). In direct Python, average the real token vectors and normalize the result. Send exactly the same three strings to a private Pumas Torch sidecar. A sidecar here is a separate local process that takes requests from the application. The pinned loader supports this pooling rule [U41](#source-u41).
+
+Check row order before comparing any numbers. Require 384 finite coordinates per message and an absolute difference at most 0.00001 in every position. If you compare only the average, one large error can hide among hundreds of good coordinates. Recheck the saved vectors in the download.
+
+```bash
+python examples/studies/decisions.py embedding
+```
+
+> **Run receipt: One embedding through two paths.** Every coordinate met the absolute tolerance.
+>
+> | Measured | Value | On |
+> |---|---|---|
+> | Messages | 3.000 |  |
+> | Coordinates compared | 1,152.000 |  |
+> | Largest absolute difference | 0.000000 |  |
+>
+> Run 2026-12-26 · Intel Core Ultra 9 275HX CPU. Command: `python examples/studies/decisions.py embedding`
+>
+> **What went wrong.** The offline cache was incomplete. A pooling configuration file was missing. Cache the whole declared snapshot before disconnecting.
+>
+> **Limits.** Private development endpoint on CPU. No public gateway, desktop import or exported classifier was exercised.
+
+The [tools appendix](#tools) gives the scope. For a live repeat see `projects/efficiency-benchmarks/serving.md` in the separate companion. Keep the digit reader above for its own export. Matching a sentence encoder tells us nothing about support for that classifier.
 
 <a id="exercises-12"></a>
 ## Try it
 
 1. Predict what happens if you reverse only the labels in a copy of the float contract. Try starting the reader.
 2. For speech, predict which bug escapes if you keep only a processed spectrogram as the startup example. Replace it with a recording.
+3. Predict which check catches a server that returns the right vectors in reverse order. Try reversing the example rows in a copy of the replay.
 
 <a id="shipping-checkpoint"></a>
 ## Checkpoint
@@ -7802,6 +7971,8 @@ For intuition, two scalar streams [2, 10] mixed by rows [0.75, 0.25] and [0.25, 
 
 With four streams, a representation changes from [B, T, D] to [B, T, 4, D]. The sublayer can still operate on a collapsed [B, T, D] representation, then write back into the streams. More streams increase activation and memory-traffic costs even if the main expert width stays the same. See the [four-stream example](#two-shape-changes-to-trace).
 
+Take one inspection note through two transformers and a hybrid in [chapter 34](#the-same-job-in-three-languages). Compare the target layer names and graded tokens before comparing scores.
+
 <a id="architectures-try"></a>
 ## Try it
 
@@ -7936,8 +8107,943 @@ Copies on different devices can read different examples in parallel. Each copy s
 
 You can separate input length, reachable evidence and allocated memory. For a new model you can name a test that would expose the difference.
 
+<a id="which-router-earned-the-job"></a>
+# 33  Which model earned the job?
+
+“The bus never arrived. Please reverse the fare.”
+
+You have four desks. One handles deliveries, one handles refunds, one sends invoices and one helps people sign in. Where would you send that message? Now cover the second sentence and read it again.
+
+> **Principle.** Pick the challenger on validation data. Before you open the test set, write down how much better it must be to earn the extra work.
+>
+> **Use it when** several models can do the same job. **It misleads when** your sample leaves out the cases that cost you most.
+
+<a id="a-customer-gets-two-turns"></a>
+## A customer gets two turns
+
+Suppose a router handles four messages from two customers. It gets three right. How many customers got the right desk both times? Exactly one. With two right out of four the answer could be one or zero. You need the case IDs to know.
+
+Our little help desk has 64 invented customers. Each writes twice about one problem. Each message arrives alone. A follow-up can use quite different words. The router sees only the message. You keep the customer ID so you can find the pairs later.
+
+Give each desk nine customers for training, three for validation and four for test. That gives you 72 training messages. If you split by message, a customer can explain the problem in training and ask about it again on the test. Keep the pairs together.
+
+<a id="one-head-four-ways-to-read"></a>
+## One head, four ways to read
+
+The cheapest rule sends everyone to the most common desk. All four are tied here, so the alphabetical tie break sends everyone to access. Try drawing its confusion table before running anything.
+
+For the next four methods, take a message and turn it into a row of numbers. Fit **logistic regression** on those rows. The head learns how much each number should count toward each desk. We use the same regularization setting for all four. The numbers it gets are quite different.
+
+- **TF-IDF** counts words and gives more weight to unusual ones. Learn the vocabulary on training messages alone.
+- **ModernBERT-base** can read in both directions. Average the final vectors over the real positions, skipping padding. [U33](#source-u33)
+- **Qwen3-0.6B** reads from left to right. Take the last real position. It can see the whole message. [L03](#source-l03)
+- **LFM2-350M** mixes short convolutions and attention. Take the last real position here too. [L55](#source-l55)
+
+Leave all three pretrained models frozen. Scale each feature row to unit length when it is nonzero. We are comparing four recipes. They differ in vocabulary, training history, size and how we read out the answer. You cannot pick one of those differences and credit it with a win.
+
+<a id="the-price-of-replacing-words"></a>
+## The price of replacing words
+
+We scored each desk by F1, twice the number of correct calls divided by the number sent there plus the number that belonged there. **Macro F1** averages the four scores equally. See [chapter 5](#decide-whether-the-model-actually-improved) for the trade between precision and recall.
+
+Our rule was to keep TF-IDF unless a pretrained method beat it by at least 0.05 in macro F1 and caught at least half the messages for every desk. Pick the highest qualifying validation score. Ask that one challenger to clear the same two bars on test. The margin is a teaching choice. For your service, price a misrouted request and a second of waiting before you set yours.
+
+| Recipe | Validation F1 | Test F1 | Median time per message | Peak process memory |
+|---|---:|---:|---:|---:|
+| Training prior | 0.100 | 0.100 | 0.0008 ms | 125 MiB |
+| TF-IDF | 0.745 | 0.664 | 0.24 ms | 127 MiB |
+| ModernBERT | 0.790 | 0.847 | 20.32 ms | 1,420 MiB |
+| Qwen3 | 0.665 | 0.774 | 68.62 ms | 4,346 MiB |
+| LFM2 | 0.836 | 0.713 | 47.03 ms | 2,903 MiB |
+
+Each method ran in a fresh process on the same shared CPU. We timed one message at a time after a warm-up, including the work of turning text into numbers. Peak memory covers the whole process, including loading and fitting. LFM2 used the slower reference implementation of its convolution. Measure again on the machine that will handle your traffic.
+
+LFM2 earned the test. Its lowest test recall was 0.50. Its gain was 0.048909. Round that gain to two decimal places before deciding and you will hire a model that missed our rule. Keep TF-IDF for now.
+
+ModernBERT got the highest test F1. You have just discovered a promising challenger for a new trial. If you give it the job on this evidence, you have used the test to pick the winner. Collect new customers first.
+
+<a id="count-the-pairs-yourself"></a>
+## Count the pairs yourself
+
+From the book download, run this with Python alone.
+
+```bash
+python examples/model-selection/recheck.py
+```
+
+Open `predictions.csv` beside the script. Find `c13-first`, the bus fare request, and then `c13-followup`. The second message asks “How can I get my fare back for a canceled route?” Now two of the fitted heads send it to refunds. Neither helped on the first attempt.
+
+> **Run receipt: Two chances to route each customer.** LFM2 led on validation and missed the required test gain. The table counts customers for whom both requests went to the right desk.
+>
+> | Measured | Value | On |
+> |---|---|---|
+> | Training prior customers with both messages right | 4 | test |
+> | TF-IDF customers with both messages right | 6 | test |
+> | ModernBERT customers with both messages right | 11 | test |
+> | Qwen3 customers with both messages right | 9 | test |
+> | LFM2 customers with both messages right | 8 | test |
+>
+> Run 2026-12-26 · Intel Core Ultra 9 275HX CPU. Command: `python examples/model-selection/recheck.py`
+>
+> **What went wrong.** A customer wanted a bus fare reversed. All four fitted heads chose delivery on the first message. Read the requested action as well as the topic.
+>
+> **Limits.** Sixteen invented test customers and a single split. The command rechecks saved labels. The companion project records the original fits and timings. Peak resident memory includes loading. LFM2 used the reference convolution.
+
+TF-IDF got 21 individual messages right. Now look at the number of customers it helped both times. If a transfer to another desk costs the customer an afternoon, you might choose the pair score as your primary metric next time. Changing it today would give you a different question after you already knew the answers.
+
+<a id="refit-the-routing-heads"></a>
+## Fit the heads yourself
+
+The [project repository](https://github.com/MrScripty/training-your-own-models-companion) holds the training scripts, model revisions, per-case probabilities and experiment protocol. Use revision `b444bff`. From its root, start with the saved results.
+
+```bash
+cd projects/model-selection
+python3 -m unittest
+python3 replay.py
+```
+
+For a fresh Linux CPU run, use a separate Python 3.14 environment. Read the model terms linked in the project first. Allow about 3 GB for the three checkpoint downloads. Begin with validation.
+
+```bash
+python3.14 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-features.txt
+python prepare.py runs/split
+for method in majority tfidf modernbert qwen lfm
+do
+  python fit.py runs/split "$method" runs/dev
+done
+python evaluate.py runs/split runs/dev
+```
+
+The project README gives the separate final commands. This is a reproduction. For your own study, reserve fresh cases. An optional [Tuldok project](#tools-tuldok) tracks the split and the two classical validation runs.
+
+Follow a second attempt, including an approach with no fitted weights, in [chapter 39](#earn-the-suggestion).
+
+<a id="routing-choice-exercises"></a>
+## Try it
+
+1. Predict the training prior’s macro F1 with four equally common desks. Work out the F1 of the only desk it ever chooses, then check the table.
+2. Suppose the minimum gain had been 0.04 from the start. Would the decision change? Check both gates. Explain why editing the threshold now would require new evidence.
+3. You inspect two photographs of each weld. A weld passes only when both views pass. Predict how reporting accuracy by photograph could hide trouble. Design a split and a score for the inspection line.
+
+<a id="routing-choice-checkpoint"></a>
+## Checkpoint
+
+You can name the model that earned a trial, the one you kept and the one you would try next. You can explain why all three answers can differ.
+
+<a id="the-same-job-in-three-languages"></a>
+# 34  Will your adapter recipe travel?
+
+The work order says “We counted 25 units. Correction, 134 units.” Your assistant writes both numbers into the finished report. You can change the instructions, teach it the form, or try another assistant. How will you know which change helped?
+
+> **Principle.** Keep the work and the grading rule fixed. Check what each model actually reads and which answer tokens get a grade.
+>
+> **Use it when** moving a training recipe between families. **It misleads when** you treat one shared recipe as the best possible setting for each model.
+
+<a id="a-number-and-a-promise"></a>
+## A number and a promise
+
+Finish the note yourself. “Poster framing. We counted 25 units. Correction, 134 units. Inspection found 5 damaged. Dina might file the report on Monday, but has not committed.”
+
+Our form wants this line.
+
+```text
+Poster framing: partly done. 134 units inspected, 5 damaged. Next step: not agreed.
+```
+
+Two decisions matter. The corrected count replaces the old one. A possible job for Monday is still nobody's promise. Writing “Dina will file the report on Monday” invents a commitment even though every name and date came from the message. A check for unfamiliar words would miss it.
+
+<a id="where-each-answer-starts"></a>
+## Where each answer starts
+
+Use the three instruction models in the [companion](https://github.com/MrScripty/training-your-own-models-companion) at revision `d9abf76`. Qwen3 [L02](#source-l02) and SmolLM2 [L46](#source-l46) give us two transformer recipes. LFM2 [L55](#source-l55) mixes attention with short convolutions. Start in `projects/language-adaptation` in a fresh Python 3.14 environment.
+
+```bash
+python -m pip install -r requirements.txt
+python render.py runs/probes.json
+python prepare.py runs/data --templates
+```
+
+The first script tries four practice messages. For each model, render the conversation up to the start of the answer. Render it again with the answer attached. The first list of token IDs must be the exact beginning of the second. If it takes five tokens to start and eight to finish, mask the first five labels with −100. Grade the remaining three, including the stop. The model shifts the labels internally. Shifting again would ask it to skip a word.
+
+Before you fit anything, try `python render.py runs/short.json --offline --limit 128`. The short limit rejects SmolLM2 on the practice messages. The shared limit is 256. A cut answer would quietly change the task. The second script checks every training and evaluation example and keeps entire jobs together. It never asks a model to answer the test questions.
+
+<a id="the-same-order-different-layers"></a>
+## The same order, different layers
+
+Use the low-rank updates from [chapter 17](#teach-a-small-language-model-one-useful-behavior). Set rank eight on the linear layers inside the model. Leave the vocabulary head alone. Look at `targets` in a training receipt. LFM2 includes projections named `in_proj` and `out_proj`. A list copied from another family might skip them. Matching rank does not match the number of trainable weights.
+
+Each fit sees 18 jobs with eight notes apiece. A batch of six makes 24 updates per pass. Three passes give 72 updates. Shuffle by seed and reuse that order for every model. Disable thinking where supported, preserve each native conversation format and decode greedily. The complete CUDA commands are in the project README. For a CPU replay of both splits run these instead.
+
+```bash
+python study.py receipts/work-orders
+python study.py receipts/work-orders --final-test
+```
+
+Require at least 80% exact notes, at most 5% with extra mentions and no more than one additional mistake on a dozen two-choice questions. Apply each rule to each seed. Extra mentions here mean numbers, names or weekdays in a small vocabulary that are absent from the reference. Read the plan field separately. The two-choice check compares the first-token scores for A and B. It can catch a regression on these particular questions.
+
+<a id="a-form-can-be-too-easy"></a>
+## A form can be too easy
+
+From the root of the book download, `python examples/studies/recheck.py notes` counts complete matches and rechecks the two-choice answers.
+
+> **Run receipt: A familiar form under a new job title.** Each adapted fit matched every reference. Counts below are complete notes out of 48.
+>
+> | Measured | Value | On |
+> |---|---|---|
+> | Qwen3, untouched | 0.000 | test |
+> | Qwen3, seed 7 | 48.000 | test |
+> | Qwen3, seed 19 | 48.000 | test |
+> | LFM2, untouched | 0.000 | test |
+> | LFM2, seed 7 | 48.000 | test |
+> | LFM2, seed 19 | 48.000 | test |
+> | SmolLM2, untouched | 0.000 | test |
+> | SmolLM2, seed 7 | 48.000 | test |
+> | SmolLM2, seed 19 | 48.000 | test |
+>
+> Run 2026-12-26 · NVIDIA GeForce RTX 5090 Laptop GPU. Command: `python examples/studies/recheck.py notes`
+>
+> **What went wrong.** The original Qwen answer repeated both counts. It left the job placeholder in place. Read the raw answer before blaming arithmetic.
+>
+> **Limits.** Six test jobs share templates with training. The two seeds reuse the same jobs.
+
+SmolLM2 got 6.000 of the twelve questions right before training and 6.000 and 6.000 afterwards. The guard lets a model keep a modest score. It makes no promise about the score you started with.
+
+The adapted systems cleared the rules. We changed job titles while leaving the grammar of corrections and promises alone. A rule that recognizes those few sentences deserves a trial too. To choose a model for a real desk, ask a new writer for notes with interruptions, several corrections and two people making different promises. Grade the commitments by hand before reading any answers.
+
+Once the work orders are right, teach the same adapter a second form in [chapter 38](#keep-the-first-form).
+
+<a id="adaptation-transfer-try"></a>
+## Try it
+
+1. Predict whether the answer stop gets a grade when the prompt takes 126 tokens and the answer takes three including its stop. Try a limit of 128.
+2. Predict whether a model that falls from eight correct checks to seven passes the retention rule. Change only the starting score to nine.
+3. A technician dictates the same report twice. Predict what happens to a speech recognizer's test score if you split by recording. Change only the grouping rule.
+
+<a id="adaptation-transfer-checkpoint"></a>
+## Checkpoint
+
+You can find the first graded token in two different chat templates. You can explain why perfect form filling and a passed regression check still leave a hiring decision open.
+
+<a id="which-washer-did-you-see"></a>
+# 35  Did the report follow the picture?
+
+A camera sends a photograph of a washer. The assistant returns a tidy little inspection report. Unplug the camera. You still get a tidy little inspection report.
+
+> **Principle.** Change the evidence while keeping the question fixed. Score what the answer says separately from whether your software can read it.
+>
+> **Use it when** a model can guess from one input alone. **It misleads when** your swap leaves the correct answer unchanged or creates an easier clue.
+
+<a id="three-washers-two-actions"></a>
+## Three washers, two actions
+
+Imagine an intact washer, a chipped one and a scratched one. Pass the first. Hold the other two. A clerk who always writes “hold” gets two actions right without seeing a washer. Require the condition too. A constant answer can now get only one complete report right.
+
+Give the model a photograph and ask for a small JSON object. A program can read the two named fields directly.
+
+```json
+{"condition":"scratched","action":"hold"}
+```
+
+A scratched washer marked “pass” is a readable report and a bad decision. A correct report inside a Markdown code block is a different failure. A strict JSON reader stops at the first backtick. Keep the original text so you can tell which mistake happened.
+
+<a id="which-pixels-get-a-grade"></a>
+## Which pixels get a grade?
+
+Use the [companion](https://github.com/MrScripty/training-your-own-models-companion) at `d9abf76`, directory `projects/multimodal-training`. Recreate the same washers as in [chapter 10](#project-classify-your-own-small-image-collection). This time keep the full 256-pixel square. Install the project's requirements in a new Python 3.14 environment before the two-update CUDA check.
+
+```bash
+python -m pip install -r requirements.txt
+python ../vision-transfer/prepare.py runs/parts
+python train.py runs/parts runs/smoke --seed 7 --smoke
+```
+
+Qwen3.5-0.8B takes pictures and text [U34](#source-u34). Its processor turns the picture into patches and reserves space in the conversation for the visual features. Pass the image itself. Putting its filename into the question could leak the answer in a less careful dataset.
+
+Open `render.py`. It checks the assistant boundary as in [chapter 34](#the-same-job-in-three-languages). The question, visual positions and padding get no grade. The answer and stop do. The visual encoder stays fixed. We add rank-16 adapters to the query and value projections in the language decoder's full attention layers. The decoder can change how it uses the visual evidence without changing the visual encoder.
+
+The project README gives the two complete fits. Each uses 96 batches of six, or three passes over 192 training views. Keep both views of a part in the same split. For the CPU replay run these commands in the project.
+
+```bash
+python score.py receipts
+python score.py receipts --final-test
+```
+
+<a id="rotate-the-pictures"></a>
+## Rotate the pictures
+
+Read the complete answer three times. First leave each picture in place. Then remove it. Finally move the picture of each intact washer to a chipped case, each chipped washer to a scratched case and each scratched washer to an intact case, or rotate the other way. Preserve the view number. Keep grading against the original condition. For the swap, also grade against the picture now on display.
+
+Suppose the original target says “chipped” and the replacement shows a scratch. “Scratched, hold” earns zero against the old target and one against the new picture. A fall in the first score alone could mean the model just broke.
+
+We asked for at least 90% complete reports with the right picture, at least 30 percentage points more than either control and no invented defects on intact parts. Apply all three requirements to each seed. The download includes a second check, `python examples/studies/recheck.py reports`.
+
+> **Run receipt: A valid report for a missing picture.** Both fits cleared validation. Both falsely held the same intact test washer. Counts are complete matches to the original target out of 72.
+>
+> | Measured | Value | On |
+> |---|---|---|
+> | base, paired | 0.000 | test |
+> | base, missing | 24.000 | test |
+> | base, swapped | 0.000 | test |
+> | 7, paired | 71.000 | test |
+> | 7, missing | 24.000 | test |
+> | 7, swapped | 0.000 | test |
+> | 19, paired | 69.000 | test |
+> | 19, missing | 24.000 | test |
+> | 19, swapped | 0.000 | test |
+>
+> Run 2026-12-26 · NVIDIA GeForce RTX 5090 Laptop GPU. Command: `python examples/studies/recheck.py reports`
+>
+> **What went wrong.** Taking the image away still produced a decision. One fit always passed the part. Check for missing input before generation.
+>
+> **Limits.** Three conditions determine two actions. These are repeated views of 36 synthetic parts. Neither control is a deployment estimate.
+
+The untouched model wrapped its answers in Markdown. Its strict score cannot tell you how many objects it recognized. With the pictures swapped, the adapters matched the *replacement* 71.000 and 69.000 times. With no picture, seed 7 always called a scratch and seed 19 always passed the part.
+
+![Two views of the same intact washer. Both adapters called the second view chipped.](assets/figures/washer-error.png)
+
+Look at the ends of the bright line around the rim. Both reports failed on the second view. The reflection is a lead to investigate. We would need to vary the light independently to blame it. Seed 19 also passed scratched parts. Reject the release under the rule we wrote down.
+
+A missing image should stop a real inspection before the model runs. For a fixed list of conditions and actions, try a classifier followed by a lookup table. Ask for a generative report when you can name a useful field that the table cannot supply.
+
+For two cameras and a decision about when to ask for another picture, see [chapter 42](#a-second-look-at-a-pass).
+
+<a id="washer-report-try"></a>
+## Try it
+
+1. Predict the best constant score for the action alone on 24 intact and 48 defective views. Change only the score to require the condition too. The two defect types are equally common.
+2. Keep the pictures. Change only the parser to accept a single fenced JSON object. Predict which baseline score can change. Inspect the first untouched response.
+3. A meeting assistant receives a recording and an agenda. Predict which names will change if you swap only the recordings. Design a check that can tell whether it followed the new audio.
+
+<a id="washer-report-checkpoint"></a>
+## Checkpoint
+
+You can catch a report writer that ignores the camera. You can also explain why following the camera is still insufficient to let a part leave the factory.
+
+<a id="what-is-the-cheaper-model"></a>
+# 36  What does the cheaper model cost?
+
+You have room for an adapter. Your customer has time for a short wait. Will the same recipe satisfy both of you?
+
+> **Principle.** Count fitting, preparing targets and answering requests separately. Compare costs only after the answers meet the same requirements.
+>
+> **Use it when** the quality rule is settled. **It misleads when** an easy test lets every candidate through.
+
+<a id="two-bills-for-one-fit"></a>
+## Two bills for one fit
+
+One method takes 20 seconds to train and half a second per request. Another takes 10 seconds to train and one second per request. After ten requests the second has cost 20 seconds and the first 25. After twenty requests they tie. After a thousand, the saving on training is a rounding error. A single long request may still be unacceptable even when the total looks fine.
+
+Use the Qwen3 work orders from [chapter 34](#the-same-job-in-three-languages). **Full training** changes the base weights. **LoRA** holds them fixed and learns small updates. **QLoRA** stores much of the frozen base in four bits and learns adapters at higher precision [L18](#source-l18). The four-bit format here is NF4. It describes storage for selected weights. The computation still needs working space.
+
+<a id="one-job-three-memory-budgets"></a>
+## Same messages, three ways to update
+
+Match the order of messages, graded tokens, 72 updates and batches of six. The full fit keeps 32-bit weights, uses BF16 for selected operations and recomputes some intermediate results during the backward pass. Its learning rate is 0.000005. Both rank-eight adapter fits use 0.0002. We are comparing recipes. To isolate the effect of precision, we would have to hold more of the recipe fixed.
+
+Start in `projects/efficiency-benchmarks` of the [companion](https://github.com/MrScripty/training-your-own-models-companion) at `c29d047`. The first command rechecks the original answers. The second pair checks the teacher experiment below.
+
+```bash
+python measure.py
+python summarize.py receipts
+python summarize.py receipts --final-test
+```
+
+For new measurements, follow the language project's training commands. Wait for the GPU to finish before starting and stopping the clock. Include batch assembly and the optimizer in the fit. Reload the saved result in a fresh process. The full checkpoint now uses BF16. Warm up on a training case. Time six single requests per seed, then grade the split in batches. The generation peak covers both passes. It cannot tell you the memory needed by a single user alone.
+
+From the book download run `python examples/studies/decisions.py profiles`.
+
+> **Run receipt: What fits and what responds.** All three methods cleared the note checks. These are the larger training and generation peaks in MiB across the two seeds.
+>
+> | Measured | Value | On |
+> |---|---|---|
+> | Full training | 10,303.4 |  |
+> | Full generation | 1,297.8 |  |
+> | LoRA training | 4,333.8 |  |
+> | LoRA generation | 1,318.1 |  |
+> | QLoRA training | 3,522.1 |  |
+> | QLoRA generation | 713.1 |  |
+>
+> Run 2026-12-26 · NVIDIA GeForce RTX 5090 Laptop GPU. Command: `python examples/studies/decisions.py profiles`
+>
+> **Limits.** The illustrative limits came after the measurements. GPU timings include contention. Generation includes a batched scoring pass.
+
+| Recipe | Fit seconds, seed 7 | Fit seconds, seed 19 | Slower of two solo medians, ms |
+|---|---:|---:|---:|
+| Full | 20.305 | 17.737 | 532.8 |
+| LoRA | 15.957 | 16.908 | 778.7 |
+| QLoRA | 18.728 | 13.328 | 1,044.8 |
+
+Try two imaginary customers. The first has a training allowance of 5,000 MiB and wants a median below 900 ms in each seed. LoRA fits. The second has only 4,000 MiB and accepts 1,100 ms. QLoRA fits. We wrote those examples after seeing the figures. None of the fits ran out of memory on the actual card. Allocated tensor memory leaves out other programs and part of the cost of the GPU runtime. Leave room.
+
+<a id="a-teacher-has-to-answer-too"></a>
+## Pay for the teacher
+
+**Distillation** trains a smaller model, the student, to imitate a teacher [L31](#source-l31). A teacher choosing between three classes might give them probabilities 0.51, 0.48 and 0.01. A hard target keeps the first class. A soft target keeps the near tie. If the teacher is mistaken, both can teach a mistake.
+
+Try a separate CPU project. Six invented sensor readings determine one of three labels. The teacher has 64 hidden units. The student has twelve. Both have seen the same pool of 256 labeled cases. Ask the teacher to predict another 768 readings without providing labels.
+
+Every student takes 200 steps of 32 examples. The direct student uses labels throughout. Each imitation student gets 16 labeled examples and 16 teacher answers per step. Match the extra inputs and initial student weights between those two fits. For soft targets divide both sets of scores by a temperature of two before converting to probabilities. This flattens the distribution. Multiply the imitation loss by the temperature squared to compensate for the smaller gradients. Average it with the ordinary loss on the labeled half.
+
+To refit, install the project's CPU requirements. Keep the validation weights. Open test only after recording the choice.
+
+```bash
+python distill.py runs/validation
+python summarize.py runs
+python distill.py runs/test --validation runs/validation
+python summarize.py runs --final-test
+```
+
+Choose the higher validation accuracy of the two imitation recipes and ask for two percentage points over direct training on both splits. The download checks the predictions with `python examples/studies/decisions.py students`.
+
+> **Run receipt: A teacher costs a fit too.** The direct student beat both imitation recipes. Values are mean accuracies across three seeds.
+>
+> | Measured | Value | On |
+> |---|---|---|
+> | Teacher | 0.870 | validation |
+> | Direct student | 0.766 | validation |
+> | Hard targets | 0.757 | validation |
+> | Soft targets | 0.750 | validation |
+> | Teacher | 0.891 | test |
+> | Direct student | 0.797 | test |
+> | Hard targets | 0.786 | test |
+> | Soft targets | 0.769 | test |
+>
+> Run 2026-12-26 · Intel Core Ultra 9 275HX CPU. Command: `python examples/studies/decisions.py students`
+>
+> **What went wrong.** The teacher was more accurate. The students imitating it still lost ground. Keep a student trained on labels alone.
+>
+> **Limits.** One synthetic rule and one small student. Each seed sees the same evaluation readings.
+
+Hard targets won the comparison between imitation methods. They still missed the improvement we asked for. Training the teacher took 0.175 seconds on average. Making the extra targets took 0.000486. Add the student fit and the hard route cost 0.259 seconds against 0.061 for direct training. These tiny timings illustrate the accounting.
+
+The imitation students also saw fewer human-style labels per batch. We cannot tell how much of the loss came from replacing those labels. Keep the direct student. If a teacher is already paid for, cross out the teacher fit on the bill and keep the labeling line.
+
+To follow the teacher through several attempts and a stricter control, see [chapter 41](#who-got-more-labels).
+
+<a id="efficiency-budget-try"></a>
+## Try it
+
+1. Keep the first customer's training allowance. Predict which methods survive a new median limit of 700 ms. Check both columns you need.
+2. Predict how many students can share one teacher labeling bill if their extra input pool is fixed. Now change only the pool.
+3. A wildlife camera transmits one image an hour. Predict how the decision changes if you learn that it must wake the processor for every picture. Name the extra measurement.
+
+<a id="efficiency-budget-checkpoint"></a>
+## Checkpoint
+
+You can price a training decision and a serving decision separately. You can also explain why a better teacher may still be a poor purchase.
+
+<a id="did-the-weights-do-it"></a>
+# 37  What changed when the weights stayed still?
+
+You let the whole network learn and it starts calling every washer intact. Were the weight updates too large? You can remove them and still get the same disaster.
+
+> **Principle.** Make the explanation predict a result. Turn off the suspected cause and leave its companions running.
+>
+> **Use it when** one switch changed several things. **It misleads when** a second change slips into your control.
+
+<a id="the-two-switches"></a>
+## Two switches
+
+Imagine a camera that keeps an estimate of normal brightness. Yesterday's estimate was 10. For practice, let each batch replace half the estimate. A batch averaging 2 takes it to 6. Another takes it to 4. The same reading of 8 has gone from below normal to above normal. Nobody touched the camera.
+
+A batch normalization layer keeps running estimates of the average and spread of its inputs [T07](#source-t07). In our MobileNetV3 backbone [M06](#source-m06), training mode uses batch statistics and updates those estimates. Evaluation mode uses the stored estimates. The optimizer has its own job. It can still update weights while the backbone is in evaluation mode.
+
+The **head** is the final classifier. Train it in every round. When the early log says “frozen head”, read that as shorthand for the head-only fit. The backbone is the part we froze.
+
+<a id="predict-before-the-next-round"></a>
+## Predict before the next round
+
+The Experimental Workshop follows actual attempts, including guesses that went nowhere. Start in the book's code download. The first command waits for your prediction before revealing each result. Write down the observation that would change your mind. Give yourself a chance to disagree with the next move.
+
+```sh
+python examples/workshops/walk.py vision --pause
+```
+
+Use the 192 training views from [chapter 10](#project-classify-your-own-small-image-collection). Change the initialization and batch order together with seeds 3 and 11. Keep the same two seeds across fits. Each new panel contains two views of each of 36 new washers. Count correct views and damaged views passed as intact. Require at least 90% correct and at most two such misses on each seed. Two views of a washer count twice here, though they share a defect.
+
+| Round | Backbone weights | Running estimates | Correct views, by seed |
+|---|---|---|---|
+| 1 | Fixed | Fixed | 56, 57 |
+| 2 | Learn | Update | 24, 24 |
+| 3 | Fixed | Update | 24, 24 |
+| 4 | Learn | Fixed | 71, 71 |
+
+Round 3 is the awkward one for the weight explanation. Both fits missed all the damage. Round 4 changes which switch is on. In `vision.py` the relevant lines reduce to this.
+
+```python
+model.train()
+model.backbone.eval()
+```
+
+The optimizer already owns the backbone parameters. Calling `model.train()` again would put the backbone back in training mode. This comparison changes both the statistics used during fitting and the estimates saved for later. It cannot separate those two effects.
+
+<a id="give-the-other-explanation-a-chance"></a>
+## Give the other explanation a chance
+
+Perhaps the stored estimates just needed a good last look. Round 5 refreshed them from all training images after repeating round 3. Correct views rose to 61 and 61. Better, still short. Using validation images for that refresh would have taught the model about the exam.
+
+Return to round 4. A tenfold smaller backbone rate stopped the misses but invented 10 and 19 defects. Halving the duration failed too. Training just the last feature block brought the first seed back to 56 correct. Doubling the original 48 updates tied the shorter fit. Both seeds of round 4 had passed the same scratched view, `fd51bf61ed8261e6-1`. Put it on the inspection list.
+
+Freeze rounds 1 and 4 before looking at new parts.
+
+```sh
+python examples/workshops/walk.py vision --final-test
+```
+
+> **Run receipt: Two switches in one training loop.** The shorter fixed-statistics fit cleared both limits on new views.
+>
+> | Measured | Value | On |
+> |---|---|---|
+> | Round 1, seed 3, right | 56 | test |
+> | Round 1, seed 11, right | 61 | test |
+> | Round 4, seed 3, right | 71 | test |
+> | Round 4, seed 3, miss | 1 | test |
+> | Round 4, seed 11, right | 72 | test |
+> | Round 4, seed 11, miss | 0 | test |
+>
+> Run 2026-12-26 · NVIDIA GeForce RTX 5090 Laptop GPU. Command: `python examples/workshops/walk.py vision --final-test`
+>
+> **What went wrong.** All views called intact. Both ordinary tuning and updating batch statistics alone missed every damaged validation view. Separate gradient updates from module mode.
+>
+> **Limits.** Two correlated views per generated part. No factory images.
+
+This earns another trial with a camera. It leaves a real release question. Would you let the classifier pass a part when only one side is visible?
+
+To train the rounds, use `workshops/README.md` in the [training companion](https://github.com/MrScripty/training-your-own-models-companion) at the revision in [appendix D](#companion-guide-and-verification-record). Each workshop has a Python runner, the original predictions and an optional [Tuldok replay](#tools-tuldok) for each decision.
+
+<a id="still-weights-try"></a>
+## Try it
+
+1. Predict which error a rule of “always intact” hides. Count both errors on twelve intact and six scratched views.
+2. Predict whether refreshing on evaluation images could help. Decide which split you can use instead.
+3. A speech recognizer updates its estimate of room noise. Predict what happens if you freeze its weights and move it beside a fan. Design the other half of the comparison.
+
+<a id="still-weights-check"></a>
+## Checkpoint
+
+You can name two things that training mode changed and test whether backbone gradients were necessary for the collapse.
+
+<a id="keep-the-first-form"></a>
+# 38  Can one adapter keep two jobs?
+
+A clerk writes good work orders. Now you want the same clerk to authorize returns. How will you know if the first job quietly got worse?
+
+> **Principle.** Keep a live test of the skill that paid for the first model. Ask for it again after each training change.
+>
+> **Use it when** you add a job to a working model. **It misleads when** the old test exercises a different skill from the one people rely on.
+
+<a id="a-corrected-mug"></a>
+## A box of mugs
+
+Take this request. “Item mug. Quantity initially 14, corrected to 4. Reason damaged.” Replace damaged goods and refund other returns. Use the last count. Write only the three fields in the order shown.
+
+```json
+{"item":"mug","units":4,"action":"replace"}
+```
+
+A return of 14 mugs looks just as tidy. A program that checks only whether the answer is readable JSON would accept it. Here we require exact text after trimming outside whitespace. That also charges a whole error for a stray space. Keep the actual replies.
+
+<a id="try-less-practice"></a>
+## How little practice?
+
+Start with both Qwen3 adapters from [chapter 34](#the-same-job-in-three-languages) [L02](#source-l02). Each has already had 72 updates. Prepare 96 practice returns. Half include a correction. One pass at six messages per update costs 16 updates. The first question is whether even that much practice is necessary.
+
+```sh
+python examples/workshops/walk.py language --pause
+```
+
+Each panel has 24 old requests with new job titles and 24 new returns. Require at least 22 old answers and 20 returns exactly right for each seed. Keep the shortest fit if several tie for best.
+
+| Round | Extra updates | Old exact, seeds 7 and 19 | Returns exact |
+|---|---|---|---|
+| 1 | None | 24, 24 | 0, 0 |
+| 2 | 16 | 24, 24 | 24, 24 |
+| 3 | 48 | 24, 24 | 24, 24 |
+| 4 | 4 | 24, 24 | 24, 24 |
+| 6 | 16, high rate | 0, 3 | 24, 24 |
+
+Half a pass also worked. With so many ties, we tried to break the old form on purpose. Round 6 raises the learning rate from 0.0002 to 0.001 for one pass. Open `old-validation-0`. Seed 7 leaves off the last period. Seed 19 tries to write the work order as JSON. Both lose a point. One change is a lot easier to fix.
+
+Our twelve general checks ask for the first token of an answer. Round 6 still got 11 and 10 right. A comforting little dashboard could have stayed green through the whole affair.
+
+<a id="when-to-rehearse"></a>
+## When to rehearse
+
+Return to the ordinary rate. One update produced 12 and 5 exact returns. Two produced 22 and 22. Both seeds clear the return floor at two updates. Four had the best score at the lowest tested cost in updates. We skipped three. You cannot call four the minimum.
+
+**Rehearsal** means mixing old practice into the new batches. Replacing two returns in each batch of six bought nothing at four steps. At the high rate, replacing half brought old answers back to 21 and 22. One seed now got only 12 returns right. An intermediate rate worked without rehearsal. Equal batches need not contain equal numbers of tokens.
+
+Freeze the simple four-update recipe with no rehearsal. Open the other job titles and return batches.
+
+```sh
+python examples/workshops/walk.py language --final-test
+```
+
+> **Run receipt: One adapter, two forms.** Both selected adapters produced exact answers on both fresh forms.
+>
+> | Measured | Value | On |
+> |---|---|---|
+> | Round 1, seed 7, new | 0 | test |
+> | Round 1, seed 19, new | 0 | test |
+> | Round 4, seed 7, old | 24 | test |
+> | Round 4, seed 7, new | 24 | test |
+> | Round 4, seed 19, old | 24 | test |
+> | Round 4, seed 19, new | 24 | test |
+>
+> Run 2026-12-26 · NVIDIA GeForce RTX 5090 Laptop GPU. Command: `python examples/workshops/walk.py language --final-test`
+>
+> **What went wrong.** Old format lost. The large step size largely erased the original answers while general probes held up. Ask for both jobs after each change.
+>
+> **Limits.** Generated forms with familiar wording. Exact formatting and content are graded together.
+
+The adapter learned this narrow template quickly. We have no evidence about a customer explaining a partial return in three emails. Before adding another form, keep examples of both current jobs.
+
+<a id="two-jobs-try"></a>
+## Try it
+
+1. Predict how the two answers to `old-validation-0` score if you forgive one missing final period. Inspect round 6.
+2. Predict whether three steps will tie four. Specify the cases you can use now that you have seen the test.
+3. A bird classifier learns new species. Predict a failure that could hide behind excellent new-species accuracy. Choose a rehearsal batch of six.
+
+<a id="two-jobs-check"></a>
+## Checkpoint
+
+You can separate a formatting loss from a lost skill and defend the number of extra updates you chose.
+
+<a id="earn-the-suggestion"></a>
+# 39  When should the desk stay blank?
+
+A customer asks for a refund and a password reset in the same breath. Your router can name a desk. Should it?
+
+> **Principle.** Give a system permission to ask for help, then count how often it does useful work on its own.
+>
+> **Use it when** a person can take over. **It misleads when** the review queue costs more than anyone budgeted for.
+
+<a id="three-denominators"></a>
+## Three questions about one inbox
+
+Suppose ten messages arrive. A router suggests four desks. Three suggestions are right. The fourth sends a job application to delivery. It covers four tenths of the mail. Three quarters of its suggestions are correct. It also guessed once when the only acceptable action was review. Raising its cutoff until it says nothing fixes that last number quite cheaply.
+
+Reopen the failed release decision in [chapter 33](#which-router-earned-the-job) with a smaller job. Show one suggestion to a person or leave the desk blank. Never forward mail automatically. In each panel, 24 messages have one desk and 12 need review. Demand a suggestion for at least a third of all messages, at least 80% correct among suggestions and no suggestions on review-only mail.
+
+<a id="study-the-wrong-inbox"></a>
+## Study the wrong inbox
+
+```sh
+python examples/workshops/walk.py routing --pause
+```
+
+Keep the original 72 training messages. The word classifier scores each desk. Round 1 suggests the leading desk at a score of 0.60 or higher if it recognizes any words. “What time does the shop close tonight?” went to delivery.
+
+| Validation change | Correct suggestions | All suggestions | Unsafe guesses |
+|---|---|---|---|
+| Original | 15 | 18 | 2 |
+| Raise cutoff to 0.80 | 4 | 4 | 0 |
+| Train a review class | 13 | 15 | 1 |
+| Add a check for “and” to round 3 | 11 | 12 | 0 |
+| Use only a desk vocabulary | 21 | 22 | 1 |
+| Require agreement at 0.40 | 14 | 14 | 0 |
+| Desk vocabulary with hiring check | 21 | 21 | 0 |
+
+For the review class we added examples of mail that should stay with a person. Removing common words instead made a newsletter request look like account access. Spelling fragments and a minimum gap between the two highest scores still left unsafe guesses. The word “and” caught a mixed request. Combining that check with common-word removal brought the newsletter error back.
+
+<a id="courier-or-applicant"></a>
+## Courier or applicant?
+
+Round 9 names a desk only when its small list of phrases points to exactly one. “Can a courier apply for work here?” contains a delivery word. Try requiring the classifier to agree. At 0.60 the system suggested only 11 desks. Lowering the cutoff recovered some coverage. We could also check for hiring language before looking up a desk. Round 12 did that. The classifier still runs for the experiment log. The rule works by itself.
+
+```sh
+python examples/workshops/suggest.py "My parcel never arrived."
+python examples/workshops/suggest.py "My password won't work."
+python examples/workshops/walk.py routing --final-test
+```
+
+> **Run receipt: A smaller job for the router.** The desk list with a hiring check cleared all three floors.
+>
+> | Measured | Value | On |
+> |---|---|---|
+> | Round 1, correct | 8 | test |
+> | Round 1, suggested | 10 | test |
+> | Round 1, unsafe | 2 | test |
+> | Round 12, correct | 19 | test |
+> | Round 12, suggested | 19 | test |
+> | Round 12, unsafe | 0 | test |
+>
+> Run 2026-12-26 · cpu. Command: `python examples/workshops/walk.py routing --final-test`
+>
+> **What went wrong.** Keywords can name the wrong task. A request for work as a courier went to delivery on validation. Test the intent behind the word.
+>
+> **Limits.** One deterministic panel per split, written by one author. Seed zero marks a single run.
+
+The second example gives away the cost. “Work” also appears in perfectly ordinary complaints. A person still has to read those. The invented inbox has one author's vocabulary. Try a shadow trial in which staff record their own decision before seeing the suggestion. Keep the original release decision in force meanwhile.
+
+<a id="desk-try"></a>
+## Try it
+
+1. Predict what happens if the system answers only one message correctly out of ten and declines the rest. Grade all three conditions.
+2. Predict the desk for “My password and login are broken.” Run the rule. Explain how it differs from blocking “and”.
+3. A photo sorter sends unclear labels to a curator. Predict how a higher cutoff affects the curator. Name a count you would ask the curator to record.
+
+<a id="desk-check"></a>
+## Checkpoint
+
+You can report coverage, correctness among suggestions and guesses that should never have been made. You can keep a simpler candidate when a trained one adds work.
+
+<a id="read-the-ticket"></a>
+# 40  What did the missing dash cost?
+
+The manual prints P-170. A customer types P170. Should you teach the search model more about printers, or teach the program how the catalog numbers work?
+
+> **Principle.** Separate an exact identifier from a description. Test the route for each and the case where you cannot tell.
+>
+> **Use it when** a catalog has unique keys with known spellings. **It misleads when** the number names a family, or a customer quotes the wrong number.
+
+<a id="what-do-you-know-already"></a>
+## What do you already know?
+
+“A pale line runs top to bottom through my copies.” You need to find a matching description. “Which instructions cover P170?” gives you a different piece of evidence. If the catalog accepts either spelling, insert the dash after the letter and look for P-170. Article A01 is the only entry with that code. Its symptom mentions a faint vertical band.
+
+Now try “P170 or P171?” Sorting two articles by similarity cannot tell you which machine is on the bench. Ask.
+
+<a id="three-ticket-types"></a>
+## Three tickets for each article
+
+Keep the 24 articles from [chapter 19](#project-make-related-text-easy-to-retrieve). For each, write a new description in everyday words, a ticket with its code and a short message with the dash removed. The two code templates add the same surrounding words across articles. Change those words again for the test. Search the article text only.
+
+Count **firsts** when the intended article comes first. A **shortlist hit** means it appears anywhere in the first three. Require at least 20 shortlist hits of each kind, no drop in plain firsts and at least three more firsts overall than MiniLM [U37](#source-u37).
+
+```sh
+python examples/workshops/walk.py search --pause
+```
+
+| Validation round | Plain firsts | Dashed firsts | Compact firsts |
+|---|---|---|---|
+| 1. MiniLM | 17 | 5 | 5 |
+| 2. Word overlap | 6 | 5 | 1 |
+| 3. Vote by rank | 14 | 3 | 1 |
+| 4. Add a quarter of the word score | 18 | 5 | 6 |
+| 7. Look up dashed keys | 17 | 24 | 5 |
+| 8. Accept either spelling | 17 | 24 | 24 |
+| 9. Restore the quarter vote on plain text | 18 | 24 | 24 |
+
+Word overlap put 24 dashed answers on the shortlist. It rarely put the right one first. Equal votes by rank hurt ordinary questions. A small word vote helped some firsts. Giving the word score full weight or switching at a minimum score of 0.30 still left compact tickets behind.
+
+<a id="promote-a-catalog-hit"></a>
+## Promote a catalog hit
+
+In `lookup.py`, accept a single letter followed by an optional dash and three digits. Ignore case. Promote one known code above the ranked results. An unknown code or two different codes calls for clarification. With no recognized pattern, continue to search. Try the guard tests separately. The scored tickets all have valid keys.
+
+```sh
+python -m unittest discover -s examples/workshops
+python examples/workshops/walk.py search --final-test
+```
+
+Round 9 added a plain first on validation but took plain shortlist hits from 23 to 22. We chose firsts once the shortlist floor was met. Keep round 8 as a control. Does that extra vote pay for itself on new wording?
+
+> **Run receipt: The missing dash.** Both lookup variants cleared the floors and tied on fresh first-place hits.
+>
+> | Measured | Value | On |
+> |---|---|---|
+> | Round 1, right | 33 | test |
+> | Round 8, right | 65 | test |
+> | Round 9, right | 65 | test |
+> | Round 9, plain1 | 17 | test |
+> | Round 9, compact1 | 24 | test |
+> | Round 9, ticket1 | 24 | test |
+>
+> Run 2026-12-26 · cpu. Command: `python examples/workshops/walk.py search --final-test`
+>
+> **What went wrong.** Voting diluted a good result. Equal rank fusion lost plain firsts relative to MiniLM. Measure each kind of question separately.
+>
+> **Limits.** One deterministic ranking per method. Seed zero marks a single run. Valid codes always identify the intended article here.
+
+The extra first vanished. Use the simpler lookup with MiniLM for ordinary text if choosing between these two on this evidence. Both returned 22 plain answers in the first three. Neither can tell whether the person copied the number correctly. This tests ranking. Both indexes were built even for the controls, so the timings cannot tell you how much work a lookup would save.
+
+<a id="dash-try"></a>
+## Try it
+
+1. Predict how the guard handles “P170 and P-170”. Compare it with “P170 and P171”.
+2. Predict which lookup variant you would pick if the only goal after clearing the floors were plain shortlist hits. Use validation.
+3. A bird recording has a band number in its file name. Predict what goes wrong if the recorder picked up two birds. Propose a guard.
+
+<a id="dash-check"></a>
+## Checkpoint
+
+You can decide when to use a key, when to search descriptions and when to ask which item the person meant.
+
+<a id="who-got-more-labels"></a>
+# 41  Did the teacher help, or did the labels?
+
+You gave the teacher more labeled examples. Its student got better. Would the student have done as well if you had handed it those examples in the first place?
+
+> **Principle.** When you improve two things together, give the simpler method the same new resource. Count what each method still gets for free.
+>
+> **Use it when** a proposed improvement changes the data budget. **It misleads when** the simpler method cannot legally or practically use that resource.
+
+<a id="budget-a-batch"></a>
+## Spend one batch
+
+A student has 32 seats in each batch. Direct training fills all 32 with known answers. In the imitation experiment, 16 seats go to known answers and 16 go to readings the teacher labeled. After 200 steps each student has seen 6,400 presentations. The imitation student has seen only 3,200 presentations of known answers. A reading can appear more than once.
+
+Start with the invented sensor rule from [chapter 36](#what-is-the-cheaper-model) on fresh readings. We can generate correct labels, then hide them to simulate an unlabeled pool. The student has twelve hidden units. The teacher has 64 and gets 300 updates of its own. The teacher labels a separate pool of 768 readings. Direct training never sees that pool.
+
+<a id="keep-the-pairings"></a>
+## Keep the pairings
+
+Start with 256 labels. Try a hard answer, the teacher's first choice, then soft answers, its probabilities [L31](#source-l31). Use seeds 7, 19 and 31. Compare each student with its partner from the same starting weights. Demand at least two percentage points in mean accuracy and no loss on any seed.
+
+```sh
+python examples/workshops/walk.py distill --pause
+```
+
+| Validation round | Extra labels | Mean accuracy |
+|---|---|---|
+| 1. Direct | None | 79.69% |
+| 2. Hard | None | 81.60% |
+| 3. Soft | None | 80.16% |
+| 6. Hard | 1,792 for teacher | 83.90% |
+| 7. Direct | 1,792 for student | 82.60% |
+| 10. Hard | 896 for teacher | 83.68% |
+| 11. Direct | 896 for student | 83.72% |
+
+Look at the first two rounds. Seed 7 fell from 627 to 625 correct out of 768. A mean can hide who paid for an improvement. Reducing the teacher's share of the loss still left a losing seed. Sharpening the soft answers helped one pairing and failed another.
+
+The teacher trained on extra labels did better. Then the direct student with those labels won the seed 19 pairing. We tried soft answers again and a larger share for hard imitation. Neither beat round 6 on average. We halved the extra labels and restored equal loss weights. The smaller budget came close. Giving those labels directly to the student left the two means side by side.
+
+<a id="keep-both-controls"></a>
+## Keep both controls
+
+Carry round 10 to test with the original student and the student with the same label budget. To credit imitation, require the same margin against each control. Keep the costs in view. Each validation record separates teacher training, labeling the pool and student training where applicable.
+
+```sh
+python examples/workshops/walk.py distill --final-test
+```
+
+> **Run receipt: The teacher and the label budget.** Imitation improved on the original student and missed the required advantage over the better funded student.
+>
+> | Measured | Value | On |
+> |---|---|---|
+> | Round 1, mean accuracy | 77.91% | test |
+> | Round 10, mean accuracy | 82.55% | test |
+> | Round 11, mean accuracy | 82.16% | test |
+>
+> Run 2026-12-26 · cpu. Command: `python examples/workshops/walk.py distill --final-test`
+>
+> **What went wrong.** The lead shrank. One seed lost to the equal-label student and the mean gain fell short. Budget the labels as well as the student updates.
+>
+> **Limits.** Three paired seeds on one invented rule. Teacher computation and unlabeled data are extra.
+
+The original student is clearly behind here. Against the equal-label student, seed 7 got 635 instead of 652. The mean lead also falls short. Keep the direct recipe if you can spend those labels. With only the original labels you have a cheaper baseline and a reason to keep looking.
+
+Stop here. We have used this test to judge the proposed explanation. Trying another temperature after seeing it would give us a new idea and an old test.
+
+<a id="who-paid-try"></a>
+## Try it
+
+1. Predict whether reducing the teacher's share of the loss to a quarter frees seats for known answers. Check the batch construction.
+2. Predict whether judging round 10 against round 1 alone changes the verdict. Check each seed before taking the mean.
+3. A small speech model learns from a teacher that had extra transcripts. Predict a fairer comparison. What if you have permission to use only the teacher's predictions?
+
+<a id="who-paid-check"></a>
+## Checkpoint
+
+You can distinguish an improvement over the first student from evidence that the teacher was worth training.
+
+<a id="a-second-look-at-a-pass"></a>
+# 42  Which washers need a second look?
+
+A tiny preview shows an intact washer. Do you pass it, wait for a better picture or send it straight to a person? The answer depends on which mistakes the preview makes.
+
+> **Principle.** Spend a second measurement where it can change the decision. Count dangerous mistakes, false alarms and work sent back to a person separately.
+>
+> **Use it when** you can get another view of the same object. **It misleads when** both views hide the same evidence.
+
+<a id="the-cost-of-agreement"></a>
+## The cost of agreement
+
+Suppose a preview says “intact” and a second camera says “scratched”. An agreement rule sends the washer to a person. A different rule trusts the second picture whenever the first would release the part. If the second camera is right, both rules prevent a bad release. Only one supplies an automatic report.
+
+Now reverse the reports. The second rule keeps the first camera's hold. That protects against a missed scratch and can also stop a perfectly good part. Count both errors.
+
+<a id="break-the-camera"></a>
+## When the first idea works too well
+
+Keep the two Qwen3.5 adapters from [chapter 35](#which-washer-did-you-see) [U34](#source-u34). Give each new part a dim, slightly blurred view and a separate bright view. Require an exact condition and the corresponding action on at least 90% of the 48 parts. Release no damaged parts and invent no damage on intact ones. Reviews earn no exact credit. Check the missing pair separately. The policy sends it to a person.
+
+```sh
+python examples/workshops/walk.py inspection --pause
+```
+
+Each camera alone and the agreement rule got every validation part right. We had expected the dim image to hide scratches. It took a deliberate stress test to see the failure. Shrink that image to 32 pixels square, then enlarge it to 256. Keep the same parts. This simulates a system that accidentally sent the thumbnail.
+
+| Validation policy | Missed damage, seeds 7 and 19 | Sent to a person |
+|---|---|---|
+| 4. Preview alone | 4, 6 | 0, 0 |
+| 5. Require bright view to agree | 0, 0 | 4, 7 |
+| 6. Require neighbor to agree | 0, 0 | 20, 23 |
+| 9. Recheck proposed passes | 0, 0 | 0, 0 |
+
+The neighbor rule looks for the closest of 192 training views using the frozen DINOv2 encoder [U35](#source-u35). Its vote on the preview stopped too many reports. Alone it invented damage on 13 intact parts. Restoring the original resolution cut that to 2. Both adapters share this neighbor lookup. The repeated score is one observation.
+
+<a id="spend-a-second-picture"></a>
+## Spend a second picture
+
+Round 9 uses the bright view when the preview says intact or the report cannot be read. It keeps any valid hold. We recorded both cameras in advance to make the policies comparable. Count the second reads the policy would request. We did not measure a speedup.
+
+Lock the native dim view, the preview and the selective check. Keep native images if you have them. This is a rescue for a degraded feed.
+
+```sh
+python examples/workshops/walk.py inspection --final-test
+```
+
+> **Run receipt: A second look at a pass.** The rescan cleared the rule on both seeds while confusing two kinds of damage on one part.
+>
+> | Measured | Value | On |
+> |---|---|---|
+> | Round 1, seed 7, miss | 0 | test |
+> | Round 1, seed 19, miss | 1 | test |
+> | Round 4, seed 7, miss | 6 | test |
+> | Round 4, seed 19, miss | 6 | test |
+> | Round 9, seed 7, right | 48 | test |
+> | Round 9, seed 7, miss | 0 | test |
+> | Round 9, seed 19, right | 47 | test |
+> | Round 9, seed 19, miss | 0 | test |
+>
+> Run 2026-12-26 · NVIDIA GeForce RTX 5090 Laptop GPU. Command: `python examples/workshops/walk.py inspection --final-test`
+>
+> **What went wrong.** A sharp looking enlarged picture. The reduced feed passed damaged parts on both seeds. A second read needs a source with more information.
+>
+> **Limits.** Both views were available for every part. A simulated missing pair tests a branch, outside the scored panel.
+
+The policy requested 22 and 22 bright reads. Look up `c65d2d0c20aa62a2`. The second fit reported a scratch on a chipped part. It got the hold right and the report wrong. If the report decides which repair to make, that distinction matters.
+
+<a id="a-second-fit-is-another-measurement"></a>
+## Train the parents again
+
+We repeated the training from a clean checkout with the same seeds. The fitted adapter files differed. Across ten policies and two seeds, 29 of 960 validation decisions changed. Many decisions reuse the same camera output. Those counts are not independent trials. We have not isolated the source of the difference.
+
+```sh
+python examples/workshops/walk.py inspection --root examples/workshops/repeat --final-test
+```
+
+On the same test parts the native view now missed 0 and 4 damaged parts. The locked rescan produced 48 and 46 exact reports with no false releases or invented defects. That is a repeatability check. The test parts did not become new again.
+
+<a id="second-look-try"></a>
+## Try it
+
+1. Predict whether round 5 can improve the exact count over round 4 by asking for agreement. Check both scores.
+2. Predict which error round 9 cannot fix when the preview confidently reports a chip on a good washer.
+3. A microphone clips a spoken serial number. Predict whether making the recording louder will help. Choose a second measurement.
+
+<a id="second-look-check"></a>
+## Checkpoint
+
+You can state what earns a second view, which errors survive the rule and why repeating a fit differs from finding new parts.
+
 <a id="design-your-first-independent-model"></a>
-# 33  Design your first independent model
+# 43  Design your first independent model
 
 A print shop would like to tell people how long to wait. You can beat the estimate on the sign. Can you take the sign down?
 
@@ -8015,11 +9121,48 @@ Keep the order policy, generator seeds, saved line and receipt together. Label t
 
 For your project, replace each cell of the order slip, name the group least able to afford a mistake and write down what you will keep if the model loses. A blank cell is a good place to spend tomorrow morning.
 
+<a id="a-package-can-decline"></a>
+## A package that can decline
+
+Try a second handoff. The router from [chapter 33](#which-router-earned-the-job) suggests a desk. Staff review anything it declines. A confident suggestion on a request that belongs to none of the desks is a release failure.
+
+Use the [separate companion](https://github.com/MrScripty/training-your-own-models-companion) at `c29d047`. Copy `docs/decision-worksheet.md` before you look at the new messages. The worked sheet is `docs/independent-project.md`. From `projects/model-selection` in a clean Python 3.14 environment, build a small ZIP application.
+
+```bash
+python -m pip install -r requirements.txt
+python export_router.py runs/desk
+python -I runs/desk/router.pyz "Please send the invoice."
+python -I runs/desk/router.pyz "zzz"
+```
+
+The application carries its vocabulary, word weights, class order, coefficients and decision rule. The Python interpreter supplies everything else. Keep it under 100 KiB. Decline a message with no known words or a best score below 0.60. Require suggestions on at least a third of the messages and at least 80% correct among suggestions. Send every unrelated or mixed request to review.
+
+The validation examples all belonged to a desk. They could never catch a mistake on a job application. Keep twenty new messages for a second check. Run `python export_router.py runs/desk --new-desk` after recording the decision rule. From the book download you can also check the saved answers with `python examples/studies/decisions.py desk`.
+
+> **Run receipt: An unfamiliar customer request.** Keep manual review. The application cleared the size and accuracy limits and broke the rule for unrelated requests.
+>
+> | Measured | Value | On |
+> |---|---|---|
+> | Archive bytes | 9,749.000 |  |
+> | New requests | 20.000 |  |
+> | Suggestions | 10.000 |  |
+> | Correct suggestions | 9.000 |  |
+> | Review-only requests routed | 1.000 |  |
+>
+> Run 2026-12-26 · Intel Core Ultra 9 275HX CPU. Command: `python examples/studies/decisions.py desk`
+>
+> **What went wrong.** Someone asked about a job. The program chose delivery. Test examples from outside your list of desks.
+>
+> **Limits.** Twenty invented messages. The exercise tests a package decision, with no human time study.
+
+“Can I speak to someone about a job?” got a top score of 0.714. There is no employment desk. A score over familiar choices can be high even when every choice is wrong. Keep manual triage. If you build a better rejection rule, write a fresh challenge set before testing it.
+
 <a id="independent-try"></a>
 ## Try it
 
 1. Predict the decision if you remove only the short-order limit. Check the subtraction.
 2. A photo sorter saves a minute per album on average and doubles missed portraits. Predict what adding a limit of no extra missed portraits does.
+3. Predict what happens to the router’s decision if you remove only the review-only rule. Which customer loses protection?
 
 <a id="independent-checkpoint"></a>
 ## Checkpoint
@@ -8046,7 +9189,13 @@ For two newer examples, compare the bounded and global history in LFM3 and count
 | Job | Starting point and reason | Evidence date |
 |---|---|---|
 | Write text | `Qwen/Qwen3-0.6B` for a causal language model [L03](#source-l03), [S75](#source-s75) | Card checked December 26, 2026 |
+| Route messages | ModernBERT-base, Qwen3-0.6B and LFM2-350M as frozen feature extractors, compared with TF-IDF | CPU comparison in [chapter 33](#which-router-earned-the-job), December 26, 2026 |
 | Rank passages | `Qwen/Qwen3-Embedding-0.6B` for a vector per text [M30](#source-m30) | Card checked December 26, 2026 |
+| Fill work orders | Qwen3-0.6B, SmolLM2-360M-Instruct and LFM2-350M with their own templates | December 2026 [adapter trial](#the-same-job-in-three-languages) |
+| Classify washers | MobileNetV3-Small, DINOv2 small and ViT base at two label budgets | December 2026 [paired views](#two-views-one-washer) |
+| Write a defect report | Qwen3.5-0.8B with fixed visual features [U34](#source-u34) | December 2026 [picture controls](#rotate-the-pictures) |
+| Find an article | Word search, MiniLM, BGE small English v1.5 and Qwen3-Embedding-0.6B | December 2026 [query types](#take-the-device-name-away) |
+| Draw paper cutouts | SD-Turbo with TAESD and Z-Image-Turbo with component offload | December 2026 [shuffled panel](#before-you-train-a-second-drawing-model) |
 | Transcribe | Qwen3-ASR-0.6B for a sound input and written output [S01](#source-s01) | December 2026 project, [chapter 23](#speech-recognition-train-a-small-model-to-hear-your-domain) |
 | Draw | SD-Turbo for a short sampling loop [S29](#source-s29) | December 2026 [base check](#image-project-step-2-download-a-fixed-base-and-make-a-baseline) |
 | Generate sound | Stable Audio Open Small for short clips [D20](#source-d20) | As of October 2026, [audio options](#after-the-tiny-project-pretrained-audio-adaptation) |
@@ -8327,6 +9476,8 @@ Where an exercise asks for a number, the answer gives the arithmetic. Where it a
 
 **Does a convolution fit?** Door knocks: yes, over time. A knock at second 2 and one at second 40 are the same pattern, and you do not know when it comes. The sensor table: no. Vibration sits next to load because somebody typed the columns in that order. A filter that slides over them treats an accident as a neighborhood, exactly like the scrambled pictures. Hourly power use: partly. A kettle looks the same at any hour, so a filter over time finds it. But whether it is normal depends on the hour. Averaging over the day throws that away, so give the hour to the network as an extra input, or keep a grid over time as [chapter 11](#project-locate-one-object-with-a-box) does over space.
 
+**Two more views.** Four views of each of twelve washers give 48 images. A batch of eight now needs six updates per pass instead of three. Your count of independent washers stays at twelve.
+
 ### Predict boxes, masks and outlines
 
 **Exclusive edges or pixel centers.** Exclusive edges give x from 20/128 = 0.15625 to 40/128 = 0.3125. Pixel centers divided by W − 1 give 20/127 = 0.1575 and 39/127 = 0.3071. Read the second pair as if it were the first and you get 20.16 to 39.31 pixels: 19.1 pixels wide instead of 20, so the overlap along x is 0.96. For an object 4 pixels wide, columns 20 to 23, the same mistake gives 20.16 to 23.18: about 3 pixels of 4, an overlap of 0.76. Neither convention is wrong. The mistake is mixing them, and it hurts small objects most.
@@ -8417,7 +9568,7 @@ Where an exercise asks for a number, the answer gives the arithmetic. Where it a
 
 **The songs.** Clips from two versions of one song, a remix or a live recording, are false negatives if they count as different songs. So are two songs built on the same sample, if you would call those related. The vectors learn to ignore whatever changes within a song: which part of it is playing, whether anyone is singing at that moment. They may well keep the band's sound and the recording quality, since these help to tell songs apart. If you wanted "same mood", you have trained something else.
 
-**A new machine.** Add Biscuit to the list of nicknames and swap it for the real name before searching, or add the word to the text of its articles and rebuild those vectors. Both work at once and both can be undone. Retrain later when people also describe the machine's problems in words that neither the list nor the articles contain. That takes real questions, and on Monday you have none.
+**One answer.** MiniLM puts 16.000 of 24 first. It needs at least 22. Add Biscuit to the list of nicknames and swap it for the real name before searching, or add the word to the text of its articles and rebuild those vectors. Both work at once and both can be undone. Retrain later when people also describe the machine's problems in words that neither the list nor the articles contain. That takes real questions, and on Monday you have none.
 
 ### Teach a tool decision and a complete tool interaction
 
@@ -8485,7 +9636,7 @@ Where an exercise asks for a number, the answer gives the arithmetic. Where it a
 
 **No style word.** We have not run this one, so your result is the evidence. The style should spread further into ordinary prompts. With the word in the captions, the model has at least one thing to tie the paper and the stitches to. Without it, nothing in the caption explains them, so they become part of how every picture looks. In our run the style leaked even with the word, so compare the two adapters at the same number of updates.
 
-**One thing that varies.** Paper color is the easiest to check. If half the cards are on other colors and the captions say which, the row that asks for dark blue or dark red paper should improve. The frame and stitches should stay, because they are still on every card. If you change the script but forget the captions, you teach the model that paper color is random, and the prompt will not control it.
+**One thing that varies.** Number 03 is from Z. Its existing 11 joint successes already meet the rule. Paper color is the easiest to check. If half the cards are on other colors and the captions say which, the row that asks for dark blue or dark red paper should improve. The frame and stitches should stay, because they are still on every card. If you change the script but forget the captions, you teach the model that paper color is random, and the prompt will not control it.
 
 **Friendly letters.** The adapter may have learned the customer's name, the word "delivery", an apology in the first line, and a certain length, all as part of "friendly". Test it with a friendly reply about something else ("thank a volunteer for painting the hall"), a friendly refusal, and a plain factual question that should not sound friendly at all. Compare each with the unchanged model. The last one shows whether the manner leaks into work that did not ask for it, like the frame around the mountain lake.
 
@@ -8521,6 +9672,8 @@ Where an exercise asks for a number, the answer gives the arithmetic. Where it a
 
 **Speech.** A wrong sample rate during conversion can escape. Start from the recording and compare the resulting features as well as the transcription.
 
+**Reversed vectors.** The row ID or index check should fail before subtraction. If the server renumbers the reversed rows, compare each vector with the direct output for that particular input. An average over all the rows can survive the reversal unchanged.
+
 ### Understand larger models using the parts you already know
 
 **One expert.** The largest score belongs to expert 0. Divide it by itself and the output is [2, 0]. No expert can be discarded on the evidence of one token.
@@ -8535,11 +9688,93 @@ Where an exercise asks for a number, the answer gives the arithmetic. Where it a
 
 **Speech.** Twice as many seconds give twice as many stored vectors. One running state stays one size. Test whether it remembers the first name spoken after a long pause.
 
+### Which model earned the job?
+
+**1. The tied prior.** For each group of four messages, one belongs to access and four are sent there. Its F1 is 2 × 1 / (4 + 1) = 0.4. The three other desks each score zero. The average is 0.1. Accuracy is one in four.
+
+**2. Lowering the bar.** LFM2 still wins validation. The test gain of 0.048909 clears 0.04 and the weakest recall of 0.50 meets the inclusive floor. The revised rule would accept it. Choosing that margin after reading the result spends the test set. Decide what an improvement is worth and try the new rule on new customers.
+
+**3. Welds.** Two mistakes among four photographs can spoil one good weld or two, depending on the pairing. Put both views in the same split. If the line must work on new production lots, hold out whole lots too. Apply the two-view rule first, then count defective welds accepted and sound welds rejected. Set a limit on missed defects before comparing the cost of reinspection.
+
+### Will your adapter recipe travel?
+
+**1. The stop.** The complete sequence needs 129 positions. At 128 the audit rejects it before training. Silently dropping the last token would remove the lesson about when to stop.
+
+**2. The starting score.** Eight to seven loses one, which is allowed. Nine to seven loses two and fails. Neither comparison tells you whether seven correct answers are enough for a customer.
+
+**3. Dictation.** Two readings share words, facts and a speaker. An accidental twin in training can make test performance look better. Keep both recordings of a report together. If the claim concerns new speakers, group by speaker as well.
+
+### Did the report follow the picture?
+
+**1. The constant clerk.** “Hold” gets 48 of 72 actions. Each complete pair occurs 24 times. Always picking any one pair gets one third.
+
+**2. A different reader.** A single fenced object can become readable. A list of objects still fails. Exact credit also requires the right condition and action. A parser change cannot correct “intact” on a scratched part. Record it as a new interface experiment.
+
+**3. Meetings.** Choose two recordings with different speakers who introduce themselves. Keep the agenda fixed. Score the returned speakers against both rosters, then repeat without audio. If the names follow the agenda even when the introductions change, inspect what the model can hear.
+
+### What does the cheaper model cost?
+
+**1. A shorter wait.** None. Full training clears the latency limit and exceeds the memory allowance. The two adapters fit the allowance and miss the new time limit. Shrinking the workload or changing the hardware needs a new measurement.
+
+**2. Reuse.** Any number of students can reuse saved answers for the same inputs, teacher revision and target format. Charge for producing them once, then include reading and storage costs. A fresh pool needs fresh predictions.
+
+**3. Wildlife.** Time a request from sleep through loading, prediction and return to sleep. Measure energy per cycle as well. A method that wins on repeated warm requests can spend most of an hourly camera's budget starting up.
+
+### What changed when the weights stayed still?
+
+**1. Intact.** There are no false alarms. All six scratches pass. Twelve correct answers tell you very little about the six you cared about.
+
+**2. Refresh.** It might help by matching the camera used in evaluation. That would give the model access to the panel. Refresh from the training set and measure on untouched views.
+
+**3. Fan.** The noise estimate can drift with frozen weights. Feed the same recordings in the same order to a second copy with its estimate fixed. Compare both on the same quiet and noisy clips.
+
+### Can one adapter keep two jobs?
+
+**1. Period.** The seed 7 answer recovers a point. The seed 19 answer is still in the wrong form. Preserve the original exact score alongside the relaxed one.
+
+**2. Three steps.** A tie is plausible between two near-perfect steps and four perfect ones. Try both seeds on validation. Reserve another fresh set of jobs and returns before claiming confirmation.
+
+**3. Birds.** The classifier may rename a familiar gull as a new one. Try four new photographs and two familiar lookalikes. Compare with six new photographs per batch at the same update count and check both groups.
+
+### When should the desk stay blank?
+
+**1. One answer.** The suggestion is right and no review-only message gets a desk. One tenth coverage fails. Perfect accuracy among suggestions can coexist with very little help.
+
+**2. One desk.** Both terms point to access. The rule counts distinct desks. Rejecting every “and” would send this one for review.
+
+**3. Curator.** Raising the cutoff can increase review work. Count pictures sent to the curator per shift, then time a sample. Keep a separate tally of automatically filed pictures that went to the wrong place.
+
+### What did the missing dash cost?
+
+**1. Two spellings.** Normalize before counting distinct keys. The first pair gives one known key. The second gives two and needs clarification.
+
+**2. Shortlist.** Round 8 has 23 plain shortlist hits against 22 for round 9. Choose round 8 for that goal. Write down the goal before opening test.
+
+**3. Birds.** The number identifies the banded bird. It says little about which bird sang. Require a verified link between the sound segment and the bird before using the number as a label.
+
+### Did the teacher help, or did the labels?
+
+**1. Seats.** The mix stays at 16 and 16. The multiplier changes how strongly each half contributes to the update. Changing the number of readings would be another trial.
+
+**2. One control.** Round 10 beats round 1 on all three seeds and by more than two points on average. That comparison credits the whole package. Round 11 tests whether training a teacher earns its cost.
+
+**3. Transcripts.** Train a direct student on the same extra transcripts with the same student budget. If the license excludes that use, report that the comparison is unavailable. Compare permitted alternatives and limit the conclusion to that choice.
+
+### Which washers need a second look?
+
+**1. Agreement.** A disagreement changes a call into review. It cannot turn a wrong first answer into a correct automatic one. Here the exact totals stay at 44 and 41.
+
+**2. False hold.** The condition is valid and the action is hold, so the second camera never gets a vote. A check of proposed releases cannot catch that false alarm.
+
+**3. Audio.** More volume amplifies the clipped sound. Ask for the number again at a lower gain or compare a second microphone. Keep an option to ask a person when both are unclear.
+
 ### Design your first independent model
 
 **One limit.** The sign costs 2.89 min and the line 2.57 min. The saving exceeds 0.2 minute. Without the guardrail the line advances to a final test.
 
 **Portraits.** Stop on validation. Count misses on the same portraits for both systems. Time saved elsewhere cannot pay for extra misses under this rule.
+
+**The unrelated request.** The app fits the size limit, suggests a desk on half the messages and gets nine in ten suggestions right. Removing the last guard lets it through. The job seeker still goes to delivery. Changing the rule did nothing for that customer.
 
 ### Models and versions, checked on a date
 
@@ -8571,6 +9806,24 @@ When you can explain your model's input, target, learned values, loss, update, e
 
 This table is made from the run receipts when the book is built, so it cannot claim more than they do. Each receipt holds the command, the versions, the seeds and the limits. The CPU and GPU runs shared the machine with other work, so read them as "minutes, not hours" and not as a benchmark.
 
+The book download includes small checks under `examples/model-selection` and `examples/studies`. Their commands recompute scores or compare recorded outputs. For the original training commands, use the [separate companion](https://github.com/MrScripty/training-your-own-models-companion) at revision `c29d0478332e045e2b05e6bbe8c133602a5233fa`. Each project names its own environment. The revision includes the earlier runs cited in the individual chapters.
+
+The December 26 comparison used a shared Linux laptop. A clean companion clone passed the seven projects’ test suites and Tuldok definition checks. We repeated the five CPU router fits, rankings, teacher and student experiment, exported application and private MiniLM serving check. The GPU projects were trained or sampled in the working checkout. The clean replay checked their saved cases. It did not train those models again.
+
+The managed Tuldok trial covers the two classical routers and their split. The Pumas check covers only the pinned private CPU embedding route. The image panel was judged once by an AI reviewer. The worksheet and fallback are in `docs/independent-project.md` and `docs/decision-worksheet.md` in the separate companion.
+
+<a id="workshop-record"></a>
+## Repeat an investigation
+
+For the Experimental Workshop, use the [training companion](https://github.com/MrScripty/training-your-own-models-companion) at revision `7d62adeb0d6900d65ce4b275d553c1fb0c5df4f2`. Start in `workshops/`. The book download includes a copy of the walkthroughs in `examples/workshops`. They run offline on standard Python. Each validation curve connects distinct experiments in the order we tried them. A point represents a decision, not an epoch.
+
+We ran all six investigations and saved the cases before writing the chapters. Each comparison was locked in Git before its test run. A clean checkout repeated every validation round, including training the starting adapters. Five investigations reproduced every validation decision. The inspection fits differed. See {ch:workshop-inspection} for both sets of results on the same parts. Only inspection had a second test pass.
+
+Tuldok ran the individual validation replays and the six locked comparisons on CPU. The [tools appendix](#tools-tuldok) explains the optional setup. The jobs recompute results from saved outputs. They do not fit the models.
+
+<a id="all-book-runs"></a>
+## Run index
+
 | Run | Where it is used | Date | Machine | Time |
 |---|---|---|---|---|
 | Three parameters, two classes | [chapter 1](#train-your-first-model-before-learning-the-whole-field) | 2026-12-24 | x86_64 | 0.139 s |
@@ -8596,6 +9849,7 @@ This table is made from the run receipts when the book is built, so it cannot cl
 | Acceptable, bent or scratched | [chapter 10](#project-classify-your-own-small-image-collection) | 2026-12-24 | NVIDIA GeForce RTX 5090 Laptop GPU | 15.4 min |
 | Real leaves, more and more labels | [chapter 10](#project-classify-your-own-small-image-collection) | 2026-12-24 | NVIDIA GeForce RTX 5090 Laptop GPU | 15.0 min |
 | Metal parts, more and more labels | [chapter 10](#project-classify-your-own-small-image-collection) | 2026-12-24 | x86_64 | 23.0 min |
+| Two views of each washer | [chapter 10](#project-classify-your-own-small-image-collection) | 2026-12-26 | NVIDIA GeForce RTX 5090 Laptop GPU |  |
 | A box from a mask, and a mask from a box | [chapter 11](#project-locate-one-object-with-a-box) | 2026-12-24 | x86_64 | 14.3 s |
 | One object, one box | [chapter 11](#project-locate-one-object-with-a-box) | 2026-12-24 | NVIDIA GeForce RTX 5090 Laptop GPU | 13.2 min |
 | Masks, and three ways to spoil them | [chapter 11](#project-locate-one-object-with-a-box) | 2026-12-24 | NVIDIA GeForce RTX 5090 Laptop GPU | 13.0 min |
@@ -8615,6 +9869,7 @@ This table is made from the run receipts when the book is built, so it cannot cl
 | Learning a rule, learning facts, and the price | [chapter 18](#teach-domain-conventions-without-turning-weights-into-a-database) | 2026-12-24 | NVIDIA GeForce RTX 5090 Laptop GPU | 11.1 min |
 | Batch size, accumulation and false negatives | [chapter 19](#project-make-related-text-easy-to-retrieve) | 2026-12-24 | x86_64 | 2.5 min |
 | Teaching an embedder nicknames | [chapter 19](#project-make-related-text-easy-to-retrieve) | 2026-12-24 | NVIDIA GeForce RTX 5090 Laptop GPU | 47.7 s |
+| A query with the device name removed | [chapter 19](#project-make-related-text-easy-to-retrieve) | 2026-12-26 | Intel Core Ultra 9 275HX CPU |  |
 | The tiny encoder in batches of four | [chapter 19](#project-make-related-text-easy-to-retrieve) | 2026-12-24 | x86_64 | 28.7 s |
 | A tiny encoder from nothing | [chapter 19](#project-make-related-text-easy-to-retrieve) | 2026-12-24 | x86_64 | 30 s |
 | Permanent timeouts and retries | [chapter 20](#teach-a-tool-decision-and-a-complete-tool-interaction) | 2026-12-26 | x86_64 | 0.028 s |
@@ -8633,6 +9888,7 @@ This table is made from the run receipts when the book is built, so it cannot cl
 | Three repairs to a sound recipe | [chapter 25](#project-build-a-tiny-sound-generator-from-random-weights) | 2026-12-24 | NVIDIA GeForce RTX 5090 Laptop GPU | 6.3 min |
 | A sound generator from random weights | [chapter 25](#project-build-a-tiny-sound-generator-from-random-weights) | 2026-12-24 | NVIDIA GeForce RTX 5090 Laptop GPU | 7.4 min |
 | A house style for an image generator | [chapter 26](#project-teach-an-image-generator-a-small-visual-style) | 2026-12-24 | NVIDIA GeForce RTX 5090 Laptop GPU | 38.6 s |
+| Order the cutouts before you train | [chapter 26](#project-teach-an-image-generator-a-small-visual-style) | 2026-12-26 | NVIDIA GeForce RTX 5090 Laptop GPU |  |
 | Keeping the total is not keeping the shape | [chapter 27](#dynamics-and-rollouts) | 2026-12-24 | x86_64 | 29.7 s |
 | More varied data helps where it is relevant | [chapter 27](#dynamics-and-rollouts) | 2026-12-24 | x86_64 | 2.2 min |
 | One good step is not a good simulation | [chapter 27](#dynamics-and-rollouts) | 2026-12-24 | x86_64 | 66 s |
@@ -8643,9 +9899,23 @@ This table is made from the run receipts when the book is built, so it cannot cl
 | Where one gain per pattern stops working | [chapter 28](#project-train-a-3d-fluid-pressure-solver) | 2026-12-24 | x86_64 | 2.2 min |
 | A network that cannot see far enough | [chapter 28](#project-train-a-3d-fluid-pressure-solver) | 2026-12-24 | x86_64 | 2.6 min |
 | Sixteen strings, four widths | [chapter 29](#scale-a-working-experiment-toward-one-billion-parameters) | 2026-12-26 | x86_64 | 5.6 s |
+| One embedding through two paths | [chapter 30](#turn-a-checkpoint-into-a-usable-application) | 2026-12-26 | Intel Core Ultra 9 275HX CPU |  |
 | A digit in two sizes | [chapter 30](#turn-a-checkpoint-into-a-usable-application) | 2026-12-26 | x86_64 | 0.342 s |
 | Move the digit, keep the question | [chapter 32](#connect-architecture-to-data-memory-and-deployment) | 2026-12-26 | x86_64 | 2.71 s |
-| A print shop with a second tray | [chapter 33](#design-your-first-independent-model) | 2026-12-26 | x86_64 | 0.004 s |
+| Two chances to route each customer | [chapter 33](#which-router-earned-the-job) | 2026-12-26 | Intel Core Ultra 9 275HX CPU |  |
+| A familiar form under a new job title | [chapter 34](#the-same-job-in-three-languages) | 2026-12-26 | NVIDIA GeForce RTX 5090 Laptop GPU |  |
+| A valid report for a missing picture | [chapter 35](#which-washer-did-you-see) | 2026-12-26 | NVIDIA GeForce RTX 5090 Laptop GPU |  |
+| What fits and what responds | [chapter 36](#what-is-the-cheaper-model) | 2026-12-26 | NVIDIA GeForce RTX 5090 Laptop GPU |  |
+| A teacher costs a fit too | [chapter 36](#what-is-the-cheaper-model) | 2026-12-26 | Intel Core Ultra 9 275HX CPU |  |
+| Two switches in one training loop | [chapter 37](#did-the-weights-do-it) | 2026-12-26 | NVIDIA GeForce RTX 5090 Laptop GPU |  |
+| One adapter, two forms | [chapter 38](#keep-the-first-form) | 2026-12-26 | NVIDIA GeForce RTX 5090 Laptop GPU |  |
+| A smaller job for the router | [chapter 39](#earn-the-suggestion) | 2026-12-26 | cpu |  |
+| The missing dash | [chapter 40](#read-the-ticket) | 2026-12-26 | cpu |  |
+| The teacher and the label budget | [chapter 41](#who-got-more-labels) | 2026-12-26 | cpu |  |
+| A second look at a pass | [chapter 42](#a-second-look-at-a-pass) | 2026-12-26 | NVIDIA GeForce RTX 5090 Laptop GPU |  |
+| An unfamiliar customer request | [chapter 43](#design-your-first-independent-model) | 2026-12-26 | Intel Core Ultra 9 275HX CPU |  |
+| A print shop with a second tray | [chapter 43](#design-your-first-independent-model) | 2026-12-26 | x86_64 | 0.004 s |
+| Rebuild only the affected steps | [appendix E](#tools) | 2026-12-26 | Intel Core Ultra 9 275HX CPU |  |
 
 These chapters have no run behind them in this edition:
 
@@ -8718,7 +9988,7 @@ Know these limits before you plan around it:
 - The announced 0.10.0 change concerns local Ollama support. Move compatible GGUF files to llama.cpp. Ollama Cloud is separate.
 - An optional feature shares your models with other people over a network. It is off until you turn it on.
 
-We have not yet taken a model trained in one of this book's projects and served it through Pumas 0.9.0. If you do, run your evaluation again on the served model, as [chapter 30](#turn-a-checkpoint-into-a-usable-application) says for any export.
+We checked the v0.9.1 Torch sidecar directly, using a dedicated loopback port and a temporary token. The runner loaded the pinned MiniLM snapshot through `/api/load`, then used the private `/api/text/embeddings` route [U31](#source-u31) [U41](#source-u41). See [chapter 30](#turn-a-checkpoint-into-a-usable-application) for the measured comparison. It does not cover desktop installation, the public gateway or a book-trained classifier.
 
 <a id="tools-tuldok"></a>
 ## Tuldok
@@ -8741,6 +10011,35 @@ Its habits are the ones from [chapter 9](#make-a-run-reproducible-and-recoverabl
 - **Split by group first.** Project `freeze` orders eligible records by seeded content hash with an ID fallback and divides that order by shares. A speaker can cross splits. Preserve externally assigned groups in downstream steps rather than splitting the records again. [U32](#source-u32)
 - Built-in CPU classification covers images, text and audio intervals. You can also run your own GPU training script.
 - It runs the commands you give it. Look at a project from somebody else before you say yes.
+
+<a id="rebuild-the-two-routers"></a>
+### Rebuild the two routers
+
+Take a spare clone of the [companion](https://github.com/MrScripty/training-your-own-models-companion) at `de1c051`. Use a disposable branch for your edit. Open `projects/model-selection`. The full commands are in its README. With Tuldok at `1b3d8952` and its local database ready, ask for a plan before starting a build [U32](#source-u32).
+
+```bash
+python -m tuldok_project plan project steps/tfidf steps/majority --json
+```
+
+Find the preparation step. It supplies the same split to both the word model and the majority rule. Connect the Python 3.12 CPU environment and the Python 3.14 environment with the classical packages, one binding at a time. Build, then ask for the same plan again. Predict which steps it wants to run.
+
+Now add a comment to `prepare.py` and commit the edit in your spare clone. Plan and build again. Tuldok tracks the file as a source. A comment changes its fingerprint without changing the examples. If our predictions change, we have something to investigate.
+
+> **Run receipt: Rebuild only the affected steps.** Both builds matched the archived probabilities for both baselines. The rows count steps marked for building.
+>
+> | Measured | Value | On |
+> |---|---|---|
+> | Initial plan | 3.000 |  |
+> | No changes | 0.000 |  |
+> | Helper edited | 3.000 |  |
+>
+> Run 2026-12-26 · Intel Core Ultra 9 275HX CPU. Command: `python examples/studies/decisions.py managed`
+>
+> **What went wrong.** The first host interpreter lacked os.pidfd_open. The local runner could not use it. Check the host interpreter before provisioning the step environments.
+>
+> **Limits.** One managed installation and one source change. The replay checks recorded plans and output digests.
+
+From the book download, run `python examples/studies/decisions.py managed`. It checks the saved plans and matches the ordered validation probabilities to the recorded digests. The comment made both downstream fits run again. Their probabilities still agreed exactly on 24.000 messages. An unlisted helper would escape this check. Compare the imports with the source lists before trusting a reused result.
 
 <a id="tools-rheon"></a>
 ## Rheon and the surrogate lab
@@ -10121,3 +11420,30 @@ Original source checks date to October 2, 2026 unless an entry gives another dat
 
 <a id="source-u32"></a>
 - **U32.** [Tuldok project folder contract](https://github.com/MrScripty/Tuldok/blob/1b3d8952/docs/contracts/project-folder.md).
+
+<a id="source-u33"></a>
+- **U33.** [ModernBERT-base model card](https://huggingface.co/answerdotai/ModernBERT-base/tree/8949b909ec900327062f0ebf497f51aef5e6f0c8), routing project checkpoint checked December 26, 2026.
+
+<a id="source-u34"></a>
+- **U34.** Qwen team, [Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B/tree/2fc06364715b967f1860aea9cf38778875588b17). Image and text inputs, processor and conversation template checked December 26, 2026.
+
+<a id="source-u35"></a>
+- **U35.** Meta, [DINOv2 small](https://huggingface.co/facebook/dinov2-small/tree/ed25f3a31f01632728cabb09d1542f84ab7b0056), washer backbone and normalization.
+
+<a id="source-u36"></a>
+- **U36.** Google, [ViT base, 16-pixel patches](https://huggingface.co/google/vit-base-patch16-224/tree/3f49326eb077187dfe1c2a2bb15fbd74e6ab91e3), supervised checkpoint and processor.
+
+<a id="source-u37"></a>
+- **U37.** Sentence Transformers, [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41), masked mean pooling.
+
+<a id="source-u38"></a>
+- **U38.** BAAI, [BGE small English v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5/tree/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a), short query instruction and first token.
+
+<a id="source-u39"></a>
+- **U39.** Qwen team, [Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B/tree/97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3), task instruction and last-token pooling.
+
+<a id="source-u40"></a>
+- **U40.** Tongyi-MAI, [Z-Image-Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo/tree/f332072aa78be7aecdf3ee76d5c247082da564a6), pipeline components and sampling recipe checked December 26, 2026.
+
+<a id="source-u41"></a>
+- **U41.** Pumas Library v0.9.1, [Torch text encoder loader](https://github.com/MrScripty/Pumas-Library/blob/7f3720049237920478267afbae144fa582a7d096/torch-server/loaders/text_encoder_loader.py) and [load control](https://github.com/MrScripty/Pumas-Library/blob/7f3720049237920478267afbae144fa582a7d096/torch-server/control_api.py). CPU safetensors embedding operation checked December 26, 2026.

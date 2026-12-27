@@ -413,3 +413,5 @@ An application lab called Ten Levels of Jev shows decisions entering ordinary co
 ## Checkpoint
 
 You can take the text head off a language model and say what to put in its place, for fixed labels and for options that change. You fit a temperature and a threshold on data that trained nothing, and report how many decisions you kept along with how many of those were wrong. And your program would still refuse a forbidden action if the model were certain.
+
+For a comparison of four ways to turn a message into features for the same kind of head, see {{ch:model-selection}}.

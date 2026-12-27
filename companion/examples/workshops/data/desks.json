@@ -1,0 +1,6 @@
+{
+  "access": ["password","login","locked","unlock","sign in","log in","verification","authenticator"],
+  "delivery": ["courier","shipment","parcel","package","tracking","deliver","delivery"],
+  "invoice": ["receipt","invoice","tax","vat","bill","statement","proof of purchase"],
+  "refund": ["refund","credit","money back","reverse","reimburse","deposit","returned"]
+}

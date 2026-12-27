@@ -1,0 +1,87 @@
+{
+ "id": "audit-desk",
+ "page": "independent-project",
+ "title": "An unfamiliar customer request",
+ "date": "2026-12-26",
+ "question": "Can the package suggest a desk and leave unrelated work alone?",
+ "command": "python examples/studies/decisions.py desk",
+ "result": "Keep manual review. The application cleared the size and accuracy limits and broke the rule for unrelated requests.",
+ "metrics": [
+  {
+   "key": "size",
+   "label": "Archive bytes",
+   "value": 9749,
+   "digits": 3,
+   "detail": false,
+   "split": ""
+  },
+  {
+   "key": "total",
+   "label": "New requests",
+   "value": 20,
+   "digits": 3,
+   "detail": false,
+   "split": ""
+  },
+  {
+   "key": "suggestions",
+   "label": "Suggestions",
+   "value": 10,
+   "digits": 3,
+   "detail": false,
+   "split": ""
+  },
+  {
+   "key": "correct",
+   "label": "Correct suggestions",
+   "value": 9,
+   "digits": 3,
+   "detail": false,
+   "split": ""
+  },
+  {
+   "key": "errors",
+   "label": "Review-only requests routed",
+   "value": 1,
+   "digits": 3,
+   "detail": false,
+   "split": ""
+  },
+  {
+   "key": "job",
+   "label": "job",
+   "value": 0.7144226952921252,
+   "digits": 3,
+   "detail": true,
+   "split": ""
+  }
+ ],
+ "hardware": {
+  "device": "Intel Core Ultra 9 275HX CPU",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "scikit-learn": "1.10.0"
+ },
+ "budget": {
+  "max_bytes": 102400,
+  "threshold": 0.6
+ },
+ "seeds": [
+  7341
+ ],
+ "limits": [
+  "Twenty invented messages. The exercise tests a package decision, with no human time study."
+ ],
+ "study": {
+  "companion_revision": "c29d0478332e045e2b05e6bbe8c133602a5233fa",
+  "replay_sha256": "e8f797b764bd8560caa07c601626958054bcf57bfce26f105ae40da05d989634"
+ },
+ "baseline": "Review everything",
+ "failure": {
+  "what": "Someone asked about a job.",
+  "observed": "The program chose delivery.",
+  "lesson": "Test examples from outside your list of desks."
+ }
+}

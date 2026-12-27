@@ -161,6 +161,8 @@ For intuition, two scalar streams [2, 10] mixed by rows [0.75, 0.25] and [0.25, 
 
 With four streams, a representation changes from [B, T, D] to [B, T, 4, D]. The sublayer can still operate on a collapsed [B, T, D] representation, then write back into the streams. More streams increase activation and memory-traffic costs even if the main expert width stays the same. See the [four-stream example](#two-shape-changes-to-trace).
 
+Take one inspection note through two transformers and a hybrid in {{ch:cross-family-adaptation}}. Compare the target layer names and graded tokens before comparing scores.
+
 <a id="architectures-try"></a>
 ## Try it
 

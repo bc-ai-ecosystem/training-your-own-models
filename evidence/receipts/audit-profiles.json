@@ -1,0 +1,158 @@
+{
+ "id": "audit-profiles",
+ "page": "efficiency-benchmarks",
+ "title": "What fits and what responds",
+ "date": "2026-12-26",
+ "question": "How much memory does each fit leave for other work?",
+ "command": "python examples/studies/decisions.py profiles",
+ "result": "All three methods cleared the note checks. These are the larger training and generation peaks in MiB across the two seeds.",
+ "metrics": [
+  {
+   "key": "full_train",
+   "label": "Full training",
+   "value": 10303.44091796875,
+   "digits": 1,
+   "detail": false,
+   "split": ""
+  },
+  {
+   "key": "full_infer",
+   "label": "Full generation",
+   "value": 1297.75048828125,
+   "digits": 1,
+   "detail": false,
+   "split": ""
+  },
+  {
+   "key": "lora_train",
+   "label": "LoRA training",
+   "value": 4333.82861328125,
+   "digits": 1,
+   "detail": false,
+   "split": ""
+  },
+  {
+   "key": "lora_infer",
+   "label": "LoRA generation",
+   "value": 1318.13330078125,
+   "digits": 1,
+   "detail": false,
+   "split": ""
+  },
+  {
+   "key": "qlora_train",
+   "label": "QLoRA training",
+   "value": 3522.06494140625,
+   "digits": 1,
+   "detail": false,
+   "split": ""
+  },
+  {
+   "key": "qlora_infer",
+   "label": "QLoRA generation",
+   "value": 713.13134765625,
+   "digits": 1,
+   "detail": false,
+   "split": ""
+  },
+  {
+   "key": "full_7_seconds",
+   "label": "full 7 seconds",
+   "value": 20.305206321998412,
+   "digits": 3,
+   "detail": true,
+   "split": ""
+  },
+  {
+   "key": "full_19_seconds",
+   "label": "full 19 seconds",
+   "value": 17.736938068999734,
+   "digits": 3,
+   "detail": true,
+   "split": ""
+  },
+  {
+   "key": "full_ms",
+   "label": "full ms",
+   "value": 532.7596115002962,
+   "digits": 1,
+   "detail": true,
+   "split": ""
+  },
+  {
+   "key": "lora_7_seconds",
+   "label": "lora 7 seconds",
+   "value": 15.95720123999854,
+   "digits": 3,
+   "detail": true,
+   "split": ""
+  },
+  {
+   "key": "lora_19_seconds",
+   "label": "lora 19 seconds",
+   "value": 16.908010120001563,
+   "digits": 3,
+   "detail": true,
+   "split": ""
+  },
+  {
+   "key": "lora_ms",
+   "label": "lora ms",
+   "value": 778.6529695003992,
+   "digits": 1,
+   "detail": true,
+   "split": ""
+  },
+  {
+   "key": "qlora_7_seconds",
+   "label": "qlora 7 seconds",
+   "value": 18.727685462999943,
+   "digits": 3,
+   "detail": true,
+   "split": ""
+  },
+  {
+   "key": "qlora_19_seconds",
+   "label": "qlora 19 seconds",
+   "value": 13.328006223000557,
+   "digits": 3,
+   "detail": true,
+   "split": ""
+  },
+  {
+   "key": "qlora_ms",
+   "label": "qlora ms",
+   "value": 1044.8239850011305,
+   "digits": 1,
+   "detail": true,
+   "split": ""
+  }
+ ],
+ "hardware": {
+  "device": "NVIDIA GeForce RTX 5090 Laptop GPU",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "transformers": "5.22.2",
+  "peft": "0.21.2",
+  "bitsandbytes": "0.51.0"
+ },
+ "budget": {
+  "steps": 72,
+  "batch": 6
+ },
+ "seeds": [
+  7,
+  19
+ ],
+ "limits": [
+  "The illustrative limits came after the measurements. GPU timings include contention. Generation includes a batched scoring pass."
+ ],
+ "study": {
+  "companion_revision": "c29d0478332e045e2b05e6bbe8c133602a5233fa",
+  "replay_sha256": "f647b07fdcb1a105ef1f71c638232756e5757e74161b1a79fe545dbb6dd61f7a"
+ },
+ "baseline": "Full updates"
+}

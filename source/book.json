@@ -205,9 +205,69 @@
    "anchor": "connect-architecture-to-data-memory-and-deployment"
   },
   {
-   "slug": "independent-project",
+   "slug": "model-selection",
    "kind": "chapter",
    "part": "Scale, ship and continue",
+   "anchor": "which-router-earned-the-job"
+  },
+  {
+   "slug": "cross-family-adaptation",
+   "kind": "chapter",
+   "part": "Scale, ship and continue",
+   "anchor": "the-same-job-in-three-languages"
+  },
+  {
+   "slug": "multimodal-training",
+   "kind": "chapter",
+   "part": "Scale, ship and continue",
+   "anchor": "which-washer-did-you-see"
+  },
+  {
+   "slug": "efficiency-benchmarks",
+   "kind": "chapter",
+   "part": "Scale, ship and continue",
+   "anchor": "what-is-the-cheaper-model"
+  },
+  {
+   "slug": "workshop-vision",
+   "kind": "chapter",
+   "part": "Experimental Workshop",
+   "anchor": "did-the-weights-do-it"
+  },
+  {
+   "slug": "workshop-language",
+   "kind": "chapter",
+   "part": "Experimental Workshop",
+   "anchor": "keep-the-first-form"
+  },
+  {
+   "slug": "workshop-routing",
+   "kind": "chapter",
+   "part": "Experimental Workshop",
+   "anchor": "earn-the-suggestion"
+  },
+  {
+   "slug": "workshop-search",
+   "kind": "chapter",
+   "part": "Experimental Workshop",
+   "anchor": "read-the-ticket"
+  },
+  {
+   "slug": "workshop-distill",
+   "kind": "chapter",
+   "part": "Experimental Workshop",
+   "anchor": "who-got-more-labels"
+  },
+  {
+   "slug": "workshop-inspection",
+   "kind": "chapter",
+   "part": "Experimental Workshop",
+   "anchor": "a-second-look-at-a-pass"
+  },
+  {
+   "slug": "independent-project",
+   "kind": "chapter",
+   "part": "Experimental Workshop",
    "anchor": "design-your-first-independent-model"
   },
   {

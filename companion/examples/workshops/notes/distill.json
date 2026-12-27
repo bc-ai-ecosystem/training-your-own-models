@@ -1,0 +1,13 @@
+[
+  "The direct student clears the forecast for all seeds. Add a teacher trained on the same labels.",
+  "Two seeds gain, one loses. Test whether softer answers transfer more.",
+  "Two seeds lose to direct training. Reduce the teacher share of the hard loss.",
+  "A smaller vote still costs one seed. Sharpen the soft probabilities instead.",
+  "The best seed improves but another still trails. Give the teacher more labels.",
+  "All three beat the original. Ask what those labels buy without a teacher.",
+  "Direct access is competitive and wins one pairing. Try soft answers with the richer teacher.",
+  "Softening loses to hard imitation on every seed. Increase the hard teacher share instead.",
+  "Still behind round 6. Halve the extra labels and restore the half share.",
+  "The smaller label budget comes close and helps the weakest baseline seed. Give this budget to a direct student too.",
+  "Direct training edges ahead in total. Keep both controls and ask whether imitation can justify the extra work."
+]

@@ -1,0 +1,12 @@
+[
+  "Dim light alone left no errors. See if the second camera agrees.",
+  "Both single views are perfect here. Check whether requiring agreement costs anything.",
+  "Agreement has nothing to resolve. Add a separate resolution stress test on the same parts.",
+  "Damaged parts now pass. Require independent confirmation before release.",
+  "Disagreements caught the misses, with reviews. Try a cheaper opinion on the same tiny feed.",
+  "The veto catches errors but sends too many parts to review. Inspect its calls alone.",
+  "The neighbor invents damage on intact parts. Give it the original detail back.",
+  "False alarms fall but persist. Try a full second read only when the small view would pass or fails to parse.",
+  "Rescanning removes misses on both seeds. Check one last alternative using native views.",
+  "The native neighbor veto adds reviews. Keep native single reads as a control and test the selective rescan on the degraded stream."
+]

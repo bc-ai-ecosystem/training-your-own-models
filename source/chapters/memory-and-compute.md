@@ -239,6 +239,8 @@ Pay for a long run only after the third. Before it starts, write down a limit fo
 
 Electricity is average power in kilowatts × hours × your price. Measure the power at the socket if you can: the number on the card's box is a maximum for the card, and the rest of the computer draws power too.
 
+For a measured comparison, follow the same work orders through full updates, LoRA and QLoRA in {{ch:efficiency-benchmarks}}. Use a different process to measure the cost of answering.
+
 <a id="exercises-9"></a>
 ## Try it
 

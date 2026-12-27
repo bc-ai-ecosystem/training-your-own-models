@@ -1,0 +1,12 @@
+[
+ {"hypothesis": "The dim first camera will hide scratches. Expect more misses than false alarms.", "settings": {"views": [0], "rule": "agree"}},
+ {"hypothesis": "Switch to the independent bright camera. Expect fewer misses, but some false alarms may remain.", "settings": {"views": [1], "rule": "agree"}},
+ {"hypothesis": "Require both reports to agree. Expect fewer confident errors at the cost of excessive manual review.", "settings": {"views": [0, 1], "rule": "agree"}},
+ {"hypothesis": "The first cameras both hit the ceiling. Reduce the dim feed to 32 pixels before enlarging it. Fine scratches should disappear first.", "settings": {"views": [], "tiny": true, "rule": "agree"}},
+ {"hypothesis": "Require an independent high-resolution report to agree with the small feed. Expect to prevent misses by reviewing disagreements.", "settings": {"views": [1], "tiny": true, "rule": "agree"}},
+ {"hypothesis": "Try a nearest-neighbor veto on the same poor feed instead of asking for another camera. Shared errors could survive.", "settings": {"views": [], "tiny": true, "neighbor": true, "rule": "agree"}},
+ {"hypothesis": "If losing detail is the problem, the nearest training washer alone should miss scratches too.", "settings": {"views": [], "rule": "agree", "tiny": true, "neighbor": true, "neighbors_only": true}},
+ {"hypothesis": "Restore native resolution for the same neighbor lookup. This isolates the camera change.", "settings": {"views": [], "rule": "agree", "neighbor": true, "neighbors_only": true}},
+ {"hypothesis": "Only rescan low-resolution passes or invalid reports with the independent camera. Expect recovery with far fewer second reads.", "settings": {"views": [1], "rule": "rescan", "tiny": true}},
+ {"hypothesis": "Try confirming each normal dim report with an independent nearest neighbor. Expect more review than using that camera alone.", "settings": {"views": [0], "rule": "agree", "neighbor": true}}
+]

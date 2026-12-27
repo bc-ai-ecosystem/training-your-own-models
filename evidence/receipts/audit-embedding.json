@@ -1,0 +1,63 @@
+{
+ "id": "audit-embedding",
+ "page": "shipping",
+ "title": "One embedding through two paths",
+ "date": "2026-12-26",
+ "question": "Did the sidecar preserve every vector coordinate?",
+ "command": "python examples/studies/decisions.py embedding",
+ "result": "Every coordinate met the absolute tolerance.",
+ "metrics": [
+  {
+   "key": "rows",
+   "label": "Messages",
+   "value": 3,
+   "digits": 3,
+   "detail": false,
+   "split": ""
+  },
+  {
+   "key": "coordinates",
+   "label": "Coordinates compared",
+   "value": 1152,
+   "digits": 3,
+   "detail": false,
+   "split": ""
+  },
+  {
+   "key": "maximum",
+   "label": "Largest absolute difference",
+   "value": 0.0,
+   "digits": 6,
+   "detail": false,
+   "split": ""
+  }
+ ],
+ "hardware": {
+  "device": "Intel Core Ultra 9 275HX CPU",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "torch": "2.15.0+cu134",
+  "pumas": "v0.9.1",
+  "transformers": "5.22.2"
+ },
+ "budget": {
+  "inputs": 3,
+  "tolerance": 1e-05
+ },
+ "seeds": [],
+ "limits": [
+  "Private development endpoint on CPU. No public gateway, desktop import or exported classifier was exercised."
+ ],
+ "study": {
+  "companion_revision": "c29d0478332e045e2b05e6bbe8c133602a5233fa",
+  "replay_sha256": "788b64e99090a82bcca7e732dd746c8433633ce5729d7ee081e1ba763dc1942a"
+ },
+ "baseline": "Direct MiniLM",
+ "failure": {
+  "what": "The offline cache was incomplete.",
+  "observed": "A pooling configuration file was missing.",
+  "lesson": "Cache the whole declared snapshot before disconnecting."
+ }
+}

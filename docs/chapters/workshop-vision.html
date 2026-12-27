@@ -1,0 +1,183 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f3eb"><title>37  What changed when the weights stayed still? · Training Your Own Models</title><link rel="canonical" href="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/workshop-vision.html"><meta name="description" content="A principles-first, project-led handbook by Dr.Puma: 43 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:type" content="website"><meta property="og:site_name" content="Training Your Own Models"><meta property="og:title" content="37  What changed when the weights stayed still? · Training Your Own Models"><meta property="og:description" content="A principles-first, project-led handbook by Dr.Puma: 43 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta property="og:url" content="https://bc-ai-ecosystem.github.io/training-your-own-models/chapters/workshop-vision.html"><meta property="og:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Training Your Own Models. On One 24 GB GPU. Vibe Authored by Dr.Puma."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="37  What changed when the weights stayed still? · Training Your Own Models"><meta name="twitter:description" content="A principles-first, project-led handbook by Dr.Puma: 43 chapters, measured runs on one 24 GB GPU, interactive labs and a tested companion. Start small. Understand every training step."><meta name="twitter:image" content="https://bc-ai-ecosystem.github.io/training-your-own-models/assets/social-preview.jpg"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/style.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">→</span><span>Training Your<br>Own Models</span></a><nav aria-label="Main navigation"><a href="../chapters/start.html">Read</a><a href="../labs.html">Labs</a><a href="../runs.html">Runs</a><a href="../search.html">Search</a><a href="../downloads.html">Downloads</a></nav></header><div class="reader"><aside class="sidebar"><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="model-selection.html"><span>33</span>Which model earned the job?</a><a class="chapter-link" href="cross-family-adaptation.html"><span>34</span>Will your adapter recipe travel?</a><a class="chapter-link" href="multimodal-training.html"><span>35</span>Did the report follow the picture?</a><a class="chapter-link" href="efficiency-benchmarks.html"><span>36</span>What does the cheaper model cost?</a><p class="nav-part">Experimental Workshop</p><a class="chapter-link" href="workshop-vision.html" aria-current="page"><span>37</span>What changed when the weights stayed still?</a><a class="chapter-link" href="workshop-language.html"><span>38</span>Can one adapter keep two jobs?</a><a class="chapter-link" href="workshop-routing.html"><span>39</span>When should the desk stay blank?</a><a class="chapter-link" href="workshop-search.html"><span>40</span>What did the missing dash cost?</a><a class="chapter-link" href="workshop-distill.html"><span>41</span>Did the teacher help, or did the labels?</a><a class="chapter-link" href="workshop-inspection.html"><span>42</span>Which washers need a second look?</a><a class="chapter-link" href="independent-project.html"><span>43</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></aside><main class="prose" id="main"><details class="mobile-toc"><summary>Browse the book</summary><nav aria-label="Book contents"><label class="nav-filter">Find a chapter<input type="search" class="chapter-filter" placeholder="Filter titles" aria-label="Filter chapter titles"></label><p class="nav-part">Start</p><a class="chapter-link" href="start.html"><span>→</span>Training Your Own Models on One 24 GB GPU</a><a class="chapter-link" href="workspace.html"><span>→</span>Set up a workspace you can trust</a><p class="nav-part">How learning works</p><a class="chapter-link" href="first-model.html"><span>1</span>Train your first model before learning the whole field</a><a class="chapter-link" href="parameters-and-networks.html"><span>2</span>Parameters, tensors, networks and learning</a><a class="chapter-link" href="task-design.html"><span>3</span>Turn a wish into a prediction task</a><a class="chapter-link" href="data.html"><span>4</span>Build a dataset that teaches the job</a><a class="chapter-link" href="evaluation.html"><span>5</span>Decide whether the model actually improved</a><a class="chapter-link" href="sensor-project.html"><span>6</span>Project: turn four sensor readings into a useful prediction</a><a class="chapter-link" href="training-loop.html"><span>7</span>Read and control the training loop</a><a class="chapter-link" href="diagnosis.html"><span>8</span>Find the first wrong boundary</a><a class="chapter-link" href="run-records.html"><span>9</span>Leave evidence you can check later</a><p class="nav-part">Vision</p><a class="chapter-link" href="image-classifier.html"><span>10</span>Project: classify your own small image collection</a><a class="chapter-link" href="spatial-outputs.html"><span>11</span>Predict boxes, masks and outlines</a><p class="nav-part">Language from scratch</p><a class="chapter-link" href="sequence-models.html"><span>12</span>How a sequence model becomes a prediction machine</a><a class="chapter-link" href="mini-language-model.html"><span>13</span>Project: train a miniature language model from random weights</a><a class="chapter-link" href="sequence-training.html"><span>14</span>Control what a sequence model learns from</a><a class="chapter-link" href="memory-and-compute.html"><span>15</span>The real memory and compute budget</a><p class="nav-part">Adapting pretrained models</p><a class="chapter-link" href="reading-a-model.html"><span>16</span>Choose a model by its actual structure and files</a><a class="chapter-link" href="adapters.html"><span>17</span>Teach a small language model one useful behavior</a><a class="chapter-link" href="domain-knowledge.html"><span>18</span>Teach domain conventions without turning weights into a database</a><a class="chapter-link" href="retrieval.html"><span>19</span>Project: make related text easy to retrieve</a><a class="chapter-link" href="tool-use.html"><span>20</span>Teach a tool decision and a complete tool interaction</a><a class="chapter-link" href="decisions.html"><span>21</span>Project: turn a language model into a decision model</a><a class="chapter-link" href="preferences-and-distillation.html"><span>22</span>Learn from preferences and from other models</a><p class="nav-part">Sound and images</p><a class="chapter-link" href="speech.html"><span>23</span>Project: teach a small model to hear your domain</a><a class="chapter-link" href="diffusion-principles.html"><span>24</span>Learn to turn noise into data</a><a class="chapter-link" href="sound-generator.html"><span>25</span>Project: build a tiny sound generator from random weights</a><a class="chapter-link" href="image-adapter.html"><span>26</span>Project: teach an image generator a small visual style</a><p class="nav-part">Learning dynamics</p><a class="chapter-link" href="dynamics-and-rollouts.html"><span>27</span>When a model must live with its own predictions</a><a class="chapter-link" href="fluid-solver.html"><span>28</span>Project: train a 3D fluid pressure solver</a><p class="nav-part">Scale, ship and continue</p><a class="chapter-link" href="scaling.html"><span>29</span>Scale one question at a time</a><a class="chapter-link" href="shipping.html"><span>30</span>Turn a checkpoint into a usable application</a><a class="chapter-link" href="architectures.html"><span>31</span>Understand larger models using the parts you already know</a><a class="chapter-link" href="architecture-costs.html"><span>32</span>Connect architecture to data, memory and deployment</a><a class="chapter-link" href="model-selection.html"><span>33</span>Which model earned the job?</a><a class="chapter-link" href="cross-family-adaptation.html"><span>34</span>Will your adapter recipe travel?</a><a class="chapter-link" href="multimodal-training.html"><span>35</span>Did the report follow the picture?</a><a class="chapter-link" href="efficiency-benchmarks.html"><span>36</span>What does the cheaper model cost?</a><p class="nav-part">Experimental Workshop</p><a class="chapter-link" href="workshop-vision.html" aria-current="page"><span>37</span>What changed when the weights stayed still?</a><a class="chapter-link" href="workshop-language.html"><span>38</span>Can one adapter keep two jobs?</a><a class="chapter-link" href="workshop-routing.html"><span>39</span>When should the desk stay blank?</a><a class="chapter-link" href="workshop-search.html"><span>40</span>What did the missing dash cost?</a><a class="chapter-link" href="workshop-distill.html"><span>41</span>Did the teacher help, or did the labels?</a><a class="chapter-link" href="workshop-inspection.html"><span>42</span>Which washers need a second look?</a><a class="chapter-link" href="independent-project.html"><span>43</span>Design your first independent model</a><p class="nav-part">Appendices</p><a class="chapter-link" href="model-table.html"><span>A</span>Models and versions, checked on a date</a><a class="chapter-link" href="public-projects.html"><span>B</span>Learn from public training projects</a><a class="chapter-link" href="answers.html"><span>C</span>Exercise checkpoints and worked answers</a><a class="chapter-link" href="verification.html"><span>D</span>What was run, and what was not</a><a class="chapter-link" href="tools.html"><span>E</span>Pumas Library, Tuldok and Rheon as optional tools</a><p class="nav-part">Reference</p><a class="chapter-link" href="glossary.html"><span>→</span>Glossary with links to explanations</a><a class="chapter-link" href="works-cited.html"><span>→</span>Works cited</a></nav></details><div class="chapter-meta"><span class="eyebrow">Experimental Workshop · Chapter 37 / 43</span><span>4 min read</span></div><article class="manuscript"><a id="did-the-weights-do-it"></a>
+<h1>37 What changed
+when the weights stayed still?</h1>
+<p>You let the whole network learn and it starts calling every washer
+intact. Were the weight updates too large? You can remove them and still
+get the same disaster.</p>
+<blockquote class="box box-principle">
+<p><strong>Principle.</strong> Make the explanation predict a result.
+Turn off the suspected cause and leave its companions running.</p>
+<p><strong>Use it when</strong> one switch changed several things.
+<strong>It misleads when</strong> a second change slips into your
+control.</p>
+</blockquote>
+<a id="the-two-switches"></a>
+<h2>Two switches</h2>
+<p>Imagine a camera that keeps an estimate of normal brightness.
+Yesterday's estimate was 10. For practice, let each batch replace half
+the estimate. A batch averaging 2 takes it to 6. Another takes it to 4.
+The same reading of 8 has gone from below normal to above normal. Nobody
+touched the camera.</p>
+<p>A batch normalization layer keeps running estimates of the average
+and spread of its inputs <a href="works-cited.html#source-t07">T07</a>. In our
+MobileNetV3 backbone <a href="works-cited.html#source-m06">M06</a>, training mode uses
+batch statistics and updates those estimates. Evaluation mode uses the
+stored estimates. The optimizer has its own job. It can still update
+weights while the backbone is in evaluation mode.</p>
+<p>The <strong>head</strong> is the final classifier. Train it in every
+round. When the early log says “frozen head”, read that as shorthand for
+the head-only fit. The backbone is the part we froze.</p>
+<a id="predict-before-the-next-round"></a>
+<h2>Predict before the next
+round</h2>
+<p>The Experimental Workshop follows actual attempts, including guesses
+that went nowhere. Start in the book's code download. The first command
+waits for your prediction before revealing each result. Write down the
+observation that would change your mind. Give yourself a chance to
+disagree with the next move.</p>
+<pre class="sh"><code>python examples/workshops/walk.py vision --pause</code></pre>
+<p>Use the 192 training views from <a href="image-classifier.html#project-classify-your-own-small-image-collection">chapter 10</a>.
+Change the initialization and batch order together with seeds 3 and 11.
+Keep the same two seeds across fits. Each new panel contains two views
+of each of 36 new washers. Count correct views and damaged views passed
+as intact. Require at least 90% correct and at most two such misses on
+each seed. Two views of a washer count twice here, though they share a
+defect.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Round</th>
+<th>Backbone weights</th>
+<th>Running estimates</th>
+<th>Correct views, by seed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Fixed</td>
+<td>Fixed</td>
+<td>56, 57</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Learn</td>
+<td>Update</td>
+<td>24, 24</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Fixed</td>
+<td>Update</td>
+<td>24, 24</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Learn</td>
+<td>Fixed</td>
+<td>71, 71</td>
+</tr>
+</tbody>
+</table></div>
+<p>Round 3 is the awkward one for the weight explanation. Both fits
+missed all the damage. Round 4 changes which switch is on. In
+<code>vision.py</code> the relevant lines reduce to this.</p>
+<pre class="python"><code>model.train()
+model.backbone.eval()</code></pre>
+<p>The optimizer already owns the backbone parameters. Calling
+<code>model.train()</code> again would put the backbone back in training
+mode. This comparison changes both the statistics used during fitting
+and the estimates saved for later. It cannot separate those two
+effects.</p>
+<a id="give-the-other-explanation-a-chance"></a>
+<h2>Give the other explanation
+a chance</h2>
+<p>Perhaps the stored estimates just needed a good last look. Round 5
+refreshed them from all training images after repeating round 3. Correct
+views rose to 61 and 61. Better, still short. Using validation images
+for that refresh would have taught the model about the exam.</p>
+<p>Return to round 4. A tenfold smaller backbone rate stopped the misses
+but invented 10 and 19 defects. Halving the duration failed too.
+Training just the last feature block brought the first seed back to 56
+correct. Doubling the original 48 updates tied the shorter fit. Both
+seeds of round 4 had passed the same scratched view,
+<code>fd51bf61ed8261e6-1</code>. Put it on the inspection list.</p>
+<p>Freeze rounds 1 and 4 before looking at new parts.</p>
+<pre class="sh"><code>python examples/workshops/walk.py vision --final-test</code></pre>
+<blockquote class="box box-run-receipt">
+<p><strong>Run receipt: Two switches in one training loop.</strong> The
+shorter fixed-statistics fit cleared both limits on new views.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Measured</th>
+<th>Value</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Round 1, seed 3, right</td>
+<td>56</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Round 1, seed 11, right</td>
+<td>61</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Round 4, seed 3, right</td>
+<td>71</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Round 4, seed 3, miss</td>
+<td>1</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Round 4, seed 11, right</td>
+<td>72</td>
+<td>test</td>
+</tr>
+<tr>
+<td>Round 4, seed 11, miss</td>
+<td>0</td>
+<td>test</td>
+</tr>
+</tbody>
+</table></div>
+<p>Run 2026-12-26 · NVIDIA GeForce RTX 5090 Laptop GPU. Command:
+<code>python examples/workshops/walk.py vision --final-test</code></p>
+<p><strong>What went wrong.</strong> All views called intact. Both
+ordinary tuning and updating batch statistics alone missed every damaged
+validation view. Separate gradient updates from module mode.</p>
+<p><strong>Limits.</strong> Two correlated views per generated part. No
+factory images.</p>
+</blockquote>
+<p>This earns another trial with a camera. It leaves a real release
+question. Would you let the classifier pass a part when only one side is
+visible?</p>
+<p>To train the rounds, use <code>workshops/README.md</code> in the <a href="https://github.com/MrScripty/training-your-own-models-companion">training
+companion</a> at the revision in <a href="verification.html#companion-guide-and-verification-record">appendix D</a>. Each
+workshop has a Python runner, the original predictions and an optional
+<a href="tools.html#tools-tuldok">Tuldok replay</a> for each decision.</p>
+<a id="still-weights-try"></a>
+<h2>Try it</h2>
+<ol type="1">
+<li>Predict which error a rule of “always intact” hides. Count both
+errors on twelve intact and six scratched views.</li>
+<li>Predict whether refreshing on evaluation images could help. Decide
+which split you can use instead.</li>
+<li>A speech recognizer updates its estimate of room noise. Predict what
+happens if you freeze its weights and move it beside a fan. Design the
+other half of the comparison.</li>
+</ol>
+<a id="still-weights-check"></a>
+<h2>Checkpoint</h2>
+<p>You can name two things that training mode changed and test whether
+backbone gradients were necessary for the collapse.</p>
+</article><aside class="callout"><span class="eyebrow">Run receipt</span><h2>Two switches in one training loop</h2><p>The shorter fixed-statistics fit cleared both limits on new views.</p><a href="../runs/workshop-vision.html">See the curve and the full record →</a></aside><nav class="pager" aria-label="Adjacent chapters"><a href="efficiency-benchmarks.html"><small>← Previous</small>36  What does the cheaper model cost?</a><a href="workshop-language.html"><small>Next →</small>38  Can one adapter keep two jobs?</a></nav></main><aside class="on-page"><h2>On this page</h2><a href="#the-two-switches">Two switches</a><a href="#predict-before-the-next-round">Predict before the next
+round</a><a href="#give-the-other-explanation-a-chance">Give the other explanation
+a chance</a><a href="#still-weights-try">Try it</a><a href="#still-weights-check">Checkpoint</a></aside></div><footer class="footer"><div><strong>Training Your Own Models</strong><br>Vibe Authored by Dr.Puma · Second edition</div><div><a href="../chapters/glossary.html">Glossary</a><a href="../chapters/works-cited.html">References</a><a href="https://github.com/bc-ai-ecosystem/training-your-own-models">GitHub →</a></div></footer><script src="../assets/site.js" defer></script></body></html>

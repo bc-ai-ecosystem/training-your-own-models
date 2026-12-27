@@ -61,11 +61,34 @@ Keep the order policy, generator seeds, saved line and receipt together. Label t
 
 For your project, replace each cell of the order slip, name the group least able to afford a mistake and write down what you will keep if the model loses. A blank cell is a good place to spend tomorrow morning.
 
+<a id="a-package-can-decline"></a>
+## A package that can decline
+
+Try a second handoff. The router from {{ch:model-selection}} suggests a desk. Staff review anything it declines. A confident suggestion on a request that belongs to none of the desks is a release failure.
+
+Use the [separate companion](https://github.com/MrScripty/training-your-own-models-companion) at `c29d047`. Copy `docs/decision-worksheet.md` before you look at the new messages. The worked sheet is `docs/independent-project.md`. From `projects/model-selection` in a clean Python 3.14 environment, build a small ZIP application.
+
+```bash
+python -m pip install -r requirements.txt
+python export_router.py runs/desk
+python -I runs/desk/router.pyz "Please send the invoice."
+python -I runs/desk/router.pyz "zzz"
+```
+
+The application carries its vocabulary, word weights, class order, coefficients and decision rule. The Python interpreter supplies everything else. Keep it under 100 KiB. Decline a message with no known words or a best score below 0.60. Require suggestions on at least a third of the messages and at least 80% correct among suggestions. Send every unrelated or mixed request to review.
+
+The validation examples all belonged to a desk. They could never catch a mistake on a job application. Keep twenty new messages for a second check. Run `python export_router.py runs/desk --new-desk` after recording the decision rule. From the book download you can also check the saved answers with `python examples/studies/decisions.py desk`.
+
+{{receipt:audit-desk}}
+
+“Can I speak to someone about a job?” got a top score of {{m:audit-desk:job}}. There is no employment desk. A score over familiar choices can be high even when every choice is wrong. Keep manual triage. If you build a better rejection rule, write a fresh challenge set before testing it.
+
 <a id="independent-try"></a>
 ## Try it
 
 1. Predict the decision if you remove only the short-order limit. Check the subtraction.
 2. A photo sorter saves a minute per album on average and doubles missed portraits. Predict what adding a limit of no extra missed portraits does.
+3. Predict what happens to the router’s decision if you remove only the review-only rule. Which customer loses protection?
 
 <a id="independent-checkpoint"></a>
 ## Checkpoint

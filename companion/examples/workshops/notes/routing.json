@@ -1,0 +1,14 @@
+[
+  "Shop hours and a mixed request got suggestions. Raise the cutoff.",
+  "Review-only messages are safe here but coverage collapses. Teach the classifier a review label.",
+  "A review label leaves one unsafe suggestion. Remove common words instead.",
+  "A newsletter now looks like account access. Try spelling fragments.",
+  "Fragments still misroute a review case. Test whether the top two scores are too close.",
+  "The margin rule changes no counts from round 3. Look for a conjunction instead.",
+  "The mixed request is caught. A tax document still goes to delivery. Combine the guards with word removal.",
+  "The newsletter error returns. Try a desk list you can inspect by eye.",
+  "A courier job looks like delivery. Require the learned classifier to agree.",
+  "Agreement keeps the suggestions correct but gives too few. Relax the score cutoff.",
+  "Coverage clears the floor. Try removing the one known ambiguity from the wider desk list.",
+  "The hiring check keeps the wider coverage here. Freeze the rule and flag ambiguous uses of work."
+]

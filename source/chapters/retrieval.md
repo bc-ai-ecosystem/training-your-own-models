@@ -278,13 +278,41 @@ The batch rules carry over. A caption such as "a dog on a beach" fits many pictu
 
 A single vector for an image also gives up position. To mark where something is, see {{ch:spatial-outputs}}.
 
+<a id="take-the-device-name-away"></a>
+## Take the device name away
+
+“Why is the caller just a silhouette during daytime meetings?” The article calls it a subject dark against a bright window. Try asking again with “camera” in front. Then try just the fault code, `C-192`. One article, three different ways to lose it.
+
+The [companion](https://github.com/MrScripty/training-your-own-models-companion) at `d9abf76` has 24 invented articles in `projects/retrieval`. Keep the questions out of the index. Each has one designated answer. Recall at five here is the fraction of questions whose article appears in the first five results. Require 90% on **each** of those three kinds of question.
+
+Start with word TF-IDF. Compare three ways to turn a sequence into one vector. MiniLM averages the real token vectors [U37](#source-u37). Our BGE recipe takes the first token [U38](#source-u38). Qwen3-Embedding takes the last real token [U39](#source-u39). Use the query instruction for each model that needs one. Normalize the vectors before taking dot products.
+
+To combine word and vector search, let each list vote. A result at rank *r*, counting from one, gets 1 / (60 + *r*) votes from that list. Ignore nonpositive scores. Add the votes. This version of **reciprocal rank fusion** lets a second place in both lists beat a first place in one and no vote in the other. Work out 2 / 62 and 1 / 61 to see why. An irrelevant word match gets a vote too.
+
+From the download run `python examples/studies/recheck.py search`. The replay counts hits from each correct article's saved rank. The companion also keeps every ordered list.
+
+{{receipt:help-search}}
+
+| Search | Code hits | Device named | Array bytes | Warm median ms |
+|---|---:|---:|---:|---:|
+| Words | {{m:help-search:lexical_code}} | {{m:help-search:lexical_named}} | {{m:help-search:lexical_bytes}} | {{m:help-search:lexical_ms}} |
+| MiniLM | {{m:help-search:mini_code}} | {{m:help-search:mini_named}} | {{m:help-search:mini_bytes}} | {{m:help-search:mini_ms}} |
+| BGE | {{m:help-search:bge_code}} | {{m:help-search:bge_named}} | {{m:help-search:bge_bytes}} | {{m:help-search:bge_ms}} |
+| Qwen | {{m:help-search:qwen_code}} | {{m:help-search:qwen_named}} | {{m:help-search:qwen_bytes}} | {{m:help-search:qwen_ms}} |
+
+These are exact scans of a tiny index on one CPU. The bytes exclude model weights, vocabulary and software overhead. Of the two qualifying searches, try MiniLM first for five suggestions. It put only {{m:help-search:mini_plain_first}} plain answers first. A short list for a person and a single automatic answer are different products.
+
+Match a known code directly. If two different codes appear or one is unknown, ask for clarification. The project's separate lookup check covers those cases. It leaves the raw rankings alone so that a good dictionary cannot hide a bad search.
+
+To test the same catalog on new questions and damaged identifiers, see {{ch:workshop-search}}.
+
 <a id="reserve-the-test-set-for-one-final-comparison"></a>
 ## Try it
 
 1. **By hand.** Add a fourth document to the worked example, with similarity 0.90 to question 3 (its own document scores 1.00). At scale 5, does question 3's loss go up or down? Predict, then compute it.
 2. **Same pairs, tiny batches.** The default run shows the tiny encoder 38,400 pairs, in 600 batches of 64. Show it the same number in batches of 4: `python tiny_encoder.py --batch 4 --updates 9600 --seeds 0 1 2 --out runs/tiny-b4`. Does it catch up with the {{m:tiny-encoder:val}} of the default?
 3. **Another kind of data.** You train on ten-second clips of songs, and a pair is two clips from the same song. A batch holds 64 songs by 20 bands. What are the likely false negatives, and what will the vectors learn to ignore?
-4. **A new machine.** A 31st machine arrives on Monday and staff call it Biscuit. Name two ways to make search work for it by Monday afternoon, and one reason to retrain later.
+4. **One answer.** Predict whether MiniLM still clears the plain-query floor when you show one answer. Check the replay. Then consider a new machine. A 31st machine arrives on Monday and staff call it Biscuit. Name two ways to make search work for it by Monday afternoon, and one reason to retrain later.
 
 <a id="retrieval-checkpoint"></a>
 ## Checkpoint

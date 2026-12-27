@@ -294,6 +294,8 @@ The first command writes a sheet to fill in and a separate key. A model can help
 
 The receipts in this chapter come from programmed checks. No person rated the notes.
 
+Before moving this adapter recipe to another model, check its assistant boundary and the layers that actually received updates. {{Ch:cross-family-adaptation}} gives you a three-family trial.
+
 <a id="exercises-adapters"></a>
 ## Try it
 

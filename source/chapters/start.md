@@ -43,6 +43,8 @@ After that you can choose:
 | Predict how something moves or changes over time | {{ch:dynamics-and-rollouts}}, {{ch:fluid-solver}} |
 | Teach a group for a day | {{ch:first-model}}, {{ch:parameters-and-networks}}, {{ch:task-design}}, {{ch:data}}, {{ch:evaluation}}, with the browser labs |
 
+In the *Experimental Workshop*, start at {{ch:workshop-vision}}. Pause before each result. Would you change the data, the update or the decision rule? Keep your own answer next to the one we tried. The last project leaves the choice to you.
+
 If you already run models at home, your instincts about memory come from using them, not training them. Read {{ch:memory-and-compute}} early.
 
 Before each exercise, write down what you expect. Being wrong on paper is the fastest way to learn in this book.

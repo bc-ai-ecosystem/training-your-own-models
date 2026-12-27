@@ -1,0 +1,356 @@
+{
+ "id": "routing-comparison",
+ "page": "model-selection",
+ "title": "Two chances to route each customer",
+ "date": "2026-12-26",
+ "question": "Does the validation choice beat the word baseline by the promised margin?",
+ "command": "python examples/model-selection/recheck.py",
+ "result": "LFM2 led on validation and missed the required test gain. The table counts customers for whom both requests went to the right desk.",
+ "hardware": {
+  "device": "Intel Core Ultra 9 275HX CPU",
+  "platform": "Linux"
+ },
+ "software": {
+  "python": "3.14.7",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "scikit-learn": "1.10.0",
+  "torch": "2.15.0+cu134",
+  "transformers": "5.22.2",
+  "safetensors": "0.8.0"
+ },
+ "budget": {
+  "cpu_threads": 3
+ },
+ "seeds": [
+  7341,
+  0
+ ],
+ "metrics": [
+  {
+   "key": "majority_dev",
+   "label": "Training prior macro F1",
+   "value": 0.1,
+   "split": "validation",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "majority_test",
+   "label": "Training prior macro F1",
+   "value": 0.1,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "majority_hits",
+   "label": "Training prior messages right",
+   "value": 8,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "majority_pairs",
+   "label": "Training prior customers with both messages right",
+   "value": 4,
+   "split": "test"
+  },
+  {
+   "key": "majority_rss",
+   "label": "Training prior peak process memory",
+   "value": 125.1640625,
+   "split": "test",
+   "digits": 0,
+   "unit": "MiB",
+   "detail": true
+  },
+  {
+   "key": "majority_ms",
+   "label": "Training prior median per message",
+   "value": 0.000793497747508809,
+   "split": "test",
+   "digits": 4,
+   "unit": "ms",
+   "detail": true
+  },
+  {
+   "key": "majority_brier",
+   "label": "Training prior Brier score",
+   "value": 0.75,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "tfidf_dev",
+   "label": "TF-IDF macro F1",
+   "value": 0.7445887445887446,
+   "split": "validation",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "tfidf_test",
+   "label": "TF-IDF macro F1",
+   "value": 0.6642857142857143,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "tfidf_hits",
+   "label": "TF-IDF messages right",
+   "value": 21,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "tfidf_pairs",
+   "label": "TF-IDF customers with both messages right",
+   "value": 6,
+   "split": "test"
+  },
+  {
+   "key": "tfidf_rss",
+   "label": "TF-IDF peak process memory",
+   "value": 127.4453125,
+   "split": "test",
+   "digits": 0,
+   "unit": "MiB",
+   "detail": true
+  },
+  {
+   "key": "tfidf_ms",
+   "label": "TF-IDF median per message",
+   "value": 0.2371754999330733,
+   "split": "test",
+   "digits": 2,
+   "unit": "ms",
+   "detail": true
+  },
+  {
+   "key": "tfidf_brier",
+   "label": "TF-IDF Brier score",
+   "value": 0.4937493096643017,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "modernbert_dev",
+   "label": "ModernBERT macro F1",
+   "value": 0.7897435897435898,
+   "split": "validation",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "modernbert_test",
+   "label": "ModernBERT macro F1",
+   "value": 0.8466386554621849,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "modernbert_hits",
+   "label": "ModernBERT messages right",
+   "value": 27,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "modernbert_pairs",
+   "label": "ModernBERT customers with both messages right",
+   "value": 11,
+   "split": "test"
+  },
+  {
+   "key": "modernbert_rss",
+   "label": "ModernBERT peak process memory",
+   "value": 1420.42578125,
+   "split": "test",
+   "digits": 0,
+   "unit": "MiB",
+   "detail": true
+  },
+  {
+   "key": "modernbert_ms",
+   "label": "ModernBERT median per message",
+   "value": 20.324494000306004,
+   "split": "test",
+   "digits": 2,
+   "unit": "ms",
+   "detail": true
+  },
+  {
+   "key": "modernbert_brier",
+   "label": "ModernBERT Brier score",
+   "value": 0.46039111110001707,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "qwen_dev",
+   "label": "Qwen3 macro F1",
+   "value": 0.6651515151515152,
+   "split": "validation",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "qwen_test",
+   "label": "Qwen3 macro F1",
+   "value": 0.774176391204255,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "qwen_hits",
+   "label": "Qwen3 messages right",
+   "value": 25,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "qwen_pairs",
+   "label": "Qwen3 customers with both messages right",
+   "value": 9,
+   "split": "test"
+  },
+  {
+   "key": "qwen_rss",
+   "label": "Qwen3 peak process memory",
+   "value": 4346.06640625,
+   "split": "test",
+   "digits": 0,
+   "unit": "MiB",
+   "detail": true
+  },
+  {
+   "key": "qwen_ms",
+   "label": "Qwen3 median per message",
+   "value": 68.61859650052793,
+   "split": "test",
+   "digits": 2,
+   "unit": "ms",
+   "detail": true
+  },
+  {
+   "key": "qwen_brier",
+   "label": "Qwen3 Brier score",
+   "value": 0.4226565269117753,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "lfm_dev",
+   "label": "LFM2 macro F1",
+   "value": 0.8362470862470863,
+   "split": "validation",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "lfm_test",
+   "label": "LFM2 macro F1",
+   "value": 0.7131944444444445,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "lfm_hits",
+   "label": "LFM2 messages right",
+   "value": 23,
+   "split": "test",
+   "detail": true
+  },
+  {
+   "key": "lfm_pairs",
+   "label": "LFM2 customers with both messages right",
+   "value": 8,
+   "split": "test"
+  },
+  {
+   "key": "lfm_rss",
+   "label": "LFM2 peak process memory",
+   "value": 2902.9375,
+   "split": "test",
+   "digits": 0,
+   "unit": "MiB",
+   "detail": true
+  },
+  {
+   "key": "lfm_ms",
+   "label": "LFM2 median per message",
+   "value": 47.032147500431165,
+   "split": "test",
+   "digits": 2,
+   "unit": "ms",
+   "detail": true
+  },
+  {
+   "key": "lfm_brier",
+   "label": "LFM2 Brier score",
+   "value": 0.3825944746762865,
+   "split": "test",
+   "digits": 3,
+   "detail": true
+  },
+  {
+   "key": "gain",
+   "label": "LFM2 gain over TF-IDF",
+   "value": 0.04890873015873021,
+   "split": "test",
+   "digits": 6,
+   "detail": true
+  },
+  {
+   "key": "lowest",
+   "label": "LFM2 lowest recall",
+   "value": 0.5,
+   "split": "test",
+   "digits": 2,
+   "detail": true
+  }
+ ],
+ "baseline": "Training class proportions and word TF-IDF with logistic regression.",
+ "failure": {
+  "what": "A customer wanted a bus fare reversed.",
+  "observed": "All four fitted heads chose delivery on the first message.",
+  "lesson": "Read the requested action as well as the topic."
+ },
+ "limits": [
+  "Sixteen invented test customers and a single split. The command rechecks saved labels. The companion project records the original fits and timings.",
+  "Peak resident memory includes loading. LFM2 used the reference convolution."
+ ],
+ "study": {
+  "companion_revision": "b444bffbc049711336419057cfcd1ff880492b1c",
+  "selection_revision": "ddc6ce009daec6c8a1665087c734e24d6c11d274",
+  "manifest_sha256": "4395ced05f495a0dad97225938ed189405fcfe92d9e32fbd959e03e5b79a54ad",
+  "split_seed": 7341,
+  "load_seed": 0,
+  "checkpoints": {
+   "modernbert": [
+    "answerdotai/ModernBERT-base",
+    "8949b909ec900327062f0ebf497f51aef5e6f0c8",
+    "mean"
+   ],
+   "qwen": [
+    "Qwen/Qwen3-0.6B",
+    "c1899de289a04d12100db370d81485cdf75e47ca",
+    "last"
+   ],
+   "lfm": [
+    "LiquidAI/LFM2-350M",
+    "f37d3f5c8c5484bc01dad379a595cf4c68c4e70e",
+    "last"
+   ]
+  }
+ }
+}
