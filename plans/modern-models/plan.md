@@ -1,12 +1,14 @@
 # Choosing, comparing and deploying modern models
 
-**Status — Planned.** The outline and starter files are available. The expanded lessons and measured comparisons are pending. This branch starts from edition 2 at `693d987`.
+**Status — Active.** The model-selection chapter, answers, downloadable replay and five CPU runs are complete on the expansion branches. Language adaptation is in the input-checking phase. The live edition remains separate.
 
 **Objective.** Give readers a repeatable way to choose a model on one 24 GB GPU. Start with the cheapest credible method, measure the benefit of each change and explain when to keep the simpler system.
 
-**Current phase — project setup.** The [companion snapshot](https://github.com/MrScripty/training-your-own-models-companion/tree/cf9e82df029a68fa84332cd011c5de6be31c2031) contains seven project directories. Only the [routing exercise](https://github.com/MrScripty/training-your-own-models-companion/tree/cf9e82d/projects/model-selection) runs today. Its four invented validation cases show how to check paired predictions. They cannot support an architecture recommendation.
+**Current phase — M2.** The [companion repository](https://github.com/MrScripty/training-your-own-models-companion) holds the training scripts. M1 uses revision `b444bff`. See [the chapter](../../source/chapters/model-selection.md), [receipt](../../evidence/receipts/routing-comparison.json) and [paired predictions](../../companion/examples/model-selection/predictions.csv). LFM2 won validation. Its test gain of 0.048909 missed the promised 0.05. Retain TF-IDF for this exercise. The test winner is a candidate for a fresh study.
 
-**Next slice — prepare the model-selection dataset.** In the companion, add `projects/model-selection/prepare.py`, `test_prepare.py`, `data/README.md` and `configs/split.json`. Document provenance, terms, group IDs and class counts. Rebuild the same split twice on CPU and compare digests. Reject duplicate IDs and shared customers. Keep test labels closed. Revisit the dataset if rights or grouping cannot be established.
+**Language probes.** Companion revision `6e44b6e` contains `projects/language-adaptation/receipts/templates.json`. All twelve teacher-forced examples preserved their answer and stop under the 256-token limit. The 128-token check rejected SmolLM2. An isolated CPU installation reproduced the audit. Both Tuldok projects passed definition checks. Managed execution remains open.
+
+**Next slice — check the language training data.** In the companion's `projects/language-adaptation/`, add `prepare.py`, `test_prepare.py`, `configs/split.json` and `data/README.md`. Generate independent jobs with corrected counts, blockers, uncertainty and explicit agreements. Keep the four template probes for development only. Verify disjoint jobs and duplicate-free messages, exact structured targets, equal case IDs across all families and answer spans that fit. Stop and revise the budget if one family's template would truncate a target. Freeze metrics and sampling before any test inference.
 
 ## Where the lessons fit
 
@@ -33,13 +35,13 @@ The book owns exposition, exercise answers, curated receipts and figures. Follow
 
 ## Milestones and acceptance
 
-All expansion milestones are planned and all claims pending. Each row is a gate. Record the supporting run or release link here when accepted.
+M1 is satisfied for this CPU teaching study. M2 is active. M3 and M4 are pending. Check that pinned companion revisions are available to readers before merging the book expansion.
 
 | Claim | Deliverable | Verification and environment |
 |---|---|---|
-| M1 | Reproducible selection comparison | Automated CPU split checks, then matched validation and frozen test runs on the target hardware. Recompute scores from saved cases. |
+| M1 | Reproducible selection comparison | Satisfied. The split replay matched twice. The validation choice was committed before test at companion revision `ddc6ce0`. [Standalone CPU replay](../../companion/examples/model-selection/recheck.py) agreed with all five scores. |
 | M2 | Language, vision, retrieval, image and multimodal studies | Run each project's tests and paired experiments. Check model terms, failures, repeated seeds and budget records. Review the proposed conclusions against each receipt. |
 | M3 | Efficiency, tracking and serving | Profile on one card. Run a managed Tuldok replay and a supported Pumas comparison separately. Compare case IDs and outputs within predetermined tolerances. |
 | M4 | Integrated lessons and independent project | Follow the reader instructions from a clean checkout. Build book, PDF and site. Run link, unit, lab and browser checks at 320, 375 and 1280 pixels. Verify the companion pin and download checksums. |
 
-No blocker prevents M1 preparation. Revisit scope if access, redistribution, hardware capacity or runtime compatibility prevents a fair comparison. Keep the simplest runnable baseline and document the limitation. Track decisions in [issues](issues.md).
+No blocker prevents M2 preparation. Revisit scope if access, redistribution, hardware capacity or runtime compatibility prevents a fair comparison. Keep the simplest runnable baseline and document the limitation. Track decisions in [issues](issues.md).
