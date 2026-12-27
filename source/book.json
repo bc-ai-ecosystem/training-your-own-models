@@ -217,6 +217,12 @@
    "anchor": "the-same-job-in-three-languages"
   },
   {
+   "slug": "multimodal-training",
+   "kind": "chapter",
+   "part": "Scale, ship and continue",
+   "anchor": "which-washer-did-you-see"
+  },
+  {
    "slug": "independent-project",
    "kind": "chapter",
    "part": "Scale, ship and continue",

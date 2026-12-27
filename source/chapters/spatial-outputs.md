@@ -236,6 +236,8 @@ The effort is in the labels, and before you draw the hundredth one, write down w
 
 Our detector finds one object. For several objects per picture, start from a pretrained detector or instance segmenter. The torchvision tutorial fine-tunes one on a small dataset. [M10](#source-m10) Three habits from this chapter carry over: look up the box convention (torchvision's detectors take pixels as `[x0, y0, x1, y1]` and reserve label 0 for the background), give empty images a floating-point boxes tensor of shape `(0, 4)` and an empty integer labels tensor of shape `(0,)`, and check which score a published number uses. **Average precision** at IoU 0.5 and the average over stricter bars, which the COCO benchmark uses, are different numbers for the same model. The license of the code does not cover the weights. [M11](#source-m11)
 
+A defect report can name a scratch without showing you where it is. In {{ch:multimodal-training}}, swap the pictures to check whether the report used the pixels at all.
+
 <a id="exercises-spatial-outputs"></a>
 ## Try it
 

@@ -1056,3 +1056,6 @@ Original source checks date to October 2, 2026 unless an entry gives another dat
 
 <a id="source-u33"></a>
 - **U33.** [ModernBERT-base model card](https://huggingface.co/answerdotai/ModernBERT-base/tree/8949b909ec900327062f0ebf497f51aef5e6f0c8), routing project checkpoint checked December 26, 2026.
+
+<a id="source-u34"></a>
+- **U34.** Qwen team, [Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B/tree/2fc06364715b967f1860aea9cf38778875588b17). Image and text inputs, processor and conversation template checked December 26, 2026.
